@@ -57,9 +57,12 @@ Reel for the English track unless `no-reel`. Level default Intermediate.
 
 ## Theme 2: "blueprint glow" (the Rate Limiter series)
 
-The Rate Limiter series (part 1: `system-design-videos/rate-limiter` on branch
-`claude/leetcode-solution-animation-6u6lfg`; part 2: `system-design-videos/rate-limiter-2`) uses this look. Use it
-for any later part of that series, or when the user asks for "the rate limiter style" / "blueprint".
+The Rate Limiter series (part 1: `system-design-videos/rate-limiter`, stage module `assets/rl3d.js`; part 2:
+`system-design-videos/rate-limiter-2`) uses this look. Use it for any later part of that series, or when the user
+asks for "the rate limiter style" / "blueprint". It merges a CI/CD reel (3D wireframe pipeline strip, terminals,
+STEP chips, glowing cubes) with a backendlore reel (part tracker, quote box, ticking counters, glowing dot crowd
+with rays, dot-grid black background). LeetCode videos keep their own style – never change `leetcode-video` for this.
+Defaults: Hinglish, ElevenLabs Prashant, native 9:16 only, no captions, channel outro at the end.
 - **Files:** `theme-blueprint/blueprint.css` (copy as the project's `assets/sd.css`, with no `"styles"`) and
   `theme-blueprint/blueprint.js` (copy to `assets/lib/blueprint.js`, list it first in `"scripts"`). The JS defines
   `window.SD` with `renderer / strip / wireBox / glowCube / grid / label / textTex / rail / type / vals / count /
@@ -79,6 +82,22 @@ for any later part of that series, or when the user asks for "the rate limiter s
   above them, because labels above the band's top edge get clipped. Check one full frame per scene before rendering.
 - **Topics in a series:** reuse part 1's running example and limits (e.g. 4 requests / user), and open with
   `TUMNE BOLA / INTERVIEWER` asking the follow-up question.
+- **Elements:** `.sd-term` terminal (`h5` header, `.sd-cmd` typed with `SD.type`, `.sd-out` `ok`/`err`/`warn`);
+  `.sd-head` amber mono `h4` + muted `p` lines with `<b>` values; `.sd-rows` / `.sd-row` (`.hot` = recommended);
+  `.sd-quote` (`<label>INTERVIEWER:</label>` or `TUMNE BOLA:` + amber-bordered `<div>` in Roman Hinglish, `.red` =
+  the naive answer that fails); `.sd-count` big amber number ticking with `SD.count` (Indian grouping 2,33,600, red
+  when the limit breaks); `SD.dotField` + `SD.rays` for a crowd of users/servers firing at one target (amber → red
+  under load). Hook: quote box with the interview question + a **clean title** `.sd-title` (`<small>` tagline) – no
+  particle lettering (the user found it odd); then the strip fades in.
+- **Palette per stage:** green `#34d399`, amber `#ff9f2e`, cyan `#22d3ee`, pink `#f472b6`, violet `#a78bfa`, yellow
+  `#facc15`; red `#f87171` for errors. All text ≥ 28 px, mono for labels.
+- **Plan (7 scenes, ~2:00):** `s1-hook` (interview question + one-line definition) → `s2-problem` (what breaks:
+  red chip, error stage, failing terminal) → `s3-idea` (core mechanism as a 3D object + `.sd-head` parameters) →
+  `s4…s5` (one concrete example step by step) → `s6-scale` (distributed: Redis, replicas, queues) → `s7-recap`
+  (trade-offs as `.sd-row`s + channel outro `lc-outro sd-outro`, `data-hold`).
+- **Scaffold:** `python3 $T/new_sd_project.py system-design-videos/<slug> --title "<Topic>" --scenes s1-hook …`,
+  then build with `leetcode-video`'s `build.py <proj> hinglish --vertical`. Props from time-derived state only
+  (`SD.rand(seed)`, no `Math.random`).
 
 ## Stack
 
