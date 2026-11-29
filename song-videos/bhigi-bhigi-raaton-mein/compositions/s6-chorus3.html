@@ -1,0 +1,52 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    #s6-moon { left: 860px; top: 90px; width: 200px; height: 200px; }
+    #s6-world { position: absolute; inset: 0; }
+    #s6-hill { position: absolute; inset: 0; }
+    #s6-him { left: 905px; top: 215px; width: 380px; height: 630px; }
+    #s6-her { left: 760px; top: 290px; width: 330px; height: 548px; }
+    @media (orientation: portrait) {
+      #s6-moon { left: 440px !important; top: 300px !important; }
+      #s6-him { left: 390px !important; top: 370px !important; }
+      #s6-her { left: 240px !important; top: 450px !important; }
+    }
+  </style>
+  <div id="root" data-composition-id="s6-chorus3" data-width="1920" data-height="1080" data-composition-variables='[{"id":"T","type":"number","label":"Scene length (s)","default":20},{"id":"S0","type":"number","label":"Song time at scene start (s)","default":0}]'>
+    <div class="sg-sky"></div>
+    <canvas id="s6-stars" class="sg-fill"></canvas>
+    <div class="sg-moon" id="s6-moon"></div>
+    <div id="s6-world"><div id="s6-cl"></div><div id="s6-hill"></div></div>
+    <div class="ms-char" id="s6-her"></div>
+    <div class="ms-char" id="s6-him"></div>
+    <canvas id="s6-fx" class="sg-fill"></canvas>
+    <div class="sg-vignette"></div>
+    <div class="sg-lyrics" id="s6-lyrics"></div>
+  </div>
+  <script>
+    (function () {
+      const sc = SG.scene(window.__hyperframes.getVariables());
+      const tl = gsap.timeline({ paused: true });
+      document.getElementById("s6-cl").innerHTML = MS.clouds("s6-c", { seed: 8 });
+      document.getElementById("s6-hill").innerHTML = MS.town("s6-tw", { seed: 31 }).replace('viewBox="0 0 1920 1080"', 'viewBox="0 -140 1920 1080"')
+        .replace("</svg>", '<path d="M0 1080 L0 930 Q500 830 960 860 T1920 920 L1920 1080 Z" fill="#100d22"/></svg>');
+      MS.place("s6-him", "s6-h", Object.assign({ umbrella: "#e0405f" }, MS.HIM));
+      MS.place("s6-her", "s6-g", MS.HER);
+      const him = SG.puppet("s6-h", { sings: true, sway: 6, bob: 6, arms: () => [10, 170], head: () => -6 });
+      const her = SG.puppet("s6-g", { sings: true, sway: 6, bob: 6, arms: (t) => [12, 30], head: () => 9 });
+      const end = sc.S0 + sc.T;
+      const stars = SG.fx(document.getElementById("s6-stars"), { stars: { n: 180, amount: (t) => SG.prog(t, sc.S0 + sc.T * 0.4, 6) } });
+      // the rain eases off and the moon comes out by the last "aao na"
+      const fx = SG.fx(document.getElementById("s6-fx"), {
+        rain: { n: 520, amount: (t) => 1 - 0.85 * SG.prog(t, sc.S0 + sc.T * 0.35, sc.T * 0.5) },
+        fireflies: { n: 30, amount: (t) => SG.prog(t, sc.S0 + sc.T * 0.5, 4) },
+        hearts: { n: 12, size: 36, amount: (t) => SG.prog(t, sc.S0 + sc.T * 0.6, 3) } });
+      SG.drive(tl, sc, (t) => { stars(t); fx(t); him(t); her(t); MS.cloudsUpdate("s6-c", t, 30); MS.townUpdate("s6-tw", t); });
+      tl.fromTo("#s6-cl", { opacity: 1, y: 0 }, { opacity: 0.15, y: -140, duration: sc.T * 0.6, ease: "sine.inOut" }, sc.T * 0.3);
+      tl.fromTo("#s6-moon", { opacity: 0.2, scale: 0.9 }, { opacity: 1, scale: 1, duration: sc.T * 0.5, ease: "sine.out" }, sc.T * 0.35);
+      tl.fromTo(["#s6-him", "#s6-her"], { opacity: 0 }, { opacity: 1, duration: 1.2 }, 0.2);
+      SG.karaoke(tl, sc, "#s6-lyrics");
+      window.__timelines["s6-chorus3"] = tl;
+    })();
+  </script>
+</template>

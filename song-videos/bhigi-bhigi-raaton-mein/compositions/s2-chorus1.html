@@ -1,0 +1,56 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    #s2-world { position: absolute; inset: 0; transform-origin: 50% 80%; }
+    #s2-town { position: absolute; inset: 0; opacity: 0.55; }
+    #s2-lamp { position: absolute; left: 360px; top: 150px; width: 400px; height: 680px; }
+    #s2-him { left: 395px; top: 315px; width: 330px; height: 548px; }
+    #s2-bal, #s2-rail { position: absolute; left: 1180px; top: 150px; width: 520px; height: 760px; }
+    #s2-her { left: 1290px; top: 210px; width: 300px; height: 500px; }
+    @media (orientation: portrait) {
+      #s2-lamp { left: 40px !important; top: 360px !important; width: 360px !important; height: 612px !important; }
+      #s2-him { left: 70px !important; top: 480px !important; width: 300px !important; height: 498px !important; }
+      #s2-bal, #s2-rail { left: 500px !important; top: 230px !important; width: 520px !important; height: 760px !important; }
+      #s2-her { left: 610px !important; top: 290px !important; }
+    }
+  </style>
+  <div id="root" data-composition-id="s2-chorus1" data-width="1920" data-height="1080" data-composition-variables='[{"id":"T","type":"number","label":"Scene length (s)","default":20},{"id":"S0","type":"number","label":"Song time at scene start (s)","default":0}]'>
+    <div class="sg-sky"></div>
+    <canvas id="s2-stars" class="sg-fill"></canvas>
+    <div id="s2-world">
+      <div id="s2-town"></div>
+      <div id="s2-bal"></div>
+      <div class="ms-char" id="s2-her"></div>
+      <div id="s2-rail"></div>
+      <div id="s2-lamp"></div>
+      <div class="ms-char" id="s2-him"></div>
+    </div>
+    <canvas id="s2-fx" class="sg-fill"></canvas>
+    <div class="sg-vignette"></div>
+    <div class="sg-lyrics" id="s2-lyrics"></div>
+  </div>
+  <script>
+    (function () {
+      const sc = SG.scene(window.__hyperframes.getVariables());
+      const tl = gsap.timeline({ paused: true });
+      document.getElementById("s2-town").innerHTML = MS.town("s2-tw", { seed: 11 });
+      document.getElementById("s2-lamp").innerHTML = MS.lamp("s2-lp");
+      document.getElementById("s2-bal").innerHTML = MS.balcony("s2-b");
+      document.getElementById("s2-rail").innerHTML = MS.balconyRail("s2-r");
+      MS.place("s2-him", "s2-h", MS.HIM);
+      MS.place("s2-her", "s2-g", MS.HER);
+      // "aao na": he reaches up towards the balcony at the end of every line
+      const reach = (t) => { const l = SG.lineAt(t); if (!l) return 0; const k = (t - l.t0) / (l.t1 - l.t0); return SG.smooth((k - 0.55) / 0.25) * (1 - SG.smooth((k - 1) / 0.3)); };
+      const him = SG.puppet("s2-h", { sings: true, sway: 3, arms: (t) => [8, 10 + 120 * reach(t)], head: () => -6 });
+      const her = SG.puppet("s2-g", { sings: true, sway: 2, arms: (t) => [18, 24], head: (t) => 6 * Math.sin(t * 0.6) });
+      const stars = SG.fx(document.getElementById("s2-stars"), { stars: { n: 90 } });
+      const fx = SG.fx(document.getElementById("s2-fx"), { rain: { n: 520 }, splash: { y: 930, n: 60, depth: 100 } });
+      SG.drive(tl, sc, (t) => { stars(t); fx(t); him(t); her(t); MS.lampUpdate("s2-lp", t); MS.townUpdate("s2-tw", t); });
+      tl.fromTo("#s2-world", { scale: 1 }, { scale: 1.07, duration: sc.T, ease: "none" }, 0);
+      tl.fromTo("#s2-him", { opacity: 0, x: -80 }, { opacity: 1, x: 0, duration: 1.4, ease: "power2.out" }, 0.2);
+      tl.fromTo("#s2-her", { opacity: 0 }, { opacity: 1, duration: 1.2 }, sc.line("L2") || 1.5);
+      SG.karaoke(tl, sc, "#s2-lyrics");
+      window.__timelines["s2-chorus1"] = tl;
+    })();
+  </script>
+</template>

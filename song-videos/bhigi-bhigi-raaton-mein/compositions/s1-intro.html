@@ -1,0 +1,42 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    #s1-moon { left: 1420px; top: 120px; }
+    #s1-world { position: absolute; inset: 0; }
+    @media (orientation: portrait) { #s1-moon { left: 640px !important; top: 300px !important; } }
+  </style>
+  <div id="root" data-composition-id="s1-intro" data-width="1920" data-height="1080" data-composition-variables='[{"id":"T","type":"number","label":"Scene length (s)","default":20},{"id":"S0","type":"number","label":"Song time at scene start (s)","default":0}]'>
+    <div class="sg-sky"></div>
+    <canvas id="s1-stars" class="sg-fill"></canvas>
+    <div class="sg-moon" id="s1-moon"></div>
+    <div id="s1-world"></div>
+    <canvas id="s1-fx" class="sg-fill"></canvas>
+    <div class="sg-vignette"></div>
+    <div class="sg-title" data-hold>
+      <h1 id="s1-t-title">Bhigi Bhigi Raaton Mein</h1>
+      <p id="s1-t-sub">Kishore Kumar &amp; Lata Mangeshkar</p>
+      <small id="s1-t-small">Ajanabee (1974) · Music R. D. Burman · Lyrics Anand Bakshi</small>
+    </div>
+    <div class="sg-lyrics" id="s1-lyrics"></div>
+  </div>
+  <script>
+    (function () {
+      const sc = SG.scene(window.__hyperframes.getVariables());
+      const tl = gsap.timeline({ paused: true });
+      document.getElementById("s1-world").innerHTML = MS.clouds("s1-cl") + MS.town("s1-town");
+      const stars = SG.fx(document.getElementById("s1-stars"), { stars: { n: 160 } });
+      const fx = SG.fx(document.getElementById("s1-fx"), {
+        rain: { n: 460, amount: (t) => SG.prog(t, sc.S0 + 2.5, 5) },
+        splash: { y: 880, n: 50, amount: (t) => SG.prog(t, sc.S0 + 4, 4) },
+        flash: [sc.S0 + sc.T * 0.55, sc.S0 + sc.T * 0.55 + 0.35],
+      });
+      SG.drive(tl, sc, (t, lt) => { stars(t); fx(t); MS.cloudsUpdate("s1-cl", t, 10); MS.townUpdate("s1-town", t); });
+      tl.fromTo("#s1-moon", { y: 60, opacity: 0 }, { y: 0, opacity: 1, duration: 3, ease: "power2.out" }, 0.2);
+      tl.to("#s1-moon", { opacity: 0.35, duration: 2.5 }, Math.max(1.5, sc.T * 0.5));
+      tl.fromTo("#s1-world", { scale: 1.08 }, { scale: 1, duration: sc.T, ease: "none" }, 0);
+      SG.titleCard(tl, "s1", 0.8, Math.max(2.5, sc.T - 1.6));
+      SG.karaoke(tl, sc, "#s1-lyrics");
+      window.__timelines["s1-intro"] = tl;
+    })();
+  </script>
+</template>

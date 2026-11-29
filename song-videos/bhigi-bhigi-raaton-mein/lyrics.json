@@ -1,0 +1,249 @@
+{
+ "lines": [
+  {
+   "id": "L1",
+   "text": "Bhigi bhigi rato mein phir tum aao naa",
+   "section": "chorus1",
+   "t0": null,
+   "t1": null,
+   "words": null
+  },
+  {
+   "id": "L2",
+   "text": "Bhigi bhigi rato mein phir tum aao naa",
+   "section": "chorus1",
+   "t0": null,
+   "t1": null,
+   "words": null
+  },
+  {
+   "id": "L3",
+   "text": "Aise barsato me aao na",
+   "section": "chorus1",
+   "t0": null,
+   "t1": null,
+   "words": null
+  },
+  {
+   "id": "L4",
+   "text": "Bhigi bhigi rato mein phir tum aao naa",
+   "section": "chorus1",
+   "t0": null,
+   "t1": null,
+   "words": null
+  },
+  {
+   "id": "L5",
+   "text": "Aise barsato me aao na",
+   "section": "chorus1",
+   "t0": null,
+   "t1": null,
+   "words": null
+  },
+  {
+   "id": "L6",
+   "text": "Dhadkano me aa gaya hai ek nagma tere pyar kaa",
+   "section": "verse1",
+   "t0": null,
+   "t1": null,
+   "words": null
+  },
+  {
+   "id": "L7",
+   "text": "Jaise koyi sur mila ho, dil ki tar se dil ki tar kaa",
+   "section": "verse1",
+   "t0": null,
+   "t1": null,
+   "words": null
+  },
+  {
+   "id": "L8",
+   "text": "Pal ki hasine yuhi dillagi me yeh dil gaya",
+   "section": "verse1",
+   "t0": null,
+   "t1": null,
+   "words": null
+  },
+  {
+   "id": "L9",
+   "text": "Hame kya mila hai, tumhe toh mera dil bhi mil gaya",
+   "section": "verse1",
+   "t0": null,
+   "t1": null,
+   "words": null
+  },
+  {
+   "id": "L10",
+   "text": "Leke pyar aankho me, leke pyar aankho me aao na",
+   "section": "verse1",
+   "t0": null,
+   "t1": null,
+   "words": null
+  },
+  {
+   "id": "L11",
+   "text": "Bhigi bhigi rato mein phir tum aao naa",
+   "section": "chorus2",
+   "t0": null,
+   "t1": null,
+   "words": null
+  },
+  {
+   "id": "L12",
+   "text": "Bhigi bhigi rato mein phir tum aao naa",
+   "section": "chorus2",
+   "t0": null,
+   "t1": null,
+   "words": null
+  },
+  {
+   "id": "L13",
+   "text": "Aise barsato me aao na",
+   "section": "chorus2",
+   "t0": null,
+   "t1": null,
+   "words": null
+  },
+  {
+   "id": "L14",
+   "text": "Aise barsato me, aao na, aao na",
+   "section": "chorus2",
+   "t0": null,
+   "t1": null,
+   "words": null
+  },
+  {
+   "id": "L15",
+   "text": "Aa rahi hai teree yade, dil mera phir bekrar hai",
+   "section": "verse2",
+   "t0": null,
+   "t1": null,
+   "words": null
+  },
+  {
+   "id": "L16",
+   "text": "Tum milogi ha milogi dilko mere aitbar hai",
+   "section": "verse2",
+   "t0": null,
+   "t1": null,
+   "words": null
+  },
+  {
+   "id": "L17",
+   "text": "Khuli hai yeh bahe dekhe, yeh nigahe rasta tera",
+   "section": "verse2",
+   "t0": null,
+   "t1": null,
+   "words": null
+  },
+  {
+   "id": "L18",
+   "text": "Jara muskurake, phirse dikhade wohi ada",
+   "section": "verse2",
+   "t0": null,
+   "t1": null,
+   "words": null
+  },
+  {
+   "id": "L19",
+   "text": "Yadon meree yadon me, yadon meree yadon me aao na",
+   "section": "verse2",
+   "t0": null,
+   "t1": null,
+   "words": null
+  },
+  {
+   "id": "L20",
+   "text": "Bhigi bhigi rato mein phir tum aao naa",
+   "section": "chorus3",
+   "t0": null,
+   "t1": null,
+   "words": null
+  },
+  {
+   "id": "L21",
+   "text": "Bhigi bhigi rato mein phir tum aao naa",
+   "section": "chorus3",
+   "t0": null,
+   "t1": null,
+   "words": null
+  },
+  {
+   "id": "L22",
+   "text": "Aise barsato me... ho... aise barsato me aao na, aao na",
+   "section": "chorus3",
+   "t0": null,
+   "t1": null,
+   "words": null
+  },
+  {
+   "id": "L23",
+   "text": "La la la la...",
+   "section": "outro1",
+   "t0": null,
+   "t1": null,
+   "words": null
+  }
+ ],
+ "sections": [
+  {
+   "id": "chorus1",
+   "kind": "chorus",
+   "lines": [
+    "L1",
+    "L2",
+    "L3",
+    "L4",
+    "L5"
+   ]
+  },
+  {
+   "id": "verse1",
+   "kind": "verse",
+   "lines": [
+    "L6",
+    "L7",
+    "L8",
+    "L9",
+    "L10"
+   ]
+  },
+  {
+   "id": "chorus2",
+   "kind": "chorus",
+   "lines": [
+    "L11",
+    "L12",
+    "L13",
+    "L14"
+   ]
+  },
+  {
+   "id": "verse2",
+   "kind": "verse",
+   "lines": [
+    "L15",
+    "L16",
+    "L17",
+    "L18",
+    "L19"
+   ]
+  },
+  {
+   "id": "chorus3",
+   "kind": "chorus",
+   "lines": [
+    "L20",
+    "L21",
+    "L22"
+   ]
+  },
+  {
+   "id": "outro1",
+   "kind": "outro",
+   "lines": [
+    "L23"
+   ]
+  }
+ ]
+}

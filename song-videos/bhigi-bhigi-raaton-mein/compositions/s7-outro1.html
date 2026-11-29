@@ -1,0 +1,41 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    #s7-walk { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 960px 900px; }
+    #s7-him { left: 935px; top: 370px; width: 330px; height: 548px; }
+    #s7-her { left: 700px; top: 395px; width: 310px; height: 515px; }
+    #s7-road { position: absolute; inset: 0; }
+    @media (orientation: portrait) {
+      #s7-walk { width: 1080px !important; height: 1920px !important; transform-origin: 540px 1200px !important; }
+      #s7-him { left: 520px !important; top: 460px !important; }
+      #s7-her { left: 260px !important; top: 485px !important; }
+    }
+  </style>
+  <div id="root" data-composition-id="s7-outro1" data-width="1920" data-height="1080" data-composition-variables='[{"id":"T","type":"number","label":"Scene length (s)","default":20},{"id":"S0","type":"number","label":"Song time at scene start (s)","default":0}]'>
+    <div class="sg-sky"></div>
+    <canvas id="s7-stars" class="sg-fill"></canvas>
+    <div id="s7-road"></div>
+    <div id="s7-walk"><div class="ms-char" id="s7-her"></div><div class="ms-char" id="s7-him"></div></div>
+    <canvas id="s7-fx" class="sg-fill"></canvas>
+    <div class="sg-vignette"></div>
+    <div class="sg-lyrics" id="s7-lyrics"></div>
+  </div>
+  <script>
+    (function () {
+      const sc = SG.scene(window.__hyperframes.getVariables());
+      const tl = gsap.timeline({ paused: true });
+      document.getElementById("s7-road").innerHTML = MS.road("s7-rd");
+      MS.place("s7-him", "s7-h", MS.HIM);
+      MS.place("s7-her", "s7-g", MS.HER);
+      // "la la la": hand in hand, they stroll down the road as the rain stops
+      const him = SG.puppet("s7-h", { sings: true, sway: 7, bob: 8, arms: (t) => [-28, 12 + 10 * Math.sin(t * 3)] });
+      const her = SG.puppet("s7-g", { sings: true, sway: 7, bob: 8, arms: (t) => [12 + 10 * Math.sin(t * 3 + 1), -28] });
+      const stars = SG.fx(document.getElementById("s7-stars"), { stars: { n: 200 } });
+      const fx = SG.fx(document.getElementById("s7-fx"), { notes: { n: 16, color: "#ffe39a", size: 50 }, petals: { n: 26 } });
+      SG.drive(tl, sc, (t) => { stars(t); fx(t); him(t); her(t); });
+      tl.fromTo("#s7-walk", { scale: 1, y: 0 }, { scale: 0.45, y: -150, duration: sc.T, ease: "sine.in" }, 0);
+      SG.karaoke(tl, sc, "#s7-lyrics");
+      window.__timelines["s7-outro1"] = tl;
+    })();
+  </script>
+</template>

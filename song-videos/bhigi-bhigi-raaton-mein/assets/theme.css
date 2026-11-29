@@ -1,0 +1,18 @@
+/* Bhigi Bhigi Raaton Mein – palette + shared scene pieces. Portrait rules: every declaration !important. */
+:root { --sky-top: #070a24; --sky-bot: #2b2152; --lit: #ffd36e; --glow: rgba(255, 196, 90, 0.6); }
+.ms-char { position: absolute; }
+.ms-char > svg { width: 100%; height: 100%; }
+.ms-bubble { position: absolute; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  background: radial-gradient(circle at 35% 30%, rgba(255,255,255,0.35), rgba(255,200,230,0.12) 60%, rgba(255,255,255,0.05));
+  border: 3px solid rgba(255, 230, 240, 0.55); box-shadow: 0 0 40px rgba(255, 150, 200, 0.35); opacity: 0; }
+.ms-word { position: absolute; font: 400 64px/1 var(--script-font); color: #ffe7a8; text-shadow: 0 0 24px var(--glow); opacity: 0; }
+
+@media (orientation: portrait) {
+  .sg-title { top: 330px !important; }
+  .sg-sky { background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-bot) 44%, #0c0f22 60%) !important; }
+  /* lift the ground so feet stand on it just above the lyric band (y ~1000) */
+  #s2-town, #s4-town { top: -460px !important; bottom: 460px !important; }
+  #s1-world { top: -300px !important; bottom: 300px !important; }
+  #s6-hill { top: -620px !important; bottom: 620px !important; }
+  #s5-road, #s7-road { position: absolute !important; left: 0 !important; right: 0 !important; height: 1920px !important; top: -260px !important; }
+}
