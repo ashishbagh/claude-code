@@ -1,61 +1,57 @@
 <template>
   <style>
     #root { position: absolute; inset: 0; }
-    #s7-k1 { top: 450px; font-size: 56px; }
-    #s7-rs { top: 440px; padding: 16px 30px; opacity: 0; }
-    #s7-rs .v-row { font-size: 38px; }
-    #s7-store { top: 430px; padding: 8px 30px; opacity: 0; }
-    #s7-store .v-row { font-size: 40px; padding: 10px 0; }
-    #s7-store .v-row.bad i { background: #3a1010; color: #f87171; }
-    #s7-pub { left: 72px; right: 72px; top: 1150px; text-align: center; }
-    #s7-https { left: 72px; right: 72px; top: 1150px; text-align: center; font-size: 46px; }
+    #s7-q { top: 1080px; }
+    #s7-head { top: 1080px; }
+    #s7-rows { top: 1060px; gap: 10px; }
+    #s7-rows .sd-row { padding: 10px 22px; }
   </style>
   <div id="root" data-composition-id="s7-security" data-width="1080" data-height="1920"
-       data-composition-variables='[{"id":"T","type":"number","label":"Scene length (s)","default":22.1},{"id":"S","type":"number","label":"Narration length (s)","default":21.5}]'>
-    <div id="s7-flow"></div>
-    <div class="v-top"><span class="lc-badge">Microservices + Security</span>
-      <div class="v-route" id="s7-route"><span class="v-step">RS256</span><b>→</b><span class="v-step">Storage</span><b>→</b><span class="v-step">HTTPS</span></div></div>
-    <div class="v-kicker" id="s7-k1">एक secret, <em>हर service</em> में? 😬<small>एक leak = सब tokens fake</small></div>
-    <div class="v-card" id="s7-rs">
-      <div class="v-row" id="s7-r1"><i>🔐</i>Auth signs · private key</div>
-      <div class="v-row nf" id="s7-r2"><i>🔓</i>Services verify · public key</div>
+       data-composition-variables='[{"id":"T","type":"number","label":"Scene length (s)","default":22.12},{"id":"S","type":"number","label":"Narration length (s)","default":21.516}]'>
+    <div class="sd-top"><b>@DSALGO_AI</b></div>
+    <div class="sd-part"><i class="on"></i><i class="on"></i><i class="on"></i><span>3/3 · PRODUCTION</span></div>
+    <div class="sd-rail" id="s7-rail"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></div>
+    <div class="sd-tag" id="s7-tag"><span>JWT · AUTHENTICATION</span></div>
+    <canvas id="s7-canvas" class="lc-fill"></canvas>
+    <div class="sd-frame"><i></i><i></i><i></i><i></i></div>
+    <div class="sd-chip " id="s7-chip">STEP 06 · SECURITY</div>
+    <div class="sd-meta" id="s7-meta">microservices</div>
+    <div class="sd-quote red" id="s7-q"><label>RISK:</label><div>Ek hi secret har service mein. Ek leak = sab tokens fake 😬</div></div>
+    <div class="sd-head" id="s7-head"><h4 id="s7-h">RS256</h4>
+      <p id="s7-p1"><b>private key</b> → sign · sirf AUTH</p>
+      <p id="s7-p2"><b>public key</b> → verify · har service</p></div>
+    <div class="sd-rows" id="s7-rows">
+      <div class="sd-row hot" id="s7-r1">httpOnly cookie ✓ <small>JS can't read</small></div>
+      <div class="sd-row" id="s7-r2">localStorage ✗ <small>XSS can steal</small></div>
+      <div class="sd-row hot" id="s7-r3">HTTPS <small>always</small></div>
     </div>
-    <div class="v-card" id="s7-store" data-hold>
-      <div class="v-row" id="s7-s1"><i>✓</i>🍪 httpOnly cookie</div>
-      <div class="v-row bad" id="s7-s2"><i>✗</i>localStorage · XSS reads it</div>
-    </div>
-    <div class="jnote" id="s7-pub">🔓 public key: verify ✓, sign ✗</div>
-    <div class="jnote green" id="s7-https">🔒 Always HTTPS</div>
   </div>
   <script>
     (function () {
       const { T, S = T } = window.__hyperframes.getVariables();
       const tl = gsap.timeline({ paused: true });
-      const F = JwtFlow(document.getElementById("s7-flow"), "rs");
-      const at = (f) => f * S;
-      LC.route(tl, "#s7-route", [[0, 0], [at(0.62), 1], [at(0.95), 2]]);
-      tl.fromTo("#s7-k1", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.45, ease: "back.out(1.6)" }, at(0.03));
-      tl.to("#s7-k1", { opacity: 0, y: -30, duration: 0.3 }, at(0.30));
-      tl.fromTo("#s7-rs", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.4 }, at(0.32));
-      tl.fromTo("#s7-r1", { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.35, ease: "back.out(1.6)" }, at(0.33));
-      tl.fromTo("#s7-r2", { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.35, ease: "back.out(1.6)" }, at(0.45));
-      tl.fromTo("#s7-pub", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.35 }, at(0.50));
-      tl.to(["#s7-rs", "#s7-pub"], { opacity: 0, duration: 0.3 }, at(0.60));
-      tl.fromTo("#s7-store", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.4 }, at(0.62));
-      tl.fromTo("#s7-s1", { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.35, ease: "back.out(1.6)" }, at(0.63));
-      tl.fromTo("#s7-s2", { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.35, ease: "back.out(1.6)" }, at(0.81));
-      tl.fromTo("#s7-https", { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2)" }, at(0.95));
-      const V = "#a78bfa", Y = "#facc15", G = "#22c55e";
-      const hops = [];
-      ["orders", "pay", "cart"].forEach((s, i) => {
-        hops.push(["auth", s, at(0.06) + i * 0.4, 0.8, i === 1 ? "secret 😬" : null, "#ef4444", 1.2]);
-        hops.push(["auth", s, at(0.45) + i * 0.35, 0.8, i === 1 ? "public key" : null, G, 2.2]);
-      });
-      LC.drive(tl, T, (t) => F.draw(t, {
-        appear: { auth: LC.prog(t, 0.1, 0.4), orders: LC.prog(t, 0.3, 0.4), pay: LC.prog(t, 0.4, 0.4), cart: LC.prog(t, 0.5, 0.4) },
-        glow: { auth: LC.prog(t, at(0.33), 0.3) * (1 - LC.prog(t, at(0.45), 0.3)) },
-        hops,
-      }));
+      const fade = (sel, at, from = { y: 20 }) => tl.fromTo(sel, { opacity: 0, ...from }, { opacity: 1, x: 0, y: 0, scale: 1, duration: 0.4, ease: "power3.out" }, at);
+      const out = (sel, at) => tl.to(sel, { opacity: 0, duration: 0.3 }, at);
+      const P = LC.prog, at = (f) => f * S;
+      const J = JWT3D(document.getElementById("s7-canvas"));
+      SD.rail(tl, "#s7-rail", 6, 0, T);
+      tl.set("#s7-tag", { opacity: 1 }, 0);
+      fade("#s7-chip", 0.05); fade("#s7-meta", 0.2);
+      fade("#s7-q", at(0.05), { y: 16 }); out("#s7-q", at(0.18));
+      fade("#s7-h", at(0.19)); fade("#s7-p1", at(0.33), { x: -20 }); fade("#s7-p2", at(0.45), { x: -20 }); out("#s7-head", at(0.585));
+      tl.set("#s7-rows", { opacity: 1 }, 0);
+      fade("#s7-r1", at(0.62), { x: 60 }); fade("#s7-r2", at(0.81), { x: 60 }); fade("#s7-r3", at(0.95), { x: 60 });
+      const R = "#f87171", G = "#34d399", svc = ["orders", "pay", "cart"], pk = [];
+      svc.forEach((s, i) => pk.push(["auth", s, at(0.06) + i * 0.35, 0.9, i === 1 ? "secret" : null, R]));
+      svc.forEach((s, i) => pk.push(["auth", s, at(0.45) + i * 0.35, 0.9, i === 1 ? "public key" : null, G]));
+      LC.drive(tl, T, (t) => J.draw({ t, view: [720, 350],
+        strip: { status: [2, 2, t > at(0.45) ? 2 : 1, 0, 0] },
+        nodes: { auth: { x: -3.2, k: P(t, 0.1, 0.5), glow: P(t, at(0.33), 0.3) },
+          orders: { x: -0.7, k: P(t, 0.3, 0.5), err: t > at(0.12) && t < at(0.19) },
+          pay: { x: 1.2, k: P(t, 0.4, 0.5), err: t > at(0.14) && t < at(0.19) },
+          cart: { x: 3.1, k: P(t, 0.5, 0.5), err: t > at(0.16) && t < at(0.19) } },
+        key: { k: P(t, at(0.33), 0.4), x: -3.2, y: 1.45, label: "PRIVATE" },
+        packets: pk }));
       window.__timelines["s7-security"] = tl;
     })();
   </script>

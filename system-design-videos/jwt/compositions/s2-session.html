@@ -1,52 +1,59 @@
 <template>
   <style>
     #root { position: absolute; inset: 0; }
-    #s2-k1 { top: 450px; font-size: 62px; }
-    #s2-cookie { top: 450px; padding: 20px 30px; opacity: 0; }
-    #s2-k2 { top: 450px; font-size: 62px; }
-    #s2-hot { left: 72px; top: 1250px; }
+    #s2-t1, #s2-t2 { top: 1080px; padding: 14px 28px 18px; }
+    #s2-cnt { top: 1100px; }
+    #s2-pill { top: 1190px; }
   </style>
   <div id="root" data-composition-id="s2-session" data-width="1080" data-height="1920"
-       data-composition-variables='[{"id":"T","type":"number","label":"Scene length (s)","default":19.4},{"id":"S","type":"number","label":"Narration length (s)","default":18.8}]'>
-    <div id="s2-flow"></div>
-    <div class="v-top"><span class="lc-badge">Old way: Sessions</span>
-      <div class="v-route" id="s2-route"><span class="v-step">Login</span><b>→</b><span class="v-step">Store</span><b>→</b><span class="v-step">Cookie</span><b>→</b><span class="v-step">Lookup</span></div></div>
-    <div class="v-kicker" id="s2-k1">Session = <em>server याद रखता है</em><small>session ID → user, Redis में</small></div>
-    <div class="v-card" id="s2-cookie"><div class="jlab">Set-Cookie</div><div class="jcode"><span class="k">sid</span>=<span class="v">a91f3c</span>  →  Redis: <span class="v">a91f3c</span> → user <span class="k">42</span></div></div>
-    <div class="v-kicker" id="s2-k2" data-hold>हर request = <em>1 Redis lookup</em><small>10 servers → एक shared store 🔥</small></div>
-    <div class="jnote red" id="s2-hot">🔥 bottleneck</div>
+       data-composition-variables='[{"id":"T","type":"number","label":"Scene length (s)","default":19.38},{"id":"S","type":"number","label":"Narration length (s)","default":18.782}]'>
+    <div class="sd-top"><b>@DSALGO_AI</b></div>
+    <div class="sd-part"><i class="on"></i><i></i><i></i><span>1/3 · THE PROBLEM</span></div>
+    <div class="sd-rail" id="s2-rail"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="sd-tag" id="s2-tag"><span>JWT · AUTHENTICATION</span></div>
+    <canvas id="s2-canvas" class="lc-fill"></canvas>
+    <div class="sd-frame"><i></i><i></i><i></i><i></i></div>
+    <div class="sd-chip red" id="s2-chip">STEP 01 · SESSIONS</div>
+    <div class="sd-meta" id="s2-meta">state on server</div>
+    <div class="sd-term" id="s2-t1"><h5>REDIS <em>session store</em></h5>
+      <div class="sd-cmd" id="s2-c1">SET sess:a91f3c user:42</div>
+      <div class="sd-out ok" id="s2-o1">OK · Set-Cookie: sid=a91f3c</div>
+    </div>
+    <div class="sd-term" id="s2-t2"><h5>REDIS <em>every request</em></h5>
+      <div class="sd-cmd" id="s2-c2">GET sess:a91f3c</div>
+      <div class="sd-out ok" id="s2-o2">→ user:42</div>
+    </div>
+    <div class="sd-count" id="s2-cnt"><label>REDIS LOOKUPS</label><b id="s2-n">0</b></div>
+    <div class="sd-pill red" id="s2-pill">BOTTLENECK</div>
   </div>
   <script>
     (function () {
       const { T, S = T } = window.__hyperframes.getVariables();
       const tl = gsap.timeline({ paused: true });
-      const F = JwtFlow(document.getElementById("s2-flow"), "session");
-      const at = (f) => f * S;
-      LC.route(tl, "#s2-route", [[0, 0], [at(0.29), 1], [at(0.39), 2], [at(0.48), 3]]);
-      tl.fromTo("#s2-k1", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.45, ease: "back.out(1.6)" }, at(0.03));
-      tl.to("#s2-k1", { opacity: 0, y: -30, duration: 0.3 }, at(0.37));
-      tl.fromTo("#s2-cookie", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.4 }, at(0.39));
-      tl.to("#s2-cookie", { opacity: 0, duration: 0.3 }, at(0.65));
-      tl.fromTo("#s2-k2", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.45, ease: "back.out(1.6)" }, at(0.67));
-      tl.fromTo("#s2-hot", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2)" }, at(0.88));
-      const G = "#22c55e", B = "#38bdf8", R = "#ef4444", Y = "#facc15";
-      const hops = [
-        ["priya", "s1", at(0.08), 0.9, "login", G],
-        ["s1", "redis", at(0.29), 0.9, "save sid", R],
-        ["s1", "priya", at(0.39), 0.9, "cookie", Y],
-        ["priya", "s1", at(0.48), 0.8, "sid", B], ["s1", "redis", at(0.54), 0.8, "lookup", R],
-      ];
-      const srv = ["s1", "s2", "s3"];
-      for (let i = 0; i < 12; i++) {
-        const s = at(0.70) + i * 0.42, sv = srv[i % 3];
-        hops.push(["priya", sv, s, 0.45, null, B, 0.1], [sv, "redis", s + 0.45, 0.45, null, R, 0.1]);
-      }
-      LC.drive(tl, T, (t) => F.draw(t, {
-        appear: { priya: LC.prog(t, 0.1, 0.4), s1: LC.prog(t, 0.2, 0.4), redis: LC.prog(t, at(0.27), 0.4),
-                  s2: LC.prog(t, at(0.66), 0.4), s3: LC.prog(t, at(0.68), 0.4) },
-        glow: { redis: LC.prog(t, at(0.86), 0.3) },
-        hops,
-      }));
+      const fade = (sel, at, from = { y: 20 }) => tl.fromTo(sel, { opacity: 0, ...from }, { opacity: 1, x: 0, y: 0, scale: 1, duration: 0.4, ease: "power3.out" }, at);
+      const out = (sel, at) => tl.to(sel, { opacity: 0, duration: 0.3 }, at);
+      const P = LC.prog, at = (f) => f * S;
+      const J = JWT3D(document.getElementById("s2-canvas"));
+      SD.rail(tl, "#s2-rail", 1, 0, T);
+      tl.set("#s2-tag", { opacity: 1 }, 0);
+      fade("#s2-chip", 0.05); fade("#s2-meta", at(0.08));
+      fade("#s2-t1", at(0.28)); SD.type(tl, "#s2-c1", at(0.29), 20); fade("#s2-o1", at(0.39), { x: -20 }); out("#s2-t1", at(0.52));
+      fade("#s2-t2", at(0.53)); SD.type(tl, "#s2-c2", at(0.54), 20); fade("#s2-o2", at(0.60), { x: -20 }); out("#s2-t2", at(0.67));
+      fade("#s2-cnt", at(0.68));
+      const G = "#34d399", C = "#22d3ee", P2 = "#f472b6", Y = "#facc15";
+      const pk = [["priya", "s1", at(0.08), 0.9, "login", G], ["s1", "redis", at(0.29), 0.9, "SET", P2], ["s1", "priya", at(0.39), 0.9, "cookie", Y],
+        ["priya", "s1", at(0.48), 0.7, "sid", C], ["s1", "redis", at(0.54), 0.7, "GET", P2]];
+      const srv = ["s1", "s2", "s3"], hits = [];
+      for (let i = 0; i < 12; i++) { const s = at(0.70) + i * 0.38; pk.push([srv[i % 3], "redis", s, 0.6, null, i > 6 ? "#f87171" : P2]); hits.push(s + 0.6); }
+      SD.vals(tl, "#s2-n", "2", hits.map((h, i) => [String(3 + i), h]));
+      tl.to("#s2-cnt", { borderColor: "#f87171", duration: 0.3 }, at(0.88)); tl.to("#s2-n", { color: "#f87171", duration: 0.3 }, at(0.88));
+      fade("#s2-pill", at(0.89), { scale: 0.7 });
+      LC.drive(tl, T, (t) => J.draw({ t, view: [720, 350],
+        strip: { status: [2, 0, 1, t > at(0.88) ? 3 : t > at(0.28) ? 1 : 0, 0] },
+        nodes: { priya: { x: -3.7, k: P(t, 0.1, 0.5) }, s1: { x: -1.6, k: P(t, 0.3, 0.5) },
+          s2: { x: 0.3, k: P(t, at(0.66), 0.5) }, s3: { x: 2.2, k: P(t, at(0.68), 0.5) },
+          redis: { x: 4.2, z: -0.8, k: P(t, at(0.26), 0.5), err: t > at(0.88) } },
+        packets: pk }));
       window.__timelines["s2-session"] = tl;
     })();
   </script>

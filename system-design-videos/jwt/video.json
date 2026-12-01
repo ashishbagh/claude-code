@@ -7,13 +7,10 @@
   "asked_at_sources": [],
   "width": 1080,
   "height": 1920,
-  "styles": [
-    "assets/sdv.css",
-    "assets/jwt.css"
-  ],
+  "styles": [],
   "captions": false,
   "caption_highlight": [],
-  "cover_at": 0.9,
+  "cover_at": 1.5,
   "scenes": [
     "s1-hook",
     "s2-session",
@@ -199,6 +196,8 @@
   "music": null,
   "outro_hold": 3.0,
   "scripts": [
-    "assets/jwtflow.js"
-  ]
+    "assets/lib/blueprint.js",
+    "assets/jwt3d.js"
+  ],
+  "theme": "blueprint"
 }

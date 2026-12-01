@@ -1,56 +1,51 @@
 <template>
   <style>
     #root { position: absolute; inset: 0; }
-    #s4-k1 { top: 450px; font-size: 62px; }
-    #s4-f { top: 440px; padding: 20px 30px; opacity: 0; border-color: #22d3ee; }
-    #s4-t { top: 440px; padding: 20px 30px; opacity: 0; border-color: #ef4444; }
-    #s4-only { left: 330px; top: 640px; }
-    #s4-401 { left: 72px; right: 72px; top: 1120px; text-align: center; font-size: 50px; }
+    #s4-head { top: 1080px; }
+    #s4-term { top: 1070px; padding: 14px 28px 18px; }
   </style>
   <div id="root" data-composition-id="s4-signature" data-width="1080" data-height="1920"
-       data-composition-variables='[{"id":"T","type":"number","label":"Scene length (s)","default":20.6},{"id":"S","type":"number","label":"Narration length (s)","default":20}]'>
-    <div id="s4-flow"></div>
-    <div class="v-top"><span class="lc-badge">The Signature 🔏</span>
-      <div class="v-route" id="s4-route"><span class="v-step">Sign</span><b>→</b><span class="v-step">Tamper</span><b>→</b><span class="v-step">Verify</span><b>→</b><span class="v-step">401</span></div></div>
-    <div class="v-kicker" id="s4-k1">Security कहाँ से? <em>Signature</em> 🔏</div>
-    <div class="v-card" id="s4-f"><div class="jlab s">HS256 signature</div><div class="jcode">HMAC-SHA256(
-  <span class="k">header</span> + "." + <span class="k">payload</span>,
-  🔑 <span class="v">secret</span> )</div></div>
-    <div class="v-card" id="s4-t"><div class="jlab">Priya edits the payload 😈</div><div class="jcode">{ <span class="k">"sub"</span>: <span class="v">"42"</span>, <span class="k">"role"</span>: <span class="r" id="s4-adm">"admin"</span> }
-signature: <span class="v">lGqE4Pmd…</span> (old)
-<span class="r" id="s4-bad">✗ signature mismatch</span></div></div>
-    <div class="jnote" id="s4-only">🔑 only the <em>server</em> knows</div>
-    <div class="jnote red" id="s4-401">⛔ 401 Unauthorized</div>
+       data-composition-variables='[{"id":"T","type":"number","label":"Scene length (s)","default":20.64},{"id":"S","type":"number","label":"Narration length (s)","default":20.036}]'>
+    <div class="sd-top"><b>@DSALGO_AI</b></div>
+    <div class="sd-part"><i class="on"></i><i class="on"></i><i></i><span>2/3 · THE IDEA</span></div>
+    <div class="sd-rail" id="s4-rail"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="sd-tag" id="s4-tag"><span>JWT · AUTHENTICATION</span></div>
+    <canvas id="s4-canvas" class="lc-fill"></canvas>
+    <div class="sd-frame"><i></i><i></i><i></i><i></i></div>
+    <div class="sd-chip " id="s4-chip">STEP 03 · SIGNATURE</div>
+    <div class="sd-meta" id="s4-meta">HS256</div>
+    <div class="sd-head" id="s4-head"><h4 id="s4-h">HMAC-SHA256</h4>
+      <p id="s4-p1"><b>header.payload</b> + <b>🔑 secret</b></p>
+      <p id="s4-p2">→ signature · secret sirf server ke paas</p></div>
+    <div class="sd-term" id="s4-term"><h5>API <em>verify</em></h5>
+      <div class="sd-cmd" id="s4-c1">verify(token, secret)</div>
+      <div class="sd-out err" id="s4-o1">✗ signature mismatch</div>
+      <div class="sd-out err" id="s4-o2">→ 401 Unauthorized</div>
+    </div>
   </div>
   <script>
     (function () {
       const { T, S = T } = window.__hyperframes.getVariables();
       const tl = gsap.timeline({ paused: true });
-      const F = JwtFlow(document.getElementById("s4-flow"), "sign");
-      const at = (f) => f * S;
-      LC.route(tl, "#s4-route", [[0, 0], [at(0.53), 1], [at(0.79), 2], [at(0.88), 3]]);
-      tl.fromTo("#s4-k1", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.45, ease: "back.out(1.6)" }, at(0.02));
-      tl.to("#s4-k1", { opacity: 0, y: -30, duration: 0.3 }, at(0.15));
-      tl.fromTo("#s4-f", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.4 }, at(0.16));
-      tl.fromTo("#s4-only", { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2)" }, at(0.46));
-      tl.to(["#s4-f", "#s4-only"], { opacity: 0, duration: 0.3 }, at(0.52));
-      tl.fromTo("#s4-t", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.4 }, at(0.54));
-      tl.fromTo("#s4-adm", { scale: 1 }, { scale: 1.25, duration: 0.25, yoyo: true, repeat: 1 }, at(0.66));
-      tl.fromTo("#s4-bad", { opacity: 0 }, { opacity: 1, duration: 0.35 }, at(0.80));
-      tl.fromTo("#s4-401", { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2.2)" }, at(0.90));
-      const G = "#22c55e", R = "#ef4444", Y = "#facc15", C = "#22d3ee";
-      const hops = [
-        ["priya", "server", at(0.16), 0.9, "header.payload", C, 1.2],
-        ["key", "server", at(0.30), 0.9, "secret", Y, 3],
-        ["server", "priya", at(0.38), 0.9, "+ signature", G, 1.5],
-        ["priya", "server", at(0.68), 1.0, "role: admin 😈", R, 2.5],
-        ["server", "priya", at(0.90), 0.9, "401", R, 99],
-      ];
-      LC.drive(tl, T, (t) => F.draw(t, {
-        appear: { priya: LC.prog(t, 0.1, 0.4), server: LC.prog(t, 0.2, 0.4), key: LC.prog(t, at(0.25), 0.4) },
-        glow: { server: LC.prog(t, at(0.78), 0.3) * (1 - LC.prog(t, at(0.9), 0.3)) },
-        hops,
-      }));
+      const fade = (sel, at, from = { y: 20 }) => tl.fromTo(sel, { opacity: 0, ...from }, { opacity: 1, x: 0, y: 0, scale: 1, duration: 0.4, ease: "power3.out" }, at);
+      const out = (sel, at) => tl.to(sel, { opacity: 0, duration: 0.3 }, at);
+      const P = LC.prog, at = (f) => f * S;
+      const J = JWT3D(document.getElementById("s4-canvas"));
+      SD.rail(tl, "#s4-rail", 3, 0, T);
+      tl.set("#s4-tag", { opacity: 1 }, 0);
+      fade("#s4-chip", 0.05); fade("#s4-meta", at(0.34));
+      ["#s4-h", "#s4-p1"].forEach((s) => fade(s, at(0.16)));
+      fade("#s4-p2", at(0.46)); out("#s4-head", at(0.52));
+      fade("#s4-term", at(0.58)); SD.type(tl, "#s4-c1", at(0.6), 18); fade("#s4-o1", at(0.79), { x: -20 }); fade("#s4-o2", at(0.88), { x: -20 });
+      const sx = JWT3D.partX[2];
+      LC.drive(tl, T, (t) => {
+        const mv = P(t, at(0.34), 1.6), tamper = t > at(0.62);
+        J.draw({ t, view: [700, 370],
+          strip: { status: [2, 2, t > at(0.79) ? 3 : t > at(0.6) ? 1 : 0, 0, 0] },
+          token: { k: 1, vals: ["HS256", tamper ? "role: admin" : "sub:42 · user", t > at(0.4) ? "lGqE4P…" : "?"],
+            lit: [1, 1, 0.3 + 0.7 * P(t, at(0.4), 0.4)], bad: tamper ? 1 : 0, sigBad: t > at(0.79) ? 1 : 0 },
+          key: { k: P(t, at(0.24), 0.4) * (1 - P(t, at(0.44), 0.3)), x: -2.6 + (sx + 2.6) * mv, y: 1.6 - 0.95 * mv, label: "SECRET" } });
+      });
       window.__timelines["s4-signature"] = tl;
     })();
   </script>
