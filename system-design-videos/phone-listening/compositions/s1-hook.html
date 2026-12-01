@@ -1,9 +1,9 @@
 <template>
   <style>
-    #s1-you { left: 60px; top: 680px; }
-    #s1-you2 { left: 30px; top: 680px; opacity: 0; }
-    #s1-fr { left: 620px; top: 690px; }
-    #s1-say { left: 80px; top: 560px; max-width: 600px; }
+    #s1-you { left: 90px; top: 650px; }
+    #s1-you2 { left: 60px; top: 650px; opacity: 0; }
+    #s1-fr { left: 640px; top: 656px; }
+    #s1-say { left: 80px; top: 520px; max-width: 600px; }
     #s1-ph { left: 590px; top: 560px; transform-origin: 0 0; }
     #s1-ad { position: absolute; left: 20px; right: 20px; top: 150px; }
     #s1-ear { position: absolute; left: 440px; top: 700px; width: 140px; height: 140px; z-index: 9; font-size: 90px; text-align: center; line-height: 140px; }
@@ -26,23 +26,53 @@
       const { T, S = T } = window.__hyperframes.getVariables();
       const at = (f) => f * S;
       PL.bg(document.getElementById("s1-bg"), 11);
-      document.getElementById("s1-you").innerHTML = PL.person({ hoodie: "#4DA3FF" });
+      document.getElementById("s1-you").innerHTML = PL.person({ hoodie: "#4DA3FF", id: "y" });
       document.getElementById("s1-you2").innerHTML = PL.person({ hoodie: "#4DA3FF", pose: "phone", glow: true });
-      document.getElementById("s1-fr").innerHTML = PL.person({ hoodie: "#F59A3C", skin: "#b9784f", hair: "#2a1a12", hairStyle: 1 });
+      document.getElementById("s1-fr").innerHTML = PL.person({ hoodie: "#F59A3C", skin: "#b9784f", hair: "#2a1a12", hairStyle: 1, pants: "#1f2433", id: "f" });
       document.getElementById("s1-phw").innerHTML = PL.phone("s1-ph", PL.feed() + PL.ad("s1-ad"));
+      const V = PL.PIV;
       const tl = gsap.timeline({ paused: true });
+      // walk cycle: legs + arms swing in opposite phase, body bobs (steps of `st` s, n steps)
+      const walk = (p, start, n, st) => {
+        const o = { ease: "sine.inOut", yoyo: true, repeat: n - 1, duration: st, immediateRender: start === 0 };
+        tl.fromTo(`#${p}-legL`, { rotation: 16 }, { ...o, rotation: -16, svgOrigin: V.legL }, start);
+        tl.fromTo(`#${p}-legR`, { rotation: -16 }, { ...o, rotation: 16, svgOrigin: V.legR }, start);
+        tl.fromTo(`#${p}-armL`, { rotation: -12 }, { ...o, rotation: 12, svgOrigin: V.armL }, start);
+        tl.fromTo(`#${p}-armR`, { rotation: -12 }, { ...o, rotation: 12, svgOrigin: V.armR }, start);
+        tl.fromTo(`#${p}-up`, { y: 0 }, { y: -8, duration: st / 2, ease: "sine.inOut", yoyo: true, repeat: n * 2 - 1, immediateRender: start === 0 }, start);
+        ["legL", "legR", "armL", "armR"].forEach((k) => tl.to(`#${p}-${k}`, { rotation: 0, duration: 0.18, svgOrigin: V[k] }, start + n * st));
+      };
       // headline is up from frame 0 (thumbnail), small push-in
       tl.fromTo("#s1-h", { opacity: 1, scale: 1 }, { opacity: 1, scale: 1.02, duration: T, ease: "none", transformOrigin: "0 0" }, 0);
-      tl.fromTo("#s1-you", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 0.05);
-      tl.fromTo("#s1-fr", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 0.15);
-      tl.fromTo("#s1-say", { opacity: 0, scale: 0.7, y: 20 }, { opacity: 1, scale: 1, y: 0, duration: 0.4, ease: "back.out(2)", transformOrigin: "20% 100%" }, at(0.10));
-      tl.fromTo("#s1-fr", { rotation: 0 }, { rotation: 3, duration: 0.3, yoyo: true, repeat: 3, transformOrigin: "50% 100%" }, at(0.18));
+      // both walk in from the sides
+      tl.fromTo("#s1-you", { x: -420 }, { x: 0, duration: 1.5, ease: "none" }, 0);
+      tl.fromTo("#s1-fr", { x: 460 }, { x: 0, duration: 1.5, ease: "none" }, 0);
+      walk("y", 0, 6, 0.25);
+      walk("f", 0, 6, 0.25);
+      // "यार, नए running shoes लेने हैं" – you talk with your hand
+      const g0 = Math.max(1.75, at(0.13));
+      tl.fromTo("#s1-say", { opacity: 0, scale: 0.7, y: 20 }, { opacity: 1, scale: 1, y: 0, duration: 0.4, ease: "back.out(2)", transformOrigin: "20% 100%" }, g0);
+      tl.to("#y-armR", { rotation: -28, duration: 0.3, ease: "power2.out", svgOrigin: V.armR }, g0);
+      tl.fromTo("#y-foreR", { rotation: 0 }, { rotation: -75, duration: 0.3, ease: "power2.out", svgOrigin: V.foreR }, g0);
+      tl.to("#y-foreR", { rotation: -45, duration: 0.25, yoyo: true, repeat: 3, ease: "sine.inOut", svgOrigin: V.foreR }, g0 + 0.35);
+      tl.to("#y-armL", { rotation: 10, duration: 0.3, svgOrigin: V.armL }, g0);
+      ["armR", "foreR", "armL"].forEach((k) => tl.to(`#y-${k}`, { rotation: 0, duration: 0.35, ease: "power2.inOut", svgOrigin: V[k] }, g0 + 1.45));
+      // friend nods and gives a "haan!" hand
+      tl.to("#f-up", { rotation: 4, duration: 0.2, yoyo: true, repeat: 3, svgOrigin: "200 470" }, g0 + 0.5);
+      tl.to("#f-armL", { rotation: 30, duration: 0.3, ease: "power2.out", svgOrigin: V.armL }, g0 + 1.0);
+      tl.to("#f-foreL", { rotation: 80, duration: 0.3, ease: "power2.out", svgOrigin: V.foreL }, g0 + 1.0);
+      ["armL", "foreL"].forEach((k) => tl.to(`#f-${k}`, { rotation: 0, duration: 0.3, svgOrigin: V[k] }, g0 + 1.8));
       // "घर आकर phone खोला" – friend leaves, you pick up the phone
       tl.to("#s1-say", { opacity: 0, y: -20, duration: 0.3 }, at(0.30));
-      tl.to("#s1-fr", { opacity: 0, x: 120, duration: 0.5, ease: "power2.in" }, at(0.30));
-      tl.to("#s1-you", { opacity: 0, duration: 0.25 }, at(0.33));
-      tl.fromTo("#s1-you2", { opacity: 0 }, { opacity: 1, duration: 0.25 }, at(0.33));
-      tl.fromTo("#s1-ph", { opacity: 0, scale: 0.2, x: -300, y: 200 }, { opacity: 1, scale: 0.86, x: 0, y: 0, duration: 0.6, ease: "power3.out" }, at(0.38));
+      tl.to("#f-armR", { rotation: -150, duration: 0.3, ease: "power2.out", svgOrigin: V.armR }, at(0.27));
+      tl.fromTo("#f-foreR", { rotation: 0 }, { rotation: -25, duration: 0.15, yoyo: true, repeat: 3, ease: "sine.inOut", svgOrigin: V.foreR }, at(0.27) + 0.3);
+      tl.to("#f-armR", { rotation: 0, duration: 0.25, svgOrigin: V.armR }, at(0.27) + 0.9);
+      const out = at(0.27) + 1.1;
+      tl.to("#s1-fr", { x: 520, duration: 1.4, ease: "none" }, out);
+      walk("f", out, 6, 0.23);
+      tl.to("#s1-you", { opacity: 0, duration: 0.25 }, at(0.36));
+      tl.fromTo("#s1-you2", { opacity: 0 }, { opacity: 1, duration: 0.25 }, at(0.36));
+      tl.fromTo("#s1-ph", { opacity: 0, scale: 0.2, x: -300, y: 200 }, { opacity: 1, scale: 0.86, x: 0, y: 0, duration: 0.6, ease: "power3.out" }, at(0.40));
       // "सामने वही shoes का ad!"
       tl.fromTo("#s1-ad", { opacity: 0, y: 420 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, at(0.47));
       tl.fromTo("#s1-ad", { boxShadow: "0 0 0 0 rgba(255,200,61,0)" }, { boxShadow: "0 0 0 8px rgba(255,200,61,0.9)", duration: 0.3, yoyo: true, repeat: 3 }, at(0.53));

@@ -35,52 +35,63 @@
     el.innerHTML = `<div class="grid"></div><div class="moon"></div>${PL.city(seed)}`;
   };
 
-  /** Low-poly person, front view. pose: "talk" (arms down) | "phone" (holding a phone at chest, face lit). */
-  PL.person = function ({ hoodie = "#4DA3FF", skin = "#c98b63", hair = "#1c1730", pose = "talk", glow = false, hairStyle = 0 } = {}) {
+  /** Low-poly person, full body, front view (viewBox 400x780). pose: "talk" (arms down) | "phone" (phone at chest).
+      id: prefix for animatable parts – <id>-armL/-armR (pivot at shoulder), <id>-foreL/-foreR (pivot at elbow),
+      <id>-legL/-legR (pivot at hip), <id>-up (everything above the hips, for a walking bob).
+      Pivots for gsap svgOrigin: PL.PIV. */
+  PL.PIV = { armL: "126 306", armR: "274 306", foreL: "114 414", foreR: "286 414", legL: "184 478", legR: "216 478" };
+  PL.person = function ({ hoodie = "#4DA3FF", skin = "#c98b63", hair = "#1c1730", pose = "talk", glow = false, hairStyle = 0, pants = "#262b3d", id = "" } = {}) {
     const h1 = hoodie, h2 = shade(hoodie, 0.78), h3 = shade(hoodie, 0.6), s1 = skin, s2 = shade(skin, 0.82);
     const P = (pts, f, extra = "") => `<polygon points="${pts}" fill="${f}" ${extra}/>`;
-    let g = "";
-    // torso
-    g += P("95,600 112,300 160,255 200,268 200,600", h1);
-    g += P("200,268 240,255 288,300 305,600 200,600", h2);
-    g += P("160,255 200,292 240,255 226,244 200,268 174,244", h3);
-    g += P("192,300 208,300 206,370 194,370", "#e8eefc", 'opacity="0.55"');
-    // neck + head
-    g += P("180,214 220,214 226,252 174,252", s2);
-    g += P("138,140 150,104 200,95 200,222 150,195", s1);
-    g += P("200,95 250,104 262,140 250,195 200,222", s2);
-    g += P("150,195 200,222 250,195 200,206", shade(skin, 0.72));
-    // ears
-    g += P("136,140 124,150 130,176 142,172", s2);
-    g += P("264,140 276,150 270,176 258,172", shade(skin, 0.7));
-    // hair
-    if (hairStyle === 1) g += P("128,150 132,96 170,66 230,64 268,96 274,160 262,118 236,100 170,102 140,122", hair);
-    else g += P("132,138 146,86 200,60 254,86 268,138 254,108 200,98 146,108", hair);
-    g += P("146,86 200,60 254,86 200,78", shade(hair, 1.6));
-    // eyes + mouth
-    const ey = pose === "phone" ? 162 : 152;
-    g += `<ellipse cx="178" cy="${ey}" rx="7" ry="${pose === "phone" ? 4 : 8}" fill="#151225"/><ellipse cx="222" cy="${ey}" rx="7" ry="${pose === "phone" ? 4 : 8}" fill="#151225"/>`;
-    g += pose === "phone" ? `<path d="M186 192 Q200 196 214 192" stroke="#5a2e22" stroke-width="5" fill="none" stroke-linecap="round"/>`
-                          : `<path d="M184 188 Q200 202 216 188" stroke="#5a2e22" stroke-width="5" fill="none" stroke-linecap="round"/>`;
-    if (pose === "phone") {
-      // arms bent, hands meeting at chest with the phone (back of phone towards us)
-      g += P("112,300 84,430 116,446 146,334", h2);
-      g += P("288,300 316,430 284,446 254,334", h3);
-      g += P("84,430 116,446 172,400 160,374", h1);
-      g += P("316,430 284,446 228,400 240,374", h2);
-      g += P("150,330 250,330 256,430 144,430", "#0b0f1d", 'rx="12"');
-      g += P("156,336 244,336 249,424 151,424", "#1e2847");
-      g += `<circle cx="172" cy="352" r="8" fill="#3a4468"/>`;
-      g += P("150,372 172,368 178,404 154,410", s1);
-      g += P("250,372 228,368 222,404 246,410", s2);
-      if (glow) g += `<ellipse cx="200" cy="170" rx="80" ry="70" fill="#7fc3ff" opacity="0.22"/>`;
+    const gid = (n) => (id ? ` id="${id}-${n}"` : "");
+    const p1 = pants, p2 = shade(pants, 0.72);
+    const leg = (side) => {
+      const L = side === "L";
+      const x = L ? [166, 200, 198, 170] : [200, 234, 230, 202];
+      let g = P(`${x[0]},470 ${x[1]},470 ${x[2]},720 ${x[3]},720`, L ? p1 : p2);
+      g += P(`${x[0]},470 ${x[1]},470 ${x[1] - 2},520 ${x[0] + 2},520`, shade(pants, 0.6));
+      const sx = L ? 160 : 196;
+      g += P(`${sx + 6},716 ${sx + 40},716 ${sx + 46},742 ${sx},742`, "#e9edf5");
+      g += P(`${sx},742 ${sx + 46},742 ${sx + 46},752 ${sx},752`, "#9aa3b8");
+      return `<g${gid("leg" + side)}>${g}</g>`;
+    };
+    const arm = (side) => {
+      const m = (pts) => (side === "L" ? pts : pts.split(" ").map((q) => { const [x, y] = q.split(","); return `${400 - x},${y}`; }).join(" "));
+      const up = P(m("112,300 146,330 132,420 98,412"), side === "L" ? h2 : h3);
+      const fore = P(m("98,412 132,420 128,500 96,496"), side === "L" ? h1 : h2) + P(m("96,496 128,500 124,532 98,530"), side === "L" ? s1 : s2);
+      return `<g${gid("arm" + side)}>${up}<g${gid("fore" + side)}>${fore}</g></g>`;
+    };
+    let body = "";
+    body += P("108,490 112,300 160,255 200,268 200,490", h1);
+    body += P("200,268 240,255 288,300 292,490 200,490", h2);
+    body += P("108,476 292,476 292,494 108,494", h3);
+    body += P("160,255 200,292 240,255 226,244 200,268 174,244", h3);
+    body += P("192,300 208,300 206,370 194,370", "#e8eefc", 'opacity="0.55"');
+    body += P("180,214 220,214 226,252 174,252", s2);
+    body += P("138,140 150,104 200,95 200,222 150,195", s1);
+    body += P("200,95 250,104 262,140 250,195 200,222", s2);
+    body += P("150,195 200,222 250,195 200,206", shade(skin, 0.72));
+    body += P("136,140 124,150 130,176 142,172", s2);
+    body += P("264,140 276,150 270,176 258,172", shade(skin, 0.7));
+    if (hairStyle === 1) body += P("128,150 132,96 170,66 230,64 268,96 274,160 262,118 236,100 170,102 140,122", hair);
+    else body += P("132,138 146,86 200,60 254,86 268,138 254,108 200,98 146,108", hair);
+    body += P("146,86 200,60 254,86 200,78", shade(hair, 1.6));
+    const ph = pose === "phone";
+    const ey = ph ? 162 : 152;
+    body += `<ellipse cx="178" cy="${ey}" rx="7" ry="${ph ? 4 : 8}" fill="#151225"/><ellipse cx="222" cy="${ey}" rx="7" ry="${ph ? 4 : 8}" fill="#151225"/>`;
+    body += ph ? `<path d="M186 192 Q200 196 214 192" stroke="#5a2e22" stroke-width="5" fill="none" stroke-linecap="round"/>`
+               : `<path d="M184 188 Q200 202 216 188" stroke="#5a2e22" stroke-width="5" fill="none" stroke-linecap="round"/>`;
+    if (ph) {
+      body += P("112,300 84,430 116,446 146,334", h2) + P("288,300 316,430 284,446 254,334", h3);
+      body += P("84,430 116,446 172,400 160,374", h1) + P("316,430 284,446 228,400 240,374", h2);
+      body += P("150,330 250,330 256,430 144,430", "#0b0f1d") + P("156,336 244,336 249,424 151,424", "#1e2847");
+      body += `<circle cx="172" cy="352" r="8" fill="#3a4468"/>`;
+      body += P("150,372 172,368 178,404 154,410", s1) + P("250,372 228,368 222,404 246,410", s2);
+      if (glow) body += `<ellipse cx="200" cy="170" rx="80" ry="70" fill="#7fc3ff" opacity="0.2"/>`;
     } else {
-      g += P("112,300 92,520 124,526 146,334", h2);
-      g += P("288,300 308,520 276,526 254,334", h3);
-      g += P("92,520 124,526 120,560 94,556", s1);
-      g += P("308,520 276,526 280,560 306,556", s2);
+      body += arm("L") + arm("R");
     }
-    return `<svg viewBox="0 0 400 600">${g}</svg>`;
+    return `<svg viewBox="0 0 400 780">${leg("L")}${leg("R")}<g${gid("up")}>${body}</g></svg>`;
   };
 
   /** Phone markup. screen: inner HTML of the screen. dot: "" | "orange" | "green" (mic indicator). */
