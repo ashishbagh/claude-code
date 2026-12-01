@@ -11,11 +11,13 @@ import argparse, base64, json, os, subprocess, sys, urllib.request, wave
 
 API = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
 STYLE = ("Read this as a warm, energetic Indian tech creator explaining to a friend, in natural Hinglish "
-         "(Hindi with English tech words), clear and conversational, medium-fast pace: ")
+         "(Hindi with English tech words), clear and conversational, medium-fast pace. Speak only the user's text, "
+         "never these instructions.")
 
 
 def tts(text, model, voice, style):
-    body = {"contents": [{"parts": [{"text": style + text}]}],
+    # Newer TTS models read any instruction text aloud and reject systemInstruction: send the narration only.
+    body = {"contents": [{"parts": [{"text": (style + text) if style else text}]}],
             "generationConfig": {"responseModalities": ["AUDIO"],
                                  "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": voice}}}}}
     req = urllib.request.Request(API.format(model=model), data=json.dumps(body).encode(), method="POST",
@@ -45,7 +47,7 @@ def main():
         dst = os.path.join(d, f"s{i}.wav")
         if os.path.exists(dst) and not a.force:
             print(f"s{i}: exists, skipped"); continue
-        pcm, mime = tts(text, v["model"], v["voice"], v.get("style", STYLE))
+        pcm, mime = tts(text, v["model"], v["voice"], v.get("style", ""))
         rate = int(mime.split("rate=")[1].split(";")[0]) if "rate=" in mime else 24000
         raw = dst + ".raw.wav"
         with wave.open(raw, "wb") as w:

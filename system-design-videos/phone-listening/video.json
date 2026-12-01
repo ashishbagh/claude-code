@@ -9,7 +9,7 @@
   "assets/pl.css"
  ],
  "captions": false,
- "cover_at": 4.6,
+ "cover_at": 8.0,
  "scenes": [
   "s1-hook",
   "s2-study",
@@ -31,7 +31,7 @@
  "voice": {
   "hinglish": {
    "engine": "gemini",
-   "model": "gemini-2.5-flash-preview-tts",
+   "model": "gemini-3.8-flash-tts",
    "voice": "Charon"
   }
  },

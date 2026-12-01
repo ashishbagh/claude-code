@@ -3,51 +3,51 @@
   {
    "id": "s1-hook",
    "start": 0,
-   "length": 12.5,
-   "speech": 12.0
+   "length": 13.631,
+   "speech": 13.131
   },
   {
    "id": "s2-study",
-   "start": 12.5,
-   "length": 16.47,
-   "speech": 15.97
+   "start": 13.631,
+   "length": 14.991,
+   "speech": 14.491
   },
   {
    "id": "s3-screen",
-   "start": 28.97,
-   "length": 14.22,
-   "speech": 13.72
+   "start": 28.622,
+   "length": 13.711,
+   "speech": 13.211
   },
   {
    "id": "s4-data",
-   "start": 43.19,
-   "length": 14.45,
-   "speech": 13.95
+   "start": 42.333,
+   "length": 13.581,
+   "speech": 13.081
   },
   {
    "id": "s5-seen",
-   "start": 57.64,
-   "length": 10.62,
-   "speech": 10.12
+   "start": 55.914,
+   "length": 9.991,
+   "speech": 9.491
   },
   {
    "id": "s6-brain",
-   "start": 68.26,
-   "length": 12.12,
-   "speech": 11.62
+   "start": 65.905,
+   "length": 9.661,
+   "speech": 9.161
   },
   {
    "id": "s7-dot",
-   "start": 80.38,
-   "length": 14.22,
-   "speech": 13.72
+   "start": 75.566,
+   "length": 12.481,
+   "speech": 11.981
   },
   {
    "id": "s8-outro",
-   "start": 94.6,
-   "length": 12.5,
-   "speech": 9.0
+   "start": 88.047,
+   "length": 11.541,
+   "speech": 8.041
   }
  ],
- "total": 107.1
+ "total": 99.588
 }

@@ -45,8 +45,8 @@
         tl.fromTo(`#s2-t${i}`, { "--ok": 0 }, { "--ok": 1, duration: 0.1 }, at(0.36) + ((row + 0.6) / 6) * at(0.26));
       }
       // "Result? … एक भी सबूत नहीं मिला"
-      tl.to("#s2-tiles", { opacity: 0.18, duration: 0.4 }, at(0.64));
-      tl.fromTo("#s2-res", { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.45, ease: "back.out(2)" }, at(0.70));
+      tl.to("#s2-tiles", { opacity: 0.18, duration: 0.4 }, at(0.68));
+      tl.fromTo("#s2-res", { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.45, ease: "back.out(2)" }, at(0.71));
       tl.fromTo("#s2-res", { boxShadow: "0 0 0 0 rgba(47,191,138,0)" }, { boxShadow: "0 0 60px 10px rgba(47,191,138,0.45)", duration: 0.5, yoyo: true, repeat: 1 }, at(0.88));
       window.__timelines["s2-study"] = tl;
     })();

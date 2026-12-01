@@ -47,10 +47,10 @@
       tl.fromTo("#s1-ad", { opacity: 0, y: 420 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, at(0.47));
       tl.fromTo("#s1-ad", { boxShadow: "0 0 0 0 rgba(255,200,61,0)" }, { boxShadow: "0 0 0 8px rgba(255,200,61,0.9)", duration: 0.3, yoyo: true, repeat: 3 }, at(0.53));
       // "क्या phone सुन रहा है?"
-      tl.fromTo("#s1-ear", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2.4)" }, at(0.64));
-      [["#s1-w1", 0.68], ["#s1-w2", 0.76], ["#s1-w1", 0.84], ["#s1-w2", 0.92]].forEach(([w, f]) =>
+      tl.fromTo("#s1-ear", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2.4)" }, at(0.70));
+      [["#s1-w1", 0.72], ["#s1-w2", 0.78], ["#s1-w1", 0.84], ["#s1-w2", 0.90]].forEach(([w, f]) =>
         tl.fromTo(w, { opacity: 0.9, scale: 0.6 }, { opacity: 0, scale: 1.9, duration: 0.9, ease: "power1.out", immediateRender: false }, at(f)));
-      tl.fromTo("#s1-h em", { color: "#FFC83D" }, { color: "#F2594B", duration: 0.25, yoyo: true, repeat: 3 }, at(0.66));
+      tl.fromTo("#s1-h em", { color: "#FFC83D" }, { color: "#F2594B", duration: 0.25, yoyo: true, repeat: 3 }, at(0.72));
       window.__timelines["s1-hook"] = tl;
     })();
   </script>
