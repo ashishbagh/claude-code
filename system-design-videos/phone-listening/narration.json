@@ -3,6 +3,7 @@
     "दोस्त से बस इतना बोला: यार, नए running shoes लेने हैं. और घर आकर phone खोला, तो सामने वही shoes का ad! तो क्या तुम्हारा phone, सच में तुम्हारी बातें सुन रहा है?",
     "ये सवाल researchers को भी परेशान कर रहा था. दो हज़ार अठारह में, Northeastern University ने सत्रह हज़ार से ज़्यादा Android apps को test किया. Result? Secretly mic चालू करके recording भेजने का, एक भी सबूत नहीं मिला.",
     "लेकिन twist ये है. Mic नहीं, screen! कुछ apps के अंदर छुपा third-party code, तुम्हारी screen के screenshots और videos, दूसरी company को भेज रहा था. बिना पूछे, बिना किसी permission के.",
+    "अब कुछ असली कहानियाँ, नाम के साथ. दो हज़ार अठारह में, US Senate ने Mark Zuckerberg से पूछा: क्या Facebook, phone के mic से ads target करता है? जवाब था: नहीं. दो हज़ार उन्नीस में पता चला, कि Siri की गलती से हुई recordings, Apple के contractors सुन रहे थे. Apple ने माफ़ी माँगी, और बाद में पचानवे million dollars का settlement किया. और दो हज़ार चौबीस में, Cox Media Group नाम की ad company ने दावा किया, कि वो बातें सुनकर ads दिखा सकती है. Google ने उसे अपने partner program से हटा दिया.",
     "तो फिर ad आया कैसे? असली जासूस है तुम्हारा data. दोस्त ने shoes search किए. तुम दोनों same location पर थे, same Wi-Fi पर. Ad system ने दोनों को जोड़ दिया, और वही ad तुम्हें भी दिखा दिया.",
     "और कई बार, बात ही इसलिए हुई, क्योंकि कल तुमने वो shoes कहीं देखे थे. किसी reel में, किसी story में. तुम भूल गए, पर ad system को याद था.",
     "फिर आता है दिमाग का trick. दिन भर में तुम दर्जनों ads देखते हो, पर याद सिर्फ वो रहता है, जो तुम्हारी बात से match करे. इसे कहते हैं, Baader-Meinhof effect.",

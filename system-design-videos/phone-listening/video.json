@@ -15,6 +15,7 @@
   "s1-hook",
   "s2-study",
   "s3-screen",
+  "s4-names",
   "s4-data",
   "s5-seen",
   "s6-brain",
@@ -38,7 +39,10 @@
  },
  "facts_sources": [
   "https://news.northeastern.edu/2018/07/06/is-your-smartphone-spying-on-you/",
-  "https://www.ftc.gov/system/files/documents/public_events/1415032/privacycon2019_elleen_pan.pdf"
+  "https://www.ftc.gov/system/files/documents/public_events/1415032/privacycon2019_elleen_pan.pdf",
+  "https://techcrunch.com/2018/04/10/zuckerberg-tells-congress-facebook-is-not-listening-to-you-through-your-phone",
+  "https://www.scientificamerican.com/article/apple-settles-claim-for-siri-eavesdropping/",
+  "https://404media.co/heres-the-pitch-deck-for-active-listening-ad-targeting/"
  ],
  "sfx_queries": {},
  "sfx": [
@@ -144,6 +148,27 @@
    "at": 0.62,
    "sound": "sparkle",
    "volume": 0.3
+  },
+  {
+   "scene": "s4-names",
+   "at": 0.06,
+   "sound": "whoosh",
+   "volume": 0.3
+  },
+  {
+   "scene": "s4-names",
+   "at": 0.1,
+   "sound": "pop"
+  },
+  {
+   "scene": "s4-names",
+   "at": 0.36,
+   "sound": "pop"
+  },
+  {
+   "scene": "s4-names",
+   "at": 0.66,
+   "sound": "pop"
   }
  ],
  "music": null,

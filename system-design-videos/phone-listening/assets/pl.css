@@ -85,6 +85,7 @@
 .tiles { position: absolute; left: 110px; top: 560px; width: 860px; display: grid; grid-template-columns: repeat(9, 80px); gap: 17px; z-index: 5; }
 .tiles i { width: 80px; height: 80px; border-radius: 20px; display: flex; align-items: center; justify-content: center;
   font-style: normal; font-size: 40px; color: #fff; position: relative; }
+.tiles i svg { display: block; filter: drop-shadow(0 6px 10px rgba(0,0,0,0.55)); }
 .tiles i::after { content: "✓"; position: absolute; right: -6px; bottom: -6px; width: 30px; height: 30px; border-radius: 50%;
   background: var(--green); color: #fff; font: 900 20px/30px Inter, sans-serif; text-align: center; opacity: var(--ok, 0); }
 .scan { position: absolute; left: 90px; width: 900px; height: 6px; border-radius: 4px; z-index: 6;

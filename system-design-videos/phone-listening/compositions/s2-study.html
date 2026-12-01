@@ -27,7 +27,7 @@
       const C = ["#3b5bdb", "#7048e8", "#0ca678", "#e8590c", "#c2255c", "#1c7ed6", "#2b8a3e", "#5f3dc4", "#d9480f"];
       const tiles = document.getElementById("s2-tiles");
       const N = 54;
-      for (let i = 0; i < N; i++) tiles.insertAdjacentHTML("beforeend", `<i id="s2-t${i}" style="background:${C[(i * 5) % 9]}">${E[(i * 7) % E.length]}</i>`);
+      for (let i = 0; i < N; i++) tiles.insertAdjacentHTML("beforeend", `<i id="s2-t${i}">${PL.appIcon(PL.ICONS[(i * 7 + Math.floor(i / 9) * 4) % PL.ICONS.length], "s2" + i)}</i>`);
       const tl = gsap.timeline({ paused: true });
       tl.fromTo("#s2-h", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 0.05);
       // "दो हज़ार अठारह में, Northeastern University"

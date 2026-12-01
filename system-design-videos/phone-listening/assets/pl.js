@@ -107,3 +107,42 @@
       <div class="shoe">👟</div><h4>Running Shoes</h4><div class="cta">Shop now</div></div>`;
   PL.feed = (adId) => `<div class="app-h">Feedly <span>♡ ✉</span></div>${PL.post("aman.k")}${adId ? PL.ad(adId) : PL.post("travel.daily", "linear-gradient(135deg,#22c55e,#38bdf8)")}${PL.post("food.mumbai", "linear-gradient(135deg,#f59e0b,#ef4444)")}`;
 })();
+
+/* Realistic Android-style app icons (generic, no brand logos): gradient squircle + white glyph. */
+(function () {
+  const G = {
+    camera: '<rect x="14" y="22" width="52" height="38" rx="9" fill="none" stroke="#fff" stroke-width="5"/><circle cx="40" cy="41" r="10" fill="none" stroke="#fff" stroke-width="5"/><rect x="29" y="15" width="22" height="9" rx="3" fill="#fff"/>',
+    chat: '<path d="M16 22a8 8 0 0 1 8-8h32a8 8 0 0 1 8 8v22a8 8 0 0 1-8 8H34l-12 11v-11h-0a8 8 0 0 1-6-8z" fill="#fff"/><circle cx="30" cy="33" r="3.5" fill="#0aa86a"/><circle cx="40" cy="33" r="3.5" fill="#0aa86a"/><circle cx="50" cy="33" r="3.5" fill="#0aa86a"/>',
+    music: '<path d="M32 18l26-6v34" fill="none" stroke="#fff" stroke-width="6" stroke-linejoin="round"/><path d="M32 18v36" stroke="#fff" stroke-width="6"/><circle cx="25" cy="55" r="8" fill="#fff"/><circle cx="51" cy="47" r="8" fill="#fff"/>',
+    map: '<path d="M40 64s-18-17-18-31a18 18 0 0 1 36 0c0 14-18 31-18 31z" fill="#fff"/><circle cx="40" cy="33" r="7" fill="#e8453c"/>',
+    cart: '<path d="M12 18h9l7 30h30l6-22H25" fill="none" stroke="#fff" stroke-width="5.5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="32" cy="59" r="5" fill="#fff"/><circle cx="54" cy="59" r="5" fill="#fff"/>',
+    play: '<rect x="12" y="18" width="56" height="44" rx="12" fill="#fff"/><path d="M35 30v20l17-10z" fill="#e3342f"/>',
+    mail: '<rect x="13" y="20" width="54" height="40" rx="7" fill="#fff"/><path d="M15 24l25 18 25-18" fill="none" stroke="#3b82f6" stroke-width="5"/>',
+    wallet: '<rect x="12" y="20" width="56" height="40" rx="9" fill="#fff"/><rect x="44" y="32" width="24" height="16" rx="5" fill="#7c3aed"/><circle cx="52" cy="40" r="3.5" fill="#fff"/>',
+    game: '<path d="M22 28h36a12 12 0 0 1 11 16l-4 10a7 7 0 0 1-12 1l-4-6H31l-4 6a7 7 0 0 1-12-1l-4-10a12 12 0 0 1 11-16z" fill="#fff"/><path d="M27 36v10M22 41h10" stroke="#f97316" stroke-width="4"/><circle cx="52" cy="38" r="3" fill="#f97316"/><circle cx="58" cy="44" r="3" fill="#f97316"/>',
+    cloud: '<path d="M26 58a14 14 0 0 1-1-28 18 18 0 0 1 34 4 12 12 0 0 1-1 24z" fill="#fff"/>',
+    sun: '<circle cx="40" cy="40" r="12" fill="#fff"/><g stroke="#fff" stroke-width="5" stroke-linecap="round"><path d="M40 12v8M40 60v8M12 40h8M60 40h8M20 20l6 6M54 54l6 6M60 20l-6 6M26 54l-6 6"/></g>',
+    cal: '<rect x="14" y="18" width="52" height="46" rx="8" fill="#fff"/><rect x="14" y="18" width="52" height="13" rx="6" fill="#ef4444"/><text x="40" y="56" text-anchor="middle" font-family="Inter" font-weight="900" font-size="24" fill="#111">17</text>',
+    phone: '<path d="M26 14c3 0 6 8 7 12s-4 6-4 8c2 6 8 12 14 14 2 0 4-5 8-4s12 4 12 7-6 13-14 11C30 58 22 50 16 32c-2-8 7-18 10-18z" fill="#fff"/>',
+    food: '<path d="M20 30h40l-4 32H24z" fill="#fff"/><path d="M30 30v-6a10 10 0 0 1 20 0v6" fill="none" stroke="#fff" stroke-width="5"/>',
+    car: '<path d="M16 46l5-15a6 6 0 0 1 6-4h26a6 6 0 0 1 6 4l5 15v10H16z" fill="#fff"/><circle cx="26" cy="56" r="6" fill="#111827"/><circle cx="54" cy="56" r="6" fill="#111827"/><rect x="26" y="32" width="28" height="10" rx="3" fill="#facc15"/>',
+    book: '<path d="M14 20c10-4 18-2 26 4v38c-8-6-16-8-26-4z" fill="#fff"/><path d="M66 20c-10-4-18-2-26 4v38c8-6 16-8 26-4z" fill="#fff" opacity="0.8"/>',
+    gear: '<circle cx="40" cy="40" r="16" fill="none" stroke="#fff" stroke-width="9" stroke-dasharray="7 5.5"/><circle cx="40" cy="40" r="11" fill="none" stroke="#fff" stroke-width="5"/>',
+    photo: '<g fill="#fff"><circle cx="40" cy="26" r="10" opacity="0.95"/><circle cx="54" cy="40" r="10" opacity="0.8"/><circle cx="40" cy="54" r="10" opacity="0.95"/><circle cx="26" cy="40" r="10" opacity="0.8"/></g>',
+  };
+  const BG = {
+    camera: ["#4b5563", "#111827"], chat: ["#34d399", "#059669"], music: ["#f472b6", "#db2777"], map: ["#60a5fa", "#2563eb"],
+    cart: ["#fb923c", "#ea580c"], play: ["#f3f4f6", "#d1d5db"], mail: ["#f8fafc", "#e2e8f0"], wallet: ["#a78bfa", "#6d28d9"],
+    game: ["#fdba74", "#f97316"], cloud: ["#38bdf8", "#0369a1"], sun: ["#fbbf24", "#f59e0b"], cal: ["#f8fafc", "#e5e7eb"],
+    phone: ["#4ade80", "#16a34a"], food: ["#f87171", "#dc2626"], car: ["#1f2937", "#030712"], book: ["#2dd4bf", "#0f766e"],
+    gear: ["#94a3b8", "#475569"], photo: ["#f59e0b", "#ec4899"],
+  };
+  window.PL.ICONS = Object.keys(G);
+  window.PL.appIcon = function (kind, uid) {
+    const [a, b] = BG[kind];
+    return `<svg viewBox="0 0 80 80" width="80" height="80"><defs><linearGradient id="ig${uid}" x1="0" y1="0" x2="0.4" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>` +
+      `<linearGradient id="gl${uid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.35"/><stop offset="0.5" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>` +
+      `<rect x="1" y="1" width="78" height="78" rx="22" fill="url(#ig${uid})"/><rect x="1" y="1" width="78" height="40" rx="22" fill="url(#gl${uid})"/>` +
+      `<rect x="1.5" y="1.5" width="77" height="77" rx="21.5" fill="none" stroke="#fff" stroke-opacity="0.18"/>${G[kind]}</svg>`;
+  };
+})();
