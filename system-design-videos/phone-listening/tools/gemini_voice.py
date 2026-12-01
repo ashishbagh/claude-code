@@ -7,7 +7,7 @@ Model + voice come from video.json "voice"[track] ("model", "voice", optional "s
 The API key is added by the network proxy (header x-goog-api-key) or read from GEMINI_API_KEY.
 Skips clips that already exist unless --force, so a re-run never pays for a finished scene twice.
 """
-import argparse, base64, json, os, subprocess, sys, urllib.request, wave
+import argparse, array, base64, json, math, os, subprocess, sys, urllib.request, wave
 
 API = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
 STYLE = ("Read this as a warm, energetic Indian tech creator explaining to a friend, in natural Hinglish "
@@ -29,6 +29,32 @@ def tts(text, model, voice, style):
         out = json.load(r)
     part = out["candidates"][0]["content"]["parts"][0]["inlineData"]
     return base64.b64decode(part["data"]), part.get("mimeType", "")
+
+
+def strip_tail_burst(path, quiet_db=-45.0, min_gap=0.15, window=1.5):
+    """Gemini TTS clips end with a short loud noise burst after the speech. Find the last quiet gap
+    (>= min_gap s under quiet_db) in the final `window` seconds and cut the clip there with a 40 ms fade."""
+    w = wave.open(path); r, ch = w.getframerate(), w.getnchannels()
+    a = array.array("h", w.readframes(w.getnframes())); w.close()
+    step = int(r * 0.01) * ch
+    db = [20 * math.log10(math.sqrt(sum(x * x for x in a[k:k + step]) / max(1, len(a[k:k + step]))) / 32768 + 1e-9)
+          for k in range(0, len(a), step)]
+    lo, need, run, cut = max(0, len(db) - int(window * 100)), int(min_gap * 100), 0, None
+    for i in range(len(db) - 1, lo - 1, -1):
+        run = run + 1 if db[i] < quiet_db else 0
+        if run >= need and any(d > quiet_db + 20 for d in db[i + run:]):
+            cut = i + 8                     # keep 80 ms of the gap
+            while cut > lo and db[cut - 1] < quiet_db: cut -= 1
+            cut += 8
+            break
+    if cut is None:
+        return False
+    t = cut / 100
+    tmp = path + ".cut.wav"
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", path, "-t", f"{t:.3f}", "-af", f"afade=t=out:st={max(0, t - 0.04):.3f}:d=0.04",
+                    tmp], check=True)
+    os.replace(tmp, path)
+    return True
 
 
 def main():
@@ -57,6 +83,7 @@ def main():
                         "silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse,adelay=80",
                         "-ar", "44100", dst], check=True)
         os.remove(raw)
+        strip_tail_burst(dst)
         dur = float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", dst]))
         print(f"s{i}: {dur:.2f}s")
 
