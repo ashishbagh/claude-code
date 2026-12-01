@@ -6,7 +6,8 @@
  "height": 1920,
  "styles": [
   "assets/sdv.css",
-  "assets/pl.css"
+  "assets/pl.css",
+  "assets/theme-moon.css"
  ],
  "captions": false,
  "cover_at": 8.0,
@@ -25,7 +26,7 @@
  "tracks": {
   "hinglish": {
    "audio": "assets/audio/hinglish",
-   "out": "out/phone_listening_hinglish_reel.mp4"
+   "out": "out/phone_listening_moon_reel.mp4"
   }
  },
  "voice": {
@@ -147,6 +148,8 @@
  ],
  "music": null,
  "scripts": [
-  "assets/pl.js"
- ]
+  "assets/pl.js",
+  "assets/theme-moon.js"
+ ],
+ "theme_note": "Moonlight theme = theme-moon.css + theme-moon.js. Drop both (and set out back to phone_listening_hinglish_reel.mp4) for the navy night-city version."
 }
