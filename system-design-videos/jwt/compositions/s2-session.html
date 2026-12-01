@@ -1,0 +1,53 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #s2-k1 { top: 450px; font-size: 62px; }
+    #s2-cookie { top: 450px; padding: 20px 30px; opacity: 0; }
+    #s2-k2 { top: 450px; font-size: 62px; }
+    #s2-hot { left: 72px; top: 1250px; }
+  </style>
+  <div id="root" data-composition-id="s2-session" data-width="1080" data-height="1920"
+       data-composition-variables='[{"id":"T","type":"number","label":"Scene length (s)","default":19.4},{"id":"S","type":"number","label":"Narration length (s)","default":18.8}]'>
+    <div id="s2-flow"></div>
+    <div class="v-top"><span class="lc-badge">Old way: Sessions</span>
+      <div class="v-route" id="s2-route"><span class="v-step">Login</span><b>→</b><span class="v-step">Store</span><b>→</b><span class="v-step">Cookie</span><b>→</b><span class="v-step">Lookup</span></div></div>
+    <div class="v-kicker" id="s2-k1">Session = <em>server याद रखता है</em><small>session ID → user, Redis में</small></div>
+    <div class="v-card" id="s2-cookie"><div class="jlab">Set-Cookie</div><div class="jcode"><span class="k">sid</span>=<span class="v">a91f3c</span>  →  Redis: <span class="v">a91f3c</span> → user <span class="k">42</span></div></div>
+    <div class="v-kicker" id="s2-k2" data-hold>हर request = <em>1 Redis lookup</em><small>10 servers → एक shared store 🔥</small></div>
+    <div class="jnote red" id="s2-hot">🔥 bottleneck</div>
+  </div>
+  <script>
+    (function () {
+      const { T, S = T } = window.__hyperframes.getVariables();
+      const tl = gsap.timeline({ paused: true });
+      const F = JwtFlow(document.getElementById("s2-flow"), "session");
+      const at = (f) => f * S;
+      LC.route(tl, "#s2-route", [[0, 0], [at(0.29), 1], [at(0.39), 2], [at(0.48), 3]]);
+      tl.fromTo("#s2-k1", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.45, ease: "back.out(1.6)" }, at(0.03));
+      tl.to("#s2-k1", { opacity: 0, y: -30, duration: 0.3 }, at(0.37));
+      tl.fromTo("#s2-cookie", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.4 }, at(0.39));
+      tl.to("#s2-cookie", { opacity: 0, duration: 0.3 }, at(0.65));
+      tl.fromTo("#s2-k2", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.45, ease: "back.out(1.6)" }, at(0.67));
+      tl.fromTo("#s2-hot", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2)" }, at(0.88));
+      const G = "#22c55e", B = "#38bdf8", R = "#ef4444", Y = "#facc15";
+      const hops = [
+        ["priya", "s1", at(0.08), 0.9, "login", G],
+        ["s1", "redis", at(0.29), 0.9, "save sid", R],
+        ["s1", "priya", at(0.39), 0.9, "cookie", Y],
+        ["priya", "s1", at(0.48), 0.8, "sid", B], ["s1", "redis", at(0.54), 0.8, "lookup", R],
+      ];
+      const srv = ["s1", "s2", "s3"];
+      for (let i = 0; i < 12; i++) {
+        const s = at(0.70) + i * 0.42, sv = srv[i % 3];
+        hops.push(["priya", sv, s, 0.45, null, B, 0.1], [sv, "redis", s + 0.45, 0.45, null, R, 0.1]);
+      }
+      LC.drive(tl, T, (t) => F.draw(t, {
+        appear: { priya: LC.prog(t, 0.1, 0.4), s1: LC.prog(t, 0.2, 0.4), redis: LC.prog(t, at(0.27), 0.4),
+                  s2: LC.prog(t, at(0.66), 0.4), s3: LC.prog(t, at(0.68), 0.4) },
+        glow: { redis: LC.prog(t, at(0.86), 0.3) },
+        hops,
+      }));
+      window.__timelines["s2-session"] = tl;
+    })();
+  </script>
+</template>

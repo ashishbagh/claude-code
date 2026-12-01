@@ -1,0 +1,22 @@
+{
+  "en": [
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+  ],
+  "hinglish": [
+    "Priya ने app में एक बार login किया. उसके बाद हर click पर, server को कैसे पता चलता है कि ये Priya ही है? हर बार password तो नहीं भेज सकते. इसका जवाब है J W T, यानी JSON Web Token. और interviewer ज़रूर पूछेगा: logout पर J W T का क्या होता है? चलो समझते हैं.",
+    "पहले पुराना तरीका: sessions. Login पर server एक session ID बनाता है, उसे Redis में store करता है, और cookie में भेज देता है. फिर हर request पर, server Redis में lookup करता है. पर जब दस servers हों, तो हर request पर एक shared store से पूछना पड़ता है. यही bottleneck बन जाता है.",
+    "J W T में, user की info token के अंदर ही होती है. इसके तीन हिस्से हैं, dots से अलग: header, payload और signature. Header में algorithm, H S 256. Payload में user ID बयालीस, role user, और expiry. पर ध्यान दो: ये सिर्फ base 64 encoding है, encryption नहीं. कोई भी इसे पढ़ सकता है, तो password कभी मत डालो.",
+    "तो security कहाँ से आती है? Signature से. Server, header और payload को, अपनी secret key के साथ, H MAC SHA 256 से sign करता है. Secret सिर्फ server के पास है. अगर Priya payload में role बदलकर admin कर दे, तो signature match नहीं होगा, और server सीधा four-oh-one लौटा देगा.",
+    "अब पूरा flow. Priya email और password भेजती है. Auth server check करके token बनाता है, और लौटा देता है. अब हर request में, Authorization header में Bearer token जाता है. API server सिर्फ signature और expiry verify करता है, कोई database lookup नहीं. इसीलिए J W T stateless है, हर server अकेले verify कर सकता है.",
+    "अब interviewer का सवाल: logout पर क्या होता है? J W T तो expiry तक valid रहता है, server उसे वापस नहीं ले सकता. इसलिए access token छोटा रखते हैं, सिर्फ पंद्रह minute. साथ में एक refresh token, सात दिन का, जो database में रहता है. Logout पर refresh token delete करो. और तुरंत block करना हो, तो Redis में एक denylist रखो.",
+    "Microservices में, एक ही secret हर service को देना risky है. इसलिए R S 256 use करते हैं: auth server private key से sign करता है, और बाकी services सिर्फ public key से verify करती हैं. Token को httpOnly cookie में रखो, localStorage में नहीं, ताकि X S S से चोरी न हो. और हमेशा HTTPS.",
+    "Recap: J W T में header, payload और signature. Signature tampering रोकता है, पर payload कोई भी पढ़ सकता है. Short access token, refresh token से renew, और logout पर revoke. देखने के लिए धन्यवाद! ऐसी और videos के लिए, YouTube और Instagram पर D S Algo A I को subscribe करो."
+  ]
+}

@@ -1,0 +1,52 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #s3-k1 { top: 450px; font-size: 58px; }
+    #s3-tok { top: 430px; padding: 22px 30px; opacity: 0; }
+    .s3-part { position: absolute; left: 72px; right: 72px; padding: 18px 30px; opacity: 0; }
+    #s3-hd { top: 720px; border-color: #fb7185; }
+    #s3-pl { top: 900px; border-color: #c084fc; }
+    #s3-sg { top: 1130px; border-color: #22d3ee; }
+    #s3-sg .jcode { color: var(--muted); }
+    #s3-enc { left: 72px; right: 72px; top: 430px; text-align: center; font-size: 46px; border-color: #facc15; }
+    #s3-pw { left: 72px; right: 72px; top: 1130px; text-align: center; font-size: 44px; }
+  </style>
+  <div id="root" data-composition-id="s3-structure" data-width="1080" data-height="1920"
+       data-composition-variables='[{"id":"T","type":"number","label":"Scene length (s)","default":25.1},{"id":"S","type":"number","label":"Narration length (s)","default":24.5}]'>
+    <div class="v-top"><span class="lc-badge">Anatomy of a JWT</span>
+      <div class="v-route" id="s3-route"><span class="v-step h">Header</span><b>.</b><span class="v-step">Payload</span><b>.</b><span class="v-step">Signature</span></div></div>
+    <div class="v-kicker" id="s3-k1">Info <em>token के अंदर</em> ही 🎫<small>server को कुछ याद नहीं रखना</small></div>
+    <div class="v-card jt" id="s3-tok"><span class="h" id="s3-th">eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9</span><span class="d">.</span><span class="p" id="s3-tp">eyJzdWIiOiI0MiIsInJvbGUiOiJ1c2VyIiwiZXhwIjoxNzk2MTEyOTAwfQ</span><span class="d">.</span><span class="s" id="s3-ts">lGqE4Pmdlgb5ORCuTnpD0MIpJ8upGdm0AIgGJH2agoo</span></div>
+    <div class="v-card s3-part" id="s3-hd"><div class="jlab h">① Header</div><div class="jcode">{ <span class="k">"alg"</span>: <span class="v">"HS256"</span>, <span class="k">"typ"</span>: <span class="v">"JWT"</span> }</div></div>
+    <div class="v-card s3-part" id="s3-pl"><div class="jlab p">② Payload (claims)</div><div class="jcode">{ <span class="k">"sub"</span>: <span class="v">"42"</span>,
+  <span class="k">"role"</span>: <span class="v">"user"</span>,
+  <span class="k">"exp"</span>: <span class="v">1796112900</span> }  <span class="r">⏰ +15 min</span></div></div>
+    <div class="v-card s3-part" id="s3-sg"><div class="jlab s">③ Signature</div><div class="jcode">tamper-proof seal 🔏 (next)</div></div>
+    <div class="jnote" id="s3-enc" data-hold>base64 = <em>encoding</em>, not encryption 👀</div>
+    <div class="jnote red" id="s3-pw">❌ password / secrets कभी नहीं</div>
+  </div>
+  <script>
+    (function () {
+      const { T, S = T } = window.__hyperframes.getVariables();
+      const tl = gsap.timeline({ paused: true });
+      const at = (f) => f * S;
+      LC.route(tl, "#s3-route", [[0, 0], [at(0.28), 1], [at(0.31), 2], [at(0.37), 0], [at(0.49), 1], [at(0.63), 2]]);
+      tl.fromTo("#s3-k1", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.45, ease: "back.out(1.6)" }, at(0.02));
+      tl.to("#s3-k1", { opacity: 0, y: -30, duration: 0.3 }, at(0.15));
+      tl.fromTo("#s3-tok", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.4 }, at(0.16));
+      // "header, payload और signature": each part pulses as it is named
+      [["#s3-th", 0.27], ["#s3-tp", 0.29], ["#s3-ts", 0.32]].forEach(([s, a]) =>
+        tl.fromTo(s, { opacity: 0.35 }, { opacity: 1, duration: 0.3 }, at(a)));
+      tl.set(["#s3-th", "#s3-tp", "#s3-ts"], { opacity: 0.35 }, at(0.16));
+      tl.fromTo("#s3-hd", { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.4, ease: "back.out(1.6)" }, at(0.37));
+      tl.fromTo("#s3-pl", { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.4, ease: "back.out(1.6)" }, at(0.49));
+      tl.fromTo("#s3-sg", { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.4, ease: "back.out(1.6)" }, at(0.57));
+      // "ये सिर्फ base 64 encoding है, encryption नहीं"
+      tl.to("#s3-tok", { opacity: 0, duration: 0.3 }, at(0.65));
+      tl.fromTo("#s3-enc", { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2)" }, at(0.67));
+      tl.to("#s3-sg", { opacity: 0, duration: 0.3 }, at(0.91));
+      tl.fromTo("#s3-pw", { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2)" }, at(0.93));
+      window.__timelines["s3-structure"] = tl;
+    })();
+  </script>
+</template>

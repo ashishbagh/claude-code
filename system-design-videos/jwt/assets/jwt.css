@@ -1,0 +1,12 @@
+/* JWT token strip: header red, payload violet, signature cyan (jwt.io colours) */
+.jt { font: 700 34px/1.45 var(--mono); word-break: break-all; font-variant-ligatures: none; color: var(--ink); }
+.jt .h { color: #fb7185; } .jt .p { color: #c084fc; } .jt .s { color: #22d3ee; } .jt .d { color: var(--ink); font-weight: 900; }
+.jt .bad { color: #ef4444; text-decoration: line-through; }
+.jcode { font: 600 32px/1.45 var(--mono); white-space: pre; color: var(--ink); font-variant-ligatures: none; }
+.jcode .k { color: #fbbf24; } .jcode .v { color: #86efac; } .jcode .r { color: #f87171; font-weight: 800; }
+.jlab { color: var(--muted); font: 800 28px var(--font); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 6px; }
+.jlab.h { color: #fb7185; } .jlab.p { color: #c084fc; } .jlab.s { color: #22d3ee; }
+.jnote { position: absolute; padding: 10px 24px; border-radius: 20px; background: rgba(13, 17, 33, 0.9);
+  border: 2px solid var(--panel-edge); color: var(--ink); font: 800 38px var(--font); opacity: 0; z-index: 6; white-space: nowrap; }
+.jnote em { font-style: normal; color: var(--yellow); } .jnote.red { border-color: #ef4444; color: #fca5a5; }
+.jnote.green { border-color: #22c55e; color: #86efac; }

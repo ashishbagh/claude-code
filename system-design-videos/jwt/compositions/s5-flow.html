@@ -1,0 +1,56 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    .s5-msg { position: absolute; left: 72px; right: 72px; top: 440px; padding: 18px 28px; opacity: 0; }
+    #s5-nodb { left: 705px; top: 1150px; }
+    #s5-k1 { top: 450px; font-size: 62px; }
+  </style>
+  <div id="root" data-composition-id="s5-flow" data-width="1080" data-height="1920"
+       data-composition-variables='[{"id":"T","type":"number","label":"Scene length (s)","default":22}, {"id":"S","type":"number","label":"Narration length (s)","default":21.4}]'>
+    <div id="s5-flow"></div>
+    <div class="v-top"><span class="lc-badge">The full flow</span>
+      <div class="v-route" id="s5-route"><span class="v-step">Login</span><b>→</b><span class="v-step">Issue</span><b>→</b><span class="v-step">Bearer</span><b>→</b><span class="v-step">Verify</span></div></div>
+    <div class="v-card s5-msg" id="s5-m1"><div class="jlab">Priya → Auth</div><div class="jcode"><span class="k">POST</span> /login
+{ email, password }</div></div>
+    <div class="v-card s5-msg" id="s5-m2"><div class="jlab">Auth → Priya</div><div class="jcode">{ <span class="k">"token"</span>: <span class="v">"eyJhbGci…lGqE4Pmd"</span> }</div></div>
+    <div class="v-card s5-msg" id="s5-m3"><div class="jlab">Every request</div><div class="jcode"><span class="k">GET</span> /orders
+<span class="k">Authorization</span>: Bearer <span class="v">eyJhbGci…</span></div></div>
+    <div class="v-card s5-msg" id="s5-m4"><div class="jlab">API server checks</div><div class="jcode">✓ signature valid
+✓ exp not passed  → <span class="v">200 OK</span></div></div>
+    <div class="v-kicker" id="s5-k1" data-hold>JWT = <em>stateless</em> ⚡<small>कोई भी server अकेले verify करे</small></div>
+    <div class="jnote red" id="s5-nodb">✗ no DB lookup</div>
+  </div>
+  <script>
+    (function () {
+      const { T, S = T } = window.__hyperframes.getVariables();
+      const tl = gsap.timeline({ paused: true });
+      const F = JwtFlow(document.getElementById("s5-flow"), "flow");
+      const at = (f) => f * S;
+      LC.route(tl, "#s5-route", [[0, 0], [at(0.17), 1], [at(0.35), 2], [at(0.54), 3]]);
+      const show = (sel, a, b) => {
+        tl.fromTo(sel, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" }, at(a));
+        if (b) tl.to(sel, { opacity: 0, duration: 0.25 }, at(b));
+      };
+      show("#s5-m1", 0.06, 0.27); show("#s5-m2", 0.29, 0.39); show("#s5-m3", 0.41, 0.53); show("#s5-m4", 0.54, 0.77);
+      tl.fromTo("#s5-k1", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.45, ease: "back.out(1.6)" }, at(0.78));
+      tl.fromTo("#s5-nodb", { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2)" }, at(0.71));
+      const G = "#22c55e", B = "#38bdf8", V = "#a78bfa", Y = "#facc15";
+      const hops = [
+        ["priya", "auth", at(0.06), 1.0, "email + pwd", G],
+        ["auth", "priya", at(0.29), 1.0, "JWT 🎫", V, 1.5],
+        ["priya", "api", at(0.41), 1.1, "Bearer 🎫", Y, 2.5],
+        ["api", "priya", at(0.62), 1.0, "200 OK", G, 1.2],
+        ["priya", "api2", at(0.89), 0.9, "Bearer 🎫", Y, 2],
+        ["api2", "priya", at(0.89) + 1.0, 0.8, "200 ✓", G, 99],
+      ];
+      LC.drive(tl, T, (t) => F.draw(t, {
+        appear: { priya: LC.prog(t, 0.1, 0.4), auth: LC.prog(t, 0.2, 0.4), api: LC.prog(t, at(0.38), 0.4),
+                  db: LC.prog(t, at(0.69), 0.4), api2: LC.prog(t, at(0.86), 0.4) },
+        dim: { db: 1 },
+        glow: { api: LC.prog(t, at(0.54), 0.3) * (1 - LC.prog(t, at(0.66), 0.3)), auth: LC.prog(t, at(0.17), 0.3) * (1 - LC.prog(t, at(0.29), 0.3)) },
+        hops,
+      }));
+      window.__timelines["s5-flow"] = tl;
+    })();
+  </script>
+</template>

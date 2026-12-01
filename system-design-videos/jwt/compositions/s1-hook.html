@@ -1,0 +1,73 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #s1-hero { background: radial-gradient(ellipse at 50% 50%, rgba(13,17,33,0.97) 0%, rgba(13,17,33,0.92) 60%, rgba(13,17,33,0.8) 100%); }
+    #s1-hero h1 { font-size: 150px; }
+    #s1-hero h1 em { font-style: normal; color: var(--yellow); }
+    #s1-chat { top: 450px; }
+    #s1-k1 { top: 450px; font-size: 62px; }
+    #s1-k2 { top: 450px; font-size: 62px; }
+    #s1-k3 { top: 450px; font-size: 56px; border: 2px solid #facc15; }
+    #s1-k3 label { display: block; color: var(--muted); font: 800 30px var(--font); letter-spacing: 0.08em; margin-bottom: 8px; }
+    #s1-tok { position: absolute; left: 72px; right: 72px; top: 1120px; text-align: center; opacity: 0; z-index: 5; }
+    #s1-int { position: absolute; left: 72px; right: 72px; top: 1240px; justify-content: flex-start; z-index: 5; }
+    #s1-who { left: 700px; top: 860px; }
+  </style>
+  <div id="root" data-composition-id="s1-hook" data-width="1080" data-height="1920"
+       data-composition-variables='[{"id":"T","type":"number","label":"Scene length (s)","default":19.9},{"id":"S","type":"number","label":"Narration length (s)","default":19.3}]'>
+    <div id="s1-flow"></div>
+    <div class="v-hero" id="s1-hero">
+      <h1 id="s1-t1">JWT <em>Token</em></h1>
+      <p id="s1-t2">System Design · Auth · Hinglish</p>
+      <div class="sd-asked" id="s1-asked"><em>Common in</em><span class="sd-co">Backend interviews</span></div>
+    </div>
+    <div id="s1-top" style="opacity:0"><div class="v-top"><span class="lc-badge">System Design</span><span class="v-name">JWT Token</span></div></div>
+    <div class="v-chat" id="s1-chat">
+      <div class="v-bubble" id="s1-b1">✅ Logged in as Priya</div>
+    </div>
+    <div class="v-kicker" id="s1-k1">हर click पर: <em>"ये कौन है?"</em> 🤔<small>password हर बार भेजें? ❌ नहीं</small></div>
+    <div class="v-kicker" id="s1-k2"><em>JWT</em> = JSON Web Token 🎫<small>एक signed pass, हर request के साथ</small></div>
+    <div class="v-kicker" id="s1-k3" data-hold><label>INTERVIEWER:</label>Logout पर <em>JWT</em> का क्या होता है?</div>
+    <div class="jnote" id="s1-who">who? 🤔</div>
+    <div id="s1-tok" class="jt"><span class="h">eyJhbGci…</span><span class="d">.</span><span class="p">eyJzdWIi…</span><span class="d">.</span><span class="s">lGqE4Pmd…</span></div>
+    <div class="sd-asked sm" id="s1-int"><em>Common in</em><span class="sd-co">Backend</span><span class="sd-co">Full-stack</span><span class="sd-co">Security</span></div>
+  </div>
+  <script>
+    (function () {
+      const { T, S = T } = window.__hyperframes.getVariables();
+      const tl = gsap.timeline({ paused: true });
+      const F = JwtFlow(document.getElementById("s1-flow"), "hook");
+      const at = (f) => f * S;
+      // 0–1.5 s: title card (thumbnail + cover)
+      tl.fromTo("#s1-t1", { opacity: 1, scale: 0.96 }, { opacity: 1, scale: 1, duration: 1.4, ease: "power1.out" }, 0);
+      tl.fromTo("#s1-t2", { opacity: 1 }, { opacity: 1, duration: 0.1 }, 0);
+      LC.askedAt(tl, "#s1-asked", 0.15, 0.1);
+      tl.to("#s1-hero", { opacity: 0, y: -60, duration: 0.35, ease: "power2.in" }, 1.4);
+      tl.fromTo("#s1-top", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 1.6);
+      // "login किया"
+      tl.fromTo("#s1-b1", { opacity: 0, y: 40, scale: 0.85 }, { opacity: 1, y: 0, scale: 1, duration: 0.4, ease: "back.out(2)" }, 1.9);
+      tl.to("#s1-chat", { opacity: 0, y: -30, duration: 0.3 }, at(0.19));
+      // "हर click पर … कैसे पता चलता है" / "password … नहीं"
+      tl.fromTo("#s1-k1", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.45, ease: "back.out(1.6)" }, at(0.21));
+      tl.fromTo("#s1-who", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, at(0.26));
+      tl.to("#s1-who", { opacity: 0, duration: 0.25 }, at(0.52));
+      tl.to("#s1-k1", { opacity: 0, y: -30, duration: 0.3 }, at(0.52));
+      // "इसका जवाब है JWT"
+      tl.fromTo("#s1-k2", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.45, ease: "back.out(1.6)" }, at(0.54));
+      tl.fromTo("#s1-tok", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.4 }, at(0.6));
+      tl.to("#s1-k2", { opacity: 0, y: -30, duration: 0.3 }, at(0.70));
+      // "interviewer ज़रूर पूछेगा"
+      tl.fromTo("#s1-k3", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.45, ease: "back.out(1.6)" }, at(0.72));
+      LC.askedAt(tl, "#s1-int", at(0.76), 0.1);
+      const G = "#22c55e", B = "#38bdf8", R = "#ef4444", Y = "#facc15";
+      const hops = [["priya", "server", 1.7, 0.8, "login 🔑", G], ["server", "priya", 2.6, 0.7, "OK", Y]];
+      for (let i = 0; i < 4; i++) hops.push(["priya", "server", at(0.15) + i * 1.25, 0.7, "click", B, 0.3]);
+      for (let i = 0; i < 4; i++) hops.push(["priya", "server", at(0.60) + i * 0.9, 0.6, "🎫", Y, 0.3]);
+      LC.drive(tl, T, (t) => F.draw(t, {
+        appear: { priya: LC.prog(t, 1.5, 0.4), server: LC.prog(t, 1.6, 0.4) },
+        hops,
+      }));
+      window.__timelines["s1-hook"] = tl;
+    })();
+  </script>
+</template>

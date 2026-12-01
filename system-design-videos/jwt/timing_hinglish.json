@@ -1,0 +1,53 @@
+{
+ "scenes": [
+  {
+   "id": "s1-hook",
+   "start": 0,
+   "length": 19.904,
+   "speech": 19.304
+  },
+  {
+   "id": "s2-session",
+   "start": 19.904,
+   "length": 19.382,
+   "speech": 18.782
+  },
+  {
+   "id": "s3-structure",
+   "start": 39.286,
+   "length": 25.077,
+   "speech": 24.477
+  },
+  {
+   "id": "s4-signature",
+   "start": 64.363,
+   "length": 20.636,
+   "speech": 20.036
+  },
+  {
+   "id": "s5-flow",
+   "start": 84.999,
+   "length": 22.047,
+   "speech": 21.447
+  },
+  {
+   "id": "s6-logout",
+   "start": 107.046,
+   "length": 22.804,
+   "speech": 22.204
+  },
+  {
+   "id": "s7-security",
+   "start": 129.85,
+   "length": 22.125,
+   "speech": 21.525
+  },
+  {
+   "id": "s8-recap",
+   "start": 151.975,
+   "length": 24.237,
+   "speech": 20.637
+  }
+ ],
+ "total": 176.212
+}

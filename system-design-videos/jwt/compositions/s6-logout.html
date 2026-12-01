@@ -1,0 +1,61 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #s6-k1 { top: 450px; font-size: 56px; border: 2px solid #facc15; }
+    #s6-k1 label { display: block; color: var(--muted); font: 800 30px var(--font); letter-spacing: 0.08em; margin-bottom: 8px; }
+    #s6-k2 { top: 450px; font-size: 58px; }
+    #s6-card { top: 430px; padding: 8px 30px; opacity: 0; }
+    #s6-card .v-row { font-size: 38px; padding: 12px 0; }
+    #s6-card .v-row b { color: var(--yellow); }
+    #s6-bar1 { height: 14px; border-radius: 7px; background: #38bdf8; width: 0; margin: 0 0 6px 76px; }
+    #s6-bar2 { height: 14px; border-radius: 7px; background: #a78bfa; width: 0; margin: 0 0 6px 76px; }
+  </style>
+  <div id="root" data-composition-id="s6-logout" data-width="1080" data-height="1920"
+       data-composition-variables='[{"id":"T","type":"number","label":"Scene length (s)","default":22.8},{"id":"S","type":"number","label":"Narration length (s)","default":22.2}]'>
+    <div id="s6-flow"></div>
+    <div class="v-top"><span class="lc-badge">Logout? 🚪</span>
+      <div class="v-route" id="s6-route"><span class="v-step">Short access</span><b>→</b><span class="v-step">Refresh</span><b>→</b><span class="v-step">Revoke</span></div></div>
+    <div class="v-kicker" id="s6-k1"><label>INTERVIEWER:</label>Logout पर <em>JWT</em> का क्या होता है?</div>
+    <div class="v-kicker" id="s6-k2">Token <em>exp तक valid</em> ⏳<small>server उसे वापस नहीं ले सकता</small></div>
+    <div class="v-card" id="s6-card" data-hold>
+      <div class="v-row nf" id="s6-r1"><i>🎫</i>Access token · <b>15 min</b></div>
+      <div id="s6-bar1"></div>
+      <div class="v-row" id="s6-r2"><i>🔄</i>Refresh token · <b>7 days</b> · DB</div>
+      <div id="s6-bar2"></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const { T, S = T } = window.__hyperframes.getVariables();
+      const tl = gsap.timeline({ paused: true });
+      const F = JwtFlow(document.getElementById("s6-flow"), "logout");
+      const at = (f) => f * S;
+      LC.route(tl, "#s6-route", [[0, 0], [at(0.54), 1], [at(0.73), 2]]);
+      tl.fromTo("#s6-k1", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.45, ease: "back.out(1.6)" }, at(0.01));
+      tl.to("#s6-k1", { opacity: 0, y: -30, duration: 0.3 }, at(0.15));
+      tl.fromTo("#s6-k2", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.45, ease: "back.out(1.6)" }, at(0.16));
+      tl.to("#s6-k2", { opacity: 0, y: -30, duration: 0.3 }, at(0.36));
+      tl.fromTo("#s6-card", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.4 }, at(0.37));
+      tl.fromTo("#s6-r1", { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.35, ease: "back.out(1.6)" }, at(0.38));
+      tl.fromTo("#s6-bar1", { width: 0 }, { width: 60, duration: 0.6 }, at(0.48));
+      tl.fromTo("#s6-r2", { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.35, ease: "back.out(1.6)" }, at(0.54));
+      tl.fromTo("#s6-bar2", { width: 0 }, { width: 780, duration: 1.0 }, at(0.62));
+      const G = "#22c55e", B = "#38bdf8", V = "#a78bfa", R = "#ef4444", Y = "#facc15";
+      const hops = [
+        ["priya", "auth", at(0.03), 0.9, "logout", B, 1.0],
+        ["auth", "priya", at(0.17), 0.9, "🎫 still valid", Y, 2.5],
+        ["auth", "priya", at(0.38), 0.9, "access 15m", B, 1.5],
+        ["auth", "priya", at(0.54), 0.9, "refresh 7d", V, 1.5],
+        ["auth", "db", at(0.62), 0.8, "store", G, 1.2],
+        ["priya", "auth", at(0.73), 0.8, "logout", B, 0.6],
+        ["auth", "db", at(0.73) + 0.8, 0.8, "delete", R, 1.8],
+        ["auth", "redis", at(0.91), 0.9, "deny jti", R, 99],
+      ];
+      LC.drive(tl, T, (t) => F.draw(t, {
+        appear: { priya: LC.prog(t, 0.05, 0.4), auth: LC.prog(t, 0.15, 0.4), db: LC.prog(t, at(0.60), 0.4), redis: LC.prog(t, at(0.89), 0.4) },
+        hops,
+      }));
+      window.__timelines["s6-logout"] = tl;
+    })();
+  </script>
+</template>

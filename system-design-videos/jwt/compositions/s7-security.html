@@ -1,0 +1,62 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #s7-k1 { top: 450px; font-size: 56px; }
+    #s7-rs { top: 440px; padding: 16px 30px; opacity: 0; }
+    #s7-rs .v-row { font-size: 38px; }
+    #s7-store { top: 430px; padding: 8px 30px; opacity: 0; }
+    #s7-store .v-row { font-size: 40px; padding: 10px 0; }
+    #s7-store .v-row.bad i { background: #3a1010; color: #f87171; }
+    #s7-pub { left: 72px; right: 72px; top: 1150px; text-align: center; }
+    #s7-https { left: 72px; right: 72px; top: 1150px; text-align: center; font-size: 46px; }
+  </style>
+  <div id="root" data-composition-id="s7-security" data-width="1080" data-height="1920"
+       data-composition-variables='[{"id":"T","type":"number","label":"Scene length (s)","default":22.1},{"id":"S","type":"number","label":"Narration length (s)","default":21.5}]'>
+    <div id="s7-flow"></div>
+    <div class="v-top"><span class="lc-badge">Microservices + Security</span>
+      <div class="v-route" id="s7-route"><span class="v-step">RS256</span><b>→</b><span class="v-step">Storage</span><b>→</b><span class="v-step">HTTPS</span></div></div>
+    <div class="v-kicker" id="s7-k1">एक secret, <em>हर service</em> में? 😬<small>एक leak = सब tokens fake</small></div>
+    <div class="v-card" id="s7-rs">
+      <div class="v-row" id="s7-r1"><i>🔐</i>Auth signs · private key</div>
+      <div class="v-row nf" id="s7-r2"><i>🔓</i>Services verify · public key</div>
+    </div>
+    <div class="v-card" id="s7-store" data-hold>
+      <div class="v-row" id="s7-s1"><i>✓</i>🍪 httpOnly cookie</div>
+      <div class="v-row bad" id="s7-s2"><i>✗</i>localStorage · XSS reads it</div>
+    </div>
+    <div class="jnote" id="s7-pub">🔓 public key: verify ✓, sign ✗</div>
+    <div class="jnote green" id="s7-https">🔒 Always HTTPS</div>
+  </div>
+  <script>
+    (function () {
+      const { T, S = T } = window.__hyperframes.getVariables();
+      const tl = gsap.timeline({ paused: true });
+      const F = JwtFlow(document.getElementById("s7-flow"), "rs");
+      const at = (f) => f * S;
+      LC.route(tl, "#s7-route", [[0, 0], [at(0.62), 1], [at(0.95), 2]]);
+      tl.fromTo("#s7-k1", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.45, ease: "back.out(1.6)" }, at(0.03));
+      tl.to("#s7-k1", { opacity: 0, y: -30, duration: 0.3 }, at(0.30));
+      tl.fromTo("#s7-rs", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.4 }, at(0.32));
+      tl.fromTo("#s7-r1", { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.35, ease: "back.out(1.6)" }, at(0.33));
+      tl.fromTo("#s7-r2", { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.35, ease: "back.out(1.6)" }, at(0.45));
+      tl.fromTo("#s7-pub", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.35 }, at(0.50));
+      tl.to(["#s7-rs", "#s7-pub"], { opacity: 0, duration: 0.3 }, at(0.60));
+      tl.fromTo("#s7-store", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.4 }, at(0.62));
+      tl.fromTo("#s7-s1", { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.35, ease: "back.out(1.6)" }, at(0.63));
+      tl.fromTo("#s7-s2", { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.35, ease: "back.out(1.6)" }, at(0.81));
+      tl.fromTo("#s7-https", { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2)" }, at(0.95));
+      const V = "#a78bfa", Y = "#facc15", G = "#22c55e";
+      const hops = [];
+      ["orders", "pay", "cart"].forEach((s, i) => {
+        hops.push(["auth", s, at(0.06) + i * 0.4, 0.8, i === 1 ? "secret 😬" : null, "#ef4444", 1.2]);
+        hops.push(["auth", s, at(0.45) + i * 0.35, 0.8, i === 1 ? "public key" : null, G, 2.2]);
+      });
+      LC.drive(tl, T, (t) => F.draw(t, {
+        appear: { auth: LC.prog(t, 0.1, 0.4), orders: LC.prog(t, 0.3, 0.4), pay: LC.prog(t, 0.4, 0.4), cart: LC.prog(t, 0.5, 0.4) },
+        glow: { auth: LC.prog(t, at(0.33), 0.3) * (1 - LC.prog(t, at(0.45), 0.3)) },
+        hops,
+      }));
+      window.__timelines["s7-security"] = tl;
+    })();
+  </script>
+</template>
