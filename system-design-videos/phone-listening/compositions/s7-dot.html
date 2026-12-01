@@ -1,0 +1,58 @@
+<template>
+  <style>
+    .s7-sb { position: absolute; top: 560px; width: 420px; height: 250px; border-radius: 60px 60px 26px 26px; background: #05070f; z-index: 6;
+      border: 4px solid #3a4468; box-shadow: 0 0 0 10px #0b0f1d; overflow: hidden; }
+    .s7-sb .row { position: absolute; left: 0; right: 0; top: 26px; display: flex; align-items: center; justify-content: space-between; padding: 0 36px; color: #fff; font: 800 34px Inter, sans-serif; }
+    .s7-sb .isl { width: 120px; height: 38px; border-radius: 20px; background: #000; border: 2px solid #1b2033; position: relative; }
+    .s7-sb .dot { width: 24px; height: 24px; border-radius: 50%; display: inline-block; opacity: 0.12; }
+    .s7-sb .nm { position: absolute; left: 0; right: 0; bottom: 26px; text-align: center; font: 800 36px Inter, sans-serif; color: #F4F6FF; }
+    .s7-sb .nm small { display: block; font: 700 26px "JetBrains Mono", monospace; letter-spacing: 0.08em; font-size: 28px; }
+    #s7-ios { left: 80px; } #s7-and { left: 560px; }
+    #s7-ios .dot { background: #F59A3C; box-shadow: 0 0 20px #F59A3C; } #s7-and .dot { background: #2FBF8A; box-shadow: 0 0 20px #2FBF8A; }
+    #s7-ios small { color: #F59A3C; } #s7-and small { color: #2FBF8A; }
+    #s7-ring1, #s7-ring2 { position: absolute; width: 120px; height: 120px; border-radius: 50%; z-index: 7; opacity: 0; }
+    #s7-ring1 { left: 383px; top: 556px; border: 5px solid #F59A3C; } #s7-ring2 { left: 863px; top: 556px; border: 5px solid #2FBF8A; }
+    #s7-mic { left: 270px; top: 860px; padding: 12px 24px; } #s7-mic b { font-size: 36px; }
+    #s7-set { top: 860px; }
+  </style>
+  <div id="root" data-composition-id="s7-dot" data-width="1080" data-height="1920"
+       data-composition-variables='[{"id":"T","type":"number","label":"Scene length (s)","default":14.2},{"id":"S","type":"number","label":"Narration length (s)","default":13.7}]'>
+    <div class="pl-bg" id="s7-bg"></div>
+    <div class="pl-top"><i></i>System Design · <b>@dsalgo_ai</b></div>
+    <div class="pl-h" id="s7-h">Khud <em>check</em> karo</div>
+    <div class="s7-sb" id="s7-ios"><div class="row"><span>9:41</span><span class="isl"></span><i class="dot" id="s7-d1"></i></div><div class="nm">iPhone<small>ORANGE = MIC ON</small></div></div>
+    <div class="s7-sb" id="s7-and"><div class="row"><span>9:41</span><span class="isl" style="width:38px"></span><i class="dot" id="s7-d2"></i></div><div class="nm">Android<small>GREEN = MIC ON</small></div></div>
+    <i id="s7-ring1"></i><i id="s7-ring2"></i>
+    <div class="pl-chip" id="s7-mic"><b>🎙️ Mic use = dot jalega</b></div>
+    <div class="setl" id="s7-set">
+      <h5>SETTINGS › PRIVACY › MICROPHONE</h5>
+      <div class="r">💬 Chat app <span class="tog on" style="--on:1"></span></div>
+      <div class="r">📰 Feedly <span class="tog on" id="s7-tg" style="--on:1"></span></div>
+      <div class="r">🎮 Game <span class="tog"></span></div>
+      <div class="r">🛒 Shopping <span class="tog on" id="s7-tg2" style="--on:1"></span></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const { T, S = T } = window.__hyperframes.getVariables();
+      const at = (f) => f * S;
+      PL.bg(document.getElementById("s7-bg"), 71);
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#s7-h", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.4 }, 0.05);
+      tl.fromTo("#s7-ios", { opacity: 0, y: 50 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, at(0.08));
+      tl.fromTo("#s7-and", { opacity: 0, y: 50 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, at(0.11));
+      // "screen के ऊपर एक छोटा सा dot जलता है"
+      tl.fromTo("#s7-mic", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.35 }, at(0.22));
+      tl.fromTo(["#s7-d1", "#s7-d2"], { opacity: 0.12 }, { opacity: 1, duration: 0.2 }, at(0.32));
+      // "iPhone पर orange, Android पर green"
+      tl.fromTo("#s7-ring1", { opacity: 1, scale: 0.4 }, { opacity: 0, scale: 1.4, duration: 0.8, repeat: 1 }, at(0.48));
+      tl.fromTo("#s7-ring2", { opacity: 1, scale: 0.4 }, { opacity: 0, scale: 1.4, duration: 0.8, repeat: 1 }, at(0.56));
+      // "और settings में देखो"
+      tl.to("#s7-mic", { opacity: 0, duration: 0.3 }, at(0.67));
+      tl.fromTo("#s7-set", { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, at(0.69));
+      tl.to("#s7-tg", { "--on": 0, backgroundColor: "#3a4468", duration: 0.25 }, at(0.86));
+      tl.to("#s7-tg2", { "--on": 0, backgroundColor: "#3a4468", duration: 0.25 }, at(0.92));
+      window.__timelines["s7-dot"] = tl;
+    })();
+  </script>
+</template>

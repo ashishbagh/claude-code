@@ -1,0 +1,53 @@
+{
+ "scenes": [
+  {
+   "id": "s1-hook",
+   "start": 0,
+   "length": 12.5,
+   "speech": 12.0
+  },
+  {
+   "id": "s2-study",
+   "start": 12.5,
+   "length": 16.47,
+   "speech": 15.97
+  },
+  {
+   "id": "s3-screen",
+   "start": 28.97,
+   "length": 14.22,
+   "speech": 13.72
+  },
+  {
+   "id": "s4-data",
+   "start": 43.19,
+   "length": 14.45,
+   "speech": 13.95
+  },
+  {
+   "id": "s5-seen",
+   "start": 57.64,
+   "length": 10.62,
+   "speech": 10.12
+  },
+  {
+   "id": "s6-brain",
+   "start": 68.26,
+   "length": 12.12,
+   "speech": 11.62
+  },
+  {
+   "id": "s7-dot",
+   "start": 80.38,
+   "length": 14.22,
+   "speech": 13.72
+  },
+  {
+   "id": "s8-outro",
+   "start": 94.6,
+   "length": 12.5,
+   "speech": 9.0
+  }
+ ],
+ "total": 107.1
+}

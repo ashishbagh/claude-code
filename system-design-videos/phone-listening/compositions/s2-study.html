@@ -1,0 +1,54 @@
+<template>
+  <style>
+    #s2-c1 { left: 90px; top: 520px; }
+    #s2-c2 { left: 560px; top: 520px; }
+    #s2-tiles { top: 680px; }
+    #s2-res { left: 150px; right: 170px; top: 820px; align-items: center; text-align: center; padding: 34px 30px; }
+    #s2-res b { font-size: 96px; }
+    #s2-res .e { font-size: 80px; }
+  </style>
+  <div id="root" data-composition-id="s2-study" data-width="1080" data-height="1920"
+       data-composition-variables='[{"id":"T","type":"number","label":"Scene length (s)","default":16.5},{"id":"S","type":"number","label":"Narration length (s)","default":16}]'>
+    <div class="pl-bg" id="s2-bg"></div>
+    <div class="pl-top"><i></i>System Design · <b>@dsalgo_ai</b></div>
+    <div class="pl-h" id="s2-h"><em>17,000+</em> apps test hue</div>
+    <div class="pl-chip" id="s2-c1"><label>Northeastern Univ.</label><b>2018</b><span>research study</span></div>
+    <div class="pl-chip blue" id="s2-c2"><label>Android apps</label><b id="s2-n">0</b><span>test kiye</span></div>
+    <div class="tiles" id="s2-tiles"></div>
+    <div class="scan" id="s2-scan"></div>
+    <div class="pl-chip green" id="s2-res"><span class="e">🎙️</span><label>Secret mic recording</label><b>0 saboot</b><span>ek bhi nahi mila</span></div>
+  </div>
+  <script>
+    (function () {
+      const { T, S = T } = window.__hyperframes.getVariables();
+      const at = (f) => f * S;
+      PL.bg(document.getElementById("s2-bg"), 23);
+      const E = ["📷", "🎮", "🛒", "🎵", "💬", "📍", "🍔", "🚕", "💳", "📺", "🏏", "📚", "🎧", "🧾", "✈️", "🏦", "🎬", "☁️"];
+      const C = ["#3b5bdb", "#7048e8", "#0ca678", "#e8590c", "#c2255c", "#1c7ed6", "#2b8a3e", "#5f3dc4", "#d9480f"];
+      const tiles = document.getElementById("s2-tiles");
+      const N = 54;
+      for (let i = 0; i < N; i++) tiles.insertAdjacentHTML("beforeend", `<i id="s2-t${i}" style="background:${C[(i * 5) % 9]}">${E[(i * 7) % E.length]}</i>`);
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#s2-h", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 0.05);
+      // "दो हज़ार अठारह में, Northeastern University"
+      tl.fromTo("#s2-c1", { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.2 }, at(0.2));
+      for (let i = 0; i < N; i++) tl.fromTo(`#s2-t${i}`, { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.25, ease: "back.out(2)" }, at(0.22) + i * 0.025);
+      // "सत्रह हज़ार से ज़्यादा Android apps को test किया" – counter + scanner
+      tl.fromTo("#s2-c2", { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.2 }, at(0.34));
+      const cnt = { v: 0 }, nEl = document.getElementById("s2-n");
+      tl.fromTo(cnt, { v: 0 }, { v: 17260, duration: at(0.28), ease: "power2.out", onUpdate: () => (nEl.textContent = Math.round(cnt.v).toLocaleString("en-US")) }, at(0.34));
+      tl.fromTo("#s2-scan", { opacity: 0, y: 670 }, { opacity: 1, y: 670, duration: 0.15 }, at(0.36));
+      tl.fromTo("#s2-scan", { y: 670 }, { y: 1250, duration: at(0.26), ease: "none" }, at(0.36));
+      tl.to("#s2-scan", { opacity: 0, duration: 0.2 }, at(0.62));
+      for (let i = 0; i < N; i++) {
+        const row = Math.floor(i / 9);
+        tl.fromTo(`#s2-t${i}`, { "--ok": 0 }, { "--ok": 1, duration: 0.1 }, at(0.36) + ((row + 0.6) / 6) * at(0.26));
+      }
+      // "Result? … एक भी सबूत नहीं मिला"
+      tl.to("#s2-tiles", { opacity: 0.18, duration: 0.4 }, at(0.64));
+      tl.fromTo("#s2-res", { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.45, ease: "back.out(2)" }, at(0.70));
+      tl.fromTo("#s2-res", { boxShadow: "0 0 0 0 rgba(47,191,138,0)" }, { boxShadow: "0 0 60px 10px rgba(47,191,138,0.45)", duration: 0.5, yoyo: true, repeat: 1 }, at(0.88));
+      window.__timelines["s2-study"] = tl;
+    })();
+  </script>
+</template>

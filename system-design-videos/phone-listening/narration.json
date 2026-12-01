@@ -1,0 +1,12 @@
+{
+  "hinglish": [
+    "दोस्त से बस इतना बोला: यार, नए running shoes लेने हैं. और घर आकर phone खोला, तो सामने वही shoes का ad! तो क्या तुम्हारा phone, सच में तुम्हारी बातें सुन रहा है?",
+    "ये सवाल researchers को भी परेशान कर रहा था. दो हज़ार अठारह में, Northeastern University ने सत्रह हज़ार से ज़्यादा Android apps को test किया. Result? Secretly mic चालू करके recording भेजने का, एक भी सबूत नहीं मिला.",
+    "लेकिन twist ये है. Mic नहीं, screen! कुछ apps के अंदर छुपा third-party code, तुम्हारी screen के screenshots और videos, दूसरी company को भेज रहा था. बिना पूछे, बिना किसी permission के.",
+    "तो फिर ad आया कैसे? असली जासूस है तुम्हारा data. दोस्त ने shoes search किए. तुम दोनों same location पर थे, same Wi-Fi पर. Ad system ने दोनों को जोड़ दिया, और वही ad तुम्हें भी दिखा दिया.",
+    "और कई बार, बात ही इसलिए हुई, क्योंकि कल तुमने वो shoes कहीं देखे थे. किसी reel में, किसी story में. तुम भूल गए, पर ad system को याद था.",
+    "फिर आता है दिमाग का trick. दिन भर में तुम दर्जनों ads देखते हो, पर याद सिर्फ वो रहता है, जो तुम्हारी बात से match करे. इसे कहते हैं, Baader-Meinhof effect.",
+    "खुद check करना है? जब भी कोई app mic use करता है, screen के ऊपर एक छोटा सा dot जलता है. iPhone पर orange, Android पर green. और settings में देखो, किन apps के पास mic की permission है.",
+    "तो phone सुन नहीं रहा. उसे ज़रूरत ही नहीं, वो तुम्हें पहले से जानता है. ऐसी और videos के लिए, D S Algo को subscribe करो."
+  ]
+}

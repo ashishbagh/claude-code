@@ -1,0 +1,50 @@
+<template>
+  <style>
+    #s8-you { left: 30px; top: 680px; }
+    #s8-ph { left: 590px; top: 560px; transform-origin: 0 0; }
+    #s8-ad { position: absolute; left: 20px; right: 20px; top: 150px; }
+    #s8-h2 { opacity: 0; }
+    #s8-out { top: 640px; }
+    #s8-out .pl-handle { margin-top: 10px; }
+  </style>
+  <div id="root" data-composition-id="s8-outro" data-width="1080" data-height="1920"
+       data-composition-variables='[{"id":"T","type":"number","label":"Scene length (s)","default":12.5},{"id":"S","type":"number","label":"Narration length (s)","default":9}]'>
+    <div class="pl-bg" id="s8-bg"></div>
+    <div class="pl-top"><i></i>System Design · <b>@dsalgo_ai</b></div>
+    <div id="s8-scene">
+      <div class="pl-h" id="s8-h1">Phone sun <em>nahi</em> raha.</div>
+      <div class="pl-h" id="s8-h2">Wo tumhe pehle se <em>jaanta</em> hai.</div>
+      <div class="pl-person" id="s8-you"></div>
+      <div id="s8-phw"></div>
+    </div>
+    <div class="lc-outro pl-outro" id="s8-out" data-hold>
+      <div class="lc-thanks" id="s8-thanks">Thanks for watching!</div>
+      <div class="lc-sub" id="s8-sub">Subscribe to <b>DS Algo</b> for more such videos</div>
+      <div class="lc-social" id="s8-social"><span class="lc-yt"><i></i>YouTube</span><span class="lc-ig"><i></i>Instagram</span></div>
+      <div class="pl-handle" id="s8-hd">@dsalgo_ai</div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const { T, S = T } = window.__hyperframes.getVariables();
+      const at = (f) => f * S;
+      PL.bg(document.getElementById("s8-bg"), 11);
+      document.getElementById("s8-you").innerHTML = PL.person({ hoodie: "#4DA3FF", pose: "phone", glow: true });
+      document.getElementById("s8-phw").innerHTML = PL.phone("s8-ph", PL.feed() + PL.ad("s8-ad"));
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#s8-you", { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.4 }, 0.02);
+      tl.fromTo("#s8-ph", { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 0.86, duration: 0.45, ease: "power3.out" }, 0.08);
+      tl.fromTo("#s8-h1", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.4 }, 0.1);
+      // "उसे ज़रूरत ही नहीं, वो तुम्हें पहले से जानता है"
+      tl.to("#s8-h1", { opacity: 0, y: -20, duration: 0.3 }, at(0.20));
+      tl.fromTo("#s8-h2", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.4, ease: "back.out(1.6)" }, at(0.22));
+      tl.fromTo("#s8-ad", { boxShadow: "0 0 0 0 rgba(255,200,61,0)" }, { boxShadow: "0 0 0 8px rgba(255,200,61,0.9)", duration: 0.3, yoyo: true, repeat: 3 }, at(0.28));
+      // "ऐसी और videos के लिए, D S Algo को subscribe करो"
+      tl.to("#s8-scene", { opacity: 0, scale: 0.96, duration: 0.45, ease: "power2.in" }, at(0.56));
+      LC.outro(tl, "s8", at(0.60));
+      tl.fromTo("#s8-hd", { opacity: 0 }, { opacity: 1, duration: 0.4 }, at(0.60) + 1.1);
+      tl.fromTo("#s8-social", { scale: 1 }, { scale: 1.06, duration: 0.5, yoyo: true, repeat: 3, ease: "sine.inOut" }, at(0.60) + 1.6);
+      window.__timelines["s8-outro"] = tl;
+    })();
+  </script>
+</template>

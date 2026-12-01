@@ -1,0 +1,57 @@
+<template>
+  <style>
+    #s1-you { left: 60px; top: 680px; }
+    #s1-you2 { left: 30px; top: 680px; opacity: 0; }
+    #s1-fr { left: 620px; top: 690px; }
+    #s1-say { left: 80px; top: 560px; max-width: 600px; }
+    #s1-ph { left: 590px; top: 560px; transform-origin: 0 0; }
+    #s1-ad { position: absolute; left: 20px; right: 20px; top: 150px; }
+    #s1-ear { position: absolute; left: 440px; top: 700px; width: 140px; height: 140px; z-index: 9; font-size: 90px; text-align: center; line-height: 140px; }
+    .s1-wave { position: absolute; left: 50%; top: 50%; width: 140px; height: 140px; margin: -70px 0 0 -70px; border-radius: 50%; border: 4px solid var(--acc); opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="s1-hook" data-width="1080" data-height="1920"
+       data-composition-variables='[{"id":"T","type":"number","label":"Scene length (s)","default":12.5},{"id":"S","type":"number","label":"Narration length (s)","default":12}]'>
+    <div class="pl-bg" id="s1-bg"></div>
+    <div class="pl-top"><i></i>System Design · <b>@dsalgo_ai</b></div>
+    <div class="pl-h" id="s1-h">Kya phone tumhari baatein <em>sun</em> raha hai?</div>
+    <div class="pl-person" id="s1-you"></div>
+    <div class="pl-person" id="s1-you2"></div>
+    <div class="pl-person" id="s1-fr"></div>
+    <div class="pl-say l" id="s1-say">Yaar, naye running shoes lene hain 👟</div>
+    <div id="s1-phw"></div>
+    <div id="s1-ear">👂<i class="s1-wave" id="s1-w1"></i><i class="s1-wave" id="s1-w2"></i></div>
+  </div>
+  <script>
+    (function () {
+      const { T, S = T } = window.__hyperframes.getVariables();
+      const at = (f) => f * S;
+      PL.bg(document.getElementById("s1-bg"), 11);
+      document.getElementById("s1-you").innerHTML = PL.person({ hoodie: "#4DA3FF" });
+      document.getElementById("s1-you2").innerHTML = PL.person({ hoodie: "#4DA3FF", pose: "phone", glow: true });
+      document.getElementById("s1-fr").innerHTML = PL.person({ hoodie: "#F59A3C", skin: "#b9784f", hair: "#2a1a12", hairStyle: 1 });
+      document.getElementById("s1-phw").innerHTML = PL.phone("s1-ph", PL.feed() + PL.ad("s1-ad"));
+      const tl = gsap.timeline({ paused: true });
+      // headline is up from frame 0 (thumbnail), small push-in
+      tl.fromTo("#s1-h", { opacity: 1, scale: 1 }, { opacity: 1, scale: 1.02, duration: T, ease: "none", transformOrigin: "0 0" }, 0);
+      tl.fromTo("#s1-you", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 0.05);
+      tl.fromTo("#s1-fr", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 0.15);
+      tl.fromTo("#s1-say", { opacity: 0, scale: 0.7, y: 20 }, { opacity: 1, scale: 1, y: 0, duration: 0.4, ease: "back.out(2)", transformOrigin: "20% 100%" }, at(0.10));
+      tl.fromTo("#s1-fr", { rotation: 0 }, { rotation: 3, duration: 0.3, yoyo: true, repeat: 3, transformOrigin: "50% 100%" }, at(0.18));
+      // "घर आकर phone खोला" – friend leaves, you pick up the phone
+      tl.to("#s1-say", { opacity: 0, y: -20, duration: 0.3 }, at(0.30));
+      tl.to("#s1-fr", { opacity: 0, x: 120, duration: 0.5, ease: "power2.in" }, at(0.30));
+      tl.to("#s1-you", { opacity: 0, duration: 0.25 }, at(0.33));
+      tl.fromTo("#s1-you2", { opacity: 0 }, { opacity: 1, duration: 0.25 }, at(0.33));
+      tl.fromTo("#s1-ph", { opacity: 0, scale: 0.2, x: -300, y: 200 }, { opacity: 1, scale: 0.86, x: 0, y: 0, duration: 0.6, ease: "power3.out" }, at(0.38));
+      // "सामने वही shoes का ad!"
+      tl.fromTo("#s1-ad", { opacity: 0, y: 420 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, at(0.47));
+      tl.fromTo("#s1-ad", { boxShadow: "0 0 0 0 rgba(255,200,61,0)" }, { boxShadow: "0 0 0 8px rgba(255,200,61,0.9)", duration: 0.3, yoyo: true, repeat: 3 }, at(0.53));
+      // "क्या phone सुन रहा है?"
+      tl.fromTo("#s1-ear", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2.4)" }, at(0.64));
+      [["#s1-w1", 0.68], ["#s1-w2", 0.76], ["#s1-w1", 0.84], ["#s1-w2", 0.92]].forEach(([w, f]) =>
+        tl.fromTo(w, { opacity: 0.9, scale: 0.6 }, { opacity: 0, scale: 1.9, duration: 0.9, ease: "power1.out", immediateRender: false }, at(f)));
+      tl.fromTo("#s1-h em", { color: "#FFC83D" }, { color: "#F2594B", duration: 0.25, yoyo: true, repeat: 3 }, at(0.66));
+      window.__timelines["s1-hook"] = tl;
+    })();
+  </script>
+</template>

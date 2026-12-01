@@ -1,0 +1,44 @@
+<template>
+  <style>
+    #s5-k { top: 560px; border-color: var(--acc); }
+    #s5-a { top: 780px; }
+    #s5-r { top: 1000px; }
+    #s5-arc { position: absolute; left: 860px; top: 640px; width: 200px; height: 460px; z-index: 8; overflow: visible; }
+    #s5-note { left: 300px; top: 1196px; border-color: var(--acc); padding: 12px 22px; }
+    #s5-note b { font-size: 34px; color: var(--acc); }
+  </style>
+  <div id="root" data-composition-id="s5-seen" data-width="1080" data-height="1920"
+       data-composition-variables='[{"id":"T","type":"number","label":"Scene length (s)","default":10.6},{"id":"S","type":"number","label":"Narration length (s)","default":10.1}]'>
+    <div class="pl-bg" id="s5-bg"></div>
+    <div class="pl-top"><i></i>System Design · <b>@dsalgo_ai</b></div>
+    <div class="pl-h" id="s5-h">Pehle <em>dekha</em>, phir bola</div>
+    <div class="tcard" id="s5-k"><span class="e">📱</span><div><label>Kal</label><b>Reel / story mein shoes dekhe</b></div></div>
+    <div class="tcard" id="s5-a"><span class="e">🗣️</span><div><label>Aaj</label><b>Dost se shoes ki baat</b></div></div>
+    <div class="tcard" id="s5-r"><span class="e">👟</span><div><label>Raat</label><b>Wahi shoes ka ad</b></div></div>
+    <svg id="s5-arc" viewBox="0 0 200 460">
+      <path id="s5-p" d="M20 20 C 150 40, 150 420, 20 440" fill="none" stroke="#FFC83D" stroke-width="8" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>
+      <polygon id="s5-tip" points="0,440 34,420 34,460" fill="#FFC83D" opacity="0"/>
+    </svg>
+    <div class="pl-chip" id="s5-note"><b>Ad system ko yaad tha</b></div>
+  </div>
+  <script>
+    (function () {
+      const { T, S = T } = window.__hyperframes.getVariables();
+      const at = (f) => f * S;
+      PL.bg(document.getElementById("s5-bg"), 53);
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#s5-a", { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.35 }, 0.05);
+      tl.fromTo("#s5-r", { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.35 }, 0.2);
+      tl.fromTo("#s5-h", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.4 }, at(0.12));
+      // "क्योंकि कल तुमने वो shoes कहीं देखे थे"
+      tl.fromTo("#s5-k", { opacity: 0, y: -60, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.45, ease: "back.out(2)" }, at(0.24));
+      tl.fromTo("#s5-k", { boxShadow: "0 0 0 0 rgba(255,200,61,0)" }, { boxShadow: "0 0 50px 8px rgba(255,200,61,0.4)", duration: 0.4, yoyo: true, repeat: 3 }, at(0.5));
+      // "तुम भूल गए, पर ad system को याद था"
+      tl.to("#s5-a", { opacity: 0.35, duration: 0.4 }, at(0.70));
+      tl.fromTo("#s5-p", { attr: { "stroke-dashoffset": 1 } }, { attr: { "stroke-dashoffset": 0 }, duration: 0.7, ease: "power2.inOut" }, at(0.72));
+      tl.fromTo("#s5-tip", { opacity: 0 }, { opacity: 1, duration: 0.1 }, at(0.72) + 0.65);
+      tl.fromTo("#s5-note", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.35, ease: "back.out(2)" }, at(0.80));
+      window.__timelines["s5-seen"] = tl;
+    })();
+  </script>
+</template>
