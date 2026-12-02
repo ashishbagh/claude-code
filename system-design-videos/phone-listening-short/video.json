@@ -1,0 +1,129 @@
+{
+ "badge": "System Design",
+ "title": "Kya Phone Sun Raha Hai?",
+ "slug": "phone_listening_short",
+ "width": 1080,
+ "height": 1920,
+ "styles": [
+  "assets/sdv.css",
+  "assets/pl.css",
+  "assets/theme-moon.css"
+ ],
+ "captions": false,
+ "cover_at": 1.0,
+ "scenes": [
+  "s1-hook",
+  "s2-study",
+  "s3-screen",
+  "s4-data",
+  "s7-dot",
+  "s8-outro"
+ ],
+ "pad": 0.3,
+ "outro_hold": 2.0,
+ "tracks": {
+  "hinglish": {
+   "audio": "assets/audio/hinglish",
+   "out": "out/phone_listening_short_reel.mp4"
+  }
+ },
+ "voice": {
+  "hinglish": {
+   "engine": "gemini",
+   "model": "gemini-3.8-flash-tts",
+   "voice": "Charon"
+  }
+ },
+ "facts_sources": [
+  "https://news.northeastern.edu/2018/07/06/is-your-smartphone-spying-on-you/",
+  "https://www.ftc.gov/system/files/documents/public_events/1415032/privacycon2019_elleen_pan.pdf",
+  "https://techcrunch.com/2018/04/10/zuckerberg-tells-congress-facebook-is-not-listening-to-you-through-your-phone",
+  "https://www.scientificamerican.com/article/apple-settles-claim-for-siri-eavesdropping/",
+  "https://404media.co/heres-the-pitch-deck-for-active-listening-ad-targeting/"
+ ],
+ "sfx_queries": {},
+ "sfx": [
+  {
+   "scene": "s2-study",
+   "at": 0.02,
+   "sound": "whoosh",
+   "volume": 0.3
+  },
+  {
+   "scene": "s2-study",
+   "at": 0.3,
+   "sound": "typing",
+   "volume": 0.2
+  },
+  {
+   "scene": "s2-study",
+   "at": 0.8,
+   "sound": "chime",
+   "volume": 0.3
+  },
+  {
+   "scene": "s3-screen",
+   "at": 0.12,
+   "sound": "impact-bass-1",
+   "volume": 0.3
+  },
+  {
+   "scene": "s3-screen",
+   "at": 0.45,
+   "sound": "click-soft",
+   "volume": 0.4
+  },
+  {
+   "scene": "s4-data",
+   "at": 0.3,
+   "sound": "pop"
+  },
+  {
+   "scene": "s4-data",
+   "at": 0.5,
+   "sound": "pop"
+  },
+  {
+   "scene": "s4-data",
+   "at": 0.78,
+   "sound": "ping",
+   "volume": 0.3
+  },
+  {
+   "scene": "s7-dot",
+   "at": 0.28,
+   "sound": "ping",
+   "volume": 0.3
+  },
+  {
+   "scene": "s8-outro",
+   "at": 0.05,
+   "sound": "whoosh",
+   "volume": 0.3
+  },
+  {
+   "scene": "s8-outro",
+   "at": 0.62,
+   "sound": "sparkle",
+   "volume": 0.3
+  },
+  {
+   "scene": "s1-hook",
+   "sec": 0.25,
+   "sound": "ping",
+   "volume": 0.4
+  },
+  {
+   "scene": "s1-hook",
+   "at": 0.62,
+   "sound": "impact-bass-1",
+   "volume": 0.3
+  }
+ ],
+ "music": null,
+ "scripts": [
+  "assets/pl.js",
+  "assets/theme-moon.js"
+ ],
+ "note": "~60 s cut of system-design-videos/phone-listening (moonlight theme): opens on the ad, drops the timeline, brain-trick and 3-facts scenes."
+}

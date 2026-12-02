@@ -1,0 +1,43 @@
+<template>
+  <style>
+    #s1-you { left: 60px; top: 650px; }
+    #s1-say { left: 70px; top: 540px; max-width: 470px; font-size: 34px; }
+    #s1-ph { left: 590px; top: 540px; transform-origin: 0 0; }
+    #s1-ad { position: absolute; left: 20px; right: 20px; top: 150px; }
+    #s1-ear { position: absolute; left: 440px; top: 1010px; width: 140px; height: 140px; z-index: 9; font-size: 90px; text-align: center; line-height: 140px; }
+    .s1-wave { position: absolute; left: 50%; top: 50%; width: 140px; height: 140px; margin: -70px 0 0 -70px; border-radius: 50%; border: 4px solid var(--acc); opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="s1-hook" data-width="1080" data-height="1920"
+       data-composition-variables='[{"id":"T","type":"number","label":"Scene length (s)","default":7.5},{"id":"S","type":"number","label":"Narration length (s)","default":7}]'>
+    <div class="pl-bg" id="s1-bg"></div>
+    <div class="pl-top"><b>@dsalgo_ai</b></div>
+    <div class="pl-h" id="s1-h">Phone tumhari baatein <em>sun</em> raha hai? 👂</div>
+    <div class="pl-person" id="s1-you"></div>
+    <div class="pl-say l" id="s1-say">Yaar, naye running shoes lene hain 👟</div>
+    <div id="s1-phw"></div>
+    <div id="s1-ear">👂<i class="s1-wave" id="s1-w1"></i><i class="s1-wave" id="s1-w2"></i></div>
+  </div>
+  <script>
+    (function () {
+      const { T, S = T } = window.__hyperframes.getVariables();
+      const at = (f) => f * S;
+      PL.bg(document.getElementById("s1-bg"), 11);
+      document.getElementById("s1-you").innerHTML = PL.person({ hoodie: "#4DA3FF", pose: "phone", glow: true });
+      document.getElementById("s1-phw").innerHTML = PL.phone("s1-ph", PL.feed() + PL.ad("s1-ad"));
+      const tl = gsap.timeline({ paused: true });
+      // frame 1 already shows the whole story: headline, the line said out loud, the phone
+      tl.fromTo("#s1-h", { opacity: 1, scale: 1 }, { opacity: 1, scale: 1.03, duration: T, ease: "none", transformOrigin: "0 0" }, 0);
+      tl.fromTo("#s1-ph", { opacity: 1, scale: 0.86 }, { opacity: 1, scale: 0.88, duration: T, ease: "none" }, 0);
+      tl.fromTo("#s1-say", { opacity: 1, scale: 1 }, { opacity: 1, scale: 1.04, duration: 0.3, yoyo: true, repeat: 1, transformOrigin: "20% 100%" }, 0);
+      // 0.25 s: the same shoes ad slams in
+      tl.fromTo("#s1-ad", { opacity: 0, y: 380 }, { opacity: 1, y: 0, duration: 0.35, ease: "back.out(1.6)" }, 0.12);
+      tl.fromTo("#s1-ad", { boxShadow: "0 0 0 0 rgba(255,200,61,0)" }, { boxShadow: "0 0 0 8px rgba(243,227,174,0.95)", duration: 0.25, yoyo: true, repeat: 5 }, 0.5);
+      // "क्या phone सुन रहा है?"
+      tl.fromTo("#s1-ear", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2.4)" }, at(0.58));
+      [["#s1-w1", 0.62], ["#s1-w2", 0.72], ["#s1-w1", 0.82], ["#s1-w2", 0.92]].forEach(([w, f]) =>
+        tl.fromTo(w, { opacity: 0.9, scale: 0.6 }, { opacity: 0, scale: 1.9, duration: 0.8, ease: "power1.out", immediateRender: false }, at(f)));
+      tl.fromTo("#s1-h em", { color: "#F3E3AE" }, { color: "#F2594B", duration: 0.25, yoyo: true, repeat: 3 }, at(0.62));
+      window.__timelines["s1-hook"] = tl;
+    })();
+  </script>
+</template>
