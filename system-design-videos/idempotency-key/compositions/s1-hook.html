@@ -1,0 +1,58 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #s1-big { font-size: 104px; }
+    #s1-big em { font-style: normal; color: var(--sd-amber); }
+    #s1-term { top: 1080px; padding: 14px 28px 18px; }
+    #s1-cnt { top: 1100px; }
+    #s1-n { min-width: 260px; height: 64px; } #s1-n span { left: auto !important; right: 0; white-space: nowrap; }
+    #s1-q { top: 1080px; }
+  </style>
+  <div id="root" data-composition-id="s1-hook" data-width="1080" data-height="1920"
+       data-composition-variables='[{"id":"T","type":"number","label":"Scene length (s)","default":22.2},{"id":"S","type":"number","label":"Narration length (s)","default":21.6}]'>
+    <div class="sd-top"><b>@DSALGO_AI</b></div>
+    <div class="sd-part"><i class="on"></i><i></i><i></i><span>1/3 · THE PROBLEM</span></div>
+    <div class="sd-rail" id="s1-rail"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="sd-tag" id="s1-tag"><span>IDEMPOTENCY · PAYMENTS</span></div>
+    <canvas id="s1-canvas" class="lc-fill"></canvas>
+    <div class="sd-frame"><i></i><i></i><i></i><i></i></div>
+    <div class="sd-chip amber" id="s1-chip">STEP 00 · CHECKOUT</div>
+    <div class="sd-meta" id="s1-meta">user: priya</div>
+    <div class="sd-title" id="s1-big" style="top:330px">Idempotency <em>Key</em><small>PAYMENTS · RETRIES · HINGLISH</small></div>
+    <div class="sd-chip" id="s1-chip2">ANSWER · IDEMPOTENCY KEY</div>
+    <div class="sd-term" id="s1-term"><h5>PRIYA'S PHONE <em>checkout</em></h5>
+      <div class="sd-cmd" id="s1-c1">POST /pay  amount=499</div>
+      <div class="sd-out warn" id="s1-o1">⏳ waiting… timeout ✗  → tap Pay again</div>
+    </div>
+    <div class="sd-count" id="s1-cnt"><label>DEBITED FROM PRIYA</label><b id="s1-n"></b></div>
+    <div class="sd-quote" id="s1-q" data-hold><label>INTERVIEWER:</label><div>“Payment API ko retry-safe kaise banaoge?”</div></div>
+  </div>
+  <script>
+    (function () {
+      const { T, S = T } = window.__hyperframes.getVariables();
+      const tl = gsap.timeline({ paused: true });
+      const fade = (sel, at, from = { y: 20 }) => tl.fromTo(sel, { opacity: 0, ...from }, { opacity: 1, x: 0, y: 0, scale: 1, duration: 0.4, ease: "power3.out" }, at);
+      const out = (sel, at) => tl.to(sel, { opacity: 0, duration: 0.3 }, at);
+      const P = LC.prog, at = (f) => f * S;
+      const J = IDEM3D(document.getElementById("s1-canvas"));
+      const G = "#34d399", C = "#22d3ee", PK = "#f472b6", A = "#ff9f2e", V = "#a78bfa", Y = "#facc15", R = "#f87171";
+      SD.rail(tl, "#s1-rail", 0, 0, T);
+      tl.fromTo("#s1-big", { opacity: 1, scale: 0.97 }, { opacity: 1, scale: 1, duration: 2, ease: "power1.out" }, 0);
+      tl.to("#s1-big", { opacity: 0, y: -20, duration: 0.4 }, 2.1);
+      tl.fromTo("#s1-tag", { opacity: 0 }, { opacity: 1, duration: 0.5 }, 2.2);
+      fade("#s1-chip", 0.1); fade("#s1-meta", 0.3);
+      fade("#s1-term", at(0.12)); SD.type(tl, "#s1-c1", at(0.13), 18); fade("#s1-o1", at(0.37), { x: -20 }); out("#s1-term", at(0.54));
+      fade("#s1-cnt", at(0.55)); SD.vals(tl, "#s1-n", "₹499", [["₹998 ?", at(0.57)]]);
+      tl.to("#s1-cnt", { borderColor: "#f87171", duration: 0.3 }, at(0.57)); tl.to("#s1-n", { color: "#f87171", duration: 0.3 }, at(0.57));
+      out("#s1-cnt", at(0.63)); fade("#s1-q", at(0.64), { y: 16 });
+      out("#s1-chip", at(0.9)); fade("#s1-chip2", at(0.91));
+      const pk = [["priya", "api", 2.4, 1.0, "Pay ₹499", G], ["priya", "api", at(0.46), 1.0, "Pay ₹499", A]];
+      LC.drive(tl, T, (t) => J.draw({ t, view: [720, 350],
+        strip: { appear: P(t, 2.2, 1.2), status: [t > at(0.37) && t < at(0.46) ? 3 : 1, t > 2.6 ? 1 : 0, 0, 0, 0] },
+        nodes: { priya: { x: -3.6, k: P(t, 1.0, 0.5), err: t > at(0.37) && t < at(0.46) }, api: { x: 0, k: P(t, 1.1, 0.5) },
+          bank: { x: 3.6, k: P(t, 1.2, 0.5), glow: t > at(0.56) && t < at(0.64) ? 0.6 : 0 } },
+        packets: pk }));
+      window.__timelines["s1-hook"] = tl;
+    })();
+  </script>
+</template>

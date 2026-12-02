@@ -1,0 +1,53 @@
+{
+ "scenes": [
+  {
+   "id": "s1-hook",
+   "start": 0,
+   "length": 22.2,
+   "speech": 21.6
+  },
+  {
+   "id": "s2-problem",
+   "start": 22.2,
+   "length": 22.44,
+   "speech": 21.84
+  },
+  {
+   "id": "s3-idea",
+   "start": 44.64,
+   "length": 25.392,
+   "speech": 24.792
+  },
+  {
+   "id": "s4-first",
+   "start": 70.032,
+   "length": 22.224,
+   "speech": 21.624
+  },
+  {
+   "id": "s5-retry",
+   "start": 92.256,
+   "length": 19.872,
+   "speech": 19.272
+  },
+  {
+   "id": "s6-race",
+   "start": 112.128,
+   "length": 21.408,
+   "speech": 20.808
+  },
+  {
+   "id": "s7-examples",
+   "start": 133.536,
+   "length": 22.656,
+   "speech": 22.056
+  },
+  {
+   "id": "s8-recap",
+   "start": 156.192,
+   "length": 20.304,
+   "speech": 16.704
+  }
+ ],
+ "total": 176.496
+}

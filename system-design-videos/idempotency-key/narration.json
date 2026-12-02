@@ -1,0 +1,12 @@
+{
+  "hinglish": [
+    "Priya ने shopping app पर चार सौ निन्यानवे rupees का Pay button दबाया. Spinner घूमता रहा, फिर timeout. उसने दोबारा Pay दबा दिया. क्या पैसे दो बार कटेंगे? Interviewer यही पूछेगा: payment API को retry-safe कैसे बनाओगे? जवाब है: idempotency key.",
+    "Problem देखो. पहली request server तक पहुँची, और bank से चार सौ निन्यानवे कट भी गए. पर response रास्ते में lose हो गया. Client को लगा payment fail हुआ, तो उसने retry किया. Server को लगा ये नई payment है, और फिर से charge कर दिया. कुल नौ सौ अट्ठानवे rupees.",
+    "Retry तो करना ही पड़ेगा, network भरोसेमंद नहीं है. तो server को duplicate पहचानना होगा. Idempotent का मतलब: एक operation कितनी भी बार करो, result वही रहे. GET, PUT, DELETE ऐसे ही होते हैं, पर POST नहीं. इसलिए client हर payment के लिए एक unique key बनाता है, एक UUID, और उसे Idempotency-Key header में भेजता है.",
+    "पहली request आई, key k7f2 के साथ. Server Redis में check करता है: ये key नहीं मिली. तो वो key को processing status के साथ save करता है, bank से charge करता है, और जो response मिला, payment ID और success, उसे उसी key के साथ store कर देता है. फिर client को response भेजता है.",
+    "अब retry आया, same key k7f2. इस बार Redis में key मिल गई, status completed. Server bank को दोबारा call नहीं करता, सीधा saved response लौटा देता है. Priya को success दिखता है, और पैसे सिर्फ एक बार कटे: चार सौ निन्यानवे.",
+    "पर अगर Priya ने double-click किया, और दोनों requests एक साथ पहुँचीं? इसीलिए key को atomic तरीके से save करते हैं, Redis के SET NX से. सिर्फ एक request जीतती है, दूसरी को conflict मिलता है. अगर same key पर अलग amount आए, तो error. और key का TTL रखो, जैसे चौबीस घंटे.",
+    "Real world में देखो. Stripe की API, Idempotency-Key header लेती है, और keys कम से कम चौबीस घंटे रखती है. Kafka consumers और payment webhooks, at-least-once deliver करते हैं, तो processed event ID store करके duplicates skip करो. Order बनाना, wallet top-up, refund, सब जगह यही pattern.",
+    "Recap: retries ज़रूरी हैं, duplicates खतरनाक. Client unique key भेजता है, server पहली बार result save करता है, और retry पर वही result लौटाता है. Atomic SET NX, और TTL. देखने के लिए धन्यवाद! ऐसी और videos के लिए, YouTube और Instagram पर D S Algo A I को subscribe करो."
+  ]
+}

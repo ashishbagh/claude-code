@@ -1,0 +1,190 @@
+{
+  "badge": "System Design",
+  "title": "Idempotency Key",
+  "level": "Intermediate",
+  "slug": "idempotency_key",
+  "asked_at": [],
+  "asked_at_sources": [
+    "https://docs.stripe.com/api/idempotent_requests"
+  ],
+  "width": 1080,
+  "height": 1920,
+  "styles": [],
+  "captions": false,
+  "caption_highlight": [],
+  "cover_at": 1.5,
+  "scenes": [
+    "s1-hook",
+    "s2-problem",
+    "s3-idea",
+    "s4-first",
+    "s5-retry",
+    "s6-race",
+    "s7-examples",
+    "s8-recap"
+  ],
+  "pad": 0.6,
+  "tracks": {
+    "hinglish": {
+      "audio": "assets/audio/hinglish",
+      "out": "out/idempotency_key_hinglish.mp4"
+    }
+  },
+  "voice": {
+    "hinglish": {
+      "engine": "gemini",
+      "voice": "Orus",
+      "model": "gemini-3.8-flash-tts"
+    }
+  },
+  "sfx_queries": {
+    "whoosh": "whoosh transition",
+    "pop": "pop ui",
+    "click-soft": "soft click ui",
+    "ping": "bright ping notification",
+    "impact-bass-1": "cinematic impact",
+    "whoosh-short": "short swoosh",
+    "sparkle": "magic sparkle chime"
+  },
+  "sfx": [
+    {
+      "scene": "s1-hook",
+      "sec": 0.2,
+      "sound": "whoosh",
+      "volume": 0.3
+    },
+    {
+      "scene": "s1-hook",
+      "at": 0.37,
+      "sound": "click-soft"
+    },
+    {
+      "scene": "s1-hook",
+      "at": 0.57,
+      "sound": "impact-bass-1",
+      "volume": 0.3
+    },
+    {
+      "scene": "s1-hook",
+      "at": 0.91,
+      "sound": "ping",
+      "volume": 0.3
+    },
+    {
+      "scene": "s2-problem",
+      "at": 0.27,
+      "sound": "pop"
+    },
+    {
+      "scene": "s2-problem",
+      "at": 0.35,
+      "sound": "click-soft"
+    },
+    {
+      "scene": "s2-problem",
+      "at": 0.86,
+      "sound": "impact-bass-1",
+      "volume": 0.35
+    },
+    {
+      "scene": "s3-idea",
+      "at": 0.31,
+      "sound": "whoosh-short",
+      "volume": 0.25
+    },
+    {
+      "scene": "s3-idea",
+      "at": 0.51,
+      "sound": "pop"
+    },
+    {
+      "scene": "s3-idea",
+      "at": 0.86,
+      "sound": "ping",
+      "volume": 0.3
+    },
+    {
+      "scene": "s4-first",
+      "at": 0.22,
+      "sound": "click-soft"
+    },
+    {
+      "scene": "s4-first",
+      "at": 0.56,
+      "sound": "pop"
+    },
+    {
+      "scene": "s4-first",
+      "at": 0.84,
+      "sound": "ping",
+      "volume": 0.3
+    },
+    {
+      "scene": "s5-retry",
+      "at": 0.22,
+      "sound": "ping",
+      "volume": 0.3
+    },
+    {
+      "scene": "s5-retry",
+      "at": 0.36,
+      "sound": "click-soft"
+    },
+    {
+      "scene": "s5-retry",
+      "at": 0.8,
+      "sound": "sparkle",
+      "volume": 0.25
+    },
+    {
+      "scene": "s6-race",
+      "at": 0.53,
+      "sound": "pop"
+    },
+    {
+      "scene": "s6-race",
+      "at": 0.6,
+      "sound": "click-soft"
+    },
+    {
+      "scene": "s6-race",
+      "at": 0.87,
+      "sound": "pop"
+    },
+    {
+      "scene": "s7-examples",
+      "at": 0.06,
+      "sound": "whoosh-short",
+      "volume": 0.25
+    },
+    {
+      "scene": "s7-examples",
+      "at": 0.68,
+      "sound": "ping",
+      "volume": 0.3
+    },
+    {
+      "scene": "s7-examples",
+      "at": 0.85,
+      "sound": "pop"
+    },
+    {
+      "scene": "s8-recap",
+      "at": 0.04,
+      "sound": "pop"
+    },
+    {
+      "scene": "s8-recap",
+      "at": 0.66,
+      "sound": "sparkle",
+      "volume": 0.3
+    }
+  ],
+  "music": null,
+  "outro_hold": 3.0,
+  "scripts": [
+    "assets/lib/blueprint.js",
+    "assets/idem3d.js"
+  ],
+  "theme": "blueprint"
+}
