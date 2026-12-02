@@ -55,127 +55,127 @@
     },
     {
       "scene": "s1-hook",
-      "at": 0.37,
+      "at": 0.365,
       "sound": "click-soft"
     },
     {
       "scene": "s1-hook",
-      "at": 0.57,
+      "at": 0.51,
       "sound": "impact-bass-1",
       "volume": 0.3
     },
     {
       "scene": "s1-hook",
-      "at": 0.91,
+      "at": 0.88,
       "sound": "ping",
       "volume": 0.3
     },
     {
       "scene": "s2-problem",
-      "at": 0.27,
+      "at": 0.296,
       "sound": "pop"
     },
     {
       "scene": "s2-problem",
-      "at": 0.35,
+      "at": 0.371,
       "sound": "click-soft"
     },
     {
       "scene": "s2-problem",
-      "at": 0.86,
+      "at": 0.826,
       "sound": "impact-bass-1",
       "volume": 0.35
     },
     {
       "scene": "s3-idea",
-      "at": 0.31,
+      "at": 0.302,
       "sound": "whoosh-short",
       "volume": 0.25
     },
     {
       "scene": "s3-idea",
-      "at": 0.51,
+      "at": 0.508,
       "sound": "pop"
     },
     {
       "scene": "s3-idea",
-      "at": 0.86,
+      "at": 0.818,
       "sound": "ping",
       "volume": 0.3
     },
     {
       "scene": "s4-first",
-      "at": 0.22,
+      "at": 0.209,
       "sound": "click-soft"
     },
     {
       "scene": "s4-first",
-      "at": 0.56,
+      "at": 0.587,
       "sound": "pop"
     },
     {
       "scene": "s4-first",
-      "at": 0.84,
+      "at": 0.902,
       "sound": "ping",
       "volume": 0.3
     },
     {
       "scene": "s5-retry",
-      "at": 0.22,
+      "at": 0.205,
       "sound": "ping",
       "volume": 0.3
     },
     {
       "scene": "s5-retry",
-      "at": 0.36,
+      "at": 0.328,
       "sound": "click-soft"
     },
     {
       "scene": "s5-retry",
-      "at": 0.8,
+      "at": 0.795,
       "sound": "sparkle",
       "volume": 0.25
     },
     {
       "scene": "s6-race",
-      "at": 0.53,
+      "at": 0.552,
       "sound": "pop"
     },
     {
       "scene": "s6-race",
-      "at": 0.6,
+      "at": 0.646,
       "sound": "click-soft"
     },
     {
       "scene": "s6-race",
-      "at": 0.87,
+      "at": 0.848,
       "sound": "pop"
     },
     {
       "scene": "s7-examples",
-      "at": 0.06,
+      "at": 0.067,
       "sound": "whoosh-short",
       "volume": 0.25
     },
     {
       "scene": "s7-examples",
-      "at": 0.68,
+      "at": 0.686,
       "sound": "ping",
       "volume": 0.3
     },
     {
       "scene": "s7-examples",
-      "at": 0.85,
+      "at": 0.845,
       "sound": "pop"
     },
     {
       "scene": "s8-recap",
-      "at": 0.04,
+      "at": 0.037,
       "sound": "pop"
     },
     {
       "scene": "s8-recap",
-      "at": 0.66,
+      "at": 0.625,
       "sound": "sparkle",
       "volume": 0.3
     }

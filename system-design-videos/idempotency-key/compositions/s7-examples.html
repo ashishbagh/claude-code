@@ -39,17 +39,17 @@
       SD.rail(tl, "#s7-rail", 6, 0, T);
       tl.set("#s7-tag", { opacity: 1 }, 0);
       fade("#s7-chip", 0.05); fade("#s7-meta", 0.3);
-      fade("#s7-h", at(0.06)); fade("#s7-p1", at(0.16), { x: -20 }); fade("#s7-p2", at(0.23), { x: -20 }); out("#s7-head", at(0.33));
-      fade("#s7-term", at(0.35)); SD.type(tl, "#s7-c1", at(0.47), 18); fade("#s7-o1", at(0.55), { x: -20 }); fade("#s7-o2", at(0.68), { x: -20 }); out("#s7-term", at(0.83));
-      tl.set("#s7-rows", { opacity: 1 }, 0); fade("#s7-r1", at(0.85), { x: 60 });
-      const pk = [["shop", "stripe", at(0.08), 1.2, "Idem-Key", G], ["stripe", "shop", at(0.24), 1.0, "same result", Y],
-        ["hook", "consumer", at(0.40), 1.0, "evt_55", Y], ["consumer", "db", at(0.55), 0.9, "save", V],
-        ["hook", "consumer", at(0.62), 1.0, "evt_55", A], ["consumer", "db", at(0.69), 0.8, "seen?", V]];
+      fade("#s7-h", at(0.067)); fade("#s7-p1", at(0.189), { x: -20 }); fade("#s7-p2", at(0.274), { x: -20 }); out("#s7-head", at(0.378));
+      fade("#s7-term", at(0.399)); SD.type(tl, "#s7-c1", at(0.526), 18); fade("#s7-o1", at(0.598), { x: -20 }); fade("#s7-o2", at(0.686), { x: -20 }); out("#s7-term", at(0.78));
+      tl.set("#s7-rows", { opacity: 1 }, 0); fade("#s7-r1", at(0.845), { x: 60 });
+      const pk = [["shop", "stripe", at(0.091), 1.2, "Idem-Key", G], ["stripe", "shop", at(0.286), 1.0, "same result", Y],
+        ["hook", "consumer", at(0.453), 1.0, "evt_55", Y], ["consumer", "db", at(0.598), 0.9, "save", V],
+        ["hook", "consumer", at(0.649), 1.0, "evt_55", A], ["consumer", "db", at(0.693), 0.8, "seen?", V]];
       LC.drive(tl, T, (t) => {
-        const a = P(t, 0.1, 0.5) * (1 - P(t, at(0.32), 0.4)), b = P(t, at(0.34), 0.5) * (1 - P(t, at(0.84), 0.4));
-        J.draw({ t, view: [720, 350], strip: { status: [2, 2, 2, 1, t > at(0.55) ? 1 : 0] },
-          nodes: { shop: { x: -3.0, k: a }, stripe: { x: 3.0, k: a, glow: P(t, at(0.16), 0.3) * 0.5 },
-            hook: { x: -3.6, k: b }, consumer: { x: 0, k: b, glow: t > at(0.68) ? 0.6 : 0 }, db: { x: 3.6, k: b } },
+        const a = P(t, 0.1, 0.5) * (1 - P(t, at(0.368), 0.4)), b = P(t, at(0.388), 0.5) * (1 - P(t, at(0.786), 0.4));
+        J.draw({ t, view: [720, 350], strip: { status: [2, 2, 2, 1, t > at(0.598) ? 1 : 0] },
+          nodes: { shop: { x: -3.0, k: a }, stripe: { x: 3.0, k: a, glow: P(t, at(0.189), 0.3) * 0.5 },
+            hook: { x: -3.6, k: b }, consumer: { x: 0, k: b, glow: t > at(0.686) ? 0.6 : 0 }, db: { x: 3.6, k: b } },
           packets: pk });
       });
       window.__timelines["s7-examples"] = tl;

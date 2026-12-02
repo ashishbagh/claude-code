@@ -35,17 +35,17 @@
       const G = "#34d399", C = "#22d3ee", PK = "#f472b6", A = "#ff9f2e", V = "#a78bfa", Y = "#facc15", R = "#f87171";
       SD.rail(tl, "#s5-rail", 4, 0, T);
       tl.set("#s5-tag", { opacity: 1 }, 0);
-      fade("#s5-chip", 0.05); fade("#s5-meta", at(0.06));
-      fade("#s5-term", at(0.12)); SD.type(tl, "#s5-c1", at(0.13), 18); fade("#s5-o1", at(0.22), { x: -20 }); fade("#s5-o2", at(0.53), { x: -20 });
-      out("#s5-meta", at(0.34)); fade("#s5-pill", at(0.36), { scale: 0.7 });
-      out("#s5-term", at(0.78)); fade("#s5-cnt", at(0.8));
-      tl.to("#s5-cnt", { borderColor: "#34d399", duration: 0.3 }, at(0.8));
-      const pk = [["priya", "api", at(0.0), 1.0, "retry k7f2", A], ["api", "redis", at(0.13), 0.8, "GET", PK], ["redis", "api", at(0.22), 0.9, "COMPLETED", G],
-        ["api", "priya", at(0.53), 1.1, "200 · pay_81", G]];
+      fade("#s5-chip", 0.05); fade("#s5-meta", at(0.069));
+      fade("#s5-term", at(0.131)); SD.type(tl, "#s5-c1", at(0.141), 18); fade("#s5-o1", at(0.205), { x: -20 }); fade("#s5-o2", at(0.546), { x: -20 });
+      out("#s5-meta", at(0.31)); fade("#s5-pill", at(0.328), { scale: 0.7 });
+      out("#s5-term", at(0.775)); fade("#s5-cnt", at(0.795));
+      tl.to("#s5-cnt", { borderColor: "#34d399", duration: 0.3 }, at(0.795));
+      const pk = [["priya", "api", at(0.0), 1.0, "retry k7f2", A], ["api", "redis", at(0.141), 0.8, "GET", PK], ["redis", "api", at(0.205), 0.9, "COMPLETED", G],
+        ["api", "priya", at(0.546), 1.1, "200 · pay_81", G]];
       LC.drive(tl, T, (t) => J.draw({ t, view: [720, 350],
-        strip: { status: [t > at(0.6) ? 2 : 1, 1, t > at(0.22) ? 2 : 1, 0, 0] },
-        nodes: { priya: { x: -3.8, glow: P(t, at(0.7), 0.3) * 0.6 }, api: { x: -1.2 }, redis: { x: 1.3, z: -1.3, glow: P(t, at(0.2), 0.3) * 0.5 },
-          bank: { x: 3.8, dim: P(t, at(0.36), 0.4) } },
+        strip: { status: [t > at(0.606) ? 2 : 1, 1, t > at(0.205) ? 2 : 1, 0, 0] },
+        nodes: { priya: { x: -3.8, glow: P(t, at(0.691), 0.3) * 0.6 }, api: { x: -1.2 }, redis: { x: 1.3, z: -1.3, glow: P(t, at(0.191), 0.3) * 0.5 },
+          bank: { x: 3.8, dim: P(t, at(0.328), 0.4) } },
         packets: pk }));
       window.__timelines["s5-retry"] = tl;
     })();

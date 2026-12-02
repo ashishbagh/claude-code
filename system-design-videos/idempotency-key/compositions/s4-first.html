@@ -35,16 +35,16 @@
       const G = "#34d399", C = "#22d3ee", PK = "#f472b6", A = "#ff9f2e", V = "#a78bfa", Y = "#facc15", R = "#f87171";
       SD.rail(tl, "#s4-rail", 3, 0, T);
       tl.set("#s4-tag", { opacity: 1 }, 0);
-      fade("#s4-chip", 0.05); fade("#s4-meta", at(0.06));
-      fade("#s4-t1", at(0.11)); SD.type(tl, "#s4-c1", at(0.12), 18); fade("#s4-o1", at(0.22), { x: -20 }); SD.type(tl, "#s4-c2", at(0.29), 20); out("#s4-t1", at(0.47));
-      fade("#s4-t2", at(0.48)); fade("#s4-o2", at(0.56), { x: -20 }); SD.type(tl, "#s4-c3", at(0.72), 22); fade("#s4-o3", at(0.84), { x: -20 });
-      const pk = [["priya", "api", at(0.0), 1.0, "key k7f2", G], ["api", "redis", at(0.12), 0.8, "GET", PK], ["redis", "api", at(0.22), 0.8, "nil", A],
-        ["api", "redis", at(0.29), 0.9, "PROCESSING", A], ["api", "bank", at(0.48), 1.0, "charge 499", A], ["bank", "api", at(0.56), 0.9, "pay_81", G],
-        ["api", "redis", at(0.72), 1.0, "COMPLETED", G], ["api", "priya", at(0.84), 1.0, "200", G]];
+      fade("#s4-chip", 0.05); fade("#s4-meta", at(0.065));
+      fade("#s4-t1", at(0.09)); SD.type(tl, "#s4-c1", at(0.095), 18); fade("#s4-o1", at(0.209), { x: -20 }); SD.type(tl, "#s4-c2", at(0.308), 20); out("#s4-t1", at(0.543));
+      fade("#s4-t2", at(0.554)); fade("#s4-o2", at(0.587), { x: -20 }); SD.type(tl, "#s4-c3", at(0.775), 22); fade("#s4-o3", at(0.902), { x: -20 });
+      const pk = [["priya", "api", at(0.0), 1.0, "key k7f2", G], ["api", "redis", at(0.095), 0.8, "GET", PK], ["redis", "api", at(0.209), 0.8, "nil", A],
+        ["api", "redis", at(0.308), 0.9, "PROCESSING", A], ["api", "bank", at(0.554), 1.0, "charge 499", A], ["bank", "api", at(0.587), 0.9, "pay_81", G],
+        ["api", "redis", at(0.775), 1.0, "COMPLETED", G], ["api", "priya", at(0.902), 1.0, "200", G]];
       LC.drive(tl, T, (t) => J.draw({ t, view: [720, 350],
-        strip: { status: [2, 1, t > at(0.72) ? 2 : t > at(0.12) ? 1 : 0, t > at(0.56) ? 2 : t > at(0.48) ? 1 : 0, 0] },
-        nodes: { priya: { x: -3.8 }, api: { x: -1.2 }, redis: { x: 1.3, z: -1.3, glow: t > at(0.29) && t < at(0.47) ? 0.35 : t > at(0.74) ? 0.5 : 0 },
-          bank: { x: 3.8, glow: P(t, at(0.5), 0.3) * (1 - P(t, at(0.6), 0.3)) } },
+        strip: { status: [2, 1, t > at(0.775) ? 2 : t > at(0.095) ? 1 : 0, t > at(0.587) ? 2 : t > at(0.554) ? 1 : 0, 0] },
+        nodes: { priya: { x: -3.8 }, api: { x: -1.2 }, redis: { x: 1.3, z: -1.3, glow: t > at(0.308) && t < at(0.543) ? 0.35 : t > at(0.796) ? 0.5 : 0 },
+          bank: { x: 3.8, glow: P(t, at(0.562), 0.3) * (1 - P(t, at(0.603), 0.3)) } },
         packets: pk }));
       window.__timelines["s4-first"] = tl;
     })();

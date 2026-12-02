@@ -41,16 +41,16 @@
       tl.to("#s1-big", { opacity: 0, y: -20, duration: 0.4 }, 2.1);
       tl.fromTo("#s1-tag", { opacity: 0 }, { opacity: 1, duration: 0.5 }, 2.2);
       fade("#s1-chip", 0.1); fade("#s1-meta", 0.3);
-      fade("#s1-term", at(0.12)); SD.type(tl, "#s1-c1", at(0.13), 18); fade("#s1-o1", at(0.37), { x: -20 }); out("#s1-term", at(0.54));
-      fade("#s1-cnt", at(0.55)); SD.vals(tl, "#s1-n", "₹499", [["₹998 ?", at(0.57)]]);
-      tl.to("#s1-cnt", { borderColor: "#f87171", duration: 0.3 }, at(0.57)); tl.to("#s1-n", { color: "#f87171", duration: 0.3 }, at(0.57));
-      out("#s1-cnt", at(0.63)); fade("#s1-q", at(0.64), { y: 16 });
-      out("#s1-chip", at(0.9)); fade("#s1-chip2", at(0.91));
-      const pk = [["priya", "api", 2.4, 1.0, "Pay ₹499", G], ["priya", "api", at(0.46), 1.0, "Pay ₹499", A]];
+      fade("#s1-term", at(0.118)); SD.type(tl, "#s1-c1", at(0.127), 18); fade("#s1-o1", at(0.365), { x: -20 }); out("#s1-term", at(0.478));
+      fade("#s1-cnt", at(0.485)); SD.vals(tl, "#s1-n", "₹499", [["₹998 ?", at(0.51)]]);
+      tl.to("#s1-cnt", { borderColor: "#f87171", duration: 0.3 }, at(0.51)); tl.to("#s1-n", { color: "#f87171", duration: 0.3 }, at(0.51));
+      out("#s1-cnt", at(0.605)); fade("#s1-q", at(0.619), { y: 16 });
+      out("#s1-chip", at(0.871)); fade("#s1-chip2", at(0.88));
+      const pk = [["priya", "api", 2.4, 1.0, "Pay ₹499", G], ["priya", "api", at(0.427), 1.0, "Pay ₹499", A]];
       LC.drive(tl, T, (t) => J.draw({ t, view: [720, 350],
-        strip: { appear: P(t, 2.2, 1.2), status: [t > at(0.37) && t < at(0.46) ? 3 : 1, t > 2.6 ? 1 : 0, 0, 0, 0] },
-        nodes: { priya: { x: -3.6, k: P(t, 1.0, 0.5), err: t > at(0.37) && t < at(0.46) }, api: { x: 0, k: P(t, 1.1, 0.5) },
-          bank: { x: 3.6, k: P(t, 1.2, 0.5), glow: t > at(0.56) && t < at(0.64) ? 0.6 : 0 } },
+        strip: { appear: P(t, 2.2, 1.2), status: [t > at(0.365) && t < at(0.427) ? 3 : 1, t > 2.6 ? 1 : 0, 0, 0, 0] },
+        nodes: { priya: { x: -3.6, k: P(t, 1.0, 0.5), err: t > at(0.365) && t < at(0.427) }, api: { x: 0, k: P(t, 1.1, 0.5) },
+          bank: { x: 3.6, k: P(t, 1.2, 0.5), glow: t > at(0.495) && t < at(0.619) ? 0.6 : 0 } },
         packets: pk }));
       window.__timelines["s1-hook"] = tl;
     })();

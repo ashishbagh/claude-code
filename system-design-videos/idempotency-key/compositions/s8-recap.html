@@ -38,9 +38,9 @@
       tl.set("#s8-tag", { opacity: 1 }, 0);
       fade("#s8-chip", 0.05); fade("#s8-meta", 0.2);
       [["#s8-r1", 0.04], ["#s8-r2", 0.19], ["#s8-r3", 0.30], ["#s8-r4", 0.52]].forEach(([sel, f]) => fade(sel, at(f), { x: 60 }));
-      tl.to(["#s8-rows", "#s8-chip", "#s8-meta"], { opacity: 0, duration: 0.4 }, at(0.64));
-      LC.outro(tl, "s8", at(0.66));
-      LC.drive(tl, T, (t) => J.draw({ t, strip: { status: [2, 2, 2, t > at(0.3) ? 2 : 1, t > at(0.5) ? 2 : 1] } }));
+      tl.to(["#s8-rows", "#s8-chip", "#s8-meta"], { opacity: 0, duration: 0.4 }, at(0.613));
+      LC.outro(tl, "s8", at(0.625));
+      LC.drive(tl, T, (t) => J.draw({ t, strip: { status: [2, 2, 2, t > at(0.308) ? 2 : 1, t > at(0.521) ? 2 : 1] } }));
       window.__timelines["s8-recap"] = tl;
     })();
   </script>
