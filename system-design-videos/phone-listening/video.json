@@ -157,17 +157,17 @@
   },
   {
    "scene": "s4-names",
-   "at": 0.1,
+   "at": 0.11,
    "sound": "pop"
   },
   {
    "scene": "s4-names",
-   "at": 0.36,
+   "at": 0.37,
    "sound": "pop"
   },
   {
    "scene": "s4-names",
-   "at": 0.66,
+   "at": 0.73,
    "sound": "pop"
   }
  ],

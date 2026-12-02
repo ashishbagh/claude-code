@@ -6,6 +6,7 @@
     .s4n-card label { display: block; font: 800 28px "JetBrains Mono", monospace; letter-spacing: 0.14em; color: var(--mut); }
     .s4n-card b { display: block; margin-top: 6px; font: 800 42px/1.15 Inter, sans-serif; color: var(--ink); }
     .s4n-card p { margin-top: 8px; font: 600 30px/1.3 Inter, sans-serif; color: #c9d2e6; }
+    .s4n-card label i { font-style: normal; color: #0b0d14; background: var(--acc); padding: 0 8px; border-radius: 6px; margin-right: 8px; }
     .s4n-card p em { font-style: normal; color: var(--acc); font-weight: 800; }
     .s4n-st { position: absolute; right: 20px; top: 12px; padding: 2px 14px; border-radius: 10px; font: 900 28px Inter, sans-serif; border: 3px solid; transform: rotate(-6deg); }
     .s4n-st.g { color: var(--green); border-color: var(--green); }
@@ -16,12 +17,12 @@
        data-composition-variables='[{"id":"T","type":"number","label":"Scene length (s)","default":31.7},{"id":"S","type":"number","label":"Narration length (s)","default":31.2}]'>
     <div class="pl-bg" id="s4n-bg"></div>
     <div class="pl-top"><b>@dsalgo_ai</b></div>
-    <div class="pl-h" id="s4n-h">Asli kahaniyan, <em>naam</em> ke saath</div>
-    <div class="s4n-card" id="s4n-c1"><span class="e">🏛️</span><label>2018 · US Senate</label><b>Mark Zuckerberg</b>
+    <div class="pl-h" id="s4n-h">3 <em>real facts</em> jo sach mein hue</div>
+    <div class="s4n-card" id="s4n-c1"><span class="e">🏛️</span><label><i>FACT 1</i> 2018 · US Senate</label><b>Mark Zuckerberg</b>
       <p id="s4n-p1">"Facebook mic se ads target karta hai?"</p><span class="s4n-st g" id="s4n-s1">"Nahi."</span></div>
-    <div class="s4n-card" id="s4n-c2"><span class="e">🎙️</span><label>2019 · Apple Siri</label><b>Galti se recordings, contractors ne suni</b>
+    <div class="s4n-card" id="s4n-c2"><span class="e">🎙️</span><label><i>FACT 2</i> 2019 · Apple Siri</label><b>Galti se recordings, contractors ne suni</b>
       <p id="s4n-p2">Apple ne maafi maangi · <em>$95M</em> settlement</p></div>
-    <div class="s4n-card" id="s4n-c3"><span class="e">📢</span><label>2024 · Cox Media Group</label><b>"Active Listening" ka daawa</b>
+    <div class="s4n-card" id="s4n-c3"><span class="e">📢</span><label><i>FACT 3</i> 2024 · Cox Media</label><b>"Active Listening" ka daawa</b>
       <p id="s4n-p3">Google ne partner program se <em>hataya</em></p><span class="s4n-st r" id="s4n-s3">Removed</span></div>
   </div>
   <script>
@@ -35,16 +36,16 @@
       const stamp = (sel, t) => tl.fromTo(sel, { opacity: 0, scale: 2 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.5)" }, t);
       tl.fromTo("#s4n-h", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.4 }, 0.05);
       // 2018 Zuckerberg: question, then "नहीं"
-      pop("#s4n-c1", at(0.08));
-      show("#s4n-p1", at(0.20));
-      stamp("#s4n-s1", at(0.30));
+      pop("#s4n-c1", at(0.11));
+      show("#s4n-p1", at(0.23));
+      stamp("#s4n-s1", at(0.33));
       // 2019 Siri: recordings, then apology + settlement
-      tl.to("#s4n-c1", { opacity: 0.45, duration: 0.4 }, at(0.33));
-      pop("#s4n-c2", at(0.34));
-      show("#s4n-p2", at(0.52));
+      tl.to("#s4n-c1", { opacity: 0.45, duration: 0.4 }, at(0.36));
+      pop("#s4n-c2", at(0.37));
+      show("#s4n-p2", at(0.56));
       // 2024 Cox Media Group: claim, then Google removes it
-      tl.to("#s4n-c2", { opacity: 0.45, duration: 0.4 }, at(0.69));
-      pop("#s4n-c3", at(0.70));
+      tl.to("#s4n-c2", { opacity: 0.45, duration: 0.4 }, at(0.72));
+      pop("#s4n-c3", at(0.73));
       show("#s4n-p3", at(0.92));
       stamp("#s4n-s3", at(0.93));
       window.__timelines["s4-names"] = tl;
