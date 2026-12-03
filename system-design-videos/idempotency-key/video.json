@@ -54,6 +54,14 @@
     },
     {
       "scene": "s1-hook",
+      "sec": 2.292,
+      "sound": "typing-short",
+      "volume": 1.0,
+      "align": "start",
+      "dur": 1.28
+    },
+    {
+      "scene": "s1-hook",
       "at": 0.29,
       "sound": "tick",
       "volume": 1.0
@@ -105,6 +113,14 @@
       "at": 0.37,
       "sound": "glitch",
       "volume": 0.65
+    },
+    {
+      "scene": "s2-problem",
+      "sec": 10.408,
+      "sound": "typing-short",
+      "volume": 1.0,
+      "align": "start",
+      "dur": 1.45
     },
     {
       "scene": "s2-problem",
@@ -162,14 +178,16 @@
     },
     {
       "scene": "s3-idea",
-      "at": 0.7,
-      "sound": "ping",
-      "volume": 1.0
+      "sec": 15.931,
+      "sound": "typing-short",
+      "volume": 1.0,
+      "align": "start",
+      "dur": 1.15
     },
     {
       "scene": "s3-idea",
-      "at": 0.88,
-      "sound": "typing-short",
+      "at": 0.7,
+      "sound": "ping",
       "volume": 1.0
     },
     {
@@ -180,9 +198,11 @@
     },
     {
       "scene": "s4-first",
-      "at": 0.11,
+      "sec": 1.831,
       "sound": "typing-short",
-      "volume": 1.0
+      "volume": 1.0,
+      "align": "start",
+      "dur": 0.83
     },
     {
       "scene": "s4-first",
@@ -192,15 +212,25 @@
     },
     {
       "scene": "s4-first",
-      "at": 0.32,
+      "sec": 5.936,
       "sound": "typing-short",
-      "volume": 1.0
+      "volume": 1.0,
+      "align": "start",
+      "dur": 1.3
     },
     {
       "scene": "s4-first",
       "at": 0.57,
       "sound": "cash-register",
       "volume": 0.43
+    },
+    {
+      "scene": "s4-first",
+      "sec": 14.936,
+      "sound": "typing-short",
+      "volume": 1.0,
+      "align": "start",
+      "dur": 1.32
     },
     {
       "scene": "s4-first",
@@ -222,9 +252,11 @@
     },
     {
       "scene": "s5-retry",
-      "at": 0.15,
+      "sec": 2.162,
       "sound": "typing-short",
-      "volume": 1.0
+      "volume": 1.0,
+      "align": "start",
+      "dur": 0.83
     },
     {
       "scene": "s5-retry",
@@ -276,9 +308,11 @@
     },
     {
       "scene": "s6-race",
-      "at": 0.46,
+      "sec": 8.703,
       "sound": "typing-short",
-      "volume": 1.0
+      "volume": 1.0,
+      "align": "start",
+      "dur": 1.46
     },
     {
       "scene": "s6-race",
@@ -327,6 +361,14 @@
       "at": 0.4,
       "sound": "pop",
       "volume": 0.45
+    },
+    {
+      "scene": "s7-examples",
+      "sec": 9.014,
+      "sound": "typing-short",
+      "volume": 1.0,
+      "align": "start",
+      "dur": 0.83
     },
     {
       "scene": "s7-examples",

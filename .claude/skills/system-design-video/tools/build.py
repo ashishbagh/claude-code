@@ -200,6 +200,10 @@ def build_track(project, cfg, track):
         if f not in peaks:
             peaks[f] = (peak_offset(f), duration(f))
         pk, dur = peaks[f]
+        if cue.get("align") == "start":        # e.g. typing: begins exactly on the cue, not on its loudest hit
+            pk = 0.0
+        if cue.get("dur"):                     # play only this long (typing that matches the on-screen text)
+            dur = min(dur, cue["dur"])
         start = max(0.0, round(at + 1 / FPS - pk, 3))
         lane = next((k for k, e in enumerate(lanes_end) if e <= start), None)
         if lane is None:

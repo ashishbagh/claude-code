@@ -101,12 +101,13 @@ def glitch():
 
 
 def typing():
-    b = np.zeros(int(SR * 1.0))
-    at = 0.0
-    while at < 0.9:
+    """Keystrokes every 45-80 ms from t=0 (no lead-in), 3 s long."""
+    b = np.zeros(int(SR * 3.0))                 # long take: cues trim it with "dur" + "align": "start"
+    at = 0.005
+    while at < 2.95:
         n = int(SR * 0.025)
         s = hp(rng.standard_normal(n), 1800) * env(n, 0.0005, 0.006) + 0.5 * np.sin(2 * np.pi * 180 * t(0.025)) * env(n, 0.0005, 0.01)
-        place(b, s * (0.6 + 0.4 * rng.random()), at); at += 0.06 + 0.07 * rng.random()
+        place(b, s * (0.6 + 0.4 * rng.random()), at); at += 0.045 + 0.035 * rng.random()
     return norm(b, 0.6)
 
 
