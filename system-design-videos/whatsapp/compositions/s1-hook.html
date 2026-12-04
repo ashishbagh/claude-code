@@ -1,0 +1,61 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #s1-chat { top: 450px; }
+    #s1-hero { background: radial-gradient(ellipse at 50% 50%, rgba(13,17,33,0.96) 0%, rgba(13,17,33,0.9) 55%, rgba(13,17,33,0.75) 100%); }
+    #s1-asked2 { position: absolute; left: 72px; right: 72px; top: 590px; justify-content: flex-start; z-index: 5; }
+  </style>
+  <div id="root" data-composition-id="s1-hook" data-width="1080" data-height="1920"
+       data-composition-variables='[{"id":"T","type":"number","label":"Scene length (s)","default":16.2},{"id":"S","type":"number","label":"Narration length (s)","default":15.6}]'>
+    <div id="s1-flow"></div>
+    <div class="v-hero" id="s1-hero">
+      <h1 id="s1-t1">Design<br>WhatsApp</h1>
+      <p id="s1-t2">System Design · Chat at scale</p>
+      <div class="sd-asked" id="s1-asked"><em>Asked at</em><span class="sd-co">Meta</span><span class="sd-co">Amazon</span><span class="sd-co">Uber</span><span class="sd-co">Microsoft</span><span class="sd-co">Airbnb</span></div>
+    </div>
+    <div id="s1-top" style="opacity:0"><div class="v-top"><span class="lc-badge">System Design</span><span class="v-name">Design WhatsApp</span></div></div>
+    <div class="v-chat" id="s1-chat">
+      <div class="v-bubble" id="s1-b1">Hi! 👋 <small>10:42</small><span class="v-ticks" data-layout-allow-overlap id="s1-tk"><span class="t1" id="s1-tk1">✓</span><span class="t2" id="s1-tk2">✓</span></span></div>
+    </div>
+    <div class="v-kicker" id="s1-k1" style="top:450px"><em>100 billion</em> messages a day<small>&lt; 1 second each</small></div>
+    <div class="v-kicker" id="s1-k2" style="top:450px;font-size:64px">Let's design <em>WhatsApp</em></div>
+    <div class="sd-asked sm" id="s1-asked2"><em>Asked at</em><span class="sd-co">Meta</span><span class="sd-co">Amazon</span><span class="sd-co">Uber</span><span class="sd-co">Microsoft</span><span class="sd-co">Airbnb</span></div>
+  </div>
+  <script>
+    (function () {
+      const { T, S = T } = window.__hyperframes.getVariables();
+      const tl = gsap.timeline({ paused: true });
+      const F = WaFlow(document.getElementById("s1-flow"), "core", ["priya", "rahul", "lb", "chatA", "chatB"]);
+      const at = (f) => f * S;
+      // 0–1.5 s: title card (thumbnail + cover) with the companies
+      tl.fromTo("#s1-t1", { opacity: 1, scale: 0.96 }, { opacity: 1, scale: 1, duration: 1.4, ease: "power1.out" }, 0);
+      tl.fromTo("#s1-t2", { opacity: 1 }, { opacity: 1, duration: 0.1 }, 0);
+      LC.askedAt(tl, "#s1-asked", 0.15, 0.08);
+      tl.to("#s1-hero", { opacity: 0, y: -60, duration: 0.35, ease: "power2.in" }, 1.4);
+      tl.fromTo("#s1-top", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 1.6);
+      // "…एक second से भी कम में" (1.5 s) the Hi goes out; "पहुँच गया" (3.6 s) two ticks
+      tl.fromTo("#s1-b1", { opacity: 0, y: 40, scale: 0.8 }, { opacity: 1, y: 0, scale: 1, duration: 0.4, ease: "back.out(2)" }, 1.55);
+      tl.fromTo("#s1-tk1", { opacity: 0 }, { opacity: 1, duration: 0.2 }, 2.4);
+      tl.fromTo("#s1-tk2", { opacity: 0, scale: 2 }, { opacity: 1, scale: 1, duration: 0.25, ease: "back.out(3)" }, 3.6);
+      tl.to("#s1-chat", { opacity: 0, duration: 0.3 }, at(0.35));
+      // "सौ billion messages" (5.6 s)
+      tl.fromTo("#s1-k1", { opacity: 0, y: 50 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, at(0.36));
+      tl.to("#s1-k1", { opacity: 0, y: -30, duration: 0.3 }, at(0.60));
+      // "चलो design करते हैं WhatsApp" (9.6 s) … "Meta, Amazon और Uber" (11.7 s)
+      tl.fromTo("#s1-k2", { opacity: 0, y: 50 }, { opacity: 1, y: 0, duration: 0.45, ease: "back.out(1.6)" }, at(0.61));
+      LC.askedAt(tl, "#s1-asked2", at(0.745), 0.12);
+      const G = "#22c55e";
+      const hops = [["priya", "lb", 1.6, 0.5, "Hi!", G, 0.4], ["lb", "chatA", 2.1, 0.4, null, G, 0.4], ["chatA", "chatB", 2.5, 0.5, "Hi!", G, 0.4], ["chatB", "rahul", 3.0, 0.55, "Hi!", G, 0.6]];
+      for (let i = 0; i < 26; i++) {
+        const s = at(0.37) + i * 0.38, c = ["#22c55e", "#38bdf8", "#a78bfa"][i % 3];
+        const route = [["priya", "lb"], ["rahul", "lb"], ["lb", "chatA"], ["lb", "chatB"], ["chatA", "chatB"]][i % 5];
+        hops.push([route[0], route[1], s, 0.5, null, c, 0.1]);
+      }
+      LC.drive(tl, T, (t) => F.draw(t, {
+        appear: { priya: LC.prog(t, 1.4, 0.4), rahul: LC.prog(t, 1.5, 0.4), lb: LC.prog(t, 1.55, 0.4), chatA: LC.prog(t, 1.6, 0.4), chatB: LC.prog(t, 1.65, 0.4) },
+        hops,
+      }));
+      window.__timelines["s1-hook"] = tl;
+    })();
+  </script>
+</template>
