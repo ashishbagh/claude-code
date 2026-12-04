@@ -89,7 +89,7 @@ Hinglish "देखने के लिए धन्यवाद! ऐसी औ�
 - **Gemini TTS** (when the user asks for a Gemini voice, e.g. "Orus"): `python3 $T/gemini_tts.py <proj> hinglish --voice Orus`
   (model `gemini-3.8-flash-tts`; also Puck, Charon, Kore, Fenrir, Aoede…). The key is the cloud environment's network
   secret for `generativelanguage.googleapis.com` (header `x-goog-api-key`, injected by the proxy) – check
-  `get_environment` before asking the user for a key. All scenes in one run. Never add style text to the script (the model reads it aloud); each take is transcribed by `gemini-3.8-flash`, regenerated if it does not match the script, and cut at the last spoken word (no trailing chimes or breaths).
+  `get_environment` before asking the user for a key. All scenes in one run. Never add style text to the script (the model reads it aloud); each take is transcribed by `gemini-3.8-flash`, regenerated if it does not match the script, and cut at the last spoken word, and a short end-of-clip burst Gemini adds after the last silence gap is removed (`cut_tail`) – that burst is the "disturbance after every scene".
   Gemini reads a bit slower than ElevenLabs – keep scenes ≤ 45 words.
 
 ## 4. Scenes

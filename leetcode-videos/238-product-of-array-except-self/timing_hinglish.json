@@ -3,45 +3,45 @@
   {
    "id": "s1-intro",
    "start": 0,
-   "length": 20.688,
-   "speech": 20.088
+   "length": 20.427,
+   "speech": 19.827
   },
   {
    "id": "s2-idea",
-   "start": 20.688,
-   "length": 16.012,
-   "speech": 15.412
+   "start": 20.427,
+   "length": 15.62,
+   "speech": 15.02
   },
   {
    "id": "s3-walk1",
-   "start": 36.7,
-   "length": 18.154,
-   "speech": 17.554
+   "start": 36.047,
+   "length": 17.893,
+   "speech": 17.293
   },
   {
    "id": "s4-walk2",
-   "start": 54.854,
-   "length": 12.172,
-   "speech": 11.572
+   "start": 53.94,
+   "length": 11.833,
+   "speech": 11.233
   },
   {
    "id": "s5-walk3",
-   "start": 67.026,
-   "length": 13.139,
-   "speech": 12.539
+   "start": 65.773,
+   "length": 12.878,
+   "speech": 12.278
   },
   {
    "id": "s6-code",
-   "start": 80.165,
-   "length": 17.58,
-   "speech": 16.98
+   "start": 78.651,
+   "length": 17.371,
+   "speech": 16.771
   },
   {
    "id": "s7-complexity",
-   "start": 97.745,
+   "start": 96.022,
    "length": 15.825,
    "speech": 12.225
   }
  ],
- "total": 113.57
+ "total": 111.847
 }
