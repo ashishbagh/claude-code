@@ -1,0 +1,161 @@
+{
+  "number": 238,
+  "title": "Product of Array Except Self",
+  "difficulty": "Medium",
+  "slug": "product_of_array_except_self",
+  "scenes": [
+    "s1-intro",
+    "s2-idea",
+    "s3-walk1",
+    "s4-walk2",
+    "s5-walk3",
+    "s6-code",
+    "s7-complexity"
+  ],
+  "pad": 0.6,
+  "tracks": {
+    "hinglish": {
+      "audio": "assets/audio/hinglish",
+      "out": "out/product_of_array_except_self_hinglish.mp4"
+    }
+  },
+  "voice": {
+    "hinglish": {
+      "engine": "gemini",
+      "voice": "Orus",
+      "model": "gemini-3.8-flash-tts"
+    }
+  },
+  "sfx_queries": {
+    "whoosh": "whoosh transition",
+    "pop": "pop ui",
+    "click-soft": "soft click ui",
+    "ping": "bright ping notification",
+    "impact-bass-1": "cinematic impact",
+    "whoosh-short": "short swoosh",
+    "sparkle": "magic sparkle chime"
+  },
+  "sfx": [
+    {
+      "scene": "s1-intro",
+      "sec": 0.25,
+      "sound": "whoosh",
+      "volume": 0.3
+    },
+    {
+      "scene": "s1-intro",
+      "at": 0.27,
+      "sound": "ping",
+      "volume": 0.25
+    },
+    {
+      "scene": "s1-intro",
+      "at": 0.53,
+      "sound": "whoosh-short",
+      "volume": 0.3
+    },
+    {
+      "scene": "s2-idea",
+      "at": 0.12,
+      "sound": "pop"
+    },
+    {
+      "scene": "s2-idea",
+      "at": 0.53,
+      "sound": "click-soft"
+    },
+    {
+      "scene": "s2-idea",
+      "at": 0.74,
+      "sound": "pop"
+    },
+    {
+      "scene": "s3-walk1",
+      "at": 0.11,
+      "sound": "pop"
+    },
+    {
+      "scene": "s3-walk1",
+      "at": 0.3,
+      "sound": "pop"
+    },
+    {
+      "scene": "s3-walk1",
+      "at": 0.45,
+      "sound": "pop"
+    },
+    {
+      "scene": "s3-walk1",
+      "at": 0.64,
+      "sound": "pop"
+    },
+    {
+      "scene": "s3-walk1",
+      "at": 0.85,
+      "sound": "ping",
+      "volume": 0.3
+    },
+    {
+      "scene": "s4-walk2",
+      "at": 0.16,
+      "sound": "ping",
+      "volume": 0.25
+    },
+    {
+      "scene": "s4-walk2",
+      "at": 0.32,
+      "sound": "pop"
+    },
+    {
+      "scene": "s4-walk2",
+      "at": 0.68,
+      "sound": "pop"
+    },
+    {
+      "scene": "s5-walk3",
+      "at": 0.06,
+      "sound": "pop"
+    },
+    {
+      "scene": "s5-walk3",
+      "at": 0.4,
+      "sound": "pop"
+    },
+    {
+      "scene": "s5-walk3",
+      "at": 0.66,
+      "sound": "impact-bass-1",
+      "volume": 0.4
+    },
+    {
+      "scene": "s6-code",
+      "sec": 0.1,
+      "sound": "whoosh",
+      "volume": 0.25
+    },
+    {
+      "scene": "s7-complexity",
+      "at": 0.05,
+      "sound": "pop"
+    },
+    {
+      "scene": "s7-complexity",
+      "at": 0.3,
+      "sound": "click-soft"
+    },
+    {
+      "scene": "s7-complexity",
+      "at": 0.51,
+      "sound": "sparkle",
+      "volume": 0.3
+    }
+  ],
+  "music": null,
+  "outro_hold": 3.0,
+  "scripts": [
+    "assets/pae3d.js"
+  ],
+  "styles": [
+    "assets/pae.css"
+  ]
+}

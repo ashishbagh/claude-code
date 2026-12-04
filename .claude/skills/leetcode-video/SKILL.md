@@ -86,6 +86,12 @@ Hinglish "देखने के लिए धन्यवाद! ऐसी औ�
   → next); bursts tripped the account's "unusual activity" block before. Never re-send a completed scene;
   retry a failed one once, then stop and tell the user. Needs `elevenlabsusercontent.com` allowed.
 
+- **Gemini TTS** (when the user asks for a Gemini voice, e.g. "Orus"): `python3 $T/gemini_tts.py <proj> hinglish --voice Orus`
+  (model `gemini-3.8-flash-tts`; also Puck, Charon, Kore, Fenrir, Aoede…). The key is the cloud environment's network
+  secret for `generativelanguage.googleapis.com` (header `x-goog-api-key`, injected by the proxy) – check
+  `get_environment` before asking the user for a key. All scenes in one run; it trims leading/trailing silence.
+  Gemini reads a bit slower than ElevenLabs – keep scenes ≤ 45 words.
+
 ## 4. Scenes
 
 Each `compositions/<id>.html` is a HyperFrames scene: everything inside `<template>`, root

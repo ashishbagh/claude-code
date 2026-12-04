@@ -1,0 +1,36 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+  </style>
+  <div id="root" data-composition-id="s5-walk3" data-width="1920" data-height="1080"
+       data-composition-variables='[{"id":"T","type":"number","label":"Scene length (s)","default":22.4},{"id":"S","type":"number","label":"Narration length (s)","default":21.8}]'>
+    <canvas id="s5-canvas" class="lc-fill"></canvas>
+    <div class="lc-header" id="s5-hdr"><span class="lc-badge">LeetCode 238</span><span class="lc-title">Product of Array Except Self</span><span class="lc-diff lc-medium">Medium</span></div>
+    <div class="mp-vals">
+      <div class="mp-box pa-pre" id="s5-bpre"><h4>PREFIX</h4><div class="lc-value" id="s5-vpre"></div></div>
+      <div class="mp-box pa-suf" id="s5-bsuf"><h4>SUFFIX</h4><div class="lc-value" id="s5-vsuf"></div></div>
+    </div>
+    <div class="mp-calc"><div class="lc-panel" id="s5-p">
+      <div class="mp-l" id="s5-l1">ans[1] = 1 × 12 = <b>12</b></div>
+      <div class="mp-l" id="s5-l2">ans[0] = 1 × 24 = <b>24</b></div>
+      <div class="mp-chip mp-win" id="s5-l3">ans = [24, 12, 8, 6] · no division</div>
+    </div></div>
+  </div>
+  <script>
+    (function () {
+      const { T, S = T } = window.__hyperframes.getVariables();
+      const tl = gsap.timeline({ paused: true });
+      const fade = (sel, at, from = { y: 24 }) => tl.fromTo(sel, { opacity: 0, ...from }, { opacity: 1, x: 0, y: 0, scale: 1, duration: 0.45, ease: "power3.out" }, at);
+      const pa = Pae(document.getElementById("s5-canvas"));
+      ["#s5-bpre", "#s5-bsuf"].forEach((s) => tl.set(s, { opacity: 1 }, 0));
+      fade("#s5-p", 0.02 * S); fade("#s5-l1", 0.03 * S); fade("#s5-l2", 0.37 * S); fade("#s5-l3", 0.66 * S, { scale: 0.85 });
+      Pae.vals(tl, "#s5-vpre", "24", []);
+      Pae.vals(tl, "#s5-vsuf", "12", [["24", 0.22 * S]]);
+      const ev = [[0.03 * S + 0.6, 1, "12", 2], [0.37 * S + 0.6, 0, "24", 2]];
+      LC.drive(tl, T, (t) => { const s = Pae.ansAt(t, [["1", 1], ["1", 1], ["8", 2], ["6", 2]], ev);
+        pa.draw({ t, ...s, cur: t > 0.66 * S ? null : Pae.track(t, [[0, 2], [0.01, 1], [0.3 * S, 0]]), side: t > 0.66 * S ? null : "right",
+          win: LC.prog(t, 0.66 * S, 1.2), orbit: 0.08 * Math.sin((t / T) * Math.PI) }); });
+      window.__timelines["s5-walk3"] = tl;
+    })();
+  </script>
+</template>

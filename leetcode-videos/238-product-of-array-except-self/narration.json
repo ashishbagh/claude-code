@@ -1,0 +1,20 @@
+{
+  "en": [
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+  ],
+  "hinglish": [
+    "चलो solve करते हैं LeetCode two thirty eight, Product of Array Except Self. ये question Amazon, Meta, Microsoft और Apple के interviews में पूछा गया है. Array है one, two, three, four. हर index पर, बाकी सभी numbers का product चाहिए. पर शर्त है, division नहीं कर सकते, और time O of n.",
+    "Trick है prefix और suffix. किसी भी index का answer है, उसके left वाले सबका product, गुणा उसके right वाले सबका product. पहले pass में left से चलो, और left product भरो. दूसरे pass में right से चलो, और right product से गुणा करो.",
+    "पहला pass, left से. Index zero के left में कुछ नहीं, तो one. Index one के left में one, तो one. Index two के left में one और two, तो two. Index three के left में one, two, three, तो six. Prefix row है, one, one, two, six.",
+    "अब दूसरा pass, right से, suffix one से शुरू. Index three पर, six गुणा one, six. Suffix बन गया four. Index two पर, two गुणा four, eight. Suffix अब twelve.",
+    "Index one पर, one गुणा twelve, twelve. Suffix बन गया twenty four. Index zero पर, one गुणा twenty four, twenty four. Answer है, twenty four, twelve, eight, six. बिना division के!",
+    "अब code देखते हैं. Answer array, सब one से भरो. पहले loop में prefix रखो, ans of i में डालो, फिर prefix को nums of i से गुणा करो. दूसरे loop में पीछे से suffix रखो, ans of i को suffix से गुणा करो, फिर suffix update करो.",
+    "दो linear passes, तो time O of n. Output array के अलावा सिर्फ दो variables, तो extra space O of one. देखने के लिए धन्यवाद! ऐसी और videos के लिए, YouTube और Instagram पर D S Algo A I को subscribe करो."
+  ]
+}
