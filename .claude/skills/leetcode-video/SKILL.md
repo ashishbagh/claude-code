@@ -182,6 +182,7 @@ ffmpeg -ss <a showcase second> -i out/<slug>_reel.mp4 -frames:v 1 -q:v 2 out/<sl
 python3 $T/build.py <proj> hinglish && $HF render -o out/<slug>_hinglish.mp4   # if asked
 python3 $T/build.py <proj> en          # leave index.html on English
 ```
+If the reel's true peak is above −1 dBFS after one-pass loudnorm (Gemini voices can overshoot), run a **two-pass** loudnorm (`print_format=json` to measure, then `measured_*` + `linear=true`, I=-15, TP=-2) – a plain limiter on AAC makes it worse.
 Check the render with `ffprobe` (1920×1080 h264 + aac, duration ≈ timing total) and loudness
 (`ffmpeg -i out/<slug>.mp4 -af ebur128=peak=true -f null - 2>&1 | tail`). ElevenLabs voices can land
 near −18 LUFS: if integrated loudness is outside −16…−14, normalise without re-encoding video:
