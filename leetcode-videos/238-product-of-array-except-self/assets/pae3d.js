@@ -66,7 +66,7 @@
       ptr.visible = ptrL.visible = show;
       const setS = (m, l, r, on) => { m.visible = on && r >= l - 0.01; if (m.visible) { m.scale.set((r - l) * GAP + 1.25, 1, 1); m.position.set((xOf(l) + xOf(r)) / 2, 0.0, 0); } };
       if (show) {
-        ptr.position.set(xOf(c), 1.95, 0); ptrL.position.set(xOf(c), 2.6, 0); ptrL.quaternion.copy(camera.quaternion);
+        ptr.position.set(xOf(c), 1.75, 0); ptrL.position.set(xOf(c), 2.3, 0); ptrL.quaternion.copy(camera.quaternion);
         const ci = Math.round(c);
         setS(sL, 0, ci - 1, st.side === "left" || st.side === "both");
         setS(sR, ci + 1, 3, st.side === "right" || st.side === "both");
