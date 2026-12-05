@@ -122,10 +122,12 @@ def music(total):
         pad = sum(np.sin(2 * np.pi * hz(m) * d * tt + d) for m in ch for d in (0.996, 1.004))
         pad *= np.minimum(1, tt / 0.8) * np.minimum(1, np.maximum(0, (bar + 0.6 - tt) / 0.8))
         place(out, pad * 0.10, at)
-        for i in range(8):                                              # pulsing bass, 8ths
-            bt = t(beat / 2); f = hz(ch[0] - 24)
-            s = (np.sin(2 * np.pi * f * bt) + 0.3 * np.sin(4 * np.pi * f * bt)) * env(len(bt), 0.005, 0.12)
-            place(out, s * 0.22, at + i * beat / 2)
+        for i in range(4):                                              # soft round bass, quarter notes
+            # One octave higher than a sub-bass, pure sine, slow attack and fade-out: the earlier
+            # sub-bass with a fast attack sounded like a buzzy "raspberry" whenever the voice paused.
+            bt = t(beat); f = hz(ch[0] - 12)
+            e = np.minimum(1, bt / 0.03) * np.exp(-bt / 0.25) * np.minimum(1, (beat - bt) / 0.05)
+            place(out, np.sin(2 * np.pi * f * bt) * e * 0.12, at + i * beat)
         arp = [ch[0] + 12, ch[1] + 12, ch[2] + 12, ch[1] + 24]
         for i in range(8):                                              # quiet pluck arpeggio
             pt = t(0.5); f = hz(arp[i % 4])
