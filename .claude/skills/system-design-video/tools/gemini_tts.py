@@ -44,6 +44,6 @@ for i, text in enumerate(lines, 1):
     rate = int(part["mimeType"].split("rate=")[1]) if "rate=" in part["mimeType"] else 24000
     pcm = strip_end_click(base64.b64decode(part["data"]), rate)
     subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-f", "s16le", "-ar", str(rate), "-ac", "1", "-i", "-",
-                    "-af", "silenceremove=start_periods=1:start_threshold=-50dB,areverse,silenceremove=start_periods=1:start_threshold=-50dB,areverse",
+                    "-af", "silenceremove=start_periods=1:start_threshold=-50dB,areverse,silenceremove=start_periods=1:start_threshold=-50dB,afade=t=in:d=0.02,areverse,afade=t=in:d=0.01",
                     "-b:a", "128k", dst], input=pcm, check=True)
     print(dst, flush=True)

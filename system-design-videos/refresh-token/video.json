@@ -1,0 +1,353 @@
+{
+  "badge": "System Design",
+  "title": "Refresh Token",
+  "level": "Intermediate",
+  "slug": "refresh_token",
+  "asked_at": [],
+  "asked_at_sources": [
+    "https://datatracker.ietf.org/doc/html/rfc6749#section-1.5",
+    "https://datatracker.ietf.org/doc/html/rfc9700"
+  ],
+  "width": 1080,
+  "height": 1920,
+  "styles": [],
+  "captions": false,
+  "caption_highlight": [],
+  "cover_at": 1.5,
+  "scenes": [
+    "s1-hook",
+    "s2-problem",
+    "s3-idea",
+    "s4-refresh",
+    "s5-rotation",
+    "s6-logout",
+    "s7-production",
+    "s8-recap"
+  ],
+  "pad": 0.6,
+  "tracks": {
+    "hinglish": {
+      "audio": "assets/audio/hinglish",
+      "out": "out/refresh_token_hinglish.mp4"
+    }
+  },
+  "voice": {
+    "hinglish": {
+      "engine": "gemini",
+      "voice": "Orus",
+      "model": "gemini-3.8-flash-tts"
+    }
+  },
+  "sfx_queries": {
+    "whoosh": "whoosh transition",
+    "pop": "pop ui",
+    "ping": "bright ping notification",
+    "impact-bass-1": "cinematic impact",
+    "whoosh-short": "short swoosh",
+    "sparkle": "magic sparkle chime"
+  },
+  "sfx": [
+    {
+      "scene": "s1-hook",
+      "sec": 0.15,
+      "sound": "whoosh",
+      "volume": 0.36
+    },
+    {
+      "scene": "s1-hook",
+      "at": 0.13,
+      "sound": "pop",
+      "volume": 0.45
+    },
+    {
+      "scene": "s1-hook",
+      "at": 0.32,
+      "sound": "pop",
+      "volume": 0.45
+    },
+    {
+      "scene": "s1-hook",
+      "at": 0.35,
+      "sound": "glitch",
+      "volume": 0.65
+    },
+    {
+      "scene": "s1-hook",
+      "at": 0.5,
+      "sound": "whoosh-short",
+      "volume": 0.32
+    },
+    {
+      "scene": "s1-hook",
+      "at": 0.69,
+      "sound": "error-buzz",
+      "volume": 0.17
+    },
+    {
+      "scene": "s1-hook",
+      "at": 0.78,
+      "sound": "impact-bass-1",
+      "volume": 0.19
+    },
+    {
+      "scene": "s2-problem",
+      "at": 0.09,
+      "sound": "pop",
+      "volume": 0.45
+    },
+    {
+      "scene": "s2-problem",
+      "at": 0.25,
+      "sound": "error-buzz",
+      "volume": 0.17
+    },
+    {
+      "scene": "s2-problem",
+      "at": 0.59,
+      "sound": "tick",
+      "volume": 0.6
+    },
+    {
+      "scene": "s3-idea",
+      "at": 0.08,
+      "sound": "whoosh-short",
+      "volume": 0.32
+    },
+    {
+      "scene": "s3-idea",
+      "at": 0.2,
+      "sound": "pop",
+      "volume": 0.45
+    },
+    {
+      "scene": "s3-idea",
+      "at": 0.38,
+      "sound": "ping",
+      "volume": 1.0
+    },
+    {
+      "scene": "s3-idea",
+      "at": 0.46,
+      "sound": "pop",
+      "volume": 0.45
+    },
+    {
+      "scene": "s3-idea",
+      "at": 0.58,
+      "sound": "pop",
+      "volume": 0.45
+    },
+    {
+      "scene": "s3-idea",
+      "at": 0.82,
+      "sound": "pop",
+      "volume": 0.45
+    },
+    {
+      "scene": "s3-idea",
+      "at": 0.93,
+      "sound": "ping",
+      "volume": 1.0
+    },
+    {
+      "scene": "s4-refresh",
+      "at": 0.21,
+      "sound": "error-buzz",
+      "volume": 0.17
+    },
+    {
+      "scene": "s4-refresh",
+      "at": 0.53,
+      "sound": "pop",
+      "volume": 0.45
+    },
+    {
+      "scene": "s4-refresh",
+      "at": 0.67,
+      "sound": "ping",
+      "volume": 1.0
+    },
+    {
+      "scene": "s4-refresh",
+      "at": 0.78,
+      "sound": "success-chime",
+      "volume": 0.43
+    },
+    {
+      "scene": "s5-rotation",
+      "at": 0.18,
+      "sound": "whoosh-short",
+      "volume": 0.32
+    },
+    {
+      "scene": "s5-rotation",
+      "at": 0.27,
+      "sound": "success-chime",
+      "volume": 0.43
+    },
+    {
+      "scene": "s5-rotation",
+      "at": 0.36,
+      "sound": "pop",
+      "volume": 0.45
+    },
+    {
+      "scene": "s5-rotation",
+      "at": 0.64,
+      "sound": "error-buzz",
+      "volume": 0.17
+    },
+    {
+      "scene": "s5-rotation",
+      "at": 0.86,
+      "sound": "impact-bass-1",
+      "volume": 0.19
+    },
+    {
+      "scene": "s6-logout",
+      "at": 0.01,
+      "sound": "whoosh-short",
+      "volume": 0.32
+    },
+    {
+      "scene": "s6-logout",
+      "at": 0.11,
+      "sound": "error-buzz",
+      "volume": 0.17
+    },
+    {
+      "scene": "s6-logout",
+      "at": 0.34,
+      "sound": "tick",
+      "volume": 0.6
+    },
+    {
+      "scene": "s6-logout",
+      "at": 0.62,
+      "sound": "error-buzz",
+      "volume": 0.17
+    },
+    {
+      "scene": "s6-logout",
+      "at": 0.85,
+      "sound": "ping",
+      "volume": 1.0
+    },
+    {
+      "scene": "s6-logout",
+      "at": 0.93,
+      "sound": "success-chime",
+      "volume": 0.43
+    },
+    {
+      "scene": "s7-production",
+      "at": 0.03,
+      "sound": "pop",
+      "volume": 0.45
+    },
+    {
+      "scene": "s7-production",
+      "at": 0.34,
+      "sound": "pop",
+      "volume": 0.45
+    },
+    {
+      "scene": "s7-production",
+      "at": 0.47,
+      "sound": "pop",
+      "volume": 0.45
+    },
+    {
+      "scene": "s7-production",
+      "at": 0.87,
+      "sound": "ping",
+      "volume": 1.0
+    },
+    {
+      "scene": "s8-recap",
+      "at": 0.05,
+      "sound": "pop",
+      "volume": 0.45
+    },
+    {
+      "scene": "s8-recap",
+      "at": 0.17,
+      "sound": "pop",
+      "volume": 0.45
+    },
+    {
+      "scene": "s8-recap",
+      "at": 0.24,
+      "sound": "pop",
+      "volume": 0.45
+    },
+    {
+      "scene": "s8-recap",
+      "at": 0.4,
+      "sound": "pop",
+      "volume": 0.45
+    },
+    {
+      "scene": "s8-recap",
+      "at": 0.71,
+      "sound": "sparkle",
+      "volume": 0.29
+    },
+    {
+      "scene": "s1-hook",
+      "sec": 10.907,
+      "sound": "typing-short",
+      "volume": 1.0,
+      "align": "start",
+      "dur": 1.55
+    },
+    {
+      "scene": "s4-refresh",
+      "sec": 0.769,
+      "sound": "typing-short",
+      "volume": 1.0,
+      "align": "start",
+      "dur": 1.45
+    },
+    {
+      "scene": "s4-refresh",
+      "sec": 5.077,
+      "sound": "typing-short",
+      "volume": 1.0,
+      "align": "start",
+      "dur": 1.22
+    },
+    {
+      "scene": "s5-rotation",
+      "sec": 6.852,
+      "sound": "typing-short",
+      "volume": 1.0,
+      "align": "start",
+      "dur": 1.45
+    },
+    {
+      "scene": "s6-logout",
+      "sec": 11.772,
+      "sound": "typing-short",
+      "volume": 1.0,
+      "align": "start",
+      "dur": 1.28
+    },
+    {
+      "scene": "s2-problem",
+      "at": 0.71,
+      "sound": "error-buzz",
+      "volume": 0.17
+    }
+  ],
+  "music": {
+    "file": "assets/music/bed.mp3",
+    "volume": 0.13
+  },
+  "outro_hold": 3.0,
+  "scripts": [
+    "assets/lib/blueprint.js",
+    "assets/rt3d.js"
+  ],
+  "theme": "blueprint"
+}

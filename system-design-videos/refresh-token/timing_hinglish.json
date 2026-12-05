@@ -1,0 +1,53 @@
+{
+ "scenes": [
+  {
+   "id": "s1-hook",
+   "start": 0,
+   "length": 18.48,
+   "speech": 17.88
+  },
+  {
+   "id": "s2-problem",
+   "start": 18.48,
+   "length": 15.456,
+   "speech": 14.856
+  },
+  {
+   "id": "s3-idea",
+   "start": 33.936,
+   "length": 16.464,
+   "speech": 15.864
+  },
+  {
+   "id": "s4-refresh",
+   "start": 50.4,
+   "length": 15.984,
+   "speech": 15.384
+  },
+  {
+   "id": "s5-rotation",
+   "start": 66.384,
+   "length": 14.304,
+   "speech": 13.704
+  },
+  {
+   "id": "s6-logout",
+   "start": 80.688,
+   "length": 16.296,
+   "speech": 15.696
+  },
+  {
+   "id": "s7-production",
+   "start": 96.984,
+   "length": 17.976,
+   "speech": 17.376
+  },
+  {
+   "id": "s8-recap",
+   "start": 114.96,
+   "length": 23.76,
+   "speech": 20.16
+  }
+ ],
+ "total": 138.72
+}

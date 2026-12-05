@@ -1,0 +1,63 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #s1-big { font-size: 104px; }
+    #s1-big em { font-style: normal; color: var(--sd-amber); }
+    #s1-pill { top: 684px; }
+    #s1-head { top: 1080px; }
+    #s1-term { top: 1080px; padding: 14px 28px 18px; }
+    #s1-q { top: 1080px; }
+  </style>
+  <div id="root" data-composition-id="s1-hook" data-width="1080" data-height="1920"
+       data-composition-variables='[{"id":"T","type":"number","label":"Scene length (s)","default":18.48},{"id":"S","type":"number","label":"Narration length (s)","default":17.88}]'>
+    <div class="sd-top"><b>@DSALGO_AI</b></div>
+    <div class="sd-part"><i class="on"></i><i></i><i></i><span>1/3 · THE PROBLEM</span></div>
+    <div class="sd-rail" id="s1-rail"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="sd-tag" id="s1-tag"><span>REFRESH TOKEN · JWT PART 2</span></div>
+    <canvas id="s1-canvas" class="lc-fill"></canvas>
+    <div class="sd-frame"><i></i><i></i><i></i><i></i></div>
+    <div class="sd-chip amber" id="s1-chip">STEP 00 · STOLEN PHONE</div>
+    <div class="sd-meta" id="s1-meta">user: priya</div>
+    <div class="sd-title" id="s1-big" style="top:330px">Refresh <em>Token</em><small>JWT PART 2 · LOGOUT · HINGLISH</small></div>
+    <div class="sd-chip" id="s1-chip2">QUESTION · JWT LOGOUT</div>
+    <div class="sd-pill red" id="s1-pill">PHONE STOLEN</div>
+    <div class="sd-head" id="s1-head"><h4 id="s1-h">JWT · PART 1</h4>
+      <p id="s1-p1">verify = <b>signature only</b></p>
+      <p id="s1-p2">server stores = <b>nothing</b></p></div>
+    <div class="sd-term" id="s1-term"><h5>THIEF'S PHONE <em>priya's JWT</em></h5>
+      <div class="sd-cmd" id="s1-c1">GET /orders  Bearer eyJhbGci…</div>
+      <div class="sd-out err" id="s1-o1">→ 200 OK · still valid ✗</div>
+    </div>
+    <div class="sd-quote" id="s1-q" data-hold><label>INTERVIEWER:</label><div>“JWT stateless hai, toh logout kaise karoge?”</div></div>
+  </div>
+  <script>
+    (function () {
+      const { T, S = T } = window.__hyperframes.getVariables();
+      const tl = gsap.timeline({ paused: true });
+      const fade = (sel, at, from = { y: 20 }) => tl.fromTo(sel, { opacity: 0, ...from }, { opacity: 1, x: 0, y: 0, scale: 1, duration: 0.4, ease: "power3.out" }, at);
+      const out = (sel, at) => tl.to(sel, { opacity: 0, duration: 0.3 }, at);
+      const P = LC.prog, at = (f) => f * S;
+      const J = RT3D(document.getElementById("s1-canvas"));
+      const G = "#34d399", C = "#22d3ee", PK = "#f472b6", A = "#ff9f2e", V = "#a78bfa", Y = "#facc15", R = "#f87171";
+      SD.rail(tl, "#s1-rail", 0, 0, T);
+      tl.fromTo("#s1-big", { opacity: 1, scale: 0.97 }, { opacity: 1, scale: 1, duration: 2, ease: "power1.out" }, 0);
+      tl.to("#s1-big", { opacity: 0, y: -20, duration: 0.4 }, 2.1);
+      tl.fromTo("#s1-tag", { opacity: 0 }, { opacity: 1, duration: 0.5 }, 2.2);
+      fade("#s1-chip", 0.1); fade("#s1-meta", 0.3);
+      fade("#s1-h", 2.3); fade("#s1-p1", at(0.13), { x: -20 }); fade("#s1-p2", at(0.32), { x: -20 }); out("#s1-head", at(0.47));
+      out("#s1-meta", at(0.34)); fade("#s1-pill", at(0.35), { scale: 0.7 }); out("#s1-pill", at(0.76));
+      fade("#s1-term", at(0.6)); SD.type(tl, "#s1-c1", at(0.61), 20); fade("#s1-o1", at(0.69), { x: -20 }); out("#s1-term", at(0.77));
+      fade("#s1-q", at(0.78), { y: 16 });
+      out("#s1-chip", at(0.78)); fade("#s1-chip2", at(0.79));
+      const pk = [["laptop", "api", 2.4, 1.0, "JWT", G], ["api", "laptop", 3.6, 0.9, "✓ sig ok", G],
+        ["laptop", "auth", at(0.5), 1.0, "logout all", A], ["thief", "api", at(0.61), 1.0, "JWT", R], ["api", "thief", at(0.69), 0.9, "200 ✓", A]];
+      LC.drive(tl, T, (t) => J.draw({ t, view: [720, 350],
+        strip: { appear: P(t, 2.2, 1.2), status: [t > at(0.61) ? 3 : 1, t > at(0.5) ? 1 : 0, t > 2.6 ? 1 : 0, 0, 0] },
+        nodes: { laptop: { x: -3.8, k: P(t, 1.0, 0.5) }, thief: { x: -1.3, k: P(t, at(0.36), 0.5), err: t > at(0.62) },
+          api: { x: 1.4, k: P(t, 1.1, 0.5), glow: t > at(0.69) && t < at(0.78) ? 0.5 : 0 },
+          auth: { x: 3.8, k: P(t, 1.2, 0.5), glow: P(t, at(0.55), 0.3) * 0.4 } },
+        packets: pk }));
+      window.__timelines["s1-hook"] = tl;
+    })();
+  </script>
+</template>

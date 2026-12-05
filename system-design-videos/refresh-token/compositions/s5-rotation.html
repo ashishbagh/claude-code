@@ -1,0 +1,48 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #s5-term { top: 1040px; padding: 14px 28px 18px; }
+  </style>
+  <div id="root" data-composition-id="s5-rotation" data-width="1080" data-height="1920"
+       data-composition-variables='[{"id":"T","type":"number","label":"Scene length (s)","default":14.3},{"id":"S","type":"number","label":"Narration length (s)","default":13.7}]'>
+    <div class="sd-top"><b>@DSALGO_AI</b></div>
+    <div class="sd-part"><i class="on"></i><i class="on"></i><i></i><span>2/3 · THE IDEA</span></div>
+    <div class="sd-rail" id="s5-rail"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i></div>
+    <div class="sd-tag" id="s5-tag"><span>REFRESH TOKEN · JWT PART 2</span></div>
+    <canvas id="s5-canvas" class="lc-fill"></canvas>
+    <div class="sd-frame"><i></i><i></i><i></i><i></i></div>
+    <div class="sd-chip pink" id="s5-chip">STEP 04 · ROTATION</div>
+    <div class="sd-meta" id="s5-meta">one refresh = one use</div>
+    <div class="sd-term" id="s5-term"><h5>AUTH <em>rotation</em></h5>
+      <div class="sd-out ok" id="s5-o1">rt_42 → issue rt_43 ✓</div>
+      <div class="sd-out warn" id="s5-o2">rt_42 marked USED</div>
+      <div class="sd-cmd" id="s5-c1">thief: POST /refresh  rt_42</div>
+      <div class="sd-out err" id="s5-o3">reuse! → revoke whole family</div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const { T, S = T } = window.__hyperframes.getVariables();
+      const tl = gsap.timeline({ paused: true });
+      const fade = (sel, at, from = { y: 20 }) => tl.fromTo(sel, { opacity: 0, ...from }, { opacity: 1, x: 0, y: 0, scale: 1, duration: 0.4, ease: "power3.out" }, at);
+      const out = (sel, at) => tl.to(sel, { opacity: 0, duration: 0.3 }, at);
+      const P = LC.prog, at = (f) => f * S;
+      const J = RT3D(document.getElementById("s5-canvas"));
+      const G = "#34d399", C = "#22d3ee", PK = "#f472b6", A = "#ff9f2e", V = "#a78bfa", Y = "#facc15", R = "#f87171";
+      SD.rail(tl, "#s5-rail", 4, 0, T);
+      tl.set("#s5-tag", { opacity: 1 }, 0);
+      fade("#s5-chip", 0.05); fade("#s5-meta", at(0.05));
+      fade("#s5-term", at(0.16)); fade("#s5-o1", at(0.27), { x: -20 }); fade("#s5-o2", at(0.36), { x: -20 });
+      SD.type(tl, "#s5-c1", at(0.5), 20); fade("#s5-o3", at(0.86), { x: -20 });
+      const pk = [["priya", "auth", at(0.18), 1.0, "rt_42", V], ["auth", "priya", at(0.27), 1.0, "rt_43", G],
+        ["auth", "db", at(0.36), 0.9, "rt_42 used", A], ["thief", "auth", at(0.5), 1.1, "rt_42", R],
+        ["auth", "db", at(0.86), 0.9, "revoke all", R]];
+      LC.drive(tl, T, (t) => J.draw({ t, view: [720, 350],
+        strip: { status: [t > at(0.5) ? 3 : 1, t > at(0.64) ? 3 : 1, 0, 0, t > at(0.86) ? 3 : t > at(0.36) ? 1 : 0] },
+        nodes: { priya: { x: -3.8, glow: P(t, at(0.3), 0.3) * 0.5 }, thief: { x: -1.3, k: P(t, at(0.46), 0.5), err: t > at(0.64) },
+          auth: { x: 1.3, err: t > at(0.64) && t < at(0.9) }, db: { x: 3.8, err: t > at(0.88), glow: P(t, at(0.38), 0.3) * 0.4 } },
+        packets: pk }));
+      window.__timelines["s5-rotation"] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,48 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    .sd-outro { top: 760px; }
+  </style>
+  <div id="root" data-composition-id="s8-recap" data-width="1080" data-height="1920"
+       data-composition-variables='[{"id":"T","type":"number","label":"Scene length (s)","default":24.36},{"id":"S","type":"number","label":"Narration length (s)","default":20.16}]'>
+    <div class="sd-top"><b>@DSALGO_AI</b></div>
+    <div class="sd-part"><i class="on"></i><i class="on"></i><i class="on"></i><span>3/3 · RECAP</span></div>
+    <div class="sd-rail" id="s8-rail"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div>
+    <div class="sd-tag" id="s8-tag"><span>REFRESH TOKEN · JWT PART 2</span></div>
+    <canvas id="s8-canvas" class="lc-fill"></canvas>
+    <div class="sd-frame"><i></i><i></i><i></i><i></i></div>
+    <div class="sd-chip " id="s8-chip">RECAP · REFRESH TOKEN</div>
+    <div class="sd-meta" id="s8-meta">say this in interview</div>
+    <div class="sd-rows" id="s8-rows">
+      <div class="sd-row" id="s8-r1">ACCESS <small>short · stateless</small></div>
+      <div class="sd-row hot" id="s8-r2">REFRESH <small>long · stored in DB</small></div>
+      <div class="sd-row hot" id="s8-r3">ROTATION <small>reuse → revoke family</small></div>
+      <div class="sd-row" id="s8-r4">LOGOUT <small>revoke + Redis denylist</small></div>
+    </div>
+    <div class="lc-outro sd-outro" data-hold>
+      <div class="lc-thanks" id="s8-thanks">Thanks for watching!</div>
+      <div class="lc-sub" id="s8-sub">Subscribe to <b>@dsalgo_ai</b> for more such videos</div>
+      <div class="lc-social" id="s8-social"><span class="lc-yt"><i></i>YouTube</span><span class="lc-ig"><i></i>Instagram</span></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const { T, S = T } = window.__hyperframes.getVariables();
+      const tl = gsap.timeline({ paused: true });
+      const fade = (sel, at, from = { y: 20 }) => tl.fromTo(sel, { opacity: 0, ...from }, { opacity: 1, x: 0, y: 0, scale: 1, duration: 0.4, ease: "power3.out" }, at);
+      const out = (sel, at) => tl.to(sel, { opacity: 0, duration: 0.3 }, at);
+      const P = LC.prog, at = (f) => f * S;
+      const J = RT3D(document.getElementById("s8-canvas"));
+      const G = "#34d399", C = "#22d3ee", PK = "#f472b6", A = "#ff9f2e", V = "#a78bfa", Y = "#facc15", R = "#f87171";
+      SD.rail(tl, "#s8-rail", 7, 0, T);
+      tl.set("#s8-tag", { opacity: 1 }, 0);
+      fade("#s8-chip", 0.05); fade("#s8-meta", 0.2);
+      tl.set("#s8-rows", { opacity: 1 }, 0);
+      [["#s8-r1", 0.05], ["#s8-r2", 0.17], ["#s8-r3", 0.24], ["#s8-r4", 0.40]].forEach(([sel, f]) => fade(sel, at(f), { x: 60 }));
+      tl.to(["#s8-rows", "#s8-chip", "#s8-meta"], { opacity: 0, duration: 0.4 }, at(0.69));
+      LC.outro(tl, "s8", at(0.71));
+      LC.drive(tl, T, (t) => J.draw({ t, strip: { status: [2, t > at(0.24) ? 2 : 1, 2, t > at(0.59) ? 2 : 1, t > at(0.17) ? 2 : 1] } }));
+      window.__timelines["s8-recap"] = tl;
+    })();
+  </script>
+</template>

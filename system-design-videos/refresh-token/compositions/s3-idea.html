@@ -1,0 +1,45 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #s3-head { top: 1060px; }
+    #s3-rows { top: 1070px; gap: 12px; }
+  </style>
+  <div id="root" data-composition-id="s3-idea" data-width="1080" data-height="1920"
+       data-composition-variables='[{"id":"T","type":"number","label":"Scene length (s)","default":16.46},{"id":"S","type":"number","label":"Narration length (s)","default":15.86}]'>
+    <div class="sd-top"><b>@DSALGO_AI</b></div>
+    <div class="sd-part"><i class="on"></i><i class="on"></i><i></i><span>2/3 · THE IDEA</span></div>
+    <div class="sd-rail" id="s3-rail"><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="sd-tag" id="s3-tag"><span>REFRESH TOKEN · JWT PART 2</span></div>
+    <canvas id="s3-canvas" class="lc-fill"></canvas>
+    <div class="sd-frame"><i></i><i></i><i></i><i></i></div>
+    <div class="sd-chip amber" id="s3-chip">STEP 02 · TWO TOKENS</div>
+    <div class="sd-meta" id="s3-meta">short + long</div>
+    <div class="sd-head" id="s3-head"><h4 id="s3-h">TWO TOKENS</h4>
+      <p id="s3-p1">ACCESS → <b>every API call</b></p>
+      <p id="s3-p2">REFRESH → <b>only AUTH server</b></p>
+      <p id="s3-p3">REFRESH → <b>stored in DB</b></p></div>
+    <div class="sd-rows" id="s3-rows">
+      <div class="sd-row" id="s3-r1">ACCESS TOKEN <small>stateless</small></div>
+      <div class="sd-row hot" id="s3-r2">REFRESH TOKEN <small>stateful</small></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const { T, S = T } = window.__hyperframes.getVariables();
+      const tl = gsap.timeline({ paused: true });
+      const fade = (sel, at, from = { y: 20 }) => tl.fromTo(sel, { opacity: 0, ...from }, { opacity: 1, x: 0, y: 0, scale: 1, duration: 0.4, ease: "power3.out" }, at);
+      const out = (sel, at) => tl.to(sel, { opacity: 0, duration: 0.3 }, at);
+      const P = LC.prog, at = (f) => f * S;
+      const J = RT3D(document.getElementById("s3-canvas"));
+      const G = "#34d399", C = "#22d3ee", PK = "#f472b6", A = "#ff9f2e", V = "#a78bfa", Y = "#facc15", R = "#f87171";
+      SD.rail(tl, "#s3-rail", 2, 0, T);
+      tl.set("#s3-tag", { opacity: 1 }, 0);
+      fade("#s3-chip", 0.05); fade("#s3-meta", at(0.1));
+      fade("#s3-h", at(0.1)); fade("#s3-p1", at(0.2), { x: -20 }); fade("#s3-p2", at(0.46), { x: -20 }); fade("#s3-p3", at(0.58), { x: -20 });
+      out("#s3-head", at(0.8)); tl.set("#s3-rows", { opacity: 1 }, 0); fade("#s3-r1", at(0.82), { x: 60 }); fade("#s3-r2", at(0.93), { x: 60 });
+      LC.drive(tl, T, (t) => J.draw({ t, view: [720, 350], strip: { status: [1, t > at(0.46) ? 1 : 0, t > at(0.2) ? 1 : 0, 0, t > at(0.58) ? 1 : 0] },
+        token: { k: P(t, at(0.08), 0.6), y: 0.55, lit: [1, P(t, at(0.38), 0.5)], vals: ["15 min", t > at(0.38) ? "7 days" : "—"] } }));
+      window.__timelines["s3-idea"] = tl;
+    })();
+  </script>
+</template>

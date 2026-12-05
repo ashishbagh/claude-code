@@ -1,0 +1,12 @@
+{
+  "hinglish": [
+    "JWT part one में देखा, server token को सिर्फ signature से verify करता है, कुछ store नहीं करता. अब Priya का phone चोरी हो गया. उसने laptop से logout all devices दबाया. पर चोर के phone में JWT अभी भी valid है. Interviewer पूछेगा: JWT stateless है, तो logout कैसे करोगे?",
+    "Problem देखो. अगर JWT की expiry सात दिन है, तो चोर सात दिन तक Priya का account चला सकता है, और server उसे cancel नहीं कर सकता. और expiry पंद्रह minute कर दो, तो Priya को हर पंद्रह minute में दोबारा login करना पड़ेगा. दोनों बुरे.",
+    "हल है: दो tokens. Access token, छोटा, पंद्रह minute का, हर API call के साथ जाता है. Refresh token, लंबा, सात दिन का, सिर्फ auth server के पास जाता है, और server उसे database में store करता है. यानी access token stateless, refresh token stateful.",
+    "पंद्रह minute बाद, API ने access token reject किया: four-oh-one, token expired. App चुपचाप refresh token auth server को भेजता है. Server database में check करता है: token valid है, revoked नहीं. तो नया access token दे देता है. Priya को पता भी नहीं चलता.",
+    "और बेहतर: refresh token rotation. हर refresh पर नया refresh token मिलता है, और पुराना used mark हो जाता है. अब अगर चोर पुराना token दोबारा use करे, तो server समझ जाता है कि token चोरी हुआ है, और पूरी token family revoke कर देता है.",
+    "अब logout all devices. Server, Priya के सारे refresh tokens database में revoke कर देता है. चोर का access token ज़्यादा से ज़्यादा पंद्रह minute और चलेगा, फिर refresh fail. तुरंत रोकना है, तो token की J T I, Redis denylist में डालो, TTL उतना जितनी token की बची expiry.",
+    "Production tips. Refresh token को httpOnly, secure cookie में रखो, ताकि JavaScript उसे पढ़ न सके. Access token memory में. Denylist हर request पर एक Redis check जोड़ती है, इसलिए उसमें सिर्फ revoked tokens रखो. OAuth two में भी यही refresh token pattern है.",
+    "Recap: access token छोटा और stateless. Refresh token लंबा, database में stored. हर refresh पर rotation, reuse दिखे तो family revoke. Logout पर refresh tokens revoke, और ज़रूरत हो तो Redis denylist. देखने के लिए धन्यवाद! ऐसी और videos के लिए, YouTube और Instagram पर D S Algo A I को subscribe करो."
+  ]
+}

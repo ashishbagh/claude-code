@@ -1,0 +1,54 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #s4-pill { top: 684px; }
+    #s4-t1, #s4-t2 { top: 1060px; padding: 14px 28px 18px; }
+  </style>
+  <div id="root" data-composition-id="s4-refresh" data-width="1080" data-height="1920"
+       data-composition-variables='[{"id":"T","type":"number","label":"Scene length (s)","default":15.98},{"id":"S","type":"number","label":"Narration length (s)","default":15.38}]'>
+    <div class="sd-top"><b>@DSALGO_AI</b></div>
+    <div class="sd-part"><i class="on"></i><i class="on"></i><i></i><span>2/3 · THE IDEA</span></div>
+    <div class="sd-rail" id="s4-rail"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="sd-tag" id="s4-tag"><span>REFRESH TOKEN · JWT PART 2</span></div>
+    <canvas id="s4-canvas" class="lc-fill"></canvas>
+    <div class="sd-frame"><i></i><i></i><i></i><i></i></div>
+    <div class="sd-chip " id="s4-chip">STEP 03 · SILENT REFRESH</div>
+    <div class="sd-meta" id="s4-meta">access: 15 min over</div>
+    <div class="sd-pill" id="s4-pill">PRIYA NOTICES NOTHING</div>
+    <div class="sd-term" id="s4-t1"><h5>APP <em>api call</em></h5>
+      <div class="sd-cmd" id="s4-c1">GET /orders  Bearer access…</div>
+      <div class="sd-out err" id="s4-o1">401 · token expired</div>
+    </div>
+    <div class="sd-term" id="s4-t2"><h5>APP <em>silent refresh</em></h5>
+      <div class="sd-cmd" id="s4-c2">POST /refresh  rt_42</div>
+      <div class="sd-out ok" id="s4-o2">DB: rt_42 valid · not revoked</div>
+      <div class="sd-out ok" id="s4-o3">→ new access token ✓</div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const { T, S = T } = window.__hyperframes.getVariables();
+      const tl = gsap.timeline({ paused: true });
+      const fade = (sel, at, from = { y: 20 }) => tl.fromTo(sel, { opacity: 0, ...from }, { opacity: 1, x: 0, y: 0, scale: 1, duration: 0.4, ease: "power3.out" }, at);
+      const out = (sel, at) => tl.to(sel, { opacity: 0, duration: 0.3 }, at);
+      const P = LC.prog, at = (f) => f * S;
+      const J = RT3D(document.getElementById("s4-canvas"));
+      const G = "#34d399", C = "#22d3ee", PK = "#f472b6", A = "#ff9f2e", V = "#a78bfa", Y = "#facc15", R = "#f87171";
+      SD.rail(tl, "#s4-rail", 3, 0, T);
+      tl.set("#s4-tag", { opacity: 1 }, 0);
+      fade("#s4-chip", 0.05); fade("#s4-meta", at(0.03));
+      fade("#s4-t1", at(0.04)); SD.type(tl, "#s4-c1", at(0.05), 20); fade("#s4-o1", at(0.21), { x: -20 }); out("#s4-t1", at(0.31));
+      fade("#s4-t2", at(0.32)); SD.type(tl, "#s4-c2", at(0.33), 18); fade("#s4-o2", at(0.67), { x: -20 }); fade("#s4-o3", at(0.78), { x: -20 });
+      out("#s4-meta", at(0.89)); fade("#s4-pill", at(0.91), { scale: 0.7 });
+      const pk = [["priya", "api", at(0.05), 1.0, "access", C], ["api", "priya", at(0.21), 0.9, "401", R],
+        ["priya", "auth", at(0.33), 1.1, "rt_42", V], ["auth", "db", at(0.53), 1.0, "check", V], ["db", "auth", at(0.67), 0.8, "valid", G],
+        ["auth", "priya", at(0.78), 1.1, "new access", G]];
+      LC.drive(tl, T, (t) => J.draw({ t, view: [720, 350],
+        strip: { status: [t > at(0.84) ? 2 : 1, t > at(0.33) ? 1 : 0, t > at(0.21) && t < at(0.33) ? 3 : 1, 0, t > at(0.67) ? 2 : t > at(0.53) ? 1 : 0] },
+        nodes: { priya: { x: -3.8, glow: P(t, at(0.84), 0.3) * 0.6 }, api: { x: -1.2, err: t > at(0.22) && t < at(0.33) },
+          auth: { x: 1.3, z: -1.3, glow: t > at(0.35) && t < at(0.9) ? 0.35 : 0 }, db: { x: 3.8, glow: P(t, at(0.55), 0.3) * 0.5 } },
+        packets: pk }));
+      window.__timelines["s4-refresh"] = tl;
+    })();
+  </script>
+</template>

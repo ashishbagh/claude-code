@@ -1,0 +1,43 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #s7-rows { top: 1030px; gap: 10px; }
+  </style>
+  <div id="root" data-composition-id="s7-production" data-width="1080" data-height="1920"
+       data-composition-variables='[{"id":"T","type":"number","label":"Scene length (s)","default":17.98},{"id":"S","type":"number","label":"Narration length (s)","default":17.38}]'>
+    <div class="sd-top"><b>@DSALGO_AI</b></div>
+    <div class="sd-part"><i class="on"></i><i class="on"></i><i class="on"></i><span>3/3 · PRODUCTION</span></div>
+    <div class="sd-rail" id="s7-rail"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></div>
+    <div class="sd-tag" id="s7-tag"><span>REFRESH TOKEN · JWT PART 2</span></div>
+    <canvas id="s7-canvas" class="lc-fill"></canvas>
+    <div class="sd-frame"><i></i><i></i><i></i><i></i></div>
+    <div class="sd-chip " id="s7-chip">STEP 06 · PRODUCTION</div>
+    <div class="sd-meta" id="s7-meta">where to keep them</div>
+    <div class="sd-rows" id="s7-rows">
+      <div class="sd-row hot" id="s7-r1">REFRESH <small>httpOnly · Secure cookie</small></div>
+      <div class="sd-row" id="s7-r2">ACCESS <small>in memory</small></div>
+      <div class="sd-row" id="s7-r3">DENYLIST <small>only revoked jti · TTL</small></div>
+      <div class="sd-row hot" id="s7-r4">OAUTH 2.0 <small>same pattern</small></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const { T, S = T } = window.__hyperframes.getVariables();
+      const tl = gsap.timeline({ paused: true });
+      const fade = (sel, at, from = { y: 20 }) => tl.fromTo(sel, { opacity: 0, ...from }, { opacity: 1, x: 0, y: 0, scale: 1, duration: 0.4, ease: "power3.out" }, at);
+      const out = (sel, at) => tl.to(sel, { opacity: 0, duration: 0.3 }, at);
+      const P = LC.prog, at = (f) => f * S;
+      const J = RT3D(document.getElementById("s7-canvas"));
+      const G = "#34d399", C = "#22d3ee", PK = "#f472b6", A = "#ff9f2e", V = "#a78bfa", Y = "#facc15", R = "#f87171";
+      SD.rail(tl, "#s7-rail", 6, 0, T);
+      tl.set("#s7-tag", { opacity: 1 }, 0);
+      fade("#s7-chip", 0.05); fade("#s7-meta", 0.3);
+      tl.set("#s7-rows", { opacity: 1 }, 0);
+      [["#s7-r1", 0.03], ["#s7-r2", 0.34], ["#s7-r3", 0.47], ["#s7-r4", 0.87]].forEach(([sel, f]) => fade(sel, at(f), { x: 60 }));
+      LC.drive(tl, T, (t) => J.draw({ t, view: [720, 350], strip: { status: [2, 2, 1, t > at(0.47) ? 1 : 0, 2] },
+        token: { k: P(t, 0.1, 0.6), y: 0.55, lit: [P(t, at(0.34), 0.4) * 0.8 + 0.2, 1],
+          vals: [t > at(0.34) ? "in memory" : "—", t > at(0.19) ? "httpOnly" : "cookie"] } }));
+      window.__timelines["s7-production"] = tl;
+    })();
+  </script>
+</template>
