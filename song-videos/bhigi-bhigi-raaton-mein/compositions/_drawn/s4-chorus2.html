@@ -1,0 +1,46 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    #s4-world { position: absolute; inset: 0; transform-origin: 50% 85%; }
+    #s4-town { position: absolute; inset: 0; opacity: 0.7; }
+    #s4-lamp { position: absolute; left: 1380px; top: 200px; width: 360px; height: 612px; }
+    #s4-him { left: 760px; top: 225px; width: 380px; height: 630px; }
+    #s4-her { left: 610px; top: 300px; width: 330px; height: 548px; }
+    @media (orientation: portrait) {
+      #s4-lamp { left: 700px !important; top: 400px !important; }
+      #s4-him { left: 380px !important; top: 380px !important; }
+      #s4-her { left: 220px !important; top: 455px !important; }
+    }
+  </style>
+  <div id="root" data-composition-id="s4-chorus2" data-width="1920" data-height="1080" data-composition-variables='[{"id":"T","type":"number","label":"Scene length (s)","default":20},{"id":"S0","type":"number","label":"Song time at scene start (s)","default":0}]'>
+    <div class="sg-sky"></div>
+    <div id="s4-world">
+      <div id="s4-town"></div>
+      <div id="s4-lamp"></div>
+      <div class="ms-char" id="s4-her"></div>
+      <div class="ms-char" id="s4-him"></div>
+    </div>
+    <canvas id="s4-fx" class="sg-fill"></canvas>
+    <div class="sg-vignette"></div>
+    <div class="sg-lyrics" id="s4-lyrics"></div>
+  </div>
+  <script>
+    (function () {
+      const sc = SG.scene(window.__hyperframes.getVariables());
+      const tl = gsap.timeline({ paused: true });
+      document.getElementById("s4-town").innerHTML = MS.town("s4-tw", { seed: 23 });
+      document.getElementById("s4-lamp").innerHTML = MS.lamp("s4-lp");
+      MS.place("s4-him", "s4-h", Object.assign({ umbrella: "#e0405f" }, MS.HIM));
+      MS.place("s4-her", "s4-g", MS.HER);
+      // one umbrella, two people: he holds it, she leans in; both sway on the beat
+      const him = SG.puppet("s4-h", { sings: true, sway: 5, bob: 6, arms: () => [10, 170], head: () => -5 });
+      const her = SG.puppet("s4-g", { sings: true, sway: 5, bob: 6, arms: (t) => [10, 28 + 8 * Math.sin(t * 2)], head: () => 8 });
+      const fx = SG.fx(document.getElementById("s4-fx"), { rain: { n: 540, angle: 0.24 }, splash: { y: 950, n: 70, depth: 90 } });
+      SG.drive(tl, sc, (t) => { fx(t); him(t); her(t); MS.lampUpdate("s4-lp", t); MS.townUpdate("s4-tw", t); });
+      tl.fromTo("#s4-world", { scale: 1.1, x: 80 }, { scale: 1, x: 0, duration: sc.T, ease: "power1.out" }, 0);
+      tl.fromTo(["#s4-him", "#s4-her"], { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 1.2, stagger: 0.3, ease: "power2.out" }, 0.3);
+      SG.karaoke(tl, sc, "#s4-lyrics");
+      window.__timelines["s4-chorus2"] = tl;
+    })();
+  </script>
+</template>

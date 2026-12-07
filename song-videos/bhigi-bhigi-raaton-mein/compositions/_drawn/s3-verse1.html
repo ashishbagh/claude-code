@@ -1,0 +1,61 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: radial-gradient(ellipse at 50% 45%, #3a1f4f 0%, #120a24 70%); }
+    #s3-art { position: absolute; inset: 0; }
+    #s3-w1 { left: 760px; top: 150px; } #s3-w2 { left: 300px; top: 690px; } #s3-w3 { left: 1360px; top: 690px; }
+    @media (orientation: portrait) {
+      #s3-w1 { left: 330px !important; top: 330px !important; } #s3-w2 { left: 80px !important; top: 880px !important; } #s3-w3 { left: 640px !important; top: 880px !important; }
+    }
+  </style>
+  <div id="root" data-composition-id="s3-verse1" data-width="1920" data-height="1080" data-composition-variables='[{"id":"T","type":"number","label":"Scene length (s)","default":20},{"id":"S0","type":"number","label":"Song time at scene start (s)","default":0}]'>
+    <canvas id="s3-bg" class="sg-fill"></canvas>
+    <div id="s3-art"></div>
+    <div class="ms-word" id="s3-w1">ek nagma ♪</div>
+    <div class="ms-word" id="s3-w2">dil ki taar</div>
+    <div class="ms-word" id="s3-w3">dil ki taar</div>
+    <canvas id="s3-fx" class="sg-fill"></canvas>
+    <div class="sg-vignette"></div>
+    <div class="sg-lyrics" id="s3-lyrics"></div>
+  </div>
+  <script>
+    (function () {
+      const sc = SG.scene(window.__hyperframes.getVariables());
+      const tl = gsap.timeline({ paused: true });
+      document.getElementById("s3-art").innerHTML = MS.strings("s3-s");
+      const L = (id, f = 0) => { const l = SG.line(id); return l ? l.t0 + f * (l.t1 - l.t0) : sc.S0; };
+      const bg = SG.fx(document.getElementById("s3-bg"), { fireflies: { n: 40, color: "rgba(255,170,210,1)" } });
+      const fx = SG.fx(document.getElementById("s3-fx"), {
+        notes: { n: 14, color: "#ffe39a", size: 54, speed: 70, amount: (t) => SG.prog(t, L("L6"), 1.5) },
+        hearts: { n: 16, color: "#ff7aa8", size: 40, amount: (t) => SG.prog(t, L("L9"), 1.5) },
+      });
+      const P = SG.portrait;
+      SG.drive(tl, sc, (t) => {
+        bg(t); fx(t);
+        // big beating heart for "dhadkanon mein" (L6), then it steps back as the strings appear (L7)
+        const show = SG.prog(t, L("L6") - 0.6, 0.8) * (1 - SG.prog(t, L("L7"), 1.0));
+        const beat = 1 + 0.09 * SG.beat(t, 7) * show;
+        SG.attr("#s3-s-big", "transform", `translate(960 ${P ? 520 : 440}) scale(${(0.2 + 0.8 * show) * beat * (P ? 0.8 : 1)})`);
+        SG.attr("#s3-s-big", "opacity", show.toFixed(3));
+        // two hearts tied by one string (L7), it hums with the music; on L9 they move together
+        const side = SG.prog(t, L("L7") - 0.5, 1.0), meet = SG.prog(t, L("L9", 0.2), L("L9", 1) - L("L9", 0.2));
+        const gap = P ? 230 : 530, cy = P ? 640 : 470;
+        const xl = 960 - gap * (1 - 0.72 * meet), xr = 960 + gap * (1 - 0.72 * meet);
+        SG.attr("#s3-s-hl", "transform", `translate(${xl} ${cy}) scale(${(P ? 0.6 : 0.9) * side * (1 + 0.06 * SG.beat(t))})`);
+        SG.attr("#s3-s-hr", "transform", `translate(${xr} ${cy}) scale(${(P ? 0.6 : 0.9) * side * (1 + 0.06 * SG.beat(t + 0.1))})`);
+        const k = SG.prog(t, L("L7", 0.1), L("L7", 0.6) - L("L7", 0.1));
+        const x0 = xl, x1 = xr, n = 60; let d = "";
+        for (let i = 0; i <= n * k; i++) {
+          const u = i / n, amp = 6 + 26 * SG.energy(t);
+          d += (i ? " L" : "M") + (x0 + (x1 - x0) * u).toFixed(1) + " " + (cy - 30 + Math.sin(u * Math.PI) * amp * Math.sin(t * 38 + u * 9)).toFixed(1);
+        }
+        SG.attr("#s3-s-str", "d", d || "M0 0");
+      });
+      const pop = (sel, a, b) => { tl.fromTo(sel, { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.6, ease: "back.out(2)" }, a); tl.to(sel, { opacity: 0, duration: 0.5 }, b); };
+      pop("#s3-w1", sc.at(L("L6", 0.55)), sc.at(L("L7", 0)));
+      pop("#s3-w2", sc.at(L("L7", 0.55)), sc.at(L("L8", 0.2)));
+      pop("#s3-w3", sc.at(L("L7", 0.8)), sc.at(L("L8", 0.2)));
+      SG.karaoke(tl, sc, "#s3-lyrics");
+      window.__timelines["s3-verse1"] = tl;
+    })();
+  </script>
+</template>

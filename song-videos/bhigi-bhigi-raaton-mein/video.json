@@ -82,7 +82,7 @@
   "assets/theme.css"
  ],
  "scripts": [
-  "assets/monsoon.js"
+  "assets/painted.js"
  ],
  "three": false
 }
