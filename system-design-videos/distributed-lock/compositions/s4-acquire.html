@@ -1,0 +1,51 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #s4-t1, #s4-t2 { top: 1060px; padding: 14px 28px 18px; }
+  </style>
+  <div id="root" data-composition-id="s4-acquire" data-width="1080" data-height="1920"
+       data-composition-variables='[{"id":"T","type":"number","label":"Scene length (s)","default":18.19},{"id":"S","type":"number","label":"Narration length (s)","default":17.59}]'>
+    <div class="sd-top"><b>@DSALGO_AI</b></div>
+    <div class="sd-part"><i class="on"></i><i class="on"></i><i></i><span>2/3 · THE IDEA</span></div>
+    <div class="sd-rail" id="s4-rail"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="sd-tag" id="s4-tag"><span>DISTRIBUTED LOCK · RACE</span></div>
+    <canvas id="s4-canvas" class="lc-fill"></canvas>
+    <div class="sd-frame"><i></i><i></i><i></i><i></i></div>
+    <div class="sd-chip " id="s4-chip">STEP 03 · ACQUIRE + RELEASE</div>
+    <div class="sd-meta" id="s4-meta">key: lock:r77</div>
+    <div class="sd-term" id="s4-t1"><h5>REDIS <em>SET NX</em></h5>
+      <div class="sd-out ok" id="s4-o1">API 1 → OK · lock is mine</div>
+      <div class="sd-out err" id="s4-o2">API 2 → nil · "ride already taken"</div>
+    </div>
+    <div class="sd-term" id="s4-t2"><h5>API 1 <em>safe release</em></h5>
+      <div class="sd-out ok" id="s4-o3">assign r77 → Raju ✓</div>
+      <div class="sd-cmd" id="s4-c1">if GET == api1 then DEL</div>
+      <div class="sd-out ok" id="s4-o4">Lua script → atomic ✓</div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const { T, S = T } = window.__hyperframes.getVariables();
+      const tl = gsap.timeline({ paused: true });
+      const fade = (sel, at, from = { y: 20 }) => tl.fromTo(sel, { opacity: 0, ...from }, { opacity: 1, x: 0, y: 0, scale: 1, duration: 0.4, ease: "power3.out" }, at);
+      const out = (sel, at) => tl.to(sel, { opacity: 0, duration: 0.3 }, at);
+      const P = LC.prog, at = (f) => f * S;
+      const J = DL3D(document.getElementById("s4-canvas"));
+      const G = "#34d399", C = "#22d3ee", PK = "#f472b6", A = "#ff9f2e", V = "#a78bfa", Y = "#facc15", R = "#f87171";
+      SD.rail(tl, "#s4-rail", 3, 0, T);
+      tl.set("#s4-tag", { opacity: 1 }, 0);
+      fade("#s4-chip", 0.05); fade("#s4-meta", at(0.03));
+      fade("#s4-t1", at(0.05)); fade("#s4-o1", at(0.13), { x: -20 }); fade("#s4-o2", at(0.23), { x: -20 }); out("#s4-t1", at(0.46));
+      fade("#s4-t2", at(0.47)); fade("#s4-o3", at(0.48), { x: -20 }); SD.type(tl, "#s4-c1", at(0.68), 22); fade("#s4-o4", at(0.9), { x: -20 });
+      const pk = [["api", "redis", at(0.0), 0.9, "SET NX", PK], ["api2", "redis", at(0.03), 0.9, null, PK],
+        ["redis", "api", at(0.13), 0.8, "OK", G], ["redis", "api2", at(0.17), 0.8, "nil", R], ["api2", "amit", at(0.24), 1.0, "taken", R],
+        ["api", "db", at(0.48), 1.1, "r77=Raju", G], ["api", "redis", at(0.61), 1.0, "DEL if mine", A]];
+      LC.drive(tl, T, (t) => J.draw({ t, view: [720, 350],
+        strip: { status: [t > at(0.5) ? 2 : 1, 1, t > at(0.66) ? 2 : 1, t > at(0.52) ? 2 : 0, 0] },
+        nodes: { api: { x: -3.8, glow: t > at(0.14) && t < at(0.7) ? 0.45 : 0 }, redis: { x: -1.2, glow: t > at(0.14) && t < at(0.66) ? 0.4 : 0 },
+          api2: { x: 1.4, z: -1.3, dim: P(t, at(0.3), 0.4) * 0.6 }, db: { x: 3.8, glow: P(t, at(0.52), 0.3) * 0.5 }, amit: { x: 6.2, k: 0.001 } },
+        packets: pk }));
+      window.__timelines["s4-acquire"] = tl;
+    })();
+  </script>
+</template>

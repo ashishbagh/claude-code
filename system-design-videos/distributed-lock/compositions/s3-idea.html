@@ -1,0 +1,47 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #s3-head { top: 1080px; }
+    #s3-term { top: 1060px; padding: 14px 28px 18px; }
+    #s3-term .sd-cmd { font-size: 30px; }
+  </style>
+  <div id="root" data-composition-id="s3-idea" data-width="1080" data-height="1920"
+       data-composition-variables='[{"id":"T","type":"number","label":"Scene length (s)","default":16.99},{"id":"S","type":"number","label":"Narration length (s)","default":16.39}]'>
+    <div class="sd-top"><b>@DSALGO_AI</b></div>
+    <div class="sd-part"><i class="on"></i><i class="on"></i><i></i><span>2/3 · THE IDEA</span></div>
+    <div class="sd-rail" id="s3-rail"><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="sd-tag" id="s3-tag"><span>DISTRIBUTED LOCK · RACE</span></div>
+    <canvas id="s3-canvas" class="lc-fill"></canvas>
+    <div class="sd-frame"><i></i><i></i><i></i><i></i></div>
+    <div class="sd-chip amber" id="s3-chip">STEP 02 · THE IDEA</div>
+    <div class="sd-meta" id="s3-meta">one shared lock</div>
+    <div class="sd-head" id="s3-head"><h4 id="s3-h">DISTRIBUTED LOCK</h4>
+      <p id="s3-p1">shared place → <b>Redis</b></p>
+      <p id="s3-p2">every server asks <b>here</b></p></div>
+    <div class="sd-term" id="s3-term"><h5>REDIS <em>acquire</em></h5>
+      <div class="sd-cmd" id="s3-c1">SET lock:r77 api1 NX PX 10000</div>
+      <div class="sd-out ok" id="s3-o1">NX → only if key absent</div>
+      <div class="sd-out ok" id="s3-o2">PX 10000 → auto-expire in 10 s</div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const { T, S = T } = window.__hyperframes.getVariables();
+      const tl = gsap.timeline({ paused: true });
+      const fade = (sel, at, from = { y: 20 }) => tl.fromTo(sel, { opacity: 0, ...from }, { opacity: 1, x: 0, y: 0, scale: 1, duration: 0.4, ease: "power3.out" }, at);
+      const out = (sel, at) => tl.to(sel, { opacity: 0, duration: 0.3 }, at);
+      const P = LC.prog, at = (f) => f * S;
+      const J = DL3D(document.getElementById("s3-canvas"));
+      const G = "#34d399", C = "#22d3ee", PK = "#f472b6", A = "#ff9f2e", V = "#a78bfa", Y = "#facc15", R = "#f87171";
+      SD.rail(tl, "#s3-rail", 2, 0, T);
+      tl.set("#s3-tag", { opacity: 1 }, 0);
+      fade("#s3-chip", 0.05); fade("#s3-meta", at(0.12));
+      fade("#s3-h", at(0.02)); fade("#s3-p1", at(0.18), { x: -20 }); fade("#s3-p2", at(0.24), { x: -20 }); out("#s3-head", at(0.35));
+      fade("#s3-term", at(0.36)); SD.type(tl, "#s3-c1", at(0.41), 24); fade("#s3-o1", at(0.61), { x: -20 }); fade("#s3-o2", at(0.78), { x: -20 });
+      LC.drive(tl, T, (t) => J.draw({ t, view: [720, 350], strip: { status: [1, 1, t > at(0.12) ? 1 : 0, 0, 0] },
+        token: { k: P(t, at(0.36), 0.6), y: 0.55, lit: [P(t, at(0.41), 0.4), P(t, at(0.53), 0.4), P(t, at(0.78), 0.4)],
+          vals: [t > at(0.41) ? "lock:r77" : "—", t > at(0.53) ? "api1" : "—", t > at(0.78) ? "10 s" : "—"] } }));
+      window.__timelines["s3-idea"] = tl;
+    })();
+  </script>
+</template>

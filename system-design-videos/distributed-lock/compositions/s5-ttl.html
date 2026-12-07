@@ -1,0 +1,56 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #s5-pill { top: 684px; }
+    #s5-head { top: 1080px; }
+    #s5-term { top: 1060px; padding: 14px 28px 18px; }
+  </style>
+  <div id="root" data-composition-id="s5-ttl" data-width="1080" data-height="1920"
+       data-composition-variables='[{"id":"T","type":"number","label":"Scene length (s)","default":14.64},{"id":"S","type":"number","label":"Narration length (s)","default":14.04}]'>
+    <div class="sd-top"><b>@DSALGO_AI</b></div>
+    <div class="sd-part"><i class="on"></i><i class="on"></i><i></i><span>2/3 · THE IDEA</span></div>
+    <div class="sd-rail" id="s5-rail"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i></div>
+    <div class="sd-tag" id="s5-tag"><span>DISTRIBUTED LOCK · RACE</span></div>
+    <canvas id="s5-canvas" class="lc-fill"></canvas>
+    <div class="sd-frame"><i></i><i></i><i></i><i></i></div>
+    <div class="sd-chip pink" id="s5-chip">STEP 04 · TTL</div>
+    <div class="sd-meta" id="s5-meta">crash vs slow</div>
+    <div class="sd-pill red" id="s5-pill">API 1 CRASHED</div>
+    <div class="sd-head" id="s5-head"><h4 id="s5-h">TTL = 10 s</h4>
+      <p id="s5-p1">crash → lock <b>frees itself</b></p></div>
+    <div class="sd-term" id="s5-term"><h5>TIMELINE <em>slow, not dead</em></h5>
+      <div class="sd-out warn" id="s5-o1">API 1: GC pause 12 s…</div>
+      <div class="sd-out ok" id="s5-o2">lock expired → API 2 takes it</div>
+      <div class="sd-out err" id="s5-o3">API 1 wakes → writes anyway ✗</div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const { T, S = T } = window.__hyperframes.getVariables();
+      const tl = gsap.timeline({ paused: true });
+      const fade = (sel, at, from = { y: 20 }) => tl.fromTo(sel, { opacity: 0, ...from }, { opacity: 1, x: 0, y: 0, scale: 1, duration: 0.4, ease: "power3.out" }, at);
+      const out = (sel, at) => tl.to(sel, { opacity: 0, duration: 0.3 }, at);
+      const P = LC.prog, at = (f) => f * S;
+      const J = DL3D(document.getElementById("s5-canvas"));
+      const G = "#34d399", C = "#22d3ee", PK = "#f472b6", A = "#ff9f2e", V = "#a78bfa", Y = "#facc15", R = "#f87171";
+      SD.rail(tl, "#s5-rail", 4, 0, T);
+      tl.set("#s5-tag", { opacity: 1 }, 0);
+      fade("#s5-chip", 0.05); fade("#s5-meta", 0.3);
+      out("#s5-meta", at(0.04)); fade("#s5-pill", at(0.05), { scale: 0.7 }); out("#s5-pill", at(0.4));
+      fade("#s5-h", at(0.18)); fade("#s5-p1", at(0.27), { x: -20 }); out("#s5-head", at(0.41));
+      fade("#s5-term", at(0.43)); fade("#s5-o1", at(0.55), { x: -20 }); fade("#s5-o2", at(0.67), { x: -20 }); fade("#s5-o3", at(0.82), { x: -20 });
+      const pk = [["api2", "redis", at(0.67), 0.9, "SET NX", PK], ["redis", "api2", at(0.74), 0.8, "OK", G],
+        ["api2", "db", at(0.78), 1.0, "r77=Amit", G], ["api", "db", at(0.84), 1.2, "r77=Raju", R]];
+      LC.drive(tl, T, (t) => {
+        const a = 1 - P(t, at(0.4), 0.4), b = P(t, at(0.43), 0.5);
+        const left = Math.max(0, Math.ceil(10 * (1 - LC.clamp((t - at(0.18)) / (at(0.38) - at(0.18)), 0, 1))));
+        J.draw({ t, view: [720, 350], strip: { status: [1, t > at(0.04) && t < at(0.4) ? 3 : 1, 1, t > at(0.88) ? 3 : 0, 0] },
+          token: { k: a, y: 0.55, lit: [1, 1, 1], vals: ["lock:r77", "api1", left + " s"], bad: [0, t > at(0.05) ? 1 : 0, left === 0 ? 1 : 0] },
+          nodes: b < 0.01 ? {} : { api: { x: -3.8, k: b, dim: t > at(0.5) && t < at(0.82) ? 0.7 : 0, err: t > at(0.86) }, redis: { x: -1.2, k: b },
+            api2: { x: 1.4, z: -1.3, k: b, glow: P(t, at(0.75), 0.3) * 0.5 }, db: { x: 3.8, k: b, err: t > at(0.9) } },
+          packets: pk });
+      });
+      window.__timelines["s5-ttl"] = tl;
+    })();
+  </script>
+</template>

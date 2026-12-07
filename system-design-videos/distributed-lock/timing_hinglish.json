@@ -1,0 +1,53 @@
+{
+ "scenes": [
+  {
+   "id": "s1-hook",
+   "start": 0,
+   "length": 15.648,
+   "speech": 15.048
+  },
+  {
+   "id": "s2-problem",
+   "start": 15.648,
+   "length": 15.168,
+   "speech": 14.568
+  },
+  {
+   "id": "s3-idea",
+   "start": 30.816,
+   "length": 16.992,
+   "speech": 16.392
+  },
+  {
+   "id": "s4-acquire",
+   "start": 47.808,
+   "length": 18.192,
+   "speech": 17.592
+  },
+  {
+   "id": "s5-ttl",
+   "start": 66.0,
+   "length": 14.64,
+   "speech": 14.04
+  },
+  {
+   "id": "s6-fencing",
+   "start": 80.64,
+   "length": 15.864,
+   "speech": 15.264
+  },
+  {
+   "id": "s7-production",
+   "start": 96.504,
+   "length": 17.208,
+   "speech": 16.608
+  },
+  {
+   "id": "s8-recap",
+   "start": 113.712,
+   "length": 24.24,
+   "speech": 20.64
+  }
+ ],
+ "total": 137.952
+}

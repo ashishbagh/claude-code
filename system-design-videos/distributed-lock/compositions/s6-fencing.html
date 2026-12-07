@@ -1,0 +1,48 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #s6-cnt { top: 1100px; }
+    #s6-n { min-width: 120px; height: 64px; } #s6-n span { left: auto !important; right: 0; white-space: nowrap; }
+    #s6-term { top: 1060px; padding: 14px 28px 18px; }
+  </style>
+  <div id="root" data-composition-id="s6-fencing" data-width="1080" data-height="1920"
+       data-composition-variables='[{"id":"T","type":"number","label":"Scene length (s)","default":15.86},{"id":"S","type":"number","label":"Narration length (s)","default":15.26}]'>
+    <div class="sd-top"><b>@DSALGO_AI</b></div>
+    <div class="sd-part"><i class="on"></i><i class="on"></i><i class="on"></i><span>3/3 · PRODUCTION</span></div>
+    <div class="sd-rail" id="s6-rail"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i></div>
+    <div class="sd-tag" id="s6-tag"><span>DISTRIBUTED LOCK · RACE</span></div>
+    <canvas id="s6-canvas" class="lc-fill"></canvas>
+    <div class="sd-frame"><i></i><i></i><i></i><i></i></div>
+    <div class="sd-chip " id="s6-chip">STEP 05 · FENCING TOKEN</div>
+    <div class="sd-meta" id="s6-meta">increasing number</div>
+    <div class="sd-count" id="s6-cnt"><label>FENCING TOKEN</label><b id="s6-n"></b></div>
+    <div class="sd-term" id="s6-term"><h5>DB <em>fencing check</em></h5>
+      <div class="sd-out ok" id="s6-o1">write · token 34 ✓ (max = 34)</div>
+      <div class="sd-out err" id="s6-o2">write · token 33 &lt; 34 → REJECT</div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const { T, S = T } = window.__hyperframes.getVariables();
+      const tl = gsap.timeline({ paused: true });
+      const fade = (sel, at, from = { y: 20 }) => tl.fromTo(sel, { opacity: 0, ...from }, { opacity: 1, x: 0, y: 0, scale: 1, duration: 0.4, ease: "power3.out" }, at);
+      const out = (sel, at) => tl.to(sel, { opacity: 0, duration: 0.3 }, at);
+      const P = LC.prog, at = (f) => f * S;
+      const J = DL3D(document.getElementById("s6-canvas"));
+      const G = "#34d399", C = "#22d3ee", PK = "#f472b6", A = "#ff9f2e", V = "#a78bfa", Y = "#facc15", R = "#f87171";
+      SD.rail(tl, "#s6-rail", 5, 0, T);
+      tl.set("#s6-tag", { opacity: 1 }, 0);
+      fade("#s6-chip", 0.05); fade("#s6-meta", at(0.13));
+      fade("#s6-cnt", at(0.14)); SD.vals(tl, "#s6-n", "32", [["33", at(0.31)], ["34", at(0.46)]]);
+      out("#s6-cnt", at(0.55)); fade("#s6-term", at(0.56)); fade("#s6-o1", at(0.62), { x: -20 }); fade("#s6-o2", at(0.8), { x: -20 });
+      const pk = [["redis", "api", at(0.31), 0.9, "token 33", Y], ["redis", "api2", at(0.46), 0.9, "token 34", Y],
+        ["api2", "db", at(0.57), 1.1, "write · 34", G], ["api", "db", at(0.77), 1.2, "write · 33", R]];
+      LC.drive(tl, T, (t) => J.draw({ t, view: [720, 350],
+        strip: { status: [1, 1, 2, t > at(0.82) ? 2 : t > at(0.57) ? 1 : 0, 0] },
+        nodes: { api: { x: -3.8, err: t > at(0.84) }, redis: { x: -1.2, glow: t > at(0.3) && t < at(0.55) ? 0.4 : 0 },
+          api2: { x: 1.4, z: -1.3, glow: P(t, at(0.5), 0.3) * 0.4 }, db: { x: 3.8, glow: t > at(0.64) ? 0.45 : 0 } },
+        packets: pk }));
+      window.__timelines["s6-fencing"] = tl;
+    })();
+  </script>
+</template>

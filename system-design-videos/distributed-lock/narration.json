@@ -1,0 +1,12 @@
+{
+  "hinglish": [
+    "Priya ने Ola पर ride book की. दो drivers, Raju और Amit, ने एक ही second में Accept दबाया. दोनों के phone पर आया: ride confirmed. अब दोनों Priya के घर पहुँच रहे हैं. Interviewer पूछेगा: एक ride दो drivers को assign होने से कैसे रोकोगे?",
+    "Problem है race condition. Raju की request API one पर गई, Amit की API two पर. दोनों ने database से पढ़ा: ride open है. दोनों ने लिखा: ride मेरी. और code में lock लगाओ, तो भी नहीं चलेगा, क्योंकि वो lock सिर्फ एक server के अंदर है.",
+    "हल है distributed lock. एक shared जगह, जैसे Redis, जहाँ हर server lock माँगता है. Command है: SET lock ride seventy-seven, value अपना नाम, N X, यानी सिर्फ तब जब key ना हो, और P X दस हज़ार, यानी दस second बाद अपने आप expire.",
+    "API one ने पहले SET किया, OK मिला, lock उसका. API two को nil मिला, तो वो Amit को बोलता है: ride already taken. API one, Raju को ride assign करता है, फिर lock delete करता है. पर सिर्फ तब, जब value अभी भी उसकी हो. ये check और delete, एक Lua script में, atomically.",
+    "अगर API one, lock पकड़े हुए crash हो जाए? तो TTL बचाता है, दस second बाद lock अपने आप खुल जाता है. पर एक खतरा है: अगर API one सिर्फ slow था, जैसे लंबा G C pause, तो lock expire हो गया, API two ने ले लिया, और API one जागकर फिर भी लिख देता है.",
+    "इसका जवाब है fencing token. हर बार lock मिलने पर एक बढ़ता हुआ number मिलता है. API one को thirty-three मिला, API two को thirty-four. Database हर write के साथ token check करता है, और thirty-four के बाद, thirty-three वाला पुराना write reject कर देता है.",
+    "Production में: एक Redis node गिरा, तो lock गया. Redlock, पाँच Redis nodes में से majority से lock लेता है. पर correctness सबसे ज़रूरी हो, तो etcd या ZooKeeper use करो. और कई बार सबसे simple हल: database में conditional update, where status open.",
+    "Recap: race condition में local lock काम नहीं करता. Redis में SET NX PX से lock, और value check करके ही delete. TTL crash से बचाता है, fencing token slow server से. देखने के लिए धन्यवाद! ऐसी और videos के लिए, YouTube और Instagram पर D S Algo A I को subscribe करो."
+  ]
+}

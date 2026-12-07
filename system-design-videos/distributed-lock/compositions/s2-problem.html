@@ -1,0 +1,52 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #s2-pill { top: 684px; }
+    #s2-term { top: 1060px; padding: 14px 28px 18px; }
+    #s2-q { top: 1080px; }
+  </style>
+  <div id="root" data-composition-id="s2-problem" data-width="1080" data-height="1920"
+       data-composition-variables='[{"id":"T","type":"number","label":"Scene length (s)","default":15.17},{"id":"S","type":"number","label":"Narration length (s)","default":14.57}]'>
+    <div class="sd-top"><b>@DSALGO_AI</b></div>
+    <div class="sd-part"><i class="on"></i><i></i><i></i><span>1/3 · THE PROBLEM</span></div>
+    <div class="sd-rail" id="s2-rail"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="sd-tag" id="s2-tag"><span>DISTRIBUTED LOCK · RACE</span></div>
+    <canvas id="s2-canvas" class="lc-fill"></canvas>
+    <div class="sd-frame"><i></i><i></i><i></i><i></i></div>
+    <div class="sd-chip red" id="s2-chip">STEP 01 · RACE CONDITION</div>
+    <div class="sd-meta" id="s2-meta">2 servers · 1 ride</div>
+    <div class="sd-pill red" id="s2-pill">MUTEX = 1 SERVER ONLY</div>
+    <div class="sd-term" id="s2-term"><h5>DB <em>no lock</em></h5>
+      <div class="sd-out ok" id="s2-o1">API 1 reads r77 → OPEN</div>
+      <div class="sd-out ok" id="s2-o2">API 2 reads r77 → OPEN</div>
+      <div class="sd-out err" id="s2-o3">both write → 2 drivers ✗</div>
+    </div>
+    <div class="sd-quote red" id="s2-q"><label>TUMNE BOLA:</label><div>“Code mein lock / mutex laga do.”</div></div>
+  </div>
+  <script>
+    (function () {
+      const { T, S = T } = window.__hyperframes.getVariables();
+      const tl = gsap.timeline({ paused: true });
+      const fade = (sel, at, from = { y: 20 }) => tl.fromTo(sel, { opacity: 0, ...from }, { opacity: 1, x: 0, y: 0, scale: 1, duration: 0.4, ease: "power3.out" }, at);
+      const out = (sel, at) => tl.to(sel, { opacity: 0, duration: 0.3 }, at);
+      const P = LC.prog, at = (f) => f * S;
+      const J = DL3D(document.getElementById("s2-canvas"));
+      const G = "#34d399", C = "#22d3ee", PK = "#f472b6", A = "#ff9f2e", V = "#a78bfa", Y = "#facc15", R = "#f87171";
+      SD.rail(tl, "#s2-rail", 1, 0, T);
+      tl.set("#s2-tag", { opacity: 1 }, 0);
+      fade("#s2-chip", 0.05); fade("#s2-meta", 0.3);
+      fade("#s2-term", at(0.34)); fade("#s2-o1", at(0.46), { x: -20 }); fade("#s2-o2", at(0.48), { x: -20 }); fade("#s2-o3", at(0.55), { x: -20 });
+      out("#s2-term", at(0.61)); fade("#s2-q", at(0.62), { y: 16 });
+      out("#s2-meta", at(0.78)); fade("#s2-pill", at(0.79), { scale: 0.7 });
+      const pk = [["raju", "api", at(0.11), 1.0, "Raju", G], ["amit", "api2", at(0.26), 1.1, "Amit", G],
+        ["api", "db", at(0.36), 0.9, "read", C], ["api2", "db", at(0.38), 0.9, null, C],
+        ["db", "api", at(0.46), 0.8, "OPEN", G], ["db", "api2", at(0.47), 0.8, "OPEN", G],
+        ["api", "db", at(0.55), 0.9, "r77=Raju", A], ["api2", "db", at(0.56), 0.9, "r77=Amit", R]];
+      LC.drive(tl, T, (t) => J.draw({ t, view: [720, 350],
+        strip: { status: [1, 1, 0, t > at(0.6) ? 3 : t > at(0.36) ? 1 : 0, 0] },
+        nodes: { raju: { x: -3.9 }, api: { x: -1.3 }, db: { x: 1.3, err: t > at(0.6) }, api2: { x: 3.9 }, amit: { x: 6.2, k: 0.001 } },
+        packets: pk }));
+      window.__timelines["s2-problem"] = tl;
+    })();
+  </script>
+</template>
