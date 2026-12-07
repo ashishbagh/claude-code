@@ -1,0 +1,35 @@
+{
+ "from": 0.0,
+ "to": 122.0,
+ "total": 122.0,
+ "scenes": [
+  {
+   "id": "s1-intro",
+   "start": 0.0,
+   "length": 23.65,
+   "song_from": 0.0,
+   "song_to": 23.65
+  },
+  {
+   "id": "s2-chorus1",
+   "start": 23.65,
+   "length": 36.122,
+   "song_from": 23.65,
+   "song_to": 59.772
+  },
+  {
+   "id": "s3-verse1",
+   "start": 59.772,
+   "length": 41.787,
+   "song_from": 59.772,
+   "song_to": 101.559
+  },
+  {
+   "id": "s4-chorus2",
+   "start": 101.559,
+   "length": 20.441,
+   "song_from": 101.559,
+   "song_to": 122.0
+  }
+ ]
+}
