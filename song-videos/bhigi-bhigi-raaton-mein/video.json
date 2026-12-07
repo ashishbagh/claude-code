@@ -15,57 +15,43 @@
    "lines": [
     "L1",
     "L2",
-    "L3",
-    "L4",
-    "L5"
+    "L3"
    ],
    "kind": "chorus"
   },
   {
-   "id": "s3-verse1",
-   "lines": [
-    "L6",
-    "L7",
-    "L8",
-    "L9",
-    "L10"
-   ],
-   "kind": "verse"
-  },
-  {
    "id": "s4-chorus2",
    "lines": [
-    "L11",
-    "L12",
-    "L13",
-    "L14"
+    "L4",
+    "L5",
+    "L6",
+    "L7"
    ],
    "kind": "chorus"
   },
   {
    "id": "s5-verse2",
    "lines": [
-    "L15",
-    "L16",
-    "L17",
-    "L18",
-    "L19"
+    "L8",
+    "L9",
+    "L10",
+    "L11",
+    "L12"
    ],
    "kind": "verse"
   },
   {
    "id": "s6-chorus3",
    "lines": [
-    "L20",
-    "L21",
-    "L22"
+    "L13",
+    "L14"
    ],
    "kind": "chorus"
   },
   {
    "id": "s7-outro1",
    "lines": [
-    "L23"
+    "L15"
    ],
    "kind": "outro"
   },

@@ -1,39 +1,20 @@
+# Lyrics as sung on this 3:02 recording (verified against a windowed transcription).
+# The pasted lyrics (lyrics_pasted.txt) also had a verse "Dhadkano me..." that this recording skips.
+[Chorus 1]
 Bhigi bhigi rato mein phir tum aao naa (x2)
-
 Aise barsato me aao na
-
-Bhigi bhigi rato mein phir tum aao naa
-
-Aise barsato me aao na
-
-Dhadkano me aa gaya hai ek nagma tere pyar kaa
-
-Jaise koyi sur mila ho, dil ki tar se dil ki tar kaa
-
-Pal ki hasine yuhi dillagi me yeh dil gaya
-
-Hame kya mila hai, tumhe toh mera dil bhi mil gaya
-
-Leke pyar aankho me, leke pyar aankho me aao na
-
+[Chorus 2]
 Bhigi bhigi rato mein phir tum aao naa (x2)
-
 Aise barsato me aao na
-
 Aise barsato me, aao na, aao na
-
+[Verse]
 Aa rahi hai teree yade, dil mera phir bekrar hai
-
 Tum milogi ha milogi dilko mere aitbar hai
-
 Khuli hai yeh bahe dekhe, yeh nigahe rasta tera
-
 Jara muskurake, phirse dikhade wohi ada
-
 Yadon meree yadon me (x2) aao na
-
-Bhigi bhigi rato mein phir tum aao naa (x2)
-
+[Chorus 3]
+Bhigi bhigi rato mein phir tum aao naa
 Aise barsato me... ho... aise barsato me aao na, aao na
-
+[Outro]
 La la la la...
