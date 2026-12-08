@@ -1,0 +1,14 @@
+{
+ "style": "3d animated movie still, stylized cartoon characters with big expressive eyes, soft cinematic lighting, highly detailed, monsoon rain at night, wet glossy street, warm glowing street lamps, colorful reflections in puddles, 1970s indian city, ",
+ "negative": "photo, photorealistic, real person, silhouette, lowres, bad anatomy, bad hands, extra fingers, deformed face, text, watermark, nsfw, daytime",
+ "shots": {
+  "s1-intro": "wide establishing shot of an old indian city street with balconied buildings and lit windows in pouring rain, no people",
+  "s2-chorus1": "a cheerful young indian man with wavy black hair in a white kurta holding a black umbrella, looking up at a glowing balcony window, medium shot",
+  "s3-window": "a young indian woman with a long black braid in a mustard yellow saree at an open window, hand on her heart, raindrops on the glass, warm lamp light inside, medium shot",
+  "s4-chorus2": "young indian man in a white kurta and young indian woman in a mustard yellow saree sharing one black umbrella, walking on a wet street, smiling at each other, medium shot",
+  "s5-verse2": "a young indian woman with a long black braid in a mustard yellow saree on a balcony watching the rain, wistful, glowing fireflies around her, medium shot",
+  "s6-chorus3": "a young indian man in a white kurta with arms open wide in heavy rain on an empty street, joyful, face up to the sky, full body",
+  "s7-outro1": "young indian man in a white kurta and young indian woman in a mustard yellow saree on a rooftop, rain easing, full moon breaking through clouds, wide shot",
+  "s8-outro": "young indian man and woman walking away hand in hand down a wet moonlit street, seen from behind, wide shot"
+ }
+}
