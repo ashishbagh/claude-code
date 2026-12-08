@@ -3,7 +3,19 @@
     #root { position: absolute; inset: 0; overflow: hidden; background: #070a1c; }
   </style>
   <div id="root" data-composition-id="s2-chorus1" data-width="1920" data-height="1080" data-composition-variables='[{"id":"T","type":"number","label":"Scene length (s)","default":20},{"id":"S0","type":"number","label":"Song time at scene start (s)","default":0}]'>
-    <div class="pt-paint" id="s2-paint"></div>
+    <div class="pt-paint" id="s2-paint">
+      <div class="pt-cam" id="s2-cam0" data-from="0.0" data-to="16.9" data-cam='[[1.1, 0, 2], [1.02, 0, 0]]' data-glow='[{"x": 86.8, "y": 1.5, "r": 150}, {"x": 81, "y": 26, "r": 80}]'>
+        <img class="pt-img" src="assets/paint/s2-chorus1_17.jpg" alt="">
+        <div class="pt-glows"></div>
+      </div>
+      <div class="pt-cam" id="s2-cam1" data-from="15.7" data-to="31.955" data-cam='[[1.03, 2, 0], [1.1, -2, -1]]' data-glow='[{"x": 40.8, "y": 3, "r": 140}, {"x": 17, "y": 12, "r": 100}, {"x": 59, "y": 19, "r": 100}]'>
+        <img class="pt-img" src="assets/paint/s2-chorus1_5.jpg" alt="">
+        <div class="pt-glows"></div>
+      </div>
+      <canvas class="sg-fill" id="s2-rainB"></canvas>
+      <div class="pt-mist" id="s2-mist"></div>
+      <canvas class="sg-fill" id="s2-rainF"></canvas>
+    </div>
     <div class="sg-vignette"></div>
     <div class="sg-lyrics" id="s2-lyrics"></div>
   </div>
@@ -11,10 +23,7 @@
     (function () {
       const sc = SG.scene(window.__hyperframes.getVariables());
       const tl = gsap.timeline({ paused: true });
-      const draw = PT.scene("s2", sc, tl, { shots: [
-        { img: "assets/paint/s2-chorus1_17.jpg", cam: [[1.12, 0, 2], [1.02, 0, 0]], glow: [{"x": 86.8, "y": 1.5, "r": 150}, {"x": 81, "y": 26, "r": 80}, {"x": 75.7, "y": 31, "r": 60}], at: 0 },
-        { img: "assets/paint/s2-chorus1_5.jpg", cam: [[1.03, 2, 0], [1.13, -2, -1]], glow: [{"x": 40.8, "y": 3, "r": 140}, {"x": 17, "y": 12, "r": 100}, {"x": 59, "y": 19, "r": 100}], at: (SG.line("L4") || {t0: sc.S0}).t0 - 0.6 }
-      ] });
+      const draw = PT.scene("s2", sc, tl, {  });
       SG.drive(tl, sc, (t) => draw(t));
       SG.karaoke(tl, sc, "#s2-lyrics");
       window.__timelines["s2-chorus1"] = tl;

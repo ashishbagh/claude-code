@@ -1,7 +1,7 @@
 {
  "from": 0.0,
- "to": 182.648163,
- "total": 182.648,
+ "to": 122.0,
+ "total": 122.0,
  "scenes": [
   {
    "id": "s1-intro",
@@ -27,23 +27,9 @@
   {
    "id": "s5-verse2",
    "start": 107.455,
-   "length": 50.083,
+   "length": 14.545,
    "song_from": 107.455,
-   "song_to": 157.538
-  },
-  {
-   "id": "s6-chorus3",
-   "start": 157.538,
-   "length": 18.712,
-   "song_from": 157.538,
-   "song_to": 176.25
-  },
-  {
-   "id": "s7-outro1",
-   "start": 176.25,
-   "length": 6.398,
-   "song_from": 176.25,
-   "song_to": 182.648
+   "song_to": 122.0
   }
  ]
 }

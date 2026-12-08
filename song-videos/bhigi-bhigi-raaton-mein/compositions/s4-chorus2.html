@@ -3,7 +3,27 @@
     #root { position: absolute; inset: 0; overflow: hidden; background: #070a1c; }
   </style>
   <div id="root" data-composition-id="s4-chorus2" data-width="1920" data-height="1080" data-composition-variables='[{"id":"T","type":"number","label":"Scene length (s)","default":20},{"id":"S0","type":"number","label":"Song time at scene start (s)","default":0}]'>
-    <div class="pt-paint" id="s4-paint"></div>
+    <div class="pt-paint" id="s4-paint">
+      <div class="pt-cam" id="s4-cam0" data-from="0.0" data-to="11.945" data-cam='[[1.03, 0, 0], [1.1, 0, -2]]' data-glow='[]'>
+        <img class="pt-img" src="assets/paint/s3-verse1_5.jpg" alt="">
+        <div class="pt-glows"></div>
+      </div>
+      <div class="pt-cam" id="s4-cam1" data-from="10.745" data-to="22.245" data-cam='[[1.1, 0, -1], [1.03, 0, 0]]' data-glow='[]'>
+        <img class="pt-img" src="assets/paint/s3-verse1_17.jpg" alt="">
+        <div class="pt-glows"></div>
+      </div>
+      <div class="pt-cam" id="s4-cam2" data-from="21.045" data-to="30.645" data-cam='[[1.03, -2, 0], [1.1, 2, 0]]' data-glow='[]'>
+        <img class="pt-img" src="assets/paint/s4-chorus2_5.jpg" alt="">
+        <div class="pt-glows"></div>
+      </div>
+      <div class="pt-cam" id="s4-cam3" data-from="29.445" data-to="51.8" data-cam='[[1.1, 0, 0], [1.02, 0, 0]]' data-glow='[]'>
+        <img class="pt-img" src="assets/paint/s4-chorus2_17.jpg" alt="">
+        <div class="pt-glows"></div>
+      </div>
+      <canvas class="sg-fill" id="s4-rainB"></canvas>
+      <div class="pt-mist" id="s4-mist"></div>
+      <canvas class="sg-fill" id="s4-rainF"></canvas>
+    </div>
     <div class="sg-vignette"></div>
     <div class="sg-lyrics" id="s4-lyrics"></div>
   </div>
@@ -11,10 +31,7 @@
     (function () {
       const sc = SG.scene(window.__hyperframes.getVariables());
       const tl = gsap.timeline({ paused: true });
-      const draw = PT.scene("s4", sc, tl, { shots: [
-        { img: "assets/paint/s4-chorus2_5.jpg", cam: [[1.03, -2, 0], [1.13, 2, 0]], glow: [], at: 0 },
-        { img: "assets/paint/s4-chorus2_17.jpg", cam: [[1.12, 0, 0], [1.02, 0, 0]], glow: [], at: (SG.line("L13") || {t0: sc.S0}).t0 - 0.6 }
-      ] });
+      const draw = PT.scene("s4", sc, tl, {  });
       SG.drive(tl, sc, (t) => draw(t));
       SG.karaoke(tl, sc, "#s4-lyrics");
       window.__timelines["s4-chorus2"] = tl;

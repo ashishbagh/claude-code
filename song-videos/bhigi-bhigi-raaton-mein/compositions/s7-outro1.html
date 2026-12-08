@@ -1,0 +1,32 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #070a1c; }
+  </style>
+  <div id="root" data-composition-id="s7-outro1" data-width="1920" data-height="1080" data-composition-variables='[{"id":"T","type":"number","label":"Scene length (s)","default":20},{"id":"S0","type":"number","label":"Song time at scene start (s)","default":0}]'>
+    <div class="pt-paint" id="s7-paint">
+      <div class="pt-cam" id="s7-cam0" data-from="0.0" data-to="4.45" data-cam='[[1.03, 0, 0], [1.1, 0, -1]]' data-glow='[]'>
+        <img class="pt-img" src="assets/paint/s7-outro1_5.jpg" alt="">
+        <div class="pt-glows"></div>
+      </div>
+      <div class="pt-cam" id="s7-cam1" data-from="3.25" data-to="6.398" data-cam='[[1.03, 0, 0], [1.08, 0, 0]]' data-glow='[]'>
+        <img class="pt-img" src="assets/paint/s8-outro_5.jpg" alt="">
+        <div class="pt-glows"></div>
+      </div>
+      <canvas class="sg-fill" id="s7-rainB"></canvas>
+      <div class="pt-mist" id="s7-mist"></div>
+      <canvas class="sg-fill" id="s7-rainF"></canvas>
+    </div>
+    <div class="sg-vignette"></div>
+    <div class="sg-lyrics" id="s7-lyrics"></div>
+  </div>
+  <script>
+    (function () {
+      const sc = SG.scene(window.__hyperframes.getVariables());
+      const tl = gsap.timeline({ paused: true });
+      const draw = PT.scene("s7", sc, tl, { rain: (t) => 1 - 0.8 * SG.prog(t, sc.S0, sc.T) });
+      SG.drive(tl, sc, (t) => draw(t));
+      SG.karaoke(tl, sc, "#s7-lyrics");
+      window.__timelines["s7-outro1"] = tl;
+    })();
+  </script>
+</template>

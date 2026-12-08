@@ -3,7 +3,20 @@
     #root { position: absolute; inset: 0; overflow: hidden; background: #070a1c; }
   </style>
   <div id="root" data-composition-id="s1-intro" data-width="1920" data-height="1080" data-composition-variables='[{"id":"T","type":"number","label":"Scene length (s)","default":20},{"id":"S0","type":"number","label":"Song time at scene start (s)","default":0}]'>
-    <div class="pt-paint" id="s1-paint"></div>
+    <div class="pt-paint" id="s1-paint">
+      <div class="pt-cam" id="s1-cam0" data-from="0.0" data-to="16.5" data-cam='[[1.12, 0, -2], [1.03, 0, 0]]' data-glow='[]'>
+        <img class="pt-img" src="assets/paint/s1-intro_5.jpg" alt="">
+        <video id="s1-v0" class="clip pt-img" src="assets/clips/s1-intro_5.mp4" data-start="0.0" data-duration="16.5" data-track-index="2" muted playsinline></video>
+        <div class="pt-glows"></div>
+      </div>
+      <div class="pt-cam" id="s1-cam1" data-from="15.3" data-to="23.7" data-cam='[[1.03, -2, 0], [1.1, 2, 1]]' data-glow='[{"x": 74.5, "y": 2, "r": 160}, {"x": 62.5, "y": 26, "r": 90}, {"x": 36, "y": 26, "r": 70}]'>
+        <img class="pt-img" src="assets/paint/s1-intro_17.jpg" alt="">
+        <div class="pt-glows"></div>
+      </div>
+      <canvas class="sg-fill" id="s1-rainB"></canvas>
+      <div class="pt-mist" id="s1-mist"></div>
+      <canvas class="sg-fill" id="s1-rainF"></canvas>
+    </div>
     <div class="sg-vignette"></div>
     <div class="sg-title" data-hold>
       <h1 id="s1-t-title">Bhigi Bhigi Raaton Mein</h1>
@@ -16,10 +29,7 @@
     (function () {
       const sc = SG.scene(window.__hyperframes.getVariables());
       const tl = gsap.timeline({ paused: true });
-      const draw = PT.scene("s1", sc, tl, { shots: [
-        { img: "assets/paint/s1-intro_5.jpg", cam: [[1.16, 0, -2], [1.04, 0, 0]], glow: [], at: 0 },
-        { img: "assets/paint/s1-intro_17.jpg", cam: [[1.04, -2, 0], [1.14, 3, 1]], glow: [{"x": 74.5, "y": 2, "r": 160}, {"x": 62.5, "y": 26, "r": 90}, {"x": 36, "y": 26, "r": 70}], at: 15.3 }
-      ], rain: (t) => 0.25 + 0.75 * SG.prog(t, sc.S0 + 2, 6), flash: [sc.S0 + 15.2, sc.S0 + 15.5] });
+      const draw = PT.scene("s1", sc, tl, { rain: (t) => 0.25 + 0.75 * SG.prog(t, sc.S0 + 2, 6), flash: [sc.S0 + 15.2, sc.S0 + 15.5] });
       SG.drive(tl, sc, (t) => draw(t));
       SG.titleCard(tl, "s1", 1.2, Math.min(13.5, sc.T - 1.6));
       SG.karaoke(tl, sc, "#s1-lyrics");
