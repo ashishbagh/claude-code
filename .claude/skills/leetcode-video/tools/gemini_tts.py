@@ -51,22 +51,37 @@ def check(mp3, script):
     return json.loads(d["candidates"][0]["content"]["parts"][0]["text"])
 
 
-def cut_tail(path):
-    """Gemini TTS often ends a clip with a short loud burst/chime after ~0.3 s of silence.
-    Cut at the last silence gap near the end when only a short tail follows it."""
+def _rms_db(path, ss=None, t=None):
+    cmd = ["ffmpeg", "-hide_banner"] + (["-ss", f"{ss:.3f}"] if ss is not None else []) + ["-i", path] + \
+          (["-t", f"{t:.3f}"] if t is not None else []) + ["-af", "astats=measure_overall=RMS_level:measure_perchannel=none", "-f", "null", "-"]
+    m = re.findall(r"RMS level dB: (-?[\d.]+|-inf)", subprocess.run(cmd, capture_output=True, text=True).stderr)
+    return float(m[-1]) if m and m[-1] != "-inf" else -120.0
+
+
+def cut_tail(path, speech_end=None):
+    """Gemini TTS often ends a clip with a short, very loud burst (~0.2 s, near 0 dBFS) after a silence gap.
+    Remove it: last silence gap -> short tail (<= 0.4 s) that is >= 8 dB louder than the speech overall."""
     dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", path],
                                capture_output=True, text=True).stdout)
-    log = subprocess.run(["ffmpeg", "-i", path, "-af", "silencedetect=n=-45dB:d=0.12", "-f", "null", "-"],
+    log = subprocess.run(["ffmpeg", "-i", path, "-af", "silencedetect=n=-45dB:d=0.1", "-f", "null", "-"],
                          capture_output=True, text=True).stderr
     starts = [float(x) for x in re.findall(r"silence_start: ([\d.]+)", log)]
     ends = [float(x) for x in re.findall(r"silence_end: ([\d.]+)", log)]
-    cut = None
-    for s, e in zip(starts, ends + [dur] * (len(starts) - len(ends))):
-        if dur - e < 0.9 and dur - s > 0.2:
-            cut = s + 0.08
-    if cut is None:
+    if not starts or not ends:
         return
+    s, e = starts[-1], ends[-1] if len(ends) == len(starts) else dur
+    tail = dur - e
+    if not (0.03 < tail <= 0.5):
+        return
+    speech = _rms_db(path, t=s)
+    burst = _rms_db(path, ss=e, t=tail)
+    gap = e - s
+    loud = burst >= speech + 8                      # the typical near-0 dBFS burst
+    junk = gap >= 0.25 and burst <= speech - 10     # low hiss / blip after the final pause
+    if not (loud or junk or (tail <= 0.15 and gap >= 0.3)):
+        return            # a real last word – keep it
     tmp = path + ".tmp.mp3"
+    cut = s + 0.08
     subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", path, "-t", f"{cut:.3f}", "-af",
                     f"afade=t=out:st={max(0, cut - 0.06):.3f}:d=0.06", "-b:a", "160k", tmp], check=True)
     os.replace(tmp, path)
@@ -105,7 +120,7 @@ def main():
         subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", raw] + trim +
                        ["-af", "silenceremove=start_periods=1:start_threshold=-50dB" + fade, "-ar", "44100", "-b:a", "160k", dst], check=True)
         os.remove(raw)
-        cut_tail(dst)
+        cut_tail(dst, float(c.get("speech_end_sec", 0)) - s0 if c.get("speech_end_sec") else None)
         dur = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", dst],
                              capture_output=True, text=True).stdout.strip()
         print(f"s{i}: {dur}s ({a.voice}, {a.model})")

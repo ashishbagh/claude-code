@@ -1,0 +1,35 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+  </style>
+  <div id="root" data-composition-id="s3-walk1" data-width="1920" data-height="1080"
+       data-composition-variables='[{"id":"T","type":"number","label":"Scene length (s)","default":12.6},{"id":"S","type":"number","label":"Narration length (s)","default":12.0}]'>
+    <canvas id="s3-canvas" class="lc-fill"></canvas>
+    <div class="lc-header" id="s3-hdr"><span class="lc-badge">LeetCode 11</span><span class="lc-title">Container With Most Water</span><span class="lc-diff lc-medium">Medium</span></div>
+    <div class="mp-vals">
+      <div class="mp-box cw-area" id="s3-ba"><h4>AREA</h4><div class="lc-value" id="s3-va"></div></div>
+      <div class="mp-box cw-best" id="s3-bb"><h4>BEST</h4><div class="lc-value" id="s3-vb"></div></div>
+    </div>
+    <div class="mp-calc"><div class="lc-panel" id="s3-p" style="opacity:1">
+      <div class="mp-l" id="s3-l1">L=0 (1), R=8 (7): 8 × 1 = <b>8</b></div>
+      <div class="mp-l" id="s3-l2">1 &lt; 7 → move L</div>
+      <div class="mp-l" id="s3-l3">L=1 (8), R=8 (7): 7 × 7 = <b>49</b></div>
+    </div></div>
+  </div>
+  <script>
+    (function () {
+      const { T, S = T } = window.__hyperframes.getVariables();
+      const tl = gsap.timeline({ paused: true });
+      const fade = (sel, at, from = { y: 24 }) => tl.fromTo(sel, { opacity: 0, ...from }, { opacity: 1, x: 0, y: 0, scale: 1, duration: 0.45, ease: "power3.out" }, at);
+      const cw = Cw(document.getElementById("s3-canvas"));
+      ["#s3-ba", "#s3-bb"].forEach((s, i) => fade(s, 0.02 * S + i * 0.12, { y: 30 }));
+      Cw.vals(tl, "#s3-va", "–", [["8", 0.35 * S], ["49", 0.78 * S]]);
+      Cw.vals(tl, "#s3-vb", "0", [["8", 0.4 * S], ["49", 0.88 * S]]);
+      fade("#s3-l1", 0.18 * S); fade("#s3-l2", 0.42 * S); fade("#s3-l3", 0.59 * S);
+      LC.drive(tl, T, (t) => cw.draw({ t, l: Cw.track(t, [[0, 0], [0.45 * S, 1]]), r: 8,
+        waterK: t < 0.45 * S ? LC.prog(t, 0.18 * S, 0.8) : LC.prog(t, 0.6 * S, 0.8),
+        best: t < 0.4 * S ? null : t < 0.88 * S ? [0, 8] : [1, 8], bestK: 1, orbit: 0.07 * Math.sin((t / T) * Math.PI) }));
+      window.__timelines["s3-walk1"] = tl;
+    })();
+  </script>
+</template>

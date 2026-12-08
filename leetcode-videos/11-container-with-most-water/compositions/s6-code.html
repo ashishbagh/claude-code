@@ -1,0 +1,33 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+  </style>
+  <div id="root" data-composition-id="s6-code" data-width="1920" data-height="1080"
+       data-composition-variables='[{"id":"T","type":"number","label":"Scene length (s)","default":12.6},{"id":"S","type":"number","label":"Narration length (s)","default":12.0}]'>
+    
+    <div class="lc-header" id="s6-hdr"><span class="lc-badge">LeetCode 11</span><span class="lc-title">Container With Most Water</span><span class="lc-diff lc-medium">Medium</span></div>
+    <div class="lc-code" id="s6-panel" data-hold><pre><div class="lc-hl" id="s6-hl"></div><span class="k">def</span> <span class="f">maxArea</span>(height):
+    l, r = <span class="n">0</span>, <span class="f">len</span>(height) - <span class="n">1</span>
+    best = <span class="n">0</span>
+    <span class="k">while</span> l &lt; r:
+        area = (r - l) * <span class="f">min</span>(height[l], height[r])
+        best = <span class="f">max</span>(best, area)
+        <span class="k">if</span> height[l] &lt; height[r]:
+            l += <span class="n">1</span>
+        <span class="k">else</span>:
+            r -= <span class="n">1</span>
+    <span class="k">return</span> best</pre></div>
+  </div>
+  <script>
+    (function () {
+      const { T, S = T } = window.__hyperframes.getVariables();
+      const tl = gsap.timeline({ paused: true });
+      const fade = (sel, at, from = { y: 24 }) => tl.fromTo(sel, { opacity: 0, ...from }, { opacity: 1, x: 0, y: 0, scale: 1, duration: 0.45, ease: "power3.out" }, at);
+      
+      tl.fromTo("#s6-panel", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 0.1);
+      const f = S / T;
+      LC.codeHighlight(tl, T, "#s6-hl", [[1, 2, 0.09 * f, 0.22 * f], [3, 3, 0.22 * f, 0.39 * f], [4, 5, 0.39 * f, 0.56 * f], [6, 9, 0.56 * f, 0.88 * f], [10, 10, 0.88 * f, 1]], 46);
+      window.__timelines["s6-code"] = tl;
+    })();
+  </script>
+</template>

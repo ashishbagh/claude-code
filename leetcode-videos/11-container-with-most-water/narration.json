@@ -1,0 +1,20 @@
+{
+  "en": [
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+  ],
+  "hinglish": [
+    "चलो solve करते हैं LeetCode eleven, Container With Most Water. ये question Apple, Google, Amazon और Bloomberg के interviews में पूछा गया है. हर number एक दीवार की height है. दो दीवारें चुनो, जिनके बीच सबसे ज़्यादा पानी आए.",
+    "पानी है चौड़ाई गुणा छोटी दीवार. Trick है two pointers: left शुरू में, right आखिर में. Area निकालो, best update करो. फिर जो दीवार छोटी है, उसका pointer अंदर लाओ, क्योंकि छोटी दीवार ही पानी रोक रही है.",
+    "Left पर one, right पर seven. Width eight, छोटी दीवार one, area eight. Left छोटा है, तो left आगे. अब eight और seven: width seven, area forty nine. Best अब forty nine.",
+    "अब right छोटा है, तो right पीछे. Eight और three: area eighteen. फिर eight और eight: width five, area forty. Best अभी भी forty nine.",
+    "बाकी pairs में width छोटी होती जाती है: sixteen, fifteen, four, six. Pointers मिल गए, loop खत्म. Answer है forty nine, index one और eight की दीवारें.",
+    "Code देखते हैं. Left zero, right last. जब तक left, right से छोटा है: area निकालो, best update करो. अगर left की height छोटी है, तो left आगे, वरना right पीछे. आखिर में best return.",
+    "हर step में एक pointer हिलता है, तो time O of n. Space O of one. देखने के लिए धन्यवाद! ऐसी और videos के लिए, YouTube और Instagram पर D S Algo A I को subscribe करो."
+  ]
+}

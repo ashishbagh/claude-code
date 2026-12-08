@@ -1,0 +1,27 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+  </style>
+  <div id="root" data-composition-id="s2-idea" data-width="1920" data-height="1080"
+       data-composition-variables='[{"id":"T","type":"number","label":"Scene length (s)","default":13.8},{"id":"S","type":"number","label":"Narration length (s)","default":13.2}]'>
+    <canvas id="s2-canvas" class="lc-fill"></canvas>
+    <div class="lc-header" id="s2-hdr"><span class="lc-badge">LeetCode 11</span><span class="lc-title">Container With Most Water</span><span class="lc-diff lc-medium">Medium</span></div>
+    <div class="lc-steps cw-steps" data-hold>
+      <div class="lc-step" id="s2-step1"><b>1</b><span>water = width × min(h[L], h[R])</span></div>
+      <div class="lc-step" id="s2-step2"><b>2</b><span>L at start, R at the end</span></div>
+      <div class="lc-step" id="s2-step3"><b>3</b><span>Move the shorter wall inward</span></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const { T, S = T } = window.__hyperframes.getVariables();
+      const tl = gsap.timeline({ paused: true });
+      const fade = (sel, at, from = { y: 24 }) => tl.fromTo(sel, { opacity: 0, ...from }, { opacity: 1, x: 0, y: 0, scale: 1, duration: 0.45, ease: "power3.out" }, at);
+      const cw = Cw(document.getElementById("s2-canvas"));
+      [["#s2-step1", 0.02], ["#s2-step2", 0.28], ["#s2-step3", 0.58]].forEach(([sel, f]) =>
+        tl.fromTo(sel, { opacity: 0, x: 80 }, { opacity: 1, x: 0, duration: 0.5, ease: "power3.out" }, f * S));
+      LC.drive(tl, T, (t) => cw.draw({ t, l: t > 0.28 * S ? 0 : null, r: t > 0.28 * S ? 8 : null, waterK: LC.prog(t, 0.43 * S, 1.0), orbit: 0.07 * Math.sin((t / T) * Math.PI) }));
+      window.__timelines["s2-idea"] = tl;
+    })();
+  </script>
+</template>

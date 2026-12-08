@@ -1,0 +1,35 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+  </style>
+  <div id="root" data-composition-id="s4-walk2" data-width="1920" data-height="1080"
+       data-composition-variables='[{"id":"T","type":"number","label":"Scene length (s)","default":11},{"id":"S","type":"number","label":"Narration length (s)","default":10.4}]'>
+    <canvas id="s4-canvas" class="lc-fill"></canvas>
+    <div class="lc-header" id="s4-hdr"><span class="lc-badge">LeetCode 11</span><span class="lc-title">Container With Most Water</span><span class="lc-diff lc-medium">Medium</span></div>
+    <div class="mp-vals">
+      <div class="mp-box cw-area" id="s4-ba"><h4>AREA</h4><div class="lc-value" id="s4-va"></div></div>
+      <div class="mp-box cw-best" id="s4-bb"><h4>BEST</h4><div class="lc-value" id="s4-vb"></div></div>
+    </div>
+    <div class="mp-calc"><div class="lc-panel" id="s4-p">
+      <div class="mp-l" id="s4-l1">7 &lt; 8 → move R</div>
+      <div class="mp-l" id="s4-l2">R=7 (3): 6 × 3 = <b>18</b></div>
+      <div class="mp-l" id="s4-l3">R=6 (8): 5 × 8 = <b>40</b>  (best 49)</div>
+    </div></div>
+  </div>
+  <script>
+    (function () {
+      const { T, S = T } = window.__hyperframes.getVariables();
+      const tl = gsap.timeline({ paused: true });
+      const fade = (sel, at, from = { y: 24 }) => tl.fromTo(sel, { opacity: 0, ...from }, { opacity: 1, x: 0, y: 0, scale: 1, duration: 0.45, ease: "power3.out" }, at);
+      const cw = Cw(document.getElementById("s4-canvas"));
+      ["#s4-ba", "#s4-bb"].forEach((s) => tl.set(s, { opacity: 1 }, 0));
+      fade("#s4-p", 0.02 * S); fade("#s4-l1", 0.03 * S); fade("#s4-l2", 0.25 * S); fade("#s4-l3", 0.49 * S);
+      Cw.vals(tl, "#s4-va", "49", [["18", 0.37 * S], ["40", 0.73 * S]]);
+      Cw.vals(tl, "#s4-vb", "49", []);
+      tl.fromTo("#s4-bb", { scale: 1 }, { scale: 1.06, duration: 0.25, yoyo: true, repeat: 1 }, 0.82 * S);
+      LC.drive(tl, T, (t) => cw.draw({ t, l: 1, r: Cw.track(t, [[0, 8], [0.05 * S, 7], [0.5 * S, 6]]),
+        waterK: t < 0.5 * S ? LC.prog(t, 0.25 * S, 0.7) : LC.prog(t, 0.55 * S, 0.8), best: [1, 8], bestK: 1, orbit: 0.07 * Math.sin((t / T) * Math.PI) }));
+      window.__timelines["s4-walk2"] = tl;
+    })();
+  </script>
+</template>
