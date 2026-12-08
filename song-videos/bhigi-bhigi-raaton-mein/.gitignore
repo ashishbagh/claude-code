@@ -7,3 +7,4 @@ out/.*hf-transaction*/
 assets/song.*
 assets/audio/
 out/*.mp4
+assets/clips/
