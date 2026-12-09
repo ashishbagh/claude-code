@@ -1,0 +1,34 @@
+<template>
+  <div id="root" data-composition-id="s6-jit" data-width="1080" data-height="1920"
+       data-composition-variables='[{"id":"T","type":"number","label":"Scene length (s)","default":10.172},{"id":"S","type":"number","label":"Narration length (s)","default":9.672}]'>
+   <div class="sw-scene">
+
+<div class="sw-art" id="s6-art" style="background-image:url(assets/img/e_handover.jpg)"></div><div class="sw-shade"></div>
+<div class="sw-chip green" id="s6-c1" style="left:65px;top:520px;">🍛 Pack ✓</div><div class="sw-chip green" id="s6-c2" style="left:470px;top:520px;">🛵 Raju ✓</div><div class="sw-chip green" id="s6-c3" style="left:65px;top:620px;">⌚ Rider wait: 0 min</div><div class="sw-chip green" id="s6-c4" style="left:65px;top:720px;">🔥 Biryani garam</div><div class="sw-concept" id="s6-cc" style="top:500px"><div class="k">ISE KEHTE HAIN</div>
+  <div class="t">Just In Time Assignment</div><div class="s">Rider ko tab bhejo, jab khana ready hone wala ho.</div></div>
+<div class="sw-formula" id="s6-f" style="top:860px">delivery = max(<b>prep 15</b>, <b>wait 9 + ride 6</b>)<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;+ <em>ghar tak ka raasta</em></div>
+    <div class="sw-top"><span><b>SYSTEM DESIGN</b> · SWIGGY</span><span>@dsalgo_ai</span></div>
+    <div class="sw-h" id="s6-h0">MIN 15: <i>DONO</i> READY</div>
+    <div class="sw-h" id="s6-h1">NA WAIT, NA <i>THANDA</i></div>
+    <div class="sw-h" id="s6-h2"><i>JUST IN TIME</i> ASSIGNMENT</div>
+   </div>
+  </div>
+  <script>
+    (function () {
+      const { T, S = T } = window.__hyperframes.getVariables();
+      const tl = gsap.timeline({ paused: true });
+      const at = (f) => f * S;
+      SW.heads(tl, "s6", [0, at(0.42), at(0.74)], T);
+
+SW.cam(tl, "#s6-art", [1.12, 0, 0], [1.0, 0, 0], 0, T);
+SW.pop(tl, "#s6-c1", at(0.1), { x: -30 }); SW.pop(tl, "#s6-c2", at(0.26), { x: 30 });
+SW.pop(tl, "#s6-c3", at(0.42)); SW.pop(tl, "#s6-c4", at(0.57));
+["#s6-c1", "#s6-c2", "#s6-c3", "#s6-c4"].forEach((s) => SW.out(tl, s, at(0.72)));
+SW.pop(tl, "#s6-cc", at(0.74), { scale: 0.85 });
+SW.pop(tl, "#s6-f", at(0.84));
+
+      tl.to({}, { duration: 0.01 }, T - 0.01);
+      window.__timelines["s6-jit"] = tl;
+    })();
+  </script>
+</template>

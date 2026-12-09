@@ -1,0 +1,32 @@
+<template>
+  <div id="root" data-composition-id="s3-prep" data-width="1080" data-height="1920"
+       data-composition-variables='[{"id":"T","type":"number","label":"Scene length (s)","default":10.556},{"id":"S","type":"number","label":"Narration length (s)","default":10.056}]'>
+   <div class="sw-scene">
+
+<div class="sw-art" id="s3-art" style="background-image:url(assets/img/b_kitchen.jpg)"></div><div class="sw-shade"></div>
+<div class="sw-card v" id="s3-ml" style="left:65px;top:500px;width:560px;"><div class="ic">🧠</div><div><div class="nm">Swiggy ka andaaza</div><div class="sb">kitna time lagega?</div></div></div><div class="sw-chip " id="s3-c1" style="left:380px;top:760px;">🍛 Dish: Biryani</div><div class="sw-chip " id="s3-c2" style="left:65px;top:900px;">🥡 1 item</div><div class="sw-chip amber" id="s3-c3" style="left:420px;top:1060px;">🧾 3 orders pehle se</div><div class="sw-chip yellow" id="s3-big" style="left:250px;top:820px;font-size:96px;padding:22px 46px;border-width:5px">⏱ <span id="s3-n">0</span> MIN</div>
+    <div class="sw-top"><span><b>SYSTEM DESIGN</b> · SWIGGY</span><span>@dsalgo_ai</span></div>
+    <div class="sw-h" id="s3-h0">KITNI DER MEIN <i>BANEGI?</i></div>
+    <div class="sw-h" id="s3-h1"><i>3 ORDERS</i> PEHLE SE</div>
+    <div class="sw-h" id="s3-h2">PREP TIME: <i>15 MIN</i></div>
+   </div>
+  </div>
+  <script>
+    (function () {
+      const { T, S = T } = window.__hyperframes.getVariables();
+      const tl = gsap.timeline({ paused: true });
+      const at = (f) => f * S;
+      SW.heads(tl, "s3", [0, at(0.6), at(0.9)], T);
+
+SW.cam(tl, "#s3-art", [1.0, 0, -120], [1.1, -20, -200], 0, T);
+SW.pop(tl, "#s3-ml", at(0.16), { x: -40 });
+SW.pop(tl, "#s3-c1", at(0.42)); SW.pop(tl, "#s3-c2", at(0.53)); SW.pop(tl, "#s3-c3", at(0.63));
+SW.out(tl, "#s3-c1", at(0.8)); SW.out(tl, "#s3-c2", at(0.8)); SW.out(tl, "#s3-c3", at(0.8)); SW.out(tl, "#s3-ml", at(0.8));
+SW.pop(tl, "#s3-big", at(0.8), { scale: 0.6 });
+SW.count(tl, "#s3-n", 0, 15, at(0.8), at(0.95) - at(0.8), (n) => String(n));
+
+      tl.to({}, { duration: 0.01 }, T - 0.01);
+      window.__timelines["s3-prep"] = tl;
+    })();
+  </script>
+</template>

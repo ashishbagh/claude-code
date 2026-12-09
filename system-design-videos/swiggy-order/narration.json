@@ -1,0 +1,11 @@
+{
+ "hinglish": [
+  "रात 11 बजे, Priya ने ₹249 की biryani order की. तुम्हें लगता है Swiggy ने उसी second rider भेज दिया? नहीं. फिर Raju ठीक उसी minute कैसे पहुँचा, जब biryani pack हो रही थी?",
+  "Place Order दबाते ही, order Swiggy के server पर पहुँचा. Payment check हुआ, order save हुआ, और restaurant की tablet बज उठी.",
+  "अब Swiggy अंदाज़ा लगाता है: biryani बनने में कितना time लगेगा? Dish कौन सी है, कितने items हैं, kitchen में पहले से कितने orders हैं. जवाब: 15 minute.",
+  "अगर rider अभी भेज दिया, तो वो 4 minute में पहुँचेगा, और 11 minute खड़ा रहेगा. उतने में वो एक और order deliver कर देता.",
+  "इसलिए Swiggy रुकता है. हर rider कुछ seconds में अपनी location भेजता है. Minute 9 पर system देखता है: Raju सिर्फ 1.2 km दूर है, 6 minute में पहुँचेगा. Order Raju को.",
+  "Minute 15: biryani pack, और Raju counter पर. ना rider खड़ा रहा, ना biryani ठंडी हुई. इसे कहते हैं Just In Time assignment.",
+  "लेकिन Raju location तो कुछ seconds में भेजता है. फिर map पर उसकी bike इतनी smooth कैसे चलती है? Part 2 में."
+ ]
+}

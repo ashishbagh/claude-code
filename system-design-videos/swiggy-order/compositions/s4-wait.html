@@ -1,0 +1,37 @@
+<template>
+  <div id="root" data-composition-id="s4-wait" data-width="1080" data-height="1920"
+       data-composition-variables='[{"id":"T","type":"number","label":"Scene length (s)","default":7.412},{"id":"S","type":"number","label":"Narration length (s)","default":6.912}]'>
+   <div class="sw-scene">
+
+<div class="sw-art" id="s4-art" style="background-image:url(assets/img/c_wait.jpg)"></div><div class="sw-shade"></div>
+<div class="sw-tl" id="s4-tl" style="top:930px"><h5>MINUTE BY MINUTE</h5>
+ <div class="lane"><div class="lb">🍛 Khana</div><div class="track"><div class="bar" id="s4-b1" style="left:0;width:634px;background:#F59A3C">banega · 15 min</div></div></div>
+ <div class="lane"><div class="lb">🛵 Rider</div><div class="track"><div class="bar" id="s4-b2" style="left:0;width:169px;background:#4DA3FF">4 min</div>
+   <div class="bar hatch" id="s4-b3" style="left:169px;width:465px">khada · 11 min ✗</div></div></div>
+ <div class="ax"><span style="left:0">0</span><span style="left:169px">4</span><span style="left:380px">9</span><span style="left:614px">15</span></div>
+</div><div class="sw-chip red" id="s4-c1" style="left:65px;top:520px;">⌚ 11 min khada ✗</div><div class="sw-chip amber" id="s4-c2" style="left:65px;top:520px;">📦 1 aur order ho jaata</div>
+    <div class="sw-top"><span><b>SYSTEM DESIGN</b> · SWIGGY</span><span>@dsalgo_ai</span></div>
+    <div class="sw-h" id="s4-h0">RIDER <i>ABHI</i> BHEJA TOH?</div>
+    <div class="sw-h" id="s4-h1"><i>11 MIN</i> KHADA RAHEGA</div>
+   </div>
+  </div>
+  <script>
+    (function () {
+      const { T, S = T } = window.__hyperframes.getVariables();
+      const tl = gsap.timeline({ paused: true });
+      const at = (f) => f * S;
+      SW.heads(tl, "s4", [0, at(0.44)], T);
+
+SW.cam(tl, "#s4-art", [1.08, 0, -60], [1.16, -30, -90], 0, T);
+SW.pop(tl, "#s4-tl", 0.1);
+tl.fromTo("#s4-b1", { scaleX: 0 }, { scaleX: 1, duration: at(0.35), ease: "none" }, 0.2);
+tl.fromTo("#s4-b2", { scaleX: 0 }, { scaleX: 1, duration: 0.6, ease: "power2.out" }, at(0.2));
+tl.fromTo("#s4-b3", { scaleX: 0 }, { scaleX: 1, duration: 0.9, ease: "power2.out" }, at(0.44));
+SW.pop(tl, "#s4-c1", at(0.46)); SW.out(tl, "#s4-c1", at(0.66));
+SW.pop(tl, "#s4-c2", at(0.68));
+
+      tl.to({}, { duration: 0.01 }, T - 0.01);
+      window.__timelines["s4-wait"] = tl;
+    })();
+  </script>
+</template>

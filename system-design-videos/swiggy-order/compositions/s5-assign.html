@@ -1,0 +1,48 @@
+<template>
+  <div id="root" data-composition-id="s5-assign" data-width="1080" data-height="1920"
+       data-composition-variables='[{"id":"T","type":"number","label":"Scene length (s)","default":11.9},{"id":"S","type":"number","label":"Narration length (s)","default":11.4}]'>
+   <div class="sw-scene">
+<div class="sw-dark"></div>
+<svg class="sw-map" viewBox="0 0 1080 1920"><path d="M-20,700 L1100,660" stroke="#24345f" stroke-width="26" fill="none" stroke-linecap="round"/><path d="M-20,1060 L1100,1110" stroke="#24345f" stroke-width="26" fill="none" stroke-linecap="round"/><path d="M300,460 L360,1300" stroke="#24345f" stroke-width="22" fill="none" stroke-linecap="round"/><path d="M760,460 L700,1300" stroke="#24345f" stroke-width="22" fill="none" stroke-linecap="round"/><path d="M-20,880 C300,860 600,900 1100,860" stroke="#24345f" stroke-width="16" fill="none" stroke-linecap="round"/><path d="M120,460 L1000,1300" stroke="#24345f" stroke-width="12" fill="none" stroke-linecap="round"/>
+ <path id="s5-route" d="M330,980 C335,900 420,860 540,790" pathLength="1" stroke-dasharray="0.04 0.025" stroke-dashoffset="0"
+   fill="none" stroke="#2FBF8A" stroke-width="8" stroke-linecap="round" opacity="0"/></svg>
+<div class="sw-pin" id="s5-rest" style="left:540px;top:770px">🍛</div>
+<div class="sw-ping" id="s5-p0" style="left:190px;top:600px"></div><div class="sw-rider" id="s5-r1" style="left:190px;top:600px">🛵</div><div class="sw-ping" id="s5-p1" style="left:870px;top:640px"></div><div class="sw-rider" id="s5-r2" style="left:870px;top:640px">🛵</div><div class="sw-ping" id="s5-p2" style="left:820px;top:1010px"></div><div class="sw-rider" id="s5-r3" style="left:820px;top:1010px">🛵</div><div class="sw-ping" id="s5-p3" style="left:240px;top:1150px"></div><div class="sw-rider" id="s5-r4" style="left:240px;top:1150px">🛵</div><div class="sw-ping" id="s5-p4" style="left:330px;top:980px"></div><div class="sw-rider me" id="s5-raju" style="left:330px;top:980px">🛵</div><div class="sw-ping" id="s5-p5" style="left:640px;top:1180px"></div><div class="sw-rider" id="s5-r5" style="left:640px;top:1180px">🛵</div><div class="sw-clock" id="s5-clk">⏱ MIN <span id="s5-m">0</span></div><div class="sw-chip " id="s5-k1" style="left:300px;top:1150px;">📍 har kuch sec: location</div><div class="sw-chip green" id="s5-c1" style="left:120px;top:860px;">Raju · 1.2 km</div><div class="sw-chip green" id="s5-c2" style="left:560px;top:940px;">⏱ 6 min ✓</div><div class="sw-card g" id="s5-ok" style="left:340px;top:1110px;"><div class="ic">✅</div><div><div class="nm">Order → Raju</div><div class="sb">#4521 assigned</div></div></div>
+    <div class="sw-top"><span><b>SYSTEM DESIGN</b> · SWIGGY</span><span>@dsalgo_ai</span></div>
+    <div class="sw-h" id="s5-h0">SWIGGY <i>RUKTA</i> HAI</div>
+    <div class="sw-h" id="s5-h1">HAR RIDER KI <i>LOCATION</i></div>
+    <div class="sw-h" id="s5-h2">MIN 9: <i>RAJU</i>, 6 MIN DOOR</div>
+   </div>
+  </div>
+  <script>
+    (function () {
+      const { T, S = T } = window.__hyperframes.getVariables();
+      const tl = gsap.timeline({ paused: true });
+      const at = (f) => f * S;
+      SW.heads(tl, "s5", [0, at(0.15), at(0.59)], T);
+
+SW.pop(tl, "#s5-rest", 0.05, { scale: 0.4 }); SW.pop(tl, "#s5-clk", 0.1);
+SW.count(tl, "#s5-m", 0, 9, 0.2, at(0.42) - 0.2, (n) => String(n));
+const R = [["r1", 190, 600], ["r2", 870, 640], ["r3", 820, 1010], ["r4", 240, 1150], ["raju", 330, 980], ["r5", 640, 1180]];
+R.forEach(([n, x, y], i) => {
+  SW.pop(tl, "#s5-" + n, at(0.15) + i * 0.08, { scale: 0.3 });
+  for (let k = 0; k < 5; k++) {
+    const t0 = at(0.17) + i * 0.13 + k * 0.95;
+    if (t0 > at(0.6)) break;
+    tl.fromTo("#s5-p" + i, { opacity: 0.9, scale: 1 }, { opacity: 0, scale: 2.2, duration: 0.8 }, t0);
+    if (n !== "raju") tl.to("#s5-" + n, { x: "+=" + ((i * 37 + k * 23) % 30 - 15), y: "+=" + ((i * 19 + k * 41) % 30 - 15), duration: 0.4 }, t0);
+  }
+});
+SW.pop(tl, "#s5-k1", at(0.17)); SW.out(tl, "#s5-k1", at(0.56));
+R.forEach(([n]) => { if (n !== "raju") tl.to("#s5-" + n, { opacity: 0.25, duration: 0.3 }, at(0.58)); });
+tl.to("#s5-raju", { scale: 1.35, duration: 0.3, ease: "back.out(2)" }, at(0.59));
+tl.set("#s5-route", { opacity: 1 }, at(0.6)); tl.fromTo("#s5-route", { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.6 }, at(0.6));
+SW.pop(tl, "#s5-c1", at(0.62)); SW.pop(tl, "#s5-c2", at(0.79));
+SW.pop(tl, "#s5-ok", at(0.9));
+tl.to("#s5-raju", { left: 450, top: 860, duration: T - at(0.9), ease: "none" }, at(0.9));
+
+      tl.to({}, { duration: 0.01 }, T - 0.01);
+      window.__timelines["s5-assign"] = tl;
+    })();
+  </script>
+</template>

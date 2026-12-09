@@ -1,0 +1,35 @@
+<template>
+  <div id="root" data-composition-id="s2-order" data-width="1080" data-height="1920"
+       data-composition-variables='[{"id":"T","type":"number","label":"Scene length (s)","default":8.06},{"id":"S","type":"number","label":"Narration length (s)","default":7.56}]'>
+   <div class="sw-scene">
+<div class="sw-dark"></div><svg class="sw-svg" viewBox="0 0 1080 1920"><defs><marker id="ah-4DA3FF" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4DA3FF"/></marker><marker id="ah-2FBF8A" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2FBF8A"/></marker><marker id="ah-F59A3C" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#F59A3C"/></marker><marker id="ah-FFC83D" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#FFC83D"/></marker><marker id="ah-F2594B" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#F2594B"/></marker><marker id="ah-a78bfa" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#a78bfa"/></marker></defs><path id="s2-a1" d="M540,1120 L540,1068" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" fill="none" stroke="#4DA3FF" stroke-width="6" stroke-linecap="round" marker-end="url(#ah-4DA3FF)" opacity="0"/><path id="s2-a2" d="M470,950 L300,880" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" fill="none" stroke="#F59A3C" stroke-width="6" stroke-linecap="round" marker-end="url(#ah-F59A3C)" opacity="0"/><path id="s2-a3" d="M610,950 L780,900" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" fill="none" stroke="#2FBF8A" stroke-width="6" stroke-linecap="round" marker-end="url(#ah-2FBF8A)" opacity="0"/><path id="s2-a4" d="M540,940 L540,712" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" fill="none" stroke="#FFC83D" stroke-width="6" stroke-linecap="round" marker-end="url(#ah-FFC83D)" opacity="0"/></svg><div class="sw-card " id="s2-phone" style="left:340px;top:1120px;"><div class="ic">📱</div><div><div class="nm">Priya ka phone</div><div class="sb">Place Order</div></div></div><div class="sw-card o" id="s2-srv" style="left:340px;top:950px;"><div class="ic">🖥️</div><div><div class="nm">Swiggy server</div><div class="sb">order service</div></div></div><div class="sw-card y" id="s2-pay" style="left:65px;top:730px;width:390px;"><div class="ic">💳</div><div><div class="nm">Payment</div><div class="vl">₹249 ✓</div></div></div><div class="sw-card g" id="s2-db" style="left:625px;top:730px;width:390px;"><div class="ic">🗄️</div><div><div class="nm">Orders DB</div><div class="vl">#4521 PLACED</div></div></div><div class="sw-ring" id="s2-ring" style="left:310px;top:472px;width:460px;height:236px"></div>
+<div class="sw-tab" id="s2-tab" style="left:320px;top:482px"><div class="in"><div class="k">🔔 NEW ORDER #4521</div>
+ <div class="o">1× Chicken Biryani</div><div class="a">ACCEPT</div></div></div>
+<div class="sw-pkt" id="s2-pk">ORDER #4521</div>
+    <div class="sw-top"><span><b>SYSTEM DESIGN</b> · SWIGGY</span><span>@dsalgo_ai</span></div>
+    <div class="sw-h" id="s2-h0"><i>PLACE ORDER</i> DABAYA</div>
+    <div class="sw-h" id="s2-h1">ORDER <i>SWIGGY SERVER</i> PAR</div>
+    <div class="sw-h" id="s2-h2">RESTAURANT KI <i>TABLET</i> BAJI</div>
+   </div>
+  </div>
+  <script>
+    (function () {
+      const { T, S = T } = window.__hyperframes.getVariables();
+      const tl = gsap.timeline({ paused: true });
+      const at = (f) => f * S;
+      SW.heads(tl, "s2", [0, at(0.19), at(0.64)], T);
+
+SW.pop(tl, "#s2-phone", 0.05);
+SW.draw(tl, "#s2-a1", at(0.17), 0.3); SW.packet(tl, "#s2-pk", 760, 1150, 760, 1000, at(0.17), 0.7);
+SW.pop(tl, "#s2-srv", at(0.2)); SW.glow(tl, "#s2-srv", at(0.28), "#F26B1D");
+SW.draw(tl, "#s2-a2", at(0.45), 0.35); SW.pop(tl, "#s2-pay", at(0.47));
+SW.draw(tl, "#s2-a3", at(0.6), 0.35); SW.pop(tl, "#s2-db", at(0.62));
+SW.draw(tl, "#s2-a4", at(0.66), 0.45); SW.pop(tl, "#s2-tab", at(0.71), { y: -20 });
+SW.ring(tl, "#s2-ring", at(0.73), 4, 0.45);
+tl.to("#s2-tab", { rotation: 1.5, duration: 0.06, yoyo: true, repeat: 9 }, at(0.74));
+
+      tl.to({}, { duration: 0.01 }, T - 0.01);
+      window.__timelines["s2-order"] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,94 @@
+{
+ "badge": "System Design",
+ "title": "Swiggy Order",
+ "level": "Beginner",
+ "slug": "swiggy_order",
+ "hook": {
+  "moment": "Raat 11 baje, Priya ne ₹249 ki biryani order ki",
+  "myth": "Swiggy ne turant rider bheja? Nahi.",
+  "question": "Raju theek usi minute kaise pahuncha jab biryani pack ho rahi thi?",
+  "audience": "everyone who orders on Swiggy/Zomato"
+ },
+ "headlines": {
+  "s1-hook": [
+   "11 PM · ₹249 KI *BIRYANI*",
+   "RIDER *TURANT* NIKLA?",
+   "TIMING ITNI *PERFECT* KAISE?"
+  ],
+  "s2-order": [
+   "*PLACE ORDER* DABAYA",
+   "ORDER *SWIGGY SERVER* PAR",
+   "RESTAURANT KI *TABLET* BAJI"
+  ],
+  "s3-prep": [
+   "KITNI DER MEIN *BANEGI?*",
+   "*3 ORDERS* PEHLE SE",
+   "PREP TIME: *15 MIN*"
+  ],
+  "s4-wait": [
+   "RIDER *ABHI* BHEJA TOH?",
+   "*11 MIN* KHADA RAHEGA"
+  ],
+  "s5-assign": [
+   "SWIGGY *RUKTA* HAI",
+   "HAR RIDER KI *LOCATION*",
+   "MIN 9: *RAJU*, 6 MIN DOOR"
+  ],
+  "s6-jit": [
+   "MIN 15: *DONO* READY",
+   "NA WAIT, NA *THANDA*",
+   "*JUST IN TIME* ASSIGNMENT"
+  ],
+  "s7-next": [
+   "LOCATION: *KUCH SEC* MEIN",
+   "BIKE ITNI *SMOOTH* KAISE?",
+   "*PART 2* MEIN"
+  ]
+ },
+ "sources": [
+  "https://ai.plainenglish.io/how-swiggy-uses-deep-learning-to-predict-food-delivery-times-a-case-study-through-my-lens-92004b7ef008",
+  "https://www.scribd.com/document/552613888/Swiggy-SCM-pdf",
+  "https://www.markhub24.com/post/when-every-minute-is-a-brand-promise-swiggy-s-delivery-time-prediction-algorithm"
+ ],
+ "width": 1080,
+ "height": 1920,
+ "styles": [
+  "assets/sw.css"
+ ],
+ "captions": false,
+ "caption_highlight": [],
+ "cover_at": 1.2,
+ "scenes": [
+  "s1-hook",
+  "s2-order",
+  "s3-prep",
+  "s4-wait",
+  "s5-assign",
+  "s6-jit",
+  "s7-next"
+ ],
+ "pad": 0.5,
+ "tracks": {
+  "hinglish": {
+   "audio": "assets/audio/hinglish",
+   "out": "out/swiggy_order_hinglish.mp4"
+  }
+ },
+ "voice": {
+  "hinglish": {
+   "engine": "gemini",
+   "voice": "Orus",
+   "model": "gemini-3.8-flash-tts"
+  }
+ },
+ "sfx": [],
+ "music": {
+  "file": "assets/music/bed.mp3",
+  "volume": 0.08
+ },
+ "outro_hold": 0.6,
+ "scripts": [
+  "assets/sw.js"
+ ],
+ "theme": "story"
+}

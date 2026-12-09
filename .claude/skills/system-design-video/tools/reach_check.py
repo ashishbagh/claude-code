@@ -57,7 +57,7 @@ if "?" not in opening:
 last = narr[-1].lower() if narr else ""
 if re.search(r"subscribe|follow|like karo|share karo|धन्यवाद|thanks for watching", last):
     fails.append("last scene has a spoken CTA/outro: end on the answer or a part-2 question; CTA goes in the caption")
-if video.get("outro_hold"):
+if video.get("outro_hold", 3.0) > 1.5:
     warns.append('"outro_hold" set: drop the channel outro card for Reels (people swipe at it, completion drops)')
 
 # --- words / pacing -----------------------------------------------------------------------------------------
