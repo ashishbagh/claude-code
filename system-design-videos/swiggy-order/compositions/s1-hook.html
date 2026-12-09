@@ -1,6 +1,6 @@
 <template>
   <div id="root" data-composition-id="s1-hook" data-width="1080" data-height="1920"
-       data-composition-variables='[{"id":"T","type":"number","label":"Scene length (s)","default":12.14},{"id":"S","type":"number","label":"Narration length (s)","default":11.64}]'>
+       data-composition-variables='[{"id":"T","type":"number","label":"Scene length (s)","default":11.924},{"id":"S","type":"number","label":"Narration length (s)","default":11.424}]'>
    <div class="sw-scene">
 
 <div class="sw-art" id="s1-art" style="background-image:url(assets/img/a_priya.jpg)"></div>
@@ -25,18 +25,18 @@
       const { T, S = T } = window.__hyperframes.getVariables();
       const tl = gsap.timeline({ paused: true });
       const at = (f) => f * S;
-      SW.heads(tl, "s1", [0, at(0.33), at(0.62)], T);
+      SW.heads(tl, "s1", [0, at(0.33), at(0.69)], T);
 
 SW.cam(tl, "#s1-art", [1.0, 0, 0], [1.12, 40, -30], 0, at(0.66));
 SW.pop(tl, "#s1-ph", 0.25, { x: 60 });
 tl.to("#s1-btn", { scale: 0.92, background: "#25a072", duration: 0.12, yoyo: true, repeat: 1 }, at(0.2));
 SW.fadeIn(tl, "#s1-done", at(0.23), 0.25);
 SW.pop(tl, "#s1-c1", at(0.36));
-SW.out(tl, "#s1-ph", at(0.56));
-tl.fromTo("#s1-no", { opacity: 0, scale: 1.8 }, { opacity: 1, scale: 1, duration: 0.25, ease: "back.out(2)" }, at(0.6));
-SW.out(tl, "#s1-c1", at(0.62)); SW.out(tl, "#s1-no", at(0.64));
-SW.fadeIn(tl, "#s1-art2", at(0.62), 0.5);
-SW.cam(tl, "#s1-art2", [1.15, 0, 0], [1.02, 0, 0], at(0.62), T);
+SW.out(tl, "#s1-ph", at(0.54));
+tl.fromTo("#s1-no", { opacity: 0, scale: 1.8 }, { opacity: 1, scale: 1, duration: 0.25, ease: "back.out(2)" }, at(0.595));
+SW.out(tl, "#s1-c1", at(0.66)); SW.out(tl, "#s1-no", at(0.68));
+SW.fadeIn(tl, "#s1-art2", at(0.69), 0.45);
+SW.cam(tl, "#s1-art2", [1.15, 0, 0], [1.02, 0, 0], at(0.69), T);
 SW.pop(tl, "#s1-c2", at(0.86), { x: -40 }); SW.pop(tl, "#s1-c3", at(0.88), { x: -40 }); SW.pop(tl, "#s1-c4", at(0.93), { scale: 1.3 });
 
       tl.to({}, { duration: 0.01 }, T - 0.01);

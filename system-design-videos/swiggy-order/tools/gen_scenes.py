@@ -43,7 +43,7 @@ def svg(paths):
 SCENES = {}
 
 # ---------------------------------------------------------------- s1: the moment, the myth, the question
-SCENES["s1-hook"] = dict(times="[0, at(0.33), at(0.62)]", body="""
+SCENES["s1-hook"] = dict(times="[0, at(0.33), at(0.69)]", body="""
 <div class="sw-art" id="P-art" style="background-image:url(assets/img/a_priya.jpg)"></div>
 <div class="sw-art" id="P-art2" style="background-image:url(assets/img/e_handover.jpg);opacity:0"></div>
 <div class="sw-shade"></div>
@@ -62,11 +62,11 @@ SW.pop(tl, "#P-ph", 0.25, { x: 60 });
 tl.to("#P-btn", { scale: 0.92, background: "#25a072", duration: 0.12, yoyo: true, repeat: 1 }, at(0.2));
 SW.fadeIn(tl, "#P-done", at(0.23), 0.25);
 SW.pop(tl, "#P-c1", at(0.36));
-SW.out(tl, "#P-ph", at(0.56));
-tl.fromTo("#P-no", { opacity: 0, scale: 1.8 }, { opacity: 1, scale: 1, duration: 0.25, ease: "back.out(2)" }, at(0.6));
-SW.out(tl, "#P-c1", at(0.62)); SW.out(tl, "#P-no", at(0.64));
-SW.fadeIn(tl, "#P-art2", at(0.62), 0.5);
-SW.cam(tl, "#P-art2", [1.15, 0, 0], [1.02, 0, 0], at(0.62), T);
+SW.out(tl, "#P-ph", at(0.54));
+tl.fromTo("#P-no", { opacity: 0, scale: 1.8 }, { opacity: 1, scale: 1, duration: 0.25, ease: "back.out(2)" }, at(0.595));
+SW.out(tl, "#P-c1", at(0.66)); SW.out(tl, "#P-no", at(0.68));
+SW.fadeIn(tl, "#P-art2", at(0.69), 0.45);
+SW.cam(tl, "#P-art2", [1.15, 0, 0], [1.02, 0, 0], at(0.69), T);
 SW.pop(tl, "#P-c2", at(0.86), { x: -40 }); SW.pop(tl, "#P-c3", at(0.88), { x: -40 }); SW.pop(tl, "#P-c4", at(0.93), { scale: 1.3 });
 """)
 
@@ -186,11 +186,11 @@ PTS = [(140, 1170), (260, 1120), (390, 1135), (520, 1085), (650, 1100), (780, 10
 SCENES["s7-next"] = dict(times="[0, at(0.48), at(0.88)]", body="""
 <div class="sw-art" id="P-art" style="background-image:url(assets/img/d_ride.jpg)"></div><div class="sw-shade"></div>
 <div class="sw-tl" id="P-map" style="top:990px;height:250px;padding:0"></div>
-<svg class="sw-svg" viewBox="0 0 1080 1920"><path id="P-path" d="M140,1170 C230,1120 300,1150 390,1135 S520,1080 650,1100 S760,1060 800,1045"
- fill="none" stroke="#3a4c80" stroke-width="10" stroke-linecap="round" opacity="0"/></svg>
-""" + "".join(f'<div class="sw-ping" id="P-g{i}" style="left:{x}px;top:{y}px;width:28px;height:28px;margin:-14px 0 0 -14px;background:#4DA3FF;border-color:#fff"></div>'
+<svg class="sw-svg" style="z-index:8" viewBox="0 0 1080 1920"><path id="P-path" d="M140,1170 C230,1120 300,1150 390,1135 S520,1080 650,1100 S760,1060 800,1045"
+ fill="none" stroke="#5b6fa8" stroke-width="10" stroke-linecap="round" opacity="0"/></svg>
+""" + "".join(f'<div class="sw-ping" id="P-g{i}" style="left:{x}px;top:{y}px;width:28px;height:28px;margin:-14px 0 0 -14px;background:#4DA3FF;border-color:#fff;z-index:9"></div>'
               for i, (x, y) in enumerate(PTS))
-  + '<div class="sw-rider me" id="P-bike" style="left:140px;top:1170px">🛵</div>'
+  + '<div class="sw-rider me" id="P-bike" style="left:140px;top:1170px;z-index:10">🛵</div>'
   + chip("P-q", "yellow", "?", 820, 1000, "font-size:56px")
   + '<div class="sw-chip yellow" id="P-p2" style="left:270px;top:700px;font-size:72px;padding:20px 44px;border-width:5px">PART 2 →</div>', js="""
 SW.cam(tl, "#P-art", [1.05, 0, -40], [1.15, 30, -70], 0, T);
@@ -203,6 +203,8 @@ G.forEach(([x, y], i) => {           // discrete GPS fixes: the bike jumps from 
   tl.set("#P-bike", { left: x, top: y }, t0);
 });
 tl.set("#P-bike", { left: 140, top: 1170 }, at(0.5));
+const seg = (at(0.86) - at(0.5)) / (G.length - 1);   // then the app glides smoothly between the same fixes
+G.slice(1).forEach(([x, y], i) => tl.to("#P-bike", { left: x, top: y, duration: seg, ease: "none" }, at(0.5) + i * seg));
 SW.pop(tl, "#P-q", at(0.62), { scale: 0.4 });
 SW.pop(tl, "#P-p2", at(0.88), { scale: 0.5 });
 """)

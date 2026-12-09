@@ -1,13 +1,13 @@
 <template>
   <div id="root" data-composition-id="s7-next" data-width="1080" data-height="1920"
-       data-composition-variables='[{"id":"T","type":"number","label":"Scene length (s)","default":8.012},{"id":"S","type":"number","label":"Narration length (s)","default":6.912}]'>
+       data-composition-variables='[{"id":"T","type":"number","label":"Scene length (s)","default":7.796},{"id":"S","type":"number","label":"Narration length (s)","default":6.696}]'>
    <div class="sw-scene">
 
 <div class="sw-art" id="s7-art" style="background-image:url(assets/img/d_ride.jpg)"></div><div class="sw-shade"></div>
 <div class="sw-tl" id="s7-map" style="top:990px;height:250px;padding:0"></div>
-<svg class="sw-svg" viewBox="0 0 1080 1920"><path id="s7-path" d="M140,1170 C230,1120 300,1150 390,1135 S520,1080 650,1100 S760,1060 800,1045"
- fill="none" stroke="#3a4c80" stroke-width="10" stroke-linecap="round" opacity="0"/></svg>
-<div class="sw-ping" id="s7-g0" style="left:140px;top:1170px;width:28px;height:28px;margin:-14px 0 0 -14px;background:#4DA3FF;border-color:#fff"></div><div class="sw-ping" id="s7-g1" style="left:260px;top:1120px;width:28px;height:28px;margin:-14px 0 0 -14px;background:#4DA3FF;border-color:#fff"></div><div class="sw-ping" id="s7-g2" style="left:390px;top:1135px;width:28px;height:28px;margin:-14px 0 0 -14px;background:#4DA3FF;border-color:#fff"></div><div class="sw-ping" id="s7-g3" style="left:520px;top:1085px;width:28px;height:28px;margin:-14px 0 0 -14px;background:#4DA3FF;border-color:#fff"></div><div class="sw-ping" id="s7-g4" style="left:650px;top:1100px;width:28px;height:28px;margin:-14px 0 0 -14px;background:#4DA3FF;border-color:#fff"></div><div class="sw-ping" id="s7-g5" style="left:780px;top:1050px;width:28px;height:28px;margin:-14px 0 0 -14px;background:#4DA3FF;border-color:#fff"></div><div class="sw-rider me" id="s7-bike" style="left:140px;top:1170px">🛵</div><div class="sw-chip yellow" id="s7-q" style="left:820px;top:1000px;font-size:56px">?</div><div class="sw-chip yellow" id="s7-p2" style="left:270px;top:700px;font-size:72px;padding:20px 44px;border-width:5px">PART 2 →</div>
+<svg class="sw-svg" style="z-index:8" viewBox="0 0 1080 1920"><path id="s7-path" d="M140,1170 C230,1120 300,1150 390,1135 S520,1080 650,1100 S760,1060 800,1045"
+ fill="none" stroke="#5b6fa8" stroke-width="10" stroke-linecap="round" opacity="0"/></svg>
+<div class="sw-ping" id="s7-g0" style="left:140px;top:1170px;width:28px;height:28px;margin:-14px 0 0 -14px;background:#4DA3FF;border-color:#fff;z-index:9"></div><div class="sw-ping" id="s7-g1" style="left:260px;top:1120px;width:28px;height:28px;margin:-14px 0 0 -14px;background:#4DA3FF;border-color:#fff;z-index:9"></div><div class="sw-ping" id="s7-g2" style="left:390px;top:1135px;width:28px;height:28px;margin:-14px 0 0 -14px;background:#4DA3FF;border-color:#fff;z-index:9"></div><div class="sw-ping" id="s7-g3" style="left:520px;top:1085px;width:28px;height:28px;margin:-14px 0 0 -14px;background:#4DA3FF;border-color:#fff;z-index:9"></div><div class="sw-ping" id="s7-g4" style="left:650px;top:1100px;width:28px;height:28px;margin:-14px 0 0 -14px;background:#4DA3FF;border-color:#fff;z-index:9"></div><div class="sw-ping" id="s7-g5" style="left:780px;top:1050px;width:28px;height:28px;margin:-14px 0 0 -14px;background:#4DA3FF;border-color:#fff;z-index:9"></div><div class="sw-rider me" id="s7-bike" style="left:140px;top:1170px;z-index:10">🛵</div><div class="sw-chip yellow" id="s7-q" style="left:820px;top:1000px;font-size:56px">?</div><div class="sw-chip yellow" id="s7-p2" style="left:270px;top:700px;font-size:72px;padding:20px 44px;border-width:5px">PART 2 →</div>
     <div class="sw-top"><span><b>SYSTEM DESIGN</b> · SWIGGY</span><span>@dsalgo_ai</span></div>
     <div class="sw-h" id="s7-h0">LOCATION: <i>KUCH SEC</i> MEIN</div>
     <div class="sw-h" id="s7-h1">BIKE ITNI <i>SMOOTH</i> KAISE?</div>
@@ -31,6 +31,8 @@ G.forEach(([x, y], i) => {           // discrete GPS fixes: the bike jumps from 
   tl.set("#s7-bike", { left: x, top: y }, t0);
 });
 tl.set("#s7-bike", { left: 140, top: 1170 }, at(0.5));
+const seg = (at(0.86) - at(0.5)) / (G.length - 1);   // then the app glides smoothly between the same fixes
+G.slice(1).forEach(([x, y], i) => tl.to("#s7-bike", { left: x, top: y, duration: seg, ease: "none" }, at(0.5) + i * seg));
 SW.pop(tl, "#s7-q", at(0.62), { scale: 0.4 });
 SW.pop(tl, "#s7-p2", at(0.88), { scale: 0.5 });
 

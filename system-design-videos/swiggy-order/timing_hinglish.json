@@ -3,45 +3,45 @@
   {
    "id": "s1-hook",
    "start": 0,
-   "length": 12.14,
-   "speech": 11.64
+   "length": 11.924,
+   "speech": 11.424
   },
   {
    "id": "s2-order",
-   "start": 12.14,
-   "length": 8.06,
-   "speech": 7.56
+   "start": 11.924,
+   "length": 7.844,
+   "speech": 7.344
   },
   {
    "id": "s3-prep",
-   "start": 20.2,
-   "length": 10.556,
-   "speech": 10.056
+   "start": 19.768,
+   "length": 10.364,
+   "speech": 9.864
   },
   {
    "id": "s4-wait",
-   "start": 30.756,
-   "length": 7.412,
-   "speech": 6.912
+   "start": 30.132,
+   "length": 7.22,
+   "speech": 6.72
   },
   {
    "id": "s5-assign",
-   "start": 38.168,
-   "length": 11.9,
-   "speech": 11.4
+   "start": 37.352,
+   "length": 11.708,
+   "speech": 11.208
   },
   {
    "id": "s6-jit",
-   "start": 50.068,
-   "length": 10.172,
-   "speech": 9.672
+   "start": 49.06,
+   "length": 9.956,
+   "speech": 9.456
   },
   {
    "id": "s7-next",
-   "start": 60.24,
-   "length": 8.012,
-   "speech": 6.912
+   "start": 59.016,
+   "length": 7.796,
+   "speech": 6.696
   }
  ],
- "total": 68.252
+ "total": 66.812
 }

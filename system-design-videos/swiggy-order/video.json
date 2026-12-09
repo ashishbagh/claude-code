@@ -81,10 +81,268 @@
    "model": "gemini-3.8-flash-tts"
   }
  },
- "sfx": [],
+ "sfx": [
+  {
+   "scene": "s1-hook",
+   "sec": 0.08,
+   "sound": "whoosh-short",
+   "volume": 0.161,
+   "align": "start"
+  },
+  {
+   "scene": "s1-hook",
+   "at": 0.2,
+   "sound": "pop",
+   "volume": 0.226
+  },
+  {
+   "scene": "s1-hook",
+   "at": 0.235,
+   "sound": "success-chime",
+   "volume": 0.215
+  },
+  {
+   "scene": "s1-hook",
+   "at": 0.36,
+   "sound": "pop",
+   "volume": 0.226
+  },
+  {
+   "scene": "s1-hook",
+   "at": 0.6,
+   "sound": "error-buzz",
+   "volume": 0.085
+  },
+  {
+   "scene": "s1-hook",
+   "at": 0.69,
+   "sound": "whoosh",
+   "volume": 0.181
+  },
+  {
+   "scene": "s1-hook",
+   "at": 0.86,
+   "sound": "ping",
+   "volume": 0.275
+  },
+  {
+   "scene": "s1-hook",
+   "at": 0.93,
+   "sound": "pop",
+   "volume": 0.226
+  },
+  {
+   "scene": "s2-order",
+   "sec": 0.08,
+   "sound": "pop",
+   "volume": 0.226,
+   "align": "start"
+  },
+  {
+   "scene": "s2-order",
+   "at": 0.2,
+   "sound": "whoosh-short",
+   "volume": 0.161
+  },
+  {
+   "scene": "s2-order",
+   "at": 0.47,
+   "sound": "cash-register",
+   "volume": 0.212
+  },
+  {
+   "scene": "s2-order",
+   "at": 0.62,
+   "sound": "pop",
+   "volume": 0.226
+  },
+  {
+   "scene": "s2-order",
+   "at": 0.73,
+   "sound": "ping",
+   "volume": 0.275
+  },
+  {
+   "scene": "s2-order",
+   "at": 0.82,
+   "sound": "ping",
+   "volume": 0.275
+  },
+  {
+   "scene": "s3-prep",
+   "sec": 0.08,
+   "sound": "whoosh",
+   "volume": 0.181,
+   "align": "start"
+  },
+  {
+   "scene": "s3-prep",
+   "at": 0.16,
+   "sound": "pop",
+   "volume": 0.226
+  },
+  {
+   "scene": "s3-prep",
+   "at": 0.42,
+   "sound": "pop",
+   "volume": 0.226
+  },
+  {
+   "scene": "s3-prep",
+   "at": 0.53,
+   "sound": "pop",
+   "volume": 0.226
+  },
+  {
+   "scene": "s3-prep",
+   "at": 0.63,
+   "sound": "pop",
+   "volume": 0.226
+  },
+  {
+   "scene": "s3-prep",
+   "at": 0.8,
+   "sound": "tick",
+   "volume": 0.501,
+   "align": "start",
+   "dur": 1.8
+  },
+  {
+   "scene": "s3-prep",
+   "at": 0.95,
+   "sound": "ping",
+   "volume": 0.275
+  },
+  {
+   "scene": "s4-wait",
+   "sec": 0.08,
+   "sound": "whoosh",
+   "volume": 0.181,
+   "align": "start"
+  },
+  {
+   "scene": "s4-wait",
+   "at": 0.2,
+   "sound": "tick",
+   "volume": 0.501,
+   "align": "start",
+   "dur": 1.8
+  },
+  {
+   "scene": "s4-wait",
+   "at": 0.46,
+   "sound": "error-buzz",
+   "volume": 0.085
+  },
+  {
+   "scene": "s4-wait",
+   "at": 0.68,
+   "sound": "pop",
+   "volume": 0.226
+  },
+  {
+   "scene": "s5-assign",
+   "sec": 0.08,
+   "sound": "pop",
+   "volume": 0.226,
+   "align": "start"
+  },
+  {
+   "scene": "s5-assign",
+   "at": 0.2,
+   "sound": "ping",
+   "volume": 0.275
+  },
+  {
+   "scene": "s5-assign",
+   "at": 0.32,
+   "sound": "ping",
+   "volume": 0.275
+  },
+  {
+   "scene": "s5-assign",
+   "at": 0.59,
+   "sound": "pop",
+   "volume": 0.226
+  },
+  {
+   "scene": "s5-assign",
+   "at": 0.79,
+   "sound": "ping",
+   "volume": 0.275
+  },
+  {
+   "scene": "s5-assign",
+   "at": 0.9,
+   "sound": "success-chime",
+   "volume": 0.215
+  },
+  {
+   "scene": "s6-jit",
+   "sec": 0.08,
+   "sound": "whoosh",
+   "volume": 0.181,
+   "align": "start"
+  },
+  {
+   "scene": "s6-jit",
+   "at": 0.1,
+   "sound": "pop",
+   "volume": 0.226
+  },
+  {
+   "scene": "s6-jit",
+   "at": 0.26,
+   "sound": "pop",
+   "volume": 0.226
+  },
+  {
+   "scene": "s6-jit",
+   "at": 0.42,
+   "sound": "pop",
+   "volume": 0.226
+  },
+  {
+   "scene": "s6-jit",
+   "at": 0.57,
+   "sound": "pop",
+   "volume": 0.226
+  },
+  {
+   "scene": "s6-jit",
+   "at": 0.74,
+   "sound": "success-chime",
+   "volume": 0.215
+  },
+  {
+   "scene": "s6-jit",
+   "at": 0.84,
+   "sound": "pop",
+   "volume": 0.226
+  },
+  {
+   "scene": "s7-next",
+   "sec": 0.08,
+   "sound": "whoosh",
+   "volume": 0.181,
+   "align": "start"
+  },
+  {
+   "scene": "s7-next",
+   "at": 0.62,
+   "sound": "pop",
+   "volume": 0.226
+  },
+  {
+   "scene": "s7-next",
+   "at": 0.88,
+   "sound": "sparkle",
+   "volume": 0.145
+  }
+ ],
  "music": {
   "file": "assets/music/bed.mp3",
-  "volume": 0.08
+  "volume": 0.057
  },
  "outro_hold": 0.6,
  "scripts": [

@@ -17,16 +17,7 @@ outdir = os.path.join(proj, cfg["tracks"][track]["audio"]); os.makedirs(outdir, 
 url = f"https://generativelanguage.googleapis.com/v1beta/models/{vc['model']}:generateContent"
 
 
-def strip_end_click(pcm, rate):
-    """Gemini audio ends with a ~0.16 s loud click after the speech has gone silent: cut it."""
-    x = array.array("h", pcm); w = rate // 100
-    db = [20 * math.log10(math.sqrt(sum(v * v for v in x[k:k + w]) / w) / 32768 + 1e-9) for k in range(max(0, len(x) - 40 * w), len(x) - w + 1, w)]
-    k = max(0, len(db) - 30)
-    while k < len(db) and db[k] < -20:
-        k += 1
-    if 10 <= k < len(db) and max(db[k - 10:k]) < -40:
-        x = x[:len(x) - (len(db) - k + 1) * w]
-    return x.tobytes()
+from tts_clean import strip_end_click   # noqa: E402  (cuts the end-of-clip click/burst; see tts_clean.py)
 
 
 for i, text in enumerate(lines, 1):
