@@ -18,6 +18,64 @@ Reel for the English track unless `no-reel`. Level default Intermediate.
 **Reference project** – read it before writing scenes: `system-design-videos/tiny-url/`
 (`video.json`, `narration.json`, `compositions/*.html`, `assets/tinyurl3d.js`).
 
+## Reach rules: mandatory for every 9:16 Reel (they override anything below)
+
+Why: a UPI explainer by another creator (Manali, ₹180 Maggi, PhonePe) got ~1M views, 131K shares, 91K saves in
+50 s. Our reels (UPI song, JWT, Idempotency, Refresh Token, Distributed Lock) got ~1K. The polish was similar.
+The difference was who the reel is for, the first 13 seconds, how often the screen changes, the node visuals
+and the ending. Instagram ranks Reels mostly on watch time/completion and sends per reach, so a reel that only
+interview-prep engineers finish and nobody forwards to a WhatsApp group stays small.
+
+**Look at these three images before planning** (`references/`, sources in `references/src/*.html`):
+- `references/hook.png`: the hook anatomy (moment → myth-break → open question → answer) and what we did wrong.
+- `references/nodes.png`: abstract wireframe boxes vs real things with icons, names and live values.
+- `references/layout.png`: the frame grammar every beat follows (header strip, ≤ 6-word headline, one visual,
+  red ✗ / green ✓ verdict chips, safe zones, no subscribe card).
+
+**R1. Audience = everyone who uses the product, not interview candidates.** Pick the topic through an app
+moment millions have lived (UPI soundbox "₹180 prapt hue", Ola showing two drivers, Zomato "order placed" twice,
+IRCTC Tatkal at 10:00, OTP arriving late). The concept (distributed lock, idempotency) is the *answer*, named
+late. Never open with "Interviewer poochega" / "TUMNE BOLA" / a title card / "Asked at" chips: those go in the
+caption or nowhere.
+
+**R2. The hook is three beats in 13 s, written into `video.json` before anything else:**
+```json
+"hook": {"moment": "Manali, ₹180 ki Maggi, PhonePe se pay", "myth": "Paisa PhonePe ke paas nahi gaya",
+         "question": "Toh soundbox ne '₹180 prapt hue' kaise bola?", "audience": "every UPI user"}
+```
+- 0–3 s **moment**: first sentence 4–14 words, a place / price / number / app / person. Frame 1 already shows
+  the scene and is moving (no black, no title).
+- 3–8 s **myth-break**: say the thing the viewer believes is false ("nahi", red ✗ chip).
+- 8–13 s **open question**, pointing at proof they have seen or heard (soundbox voice, "ride confirmed" on two
+  phones). Use the real-life sound or UI moment as audio/visual proof.
+
+**R3. Length 45–75 s, one idea.** About 240 Hinglish words at Orus pace. A topic that needs more becomes part 1 /
+part 2, and part 1 ends on the next question ("Phir NPCI tumhare bank se poochta hai: PIN sahi hai?").
+
+**R4. The screen changes every 2–4 s.** Each beat has its own CAPS headline (≤ 6 words, one yellow word, a
+question or claim) listed in `video.json` `"headlines": {"s1-hook": ["MANALI · ₹180 KI MAGGI", "₹180 PHONEPE
+KE PAAS?", …]}`, and a new visual: a zoom, a new node, a phone screen step, a chip. No 15-s scene with one
+static stage.
+
+**R5. Nodes are real things** (`references/nodes.png`): an illustrated scene or a real-looking phone screen for the
+user moment; diagram nodes as icon cards with the actual name (PhonePe app, YES Bank, NPCI, SBI / Ola server,
+Redis, Rides DB) and the live value on them (`r77 → Raju`, `A/C ****6821`). Real company names as text; no
+copied logos. Diagrams grow bottom-up or radially one node at a time, as each is said; nothing is pre-drawn.
+The 3D wireframe blueprint strip (CLIENT · API · REDIS · DB) is for long-form 16:9 only, never the Reel hook.
+
+**R6. Plain words first, term after.** "PIN phone pe hi lock ho jaata hai, PhonePe bhi nahi padh sakta" before
+"encryption". Every term is said only after the viewer has seen what it does.
+
+**R7. End on the answer or a part-2 question. No spoken subscribe, no outro card** (`outro_hold` 0). The ask
+(save / comment keyword / follow for part 2) lives in the caption (ig-caption skill).
+
+**R8. Gate.** Before voicing: `python3 $T/reach_check.py <proj> <track> --draft`; after `build.py`:
+`python3 $T/reach_check.py <proj> <track>`. Any FAIL = rewrite, don't voice/render. Then still send the user the
+first 3 frames (0 s, 4 s, 9 s) for approval before the full render.
+
+Where the sections below disagree (8 scenes ≤ 2:50, "Asked at" in the intro, interviewer opener, channel outro
+required), the Reach rules win for Reels. Those rules still apply to the 16:9 long-form video.
+
 ## Two formats
 
 - **Landscape (default)**: 1920×1080 explainer + a Reel made from it by `insta.py` (letterboxed video,

@@ -1,0 +1,6 @@
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1080px;background:#0E1730;color:#fff;font-family:"DejaVu Sans",Arial,sans-serif;padding:48px}
+h1{font-size:46px;margin-bottom:8px}
+.sub{color:#9fb0d0;font-size:26px;margin-bottom:36px}
+.mono{font-family:"DejaVu Sans Mono",monospace;letter-spacing:2px;text-transform:uppercase}
+.y{color:#FFC83D}.r{color:#F2594B}.g{color:#2FBF8A}.b{color:#4DA3FF}

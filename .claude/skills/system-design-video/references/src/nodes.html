@@ -1,0 +1,23 @@
+<html><head><link rel=stylesheet href=base.css><style>
+.cols{display:flex;gap:28px}.col{flex:1}.lab{font-size:28px;margin-bottom:16px}
+.panel{background:#16213F;border-radius:18px;padding:26px;min-height:640px;border:2px solid}
+.wire{border:2px dashed #22d3ee;border-radius:6px;padding:26px;margin:16px auto;width:260px;text-align:center;font-size:26px;color:#22d3ee;font-family:"DejaVu Sans Mono"}
+.card{display:flex;align-items:center;gap:16px;background:#0b1226;border:2px solid #4DA3FF;border-radius:16px;padding:14px 18px;margin:14px 0}
+.ic{width:76px;height:76px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:44px}
+.nm{font-size:26px;font-weight:bold}.rl{font-size:20px;color:#9fb0d0}
+.note{font-size:22px;color:#cdd6ee;margin-top:18px;line-height:1.4}
+.chip{display:inline-block;font-size:20px;padding:4px 12px;border-radius:20px;margin-top:6px}
+</style></head><body>
+<h1>Nodes: <span class=r>abstract box</span> vs <span class=g>real thing</span></h1>
+<div class=sub>A viewer must know what a node is without reading the label.</div>
+<div class=cols>
+<div class=col><div class="lab r">✗ What we did</div><div class=panel style="border-color:#F2594B">
+ <div class=wire>CLIENT</div><div class=wire>API</div><div class=wire>REDIS</div><div class=wire>DB</div>
+ <div class=note>Same wireframe shape for everything. Only the word changes. Feels like a whiteboard, not a story.</div></div></div>
+<div class=col><div class="lab g">✓ Do this</div><div class=panel style="border-color:#2FBF8A">
+ <div class=card><div class=ic style="background:#4DA3FF33">📱</div><div><div class=nm>Priya’s phone</div><div class=rl>Ola app · “Book ride”</div></div></div>
+ <div class=card style="border-color:#a78bfa"><div class=ic style="background:#a78bfa33">🖥️</div><div><div class=nm>Ola server</div><div class=rl>ride service</div></div></div>
+ <div class=card style="border-color:#F2594B"><div class=ic style="background:#F2594B33">🔒</div><div><div class=nm>Redis lock</div><div class=rl>lock:r77 · 10 s</div><span class=chip style="background:#F2594B33;color:#F2594B">AMIT ✗</span></div></div>
+ <div class=card style="border-color:#2FBF8A"><div class=ic style="background:#2FBF8A33">🗄️</div><div><div class=nm>Rides DB</div><div class=rl>r77 → Raju</div><span class=chip style="background:#2FBF8A33;color:#2FBF8A">ASSIGNED ✓</span></div></div>
+ <div class=note>Icon or illustrated object + who/what it is + the live value on it. Real names (UPI, NPCI, SBI) as text.</div></div></div>
+</div></body></html>
