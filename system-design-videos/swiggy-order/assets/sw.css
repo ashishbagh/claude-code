@@ -119,3 +119,12 @@ svg.sw-svg { position: absolute; inset: 0; width: 1080px; height: 1920px; z-inde
 .sw-ping { position: absolute; width: 64px; height: 64px; margin: -32px 0 0 -32px; border-radius: 50%; border: 3px solid var(--blue); opacity: 0; z-index: 5; }
 .sw-clock { position: absolute; left: 65px; top: 500px; padding: 12px 24px; border-radius: 18px; background: rgba(11,18,38,.95);
   border: 3px solid var(--orange); font: 800 40px/1 var(--mono); color: var(--orange); opacity: 0; z-index: 8; }
+
+/* closing call-out (user asked for it on this reel) */
+.sw-cta { position: absolute; left: 140px; width: 700px; top: 520px; padding: 30px 34px 34px; border-radius: 30px; text-align: center;
+  background: rgba(11,18,38,.95); border: 3px solid var(--line); opacity: 0; z-index: 9; }
+.sw-cta .q { font: 800 46px/1.1 var(--sans); }
+.sw-cta .sub { display: inline-block; margin: 26px 0 16px; padding: 20px 50px; border-radius: 20px; background: #e62117;
+  font: 900 50px/1 var(--sans); color: #fff; opacity: 0; }
+.sw-cta .sub #s7-s2 { display: none; }
+.sw-cta .h { font: 800 44px/1 var(--mono); color: var(--yellow); }

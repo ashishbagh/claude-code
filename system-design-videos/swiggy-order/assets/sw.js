@@ -21,7 +21,7 @@ window.SW = (function () {
   function fadeIn(tl, sel, at, d) { tl.fromTo(sel, { opacity: 0 }, { opacity: 1, duration: d || 0.45, ease: "power1.out" }, at); }
   // arrow: an SVG <path> drawn from start to end (needs pathLength=1 and stroke-dasharray 1)
   function draw(tl, sel, at, d) {
-    tl.fromTo(sel, { strokeDashoffset: 1, opacity: 1 }, { strokeDashoffset: 0, duration: d || 0.5, ease: "power2.inOut" }, at);
+    tl.fromTo(sel, { strokeDashoffset: 1.1, opacity: 1 }, { strokeDashoffset: 0, duration: d || 0.5, ease: "power2.inOut" }, at);
   }
   // a labelled packet travelling along a straight line
   function packet(tl, sel, x0, y0, x1, y1, at, d) {

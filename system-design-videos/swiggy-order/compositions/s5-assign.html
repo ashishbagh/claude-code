@@ -39,7 +39,7 @@ tl.to("#s5-raju", { scale: 1.35, duration: 0.3, ease: "back.out(2)" }, at(0.59))
 tl.set("#s5-route", { opacity: 1 }, at(0.6)); tl.fromTo("#s5-route", { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.6 }, at(0.6));
 SW.pop(tl, "#s5-c1", at(0.62)); SW.pop(tl, "#s5-c2", at(0.79));
 SW.pop(tl, "#s5-ok", at(0.9));
-tl.to("#s5-raju", { left: 450, top: 860, duration: T - at(0.9), ease: "none" }, at(0.9));
+tl.to("#s5-raju", { x: 120, y: -120, duration: T - at(0.9), ease: "none" }, at(0.9));
 
       tl.to({}, { duration: 0.01 }, T - 0.01);
       window.__timelines["s5-assign"] = tl;

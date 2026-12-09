@@ -1,17 +1,19 @@
 <template>
   <div id="root" data-composition-id="s7-next" data-width="1080" data-height="1920"
-       data-composition-variables='[{"id":"T","type":"number","label":"Scene length (s)","default":7.796},{"id":"S","type":"number","label":"Narration length (s)","default":6.696}]'>
+       data-composition-variables='[{"id":"T","type":"number","label":"Scene length (s)","default":10.7},{"id":"S","type":"number","label":"Narration length (s)","default":9.6}]'>
    <div class="sw-scene">
 
 <div class="sw-art" id="s7-art" style="background-image:url(assets/img/d_ride.jpg)"></div><div class="sw-shade"></div>
 <div class="sw-tl" id="s7-map" style="top:990px;height:250px;padding:0"></div>
 <svg class="sw-svg" style="z-index:8" viewBox="0 0 1080 1920"><path id="s7-path" d="M140,1170 C230,1120 300,1150 390,1135 S520,1080 650,1100 S760,1060 800,1045"
  fill="none" stroke="#5b6fa8" stroke-width="10" stroke-linecap="round" opacity="0"/></svg>
-<div class="sw-ping" id="s7-g0" style="left:140px;top:1170px;width:28px;height:28px;margin:-14px 0 0 -14px;background:#4DA3FF;border-color:#fff;z-index:9"></div><div class="sw-ping" id="s7-g1" style="left:260px;top:1120px;width:28px;height:28px;margin:-14px 0 0 -14px;background:#4DA3FF;border-color:#fff;z-index:9"></div><div class="sw-ping" id="s7-g2" style="left:390px;top:1135px;width:28px;height:28px;margin:-14px 0 0 -14px;background:#4DA3FF;border-color:#fff;z-index:9"></div><div class="sw-ping" id="s7-g3" style="left:520px;top:1085px;width:28px;height:28px;margin:-14px 0 0 -14px;background:#4DA3FF;border-color:#fff;z-index:9"></div><div class="sw-ping" id="s7-g4" style="left:650px;top:1100px;width:28px;height:28px;margin:-14px 0 0 -14px;background:#4DA3FF;border-color:#fff;z-index:9"></div><div class="sw-ping" id="s7-g5" style="left:780px;top:1050px;width:28px;height:28px;margin:-14px 0 0 -14px;background:#4DA3FF;border-color:#fff;z-index:9"></div><div class="sw-rider me" id="s7-bike" style="left:140px;top:1170px;z-index:10">🛵</div><div class="sw-chip yellow" id="s7-q" style="left:820px;top:1000px;font-size:56px">?</div><div class="sw-chip yellow" id="s7-p2" style="left:270px;top:700px;font-size:72px;padding:20px 44px;border-width:5px">PART 2 →</div>
+<div class="sw-ping" id="s7-g0" style="left:140px;top:1170px;width:28px;height:28px;margin:-14px 0 0 -14px;background:#4DA3FF;border-color:#fff;z-index:9"></div><div class="sw-ping" id="s7-g1" style="left:260px;top:1120px;width:28px;height:28px;margin:-14px 0 0 -14px;background:#4DA3FF;border-color:#fff;z-index:9"></div><div class="sw-ping" id="s7-g2" style="left:390px;top:1135px;width:28px;height:28px;margin:-14px 0 0 -14px;background:#4DA3FF;border-color:#fff;z-index:9"></div><div class="sw-ping" id="s7-g3" style="left:520px;top:1085px;width:28px;height:28px;margin:-14px 0 0 -14px;background:#4DA3FF;border-color:#fff;z-index:9"></div><div class="sw-ping" id="s7-g4" style="left:650px;top:1100px;width:28px;height:28px;margin:-14px 0 0 -14px;background:#4DA3FF;border-color:#fff;z-index:9"></div><div class="sw-ping" id="s7-g5" style="left:780px;top:1050px;width:28px;height:28px;margin:-14px 0 0 -14px;background:#4DA3FF;border-color:#fff;z-index:9"></div><div class="sw-rider me" id="s7-bike" style="left:140px;top:1170px;z-index:10">🛵</div><div class="sw-chip yellow" id="s7-q" style="left:820px;top:1000px;font-size:56px">?</div><div class="sw-cta" id="s7-cta"><div class="q">👍 Pasand aaya?</div>
+  <div class="sub" id="s7-sub"><span id="s7-s1">▶ SUBSCRIBE</span><span id="s7-s2">✓ SUBSCRIBED</span></div>
+  <div class="h">@dsalgo_ai</div></div><div class="sw-chip yellow" id="s7-cm" style="left:200px;top:850px;font-size:44px;padding:16px 34px">💬 Comment: PART 2</div>
     <div class="sw-top"><span><b>SYSTEM DESIGN</b> · SWIGGY</span><span>@dsalgo_ai</span></div>
     <div class="sw-h" id="s7-h0">LOCATION: <i>KUCH SEC</i> MEIN</div>
     <div class="sw-h" id="s7-h1">BIKE ITNI <i>SMOOTH</i> KAISE?</div>
-    <div class="sw-h" id="s7-h2"><i>PART 2</i> MEIN</div>
+    <div class="sw-h" id="s7-h2">COMMENT <i>PART 2</i></div>
    </div>
   </div>
   <script>
@@ -19,22 +21,27 @@
       const { T, S = T } = window.__hyperframes.getVariables();
       const tl = gsap.timeline({ paused: true });
       const at = (f) => f * S;
-      SW.heads(tl, "s7", [0, at(0.48), at(0.88)], T);
+      SW.heads(tl, "s7", [0, at(0.26), at(0.85)], T);
 
 SW.cam(tl, "#s7-art", [1.05, 0, -40], [1.15, 30, -70], 0, T);
 SW.fadeIn(tl, "#s7-map", 0.1, 0.3); tl.to("#s7-path", { opacity: 1, duration: 0.3 }, 0.15);
 SW.fadeIn(tl, "#s7-bike", 0.2, 0.2);
 const G = [[140, 1170], [260, 1120], [390, 1135], [520, 1085], [650, 1100], [780, 1050]];
 G.forEach(([x, y], i) => {           // discrete GPS fixes: the bike jumps from point to point
-  const t0 = 0.3 + i * (at(0.46) - 0.3) / G.length;
+  const t0 = 0.3 + i * (at(0.24) - 0.3) / G.length;
   tl.fromTo("#s7-g" + i, { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1, duration: 0.15 }, t0);
-  tl.set("#s7-bike", { left: x, top: y }, t0);
+  tl.set("#s7-bike", { x: x - 140, y: y - 1170 }, t0);
 });
-tl.set("#s7-bike", { left: 140, top: 1170 }, at(0.5));
-const seg = (at(0.86) - at(0.5)) / (G.length - 1);   // then the app glides smoothly between the same fixes
-G.slice(1).forEach(([x, y], i) => tl.to("#s7-bike", { left: x, top: y, duration: seg, ease: "none" }, at(0.5) + i * seg));
-SW.pop(tl, "#s7-q", at(0.62), { scale: 0.4 });
-SW.pop(tl, "#s7-p2", at(0.88), { scale: 0.5 });
+tl.set("#s7-bike", { x: 0, y: 0 }, at(0.27));
+const seg = (at(0.52) - at(0.27)) / (G.length - 1);   // then the app glides smoothly between the same fixes
+G.slice(1).forEach(([x, y], i) => tl.to("#s7-bike", { x: x - 140, y: y - 1170, duration: seg, ease: "none" }, at(0.27) + i * seg));
+SW.pop(tl, "#s7-q", at(0.4), { scale: 0.4 });
+SW.pop(tl, "#s7-cta", at(0.55), { scale: 0.85 });
+SW.pop(tl, "#s7-sub", at(0.66), { scale: 0.6 });
+tl.to("#s7-sub", { scale: 0.92, duration: 0.1, yoyo: true, repeat: 1 }, at(0.78));
+tl.set("#s7-s1", { display: "none" }, at(0.79)); tl.set("#s7-s2", { display: "inline" }, at(0.79));
+tl.set("#s7-sub", { background: "#3a4466" }, at(0.79));
+SW.pop(tl, "#s7-cm", at(0.85), { scale: 0.5 });
 
       tl.to({}, { duration: 0.01 }, T - 0.01);
       window.__timelines["s7-next"] = tl;

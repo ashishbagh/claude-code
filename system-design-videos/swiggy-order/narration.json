@@ -6,6 +6,6 @@
   "अगर rider अभी भेज दिया, तो वो 4 minute में पहुँचेगा, और 11 minute खड़ा रहेगा. उतने में वो एक और order deliver कर देता.",
   "इसलिए Swiggy रुकता है. हर rider कुछ seconds में अपनी location भेजता है. Minute 9 पर system देखता है: Raju सिर्फ 1.2 km दूर है, 6 minute में पहुँचेगा. Order Raju को.",
   "Minute 15: biryani pack, और Raju counter पर. ना rider खड़ा रहा, ना biryani ठंडी हुई. इसे कहते हैं Just In Time assignment.",
-  "लेकिन Raju location तो कुछ seconds में भेजता है. फिर map पर उसकी bike इतनी smooth कैसे चलती है? Part 2 में."
+  "लेकिन Raju location तो कुछ seconds में भेजता है. फिर map पर उसकी bike इतनी smooth कैसे चलती है? पसंद आया, तो D S Algo A I को subscribe करो, और comment में लिखो: part 2."
  ]
 }

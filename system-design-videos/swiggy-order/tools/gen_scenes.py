@@ -29,8 +29,8 @@ def chip(i, cls, text, x, y, extra=""):
 
 
 def arrow(i, d, color="#4DA3FF", dash=False):
-    da = 'stroke-dasharray="1"' if not dash else 'stroke-dasharray="0.03 0.02"'
-    return (f'<path id="{i}" d="{d}" pathLength="1" {da} stroke-dashoffset="1" fill="none" stroke="{color}" '
+    da = 'stroke-dasharray="1 1.2"' if not dash else 'stroke-dasharray="0.03 0.02"'
+    return (f'<path id="{i}" d="{d}" pathLength="1" {da} stroke-dashoffset="1.1" fill="none" stroke="{color}" '
             f'stroke-width="6" stroke-linecap="round" marker-end="url(#ah-{color[1:]})" opacity="0"/>')
 
 
@@ -162,7 +162,7 @@ tl.to("#P-raju", { scale: 1.35, duration: 0.3, ease: "back.out(2)" }, at(0.59));
 tl.set("#P-route", { opacity: 1 }, at(0.6)); tl.fromTo("#P-route", { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.6 }, at(0.6));
 SW.pop(tl, "#P-c1", at(0.62)); SW.pop(tl, "#P-c2", at(0.79));
 SW.pop(tl, "#P-ok", at(0.9));
-tl.to("#P-raju", { left: 450, top: 860, duration: T - at(0.9), ease: "none" }, at(0.9));
+tl.to("#P-raju", { x: 120, y: -120, duration: T - at(0.9), ease: "none" }, at(0.9));
 """)
 
 # ---------------------------------------------------------------- s6: minute 15, both ready → name the concept
@@ -183,7 +183,7 @@ SW.pop(tl, "#P-f", at(0.84));
 
 # ---------------------------------------------------------------- s7: part-2 question (GPS points vs smooth bike)
 PTS = [(140, 1170), (260, 1120), (390, 1135), (520, 1085), (650, 1100), (780, 1050)]
-SCENES["s7-next"] = dict(times="[0, at(0.48), at(0.88)]", body="""
+SCENES["s7-next"] = dict(times="[0, at(0.26), at(0.85)]", body="""
 <div class="sw-art" id="P-art" style="background-image:url(assets/img/d_ride.jpg)"></div><div class="sw-shade"></div>
 <div class="sw-tl" id="P-map" style="top:990px;height:250px;padding:0"></div>
 <svg class="sw-svg" style="z-index:8" viewBox="0 0 1080 1920"><path id="P-path" d="M140,1170 C230,1120 300,1150 390,1135 S520,1080 650,1100 S760,1060 800,1045"
@@ -192,21 +192,29 @@ SCENES["s7-next"] = dict(times="[0, at(0.48), at(0.88)]", body="""
               for i, (x, y) in enumerate(PTS))
   + '<div class="sw-rider me" id="P-bike" style="left:140px;top:1170px;z-index:10">🛵</div>'
   + chip("P-q", "yellow", "?", 820, 1000, "font-size:56px")
-  + '<div class="sw-chip yellow" id="P-p2" style="left:270px;top:700px;font-size:72px;padding:20px 44px;border-width:5px">PART 2 →</div>', js="""
+  + '''<div class="sw-cta" id="P-cta"><div class="q">👍 Pasand aaya?</div>
+  <div class="sub" id="P-sub"><span id="P-s1">▶ SUBSCRIBE</span><span id="P-s2">✓ SUBSCRIBED</span></div>
+  <div class="h">@dsalgo_ai</div></div>'''
+  + chip("P-cm", "yellow", "💬 Comment: PART 2", 200, 850, "font-size:44px;padding:16px 34px"), js="""
 SW.cam(tl, "#P-art", [1.05, 0, -40], [1.15, 30, -70], 0, T);
 SW.fadeIn(tl, "#P-map", 0.1, 0.3); tl.to("#P-path", { opacity: 1, duration: 0.3 }, 0.15);
 SW.fadeIn(tl, "#P-bike", 0.2, 0.2);
 const G = """ + json.dumps(PTS) + """;
 G.forEach(([x, y], i) => {           // discrete GPS fixes: the bike jumps from point to point
-  const t0 = 0.3 + i * (at(0.46) - 0.3) / G.length;
+  const t0 = 0.3 + i * (at(0.24) - 0.3) / G.length;
   tl.fromTo("#P-g" + i, { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1, duration: 0.15 }, t0);
-  tl.set("#P-bike", { left: x, top: y }, t0);
+  tl.set("#P-bike", { x: x - 140, y: y - 1170 }, t0);
 });
-tl.set("#P-bike", { left: 140, top: 1170 }, at(0.5));
-const seg = (at(0.86) - at(0.5)) / (G.length - 1);   // then the app glides smoothly between the same fixes
-G.slice(1).forEach(([x, y], i) => tl.to("#P-bike", { left: x, top: y, duration: seg, ease: "none" }, at(0.5) + i * seg));
-SW.pop(tl, "#P-q", at(0.62), { scale: 0.4 });
-SW.pop(tl, "#P-p2", at(0.88), { scale: 0.5 });
+tl.set("#P-bike", { x: 0, y: 0 }, at(0.27));
+const seg = (at(0.52) - at(0.27)) / (G.length - 1);   // then the app glides smoothly between the same fixes
+G.slice(1).forEach(([x, y], i) => tl.to("#P-bike", { x: x - 140, y: y - 1170, duration: seg, ease: "none" }, at(0.27) + i * seg));
+SW.pop(tl, "#P-q", at(0.4), { scale: 0.4 });
+SW.pop(tl, "#P-cta", at(0.55), { scale: 0.85 });
+SW.pop(tl, "#P-sub", at(0.66), { scale: 0.6 });
+tl.to("#P-sub", { scale: 0.92, duration: 0.1, yoyo: true, repeat: 1 }, at(0.78));
+tl.set("#P-s1", { display: "none" }, at(0.79)); tl.set("#P-s2", { display: "inline" }, at(0.79));
+tl.set("#P-sub", { background: "#3a4466" }, at(0.79));
+SW.pop(tl, "#P-cm", at(0.85), { scale: 0.5 });
 """)
 
 

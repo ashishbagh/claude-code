@@ -42,7 +42,7 @@
   "s7-next": [
    "LOCATION: *KUCH SEC* MEIN",
    "BIKE ITNI *SMOOTH* KAISE?",
-   "*PART 2* MEIN"
+   "COMMENT *PART 2*"
   ]
  },
  "sources": [
@@ -329,13 +329,31 @@
   },
   {
    "scene": "s7-next",
-   "at": 0.62,
+   "at": 0.4,
    "sound": "pop",
    "volume": 0.226
   },
   {
    "scene": "s7-next",
-   "at": 0.88,
+   "at": 0.55,
+   "sound": "whoosh-short",
+   "volume": 0.161
+  },
+  {
+   "scene": "s7-next",
+   "at": 0.66,
+   "sound": "pop",
+   "volume": 0.226
+  },
+  {
+   "scene": "s7-next",
+   "at": 0.79,
+   "sound": "ping",
+   "volume": 0.275
+  },
+  {
+   "scene": "s7-next",
+   "at": 0.85,
    "sound": "sparkle",
    "volume": 0.145
   }
