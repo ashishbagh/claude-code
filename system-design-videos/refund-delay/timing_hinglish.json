@@ -1,0 +1,35 @@
+{
+ "scenes": [
+  {
+   "id": "s1-hook",
+   "start": 0,
+   "length": 9.356,
+   "speech": 8.856
+  },
+  {
+   "id": "s2-newpay",
+   "start": 9.356,
+   "length": 10.964,
+   "speech": 10.464
+  },
+  {
+   "id": "s3-route",
+   "start": 20.32,
+   "length": 12.908,
+   "speech": 12.408
+  },
+  {
+   "id": "s4-rbi",
+   "start": 33.228,
+   "length": 13.58,
+   "speech": 13.08
+  },
+  {
+   "id": "s5-share",
+   "start": 46.808,
+   "length": 7.18,
+   "speech": 5.88
+  }
+ ],
+ "total": 53.988
+}

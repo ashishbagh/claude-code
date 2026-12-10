@@ -1,0 +1,33 @@
+<template>
+  <div id="root" data-composition-id="s2-newpay" data-width="1080" data-height="1920"
+       data-composition-variables='[{"id":"T","type":"number","label":"Scene length (s)","default":10.964},{"id":"S","type":"number","label":"Narration length (s)","default":10.464}]'>
+   <div class="sw-scene">
+<div class="sw-dark"></div><svg class="sw-svg" viewBox="0 0 1080 1920"><defs><marker id="ah-4DA3FF" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4DA3FF"/></marker><marker id="ah-2FBF8A" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2FBF8A"/></marker><marker id="ah-F59A3C" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#F59A3C"/></marker><marker id="ah-FFC83D" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#FFC83D"/></marker><marker id="ah-F2594B" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#F2594B"/></marker><marker id="ah-a78bfa" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#a78bfa"/></marker></defs><path id="s2-g1" d="M450,995 L450,882" pathLength="1" stroke-dasharray="1 1.2" stroke-dashoffset="1.1" fill="none" stroke="#2FBF8A" stroke-width="6" stroke-linecap="round" marker-end="url(#ah-2FBF8A)" opacity="0"/><path id="s2-g2" d="M450,755 L450,642" pathLength="1" stroke-dasharray="1 1.2" stroke-dashoffset="1.1" fill="none" stroke="#2FBF8A" stroke-width="6" stroke-linecap="round" marker-end="url(#ah-2FBF8A)" opacity="0"/><path id="s2-o1" d="M630,642 L630,755" pathLength="1" stroke-dasharray="1 1.2" stroke-dashoffset="1.1" fill="none" stroke="#F59A3C" stroke-width="6" stroke-linecap="round" marker-end="url(#ah-F59A3C)" opacity="0"/><path id="s2-o2" d="M630,882 L630,995" pathLength="1" stroke-dasharray="1 1.2" stroke-dashoffset="1.1" fill="none" stroke="#F59A3C" stroke-width="6" stroke-linecap="round" marker-end="url(#ah-F59A3C)" opacity="0"/></svg><div class="sw-card o" id="s2-shop" style="left:340px;top:520px;"><div class="ic">🏬</div><div><div class="nm">Dukaan</div><div class="sb">online shop</div></div></div><div class="sw-card v" id="s2-gw" style="left:340px;top:760px;"><div class="ic">🏦</div><div><div class="nm">Payment gateway</div><div class="sb">beech wala</div></div></div><div class="sw-card " id="s2-bank" style="left:340px;top:1000px;"><div class="ic">📱</div><div><div class="nm">Tumhara bank</div><div class="vl">−₹499</div></div></div><div class="sw-chip green" id="s2-k1" style="left:65px;top:1150px;">✅ ₹499 → 2 sec</div><div class="sw-chip amber" id="s2-k2" style="left:65px;top:1150px;">↩️ Refund = nayi payment</div><div class="sw-chip red" id="s2-k3" style="left:560px;top:440px;">🏬 Dukaan: ₹0 abhi</div><div class="sw-pkt" id="s2-coin" style="left:820px;top:817px;font-size:34px">🪙 ₹499</div><div class="sw-chip yellow" id="s2-k4" style="left:65px;top:1150px;">📅 Settlement: 1–2 din baad</div>
+    <div class="sw-top"><span><b>SYSTEM DESIGN</b> · REFUND</span><span>@dsalgo_ai</span></div>
+    <div class="sw-h" id="s2-h0">REFUND = <i>NAYI PAYMENT</i></div>
+    <div class="sw-h" id="s2-h1">DUKAAN KO <i>MILA BHI NAHI</i></div>
+    <div class="sw-h" id="s2-h2">SETTLEMENT: <i>1–2 DIN</i> BAAD</div>
+   </div>
+  </div>
+  <script>
+    (function () {
+      const { T, S = T } = window.__hyperframes.getVariables();
+      const tl = gsap.timeline({ paused: true });
+      const at = (f) => f * S;
+      SW.heads(tl, "s2", [0, at(0.4), at(0.75)], T);
+
+SW.pop(tl, "#s2-bank", 0.05); SW.pop(tl, "#s2-gw", 0.1); SW.pop(tl, "#s2-shop", 0.15);
+SW.draw(tl, "#s2-g1", 0.2, 0.25); SW.draw(tl, "#s2-g2", 0.45, 0.25); SW.pop(tl, "#s2-k1", 0.3);
+SW.out(tl, "#s2-k1", at(0.17)); SW.draw(tl, "#s2-o1", at(0.18), 0.35); SW.draw(tl, "#s2-o2", at(0.18) + 0.35, 0.35); SW.pop(tl, "#s2-k2", at(0.19));
+SW.out(tl, "#s2-k2", at(0.72));
+SW.pop(tl, "#s2-k3", at(0.42), { scale: 0.6 }); SW.glow(tl, "#s2-shop", at(0.42), "#F2594B");
+tl.fromTo("#s2-coin", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, at(0.5));
+SW.pop(tl, "#s2-k4", at(0.75));
+tl.to("#s2-coin", { y: -240, duration: 1.4, ease: "power1.inOut" }, at(0.8));
+tl.to("#s2-k3", { opacity: 0, duration: 0.3 }, at(0.8) + 1.2);
+
+      tl.to({}, { duration: 0.01 }, T - 0.01);
+      window.__timelines["s2-newpay"] = tl;
+    })();
+  </script>
+</template>

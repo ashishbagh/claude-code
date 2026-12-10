@@ -1,0 +1,36 @@
+<template>
+  <div id="root" data-composition-id="s4-rbi" data-width="1080" data-height="1920"
+       data-composition-variables='[{"id":"T","type":"number","label":"Scene length (s)","default":13.58},{"id":"S","type":"number","label":"Narration length (s)","default":13.08}]'>
+   <div class="sw-scene">
+
+<div class="sw-art" id="s4-art" style="background-image:url(assets/img/b_shop.jpg)"></div><div class="sw-shade"></div>
+<div class="sw-chip red" id="s4-c1" style="left:65px;top:540px;">📱 Paisa kata ✓</div><div class="sw-chip red" id="s4-c2" style="left:65px;top:640px;">🏪 Dukaandar ko mila nahi ✗</div><div class="sw-chip amber" id="s4-c3" style="left:65px;top:740px;font-size:30px">Refund nahi → FAILED TRANSACTION</div><div class="sw-concept" id="s4-cc" style="top:500px"><div class="k">RBI RULE · UPI</div>
+  <div class="t" style="font-size:56px">Agle din tak paisa wapas</div><div class="s">Debit hua, credit nahi → bank ko T+1 tak lautana hai.</div></div>
+<div class="sw-chip yellow" id="s4-ct" style="left:65px;top:850px;font-size:52px;padding:18px 34px;border-width:5px">₹<span id="s4-n">100</span> × har din deri</div>
+<div class="sw-chip green" id="s4-c4" style="left:65px;top:970px;">Apne aap account mein ✓</div>
+    <div class="sw-top"><span><b>SYSTEM DESIGN</b> · REFUND</span><span>@dsalgo_ai</span></div>
+    <div class="sw-h" id="s4-h0">PAISA KATA, <i>MILA NAHI?</i></div>
+    <div class="sw-h" id="s4-h1">RBI: <i>AGLE DIN</i> TAK</div>
+    <div class="sw-h" id="s4-h2">WARNA <i>₹100</i> HAR DIN</div>
+   </div>
+  </div>
+  <script>
+    (function () {
+      const { T, S = T } = window.__hyperframes.getVariables();
+      const tl = gsap.timeline({ paused: true });
+      const at = (f) => f * S;
+      SW.heads(tl, "s4", [0, at(0.57), at(0.81)], T);
+
+SW.cam(tl, "#s4-art", [1.0, 0, 40], [1.1, 20, 0], 0, T);
+SW.pop(tl, "#s4-c1", at(0.09), { x: -30 }); SW.pop(tl, "#s4-c2", at(0.25), { x: -30 }); SW.pop(tl, "#s4-c3", at(0.4));
+["#s4-c1", "#s4-c2", "#s4-c3"].forEach((s) => SW.out(tl, s, at(0.55)));
+SW.pop(tl, "#s4-cc", at(0.57), { scale: 0.85 });
+SW.pop(tl, "#s4-ct", at(0.81), { scale: 0.6 });
+SW.count(tl, "#s4-n", 100, 300, at(0.84), T - at(0.84) - 0.6, (n) => String(Math.round(n / 100) * 100));
+SW.pop(tl, "#s4-c4", at(0.9));
+
+      tl.to({}, { duration: 0.01 }, T - 0.01);
+      window.__timelines["s4-rbi"] = tl;
+    })();
+  </script>
+</template>

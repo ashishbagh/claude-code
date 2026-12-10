@@ -1,0 +1,266 @@
+{
+ "badge": "System Design",
+ "title": "Refund Delay",
+ "level": "Beginner",
+ "slug": "refund_delay",
+ "hook": {
+  "moment": "₹499 kata 2 second mein, refund 5-7 din",
+  "myth": "Refund matlab undo button? Nahi",
+  "question": "Paisa itne din kahan ghoomta hai?",
+  "audience": "everyone who has waited for a refund"
+ },
+ "headlines": {
+  "s1-hook": [
+   "₹499 KATA: *2 SECOND*",
+   "REFUND: *5–7 DIN?*",
+   "PAISA *KAHAN* GHOOMTA HAI?"
+  ],
+  "s2-newpay": [
+   "REFUND = *NAYI PAYMENT*",
+   "DUKAAN KO *MILA BHI NAHI*",
+   "SETTLEMENT: *1–2 DIN* BAAD"
+  ],
+  "s3-route": [
+   "REFUND KA *RAASTA*",
+   "*BATCH* MEIN CHALTA HAI",
+   "SIRF *WORKING DAYS*"
+  ],
+  "s4-rbi": [
+   "PAISA KATA, *MILA NAHI?*",
+   "RBI: *AGLE DIN* TAK",
+   "WARNA *₹100* HAR DIN"
+  ],
+  "s5-share": [
+   "*BHEJO* US DOST KO",
+   "FOLLOW *@DSALGO_AI*"
+  ]
+ },
+ "sources": [
+  "https://razorpay.com/blog/payment-gateway-refund-process/",
+  "https://business.phonepe.com/articles/refunds-guide-why-do-refunds-take-time-to-reach-customers",
+  "https://www.rbi.org.in/scripts/FS_Notification.aspx?Id=11693",
+  "https://paytm.com/faqs/upi/why-does-it-take-3-to-5-days-for-a-refund"
+ ],
+ "width": 1080,
+ "height": 1920,
+ "styles": [
+  "assets/sw.css"
+ ],
+ "captions": false,
+ "caption_highlight": [],
+ "cover_at": 1.2,
+ "scenes": [
+  "s1-hook",
+  "s2-newpay",
+  "s3-route",
+  "s4-rbi",
+  "s5-share"
+ ],
+ "pad": 0.5,
+ "tracks": {
+  "hinglish": {
+   "audio": "assets/audio/hinglish",
+   "out": "out/refund_delay_hinglish.mp4"
+  }
+ },
+ "voice": {
+  "hinglish": {
+   "engine": "gemini",
+   "voice": "Orus",
+   "model": "gemini-3.8-flash-tts"
+  }
+ },
+ "sfx": [
+  {
+   "scene": "s1-hook",
+   "sec": 0.08,
+   "sound": "whoosh-short",
+   "volume": 0.161,
+   "align": "start"
+  },
+  {
+   "scene": "s1-hook",
+   "at": 0.02,
+   "sound": "success-chime",
+   "volume": 0.215
+  },
+  {
+   "scene": "s1-hook",
+   "at": 0.18,
+   "sound": "pop",
+   "volume": 0.226
+  },
+  {
+   "scene": "s1-hook",
+   "at": 0.44,
+   "sound": "pop",
+   "volume": 0.226
+  },
+  {
+   "scene": "s1-hook",
+   "at": 0.6,
+   "sound": "error-buzz",
+   "volume": 0.085
+  },
+  {
+   "scene": "s1-hook",
+   "at": 0.83,
+   "sound": "pop",
+   "volume": 0.226
+  },
+  {
+   "scene": "s2-newpay",
+   "sec": 0.08,
+   "sound": "pop",
+   "volume": 0.226,
+   "align": "start"
+  },
+  {
+   "scene": "s2-newpay",
+   "at": 0.04,
+   "sound": "cash-register",
+   "volume": 0.212
+  },
+  {
+   "scene": "s2-newpay",
+   "at": 0.19,
+   "sound": "whoosh-short",
+   "volume": 0.161
+  },
+  {
+   "scene": "s2-newpay",
+   "at": 0.42,
+   "sound": "error-buzz",
+   "volume": 0.085
+  },
+  {
+   "scene": "s2-newpay",
+   "at": 0.5,
+   "sound": "pop",
+   "volume": 0.226
+  },
+  {
+   "scene": "s2-newpay",
+   "at": 0.75,
+   "sound": "pop",
+   "volume": 0.226
+  },
+  {
+   "scene": "s3-route",
+   "sec": 0.08,
+   "sound": "whoosh-short",
+   "volume": 0.161,
+   "align": "start"
+  },
+  {
+   "scene": "s3-route",
+   "at": 0.15,
+   "sound": "pop",
+   "volume": 0.226
+  },
+  {
+   "scene": "s3-route",
+   "at": 0.24,
+   "sound": "pop",
+   "volume": 0.226
+  },
+  {
+   "scene": "s3-route",
+   "at": 0.33,
+   "sound": "pop",
+   "volume": 0.226
+  },
+  {
+   "scene": "s3-route",
+   "at": 0.42,
+   "sound": "pop",
+   "volume": 0.226
+  },
+  {
+   "scene": "s3-route",
+   "at": 0.49,
+   "sound": "pop",
+   "volume": 0.226
+  },
+  {
+   "scene": "s3-route",
+   "at": 0.57,
+   "sound": "tick",
+   "volume": 0.5,
+   "align": "start",
+   "dur": 1.8
+  },
+  {
+   "scene": "s3-route",
+   "at": 0.88,
+   "sound": "ping",
+   "volume": 0.275
+  },
+  {
+   "scene": "s4-rbi",
+   "sec": 0.08,
+   "sound": "whoosh",
+   "volume": 0.18,
+   "align": "start"
+  },
+  {
+   "scene": "s4-rbi",
+   "at": 0.09,
+   "sound": "pop",
+   "volume": 0.226
+  },
+  {
+   "scene": "s4-rbi",
+   "at": 0.25,
+   "sound": "error-buzz",
+   "volume": 0.085
+  },
+  {
+   "scene": "s4-rbi",
+   "at": 0.4,
+   "sound": "pop",
+   "volume": 0.226
+  },
+  {
+   "scene": "s4-rbi",
+   "at": 0.57,
+   "sound": "success-chime",
+   "volume": 0.215
+  },
+  {
+   "scene": "s4-rbi",
+   "at": 0.82,
+   "sound": "cash-register",
+   "volume": 0.212
+  },
+  {
+   "scene": "s5-share",
+   "sec": 0.08,
+   "sound": "whoosh",
+   "volume": 0.18,
+   "align": "start"
+  },
+  {
+   "scene": "s5-share",
+   "at": 0.48,
+   "sound": "pop",
+   "volume": 0.226
+  },
+  {
+   "scene": "s5-share",
+   "at": 0.86,
+   "sound": "ping",
+   "volume": 0.275
+  }
+ ],
+ "music": {
+  "file": "assets/music/bed.mp3",
+  "volume": 0.057
+ },
+ "outro_hold": 0.8,
+ "scripts": [
+  "assets/sw.js"
+ ],
+ "theme": "story",
+ "cta_ok": true
+}

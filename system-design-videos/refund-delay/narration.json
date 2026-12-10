@@ -1,0 +1,9 @@
+{
+ "hinglish": [
+  "₹499 कटने में 2 second लगे, refund में 5 से 7 दिन? Refund मतलब undo button? नहीं. तो पैसा इतने दिन कहाँ घूमता है?",
+  "Refund एक नई payment है, उल्टी direction में. और मज़े की बात: दुकान को अक्सर तुम्हारे ₹499 अभी मिले भी नहीं होते. Online दुकानों का पैसा 1-2 दिन बाद settle होता है.",
+  "अब refund ये रास्ता चलता है: shopping app, payment gateway, दुकान का bank, NPCI या Visa, फिर तुम्हारा bank. कई steps दिन में एक-दो बार batch में चलते हैं, और गिनती सिर्फ़ working days की.",
+  "लेकिन ध्यान दो: अगर UPI से पैसा कटा और सामने वाले को मिला ही नहीं, तो वो refund नहीं, failed transaction है. RBI का rule: bank अगले दिन तक पैसा लौटाए, वरना हर दिन ₹100 का compensation.",
+  "जिस दोस्त का पैसा अटका है, उसे ये भेजो. और ऐसी videos के लिए D S Algo A I को follow करो."
+ ]
+}
