@@ -68,6 +68,9 @@ The 3D wireframe blueprint strip (CLIENT · API · REDIS · DB) is for long-form
 
 **R7. End on the answer or a part-2 question. No spoken subscribe, no outro card** (`outro_hold` 0). The ask
 (save / comment keyword / follow for part 2) lives in the caption (ig-caption skill).
+Exception: the user likes a short spoken call-out at the very end (Swiggy reel: "pasand aaya to subscribe karo,
+comment PART 2"). Keep it ≤ 4 s, after the payoff, and set `"cta_ok": true` in `video.json` so `reach_check.py` allows it.
+A "bhejo us dost ko jiska…" line is the best ask: shares are what limit reach (see the results log).
 
 **R8. Gate.** Before voicing: `python3 $T/reach_check.py <proj> <track> --draft`; after `build.py`:
 `python3 $T/reach_check.py <proj> <track>`. Any FAIL = rewrite, don't voice/render. Then still send the user the
