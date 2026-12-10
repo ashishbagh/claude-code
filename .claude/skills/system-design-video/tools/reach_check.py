@@ -30,7 +30,10 @@ hook = video.get("hook") or {}
 for k, why in [("moment", "real place + price/number + app everyone uses (0-3 s)"),
                ("myth", "the belief the viewer holds, said to be false (3-8 s)"),
                ("question", "the open question that only the reel answers (8-13 s)"),
-               ("audience", "who shares this: 'everyone who uses <app>', not 'interview prep'")]:
+               ("audience", "who shares this: 'everyone who uses <app>', not 'interview prep'"),
+               ("paradox", "R10 beat 1: what the app did that looks dumb ('khaali cab 90 m door, Uber ne 5 min wala diya')"),
+               ("naive", "R10 beat 3: the obvious fix that breaks at scale ('har driver ki distance nikalo')"),
+               ("fix", "R10 beat 5: the real technique by name + analogy ('H3 hexagons, cell ID = pin code')")]:
     if not hook.get(k):
         fails.append(f'video.json "hook.{k}" missing: {why}')
 
@@ -52,6 +55,19 @@ if not re.search(r"\b(nahi|nahin|na|not|never|galat|myth|jhooth|sach nahi|wrong)
     fails.append("no myth-break in the first 3 sentences (a 'nahi / galat / not' line that breaks a belief)")
 if "?" not in opening:
     fails.append("no open question in the first 3 sentences")
+
+# --- R10/R11/R12 -------------------------------------------------------------------------------------------
+if not video.get("captions"):
+    fails.append('R11: "captions" is off: word-by-word captions are mandatory on reels (most people watch muted)')
+allnarr = " ".join(narr).lower()
+if not re.search(r"seedha|simple jawab|obvious|सीधा|naive|brute", allnarr):
+    warns.append("R10: no naive answer said out loud ('seedha jawab: …') before the real fix")
+if not re.search(r"scale nahi|nahi chalega|toot|crash|crore|लाख|करोड़|lakh|crore|fail", allnarr):
+    warns.append("R10: no 'why it fails at scale' beat with a big number (crore checks/sec, 'scale nahi karta')")
+if not video.get("chapters"):
+    warns.append('R12: no "chapters" (HUD tags per scene: "# THE PARADOX", "# NAIVE ANSWER", "# WHY IT FAILS", "# <FIX>")')
+if re.search(r"interview|इंटरव्यू", " ".join(sentences(narr[0])[:2]).lower() if narr else ""):
+    fails.append("R1: interview stakes in the first 2 sentences: put the paradox first, stakes at 6-10 s")
 
 # --- ending -----------------------------------------------------------------------------------------------
 last = narr[-1].lower() if narr else ""

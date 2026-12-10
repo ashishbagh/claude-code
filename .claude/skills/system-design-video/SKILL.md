@@ -26,17 +26,18 @@ The difference was who the reel is for, the first 13 seconds, how often the scre
 and the ending. Instagram ranks Reels mostly on watch time/completion and sends per reach, so a reel that only
 interview-prep engineers finish and nobody forwards to a WhatsApp group stays small.
 
-**Look at these three images before planning** (`references/`, sources in `references/src/*.html`):
+**Look at these four images before planning** (start with `references/structure.png`, the beat plan from R10) (`references/`, sources in `references/src/*.html`):
 - `references/hook.png`: the hook anatomy (moment → myth-break → open question → answer) and what we did wrong.
 - `references/nodes.png`: abstract wireframe boxes vs real things with icons, names and live values.
 - `references/layout.png`: the frame grammar every beat follows (header strip, ≤ 6-word headline, one visual,
   red ✗ / green ✓ verdict chips, safe zones, no subscribe card).
 
-**R1. Audience = everyone who uses the product, not interview candidates.** Pick the topic through an app
-moment millions have lived (UPI soundbox "₹180 prapt hue", Ola showing two drivers, Zomato "order placed" twice,
-IRCTC Tatkal at 10:00, OTP arriving late). The concept (distributed lock, idempotency) is the *answer*, named
-late. Never open with "Interviewer poochega" / "TUMNE BOLA" / a title card / "Asked at" chips: those go in the
-caption or nowhere.
+**R1. Two audiences, in that order.** The first 6 s are for everyone who uses the product: an app moment millions
+have lived (UPI soundbox, Uber giving a far cab, Zomato "order placed" twice, IRCTC Tatkal at 10:00). The body is for
+engineers: a real system-design concept with its real name (H3, idempotency key, reconciliation, consistent hashing),
+which is what they save. Never open with "Interviewer poochega" / "TUMNE BOLA" / a title card / "Asked at" chips.
+The interview stakes may come once, *after* the paradox, at 6–10 s, as a number ("12,000 drivers. 2 second mein
+match?"), never as the first line.
 
 **R2. The hook is three beats in 13 s, written into `video.json` before anything else:**
 ```json
@@ -76,13 +77,49 @@ A "bhejo us dost ko jiska…" line is the best ask: shares are what limit reach 
 `python3 $T/reach_check.py <proj> <track>`. Any FAIL = rewrite, don't voice/render. Then still send the user the
 first 3 frames (0 s, 4 s, 9 s) for approval before the full render.
 
-**R9. Shareability beats polish.** Pick the fact by "would someone forward this with 'did you know?'": money,
+**R9. Shareability beats polish.** (Both 1M reels used an AI voice: don't blame the voice.) Pick the fact by "would someone forward this with 'did you know?'": money,
 privacy, being overcharged or the app hiding something. Deliver the surprise by 15 s, keep the payoff before the
 average watch time (≈ 35 % of the length), and log each reel's Insights in the table below.
 
 | Reel | Length | Views | Skip rate | Avg watch | Share | Save | Like | Lesson |
 |---|---|---|---|---|---|---|---|---|
+| Refund v1 (Dec 2026) | 54 s | not posted | | | | | | The user found it slow: 20 s of things everyone knows before the first new fact; a list of boxes, no paradox, no naive answer. Rebuilt as v2. |
 | Swiggy order (Dec 2026) | 70 s | 1,367 | 45.9 % (better than typical) | 24 s | 0.2 % (worse) | 0.4 % (worse) | 2.7 % (better) | Hook rules helped the skip rate and likes; nobody forwarded it, so reach stopped after the first test batch. Payoff at 50 s came after most viewers had left. |
+
+**R10. The paradox structure (from a 1M-view Uber/H3 reel, 50 s, ~10K sends, ~10K saves; same AI-voice + animation
+format as ours, so the voice was not the difference).** Look at `references/structure.png`. Six beats, in order:
+| Beat | Time | What | Uber/H3 example |
+|---|---|---|---|
+| 1 Paradox | 0–6 s | A character, a real place, a number, and something the app did that *looks dumb* | "Priya Koramangala mein khadi thi. Bagal wali gali mein khaali cab. Par Uber ne use 5 minute door wala driver diya." |
+| 2 "Kyun?" + stakes | 6–11 s | One-word question on the character's face, then the scale as a number | "Kyun? … 12,000 drivers. 2 second mein match?" |
+| 3 Naive answer | 11–20 s | The obvious fix, said plainly and *shown working* (green LOGIC ✓) | "Seedha jawab: har driver ki distance nikalo, sabse kam wala utha lo." |
+| 4 Why it fails | 20–28 s | A counter explodes (1,200 req/s → 1.5 CRORE checks/s), red stamp | "SCALE NAHI KARTA ✗" |
+| 5 Named real fix | 28–40 s | The real technique by name + who built it + one everyday analogy | "H3 · Uber ne banaya, open source" · "cell ID, bilkul pin code jaisa" |
+| 6 Trade-off / next step | 40–50 s | One knob and its two failure ends, then end mid-mechanism (part 2) | "Bada cell: 100 drivers; chhota: lakhon cells; ~200 m" |
+The paradox makes non-engineers watch and forward ("isliye Uber door wali cab deta hai!"); beats 3–5 make engineers
+save. A topic with no naive-answer-that-breaks (pure consumer tips, e.g. "RBI deadlines") has no beat 3–4: it loses
+the save audience. Pick topics where the app's weird behaviour is *caused by* a design decision.
+`video.json` `"hook"` gains `"paradox"`, `"naive"` and `"fix"` fields; `reach_check.py` fails without them.
+
+**R11. Karaoke captions are mandatory.** Word-by-word captions in the lower third (white, the spoken word bright, the
+rest dim), on every reel: most people watch muted. Set `"captions": true`; never ship a reel with none.
+`build.py` writes them (`"caption_style": "karaoke"` is the default). Show Roman Hinglish, not Devanagari: add
+`"caption_text": {"hinglish": ["ATM se paisa nahi nikla, par ₹2000 kat gaye? …", …]}` (one line per scene, same
+punctuation as the narration so clause timings line up). `"caption_highlight"` words turn yellow; `"caption_top"`
+(default 1140) moves the band. Keep scene content above y ≈ 1100 so captions never sit on a card.
+
+**R12. One world, a camera that never stops.** The whole reel lives in one continuous scene (a city map, a street,
+a bank floor) and the camera moves to the next spot every 1.5–2.5 s: zoom in, swoop up, pan. Ideas are *shown in the
+world*: brute force = rays from Priya to every car; H3 = hexagons laid over the same map; the cell ID = a label on the
+hexagon. A dark screen with chips popping on it is a slide, not a reel (our refund reel). Each beat also gets:
+- a HUD chapter tag top-left that changes per beat: `# THE PARADOX`, `# NAIVE ANSWER`, `# WHY IT FAILS`, `# H3`;
+- a live counter top-right that ticks the whole time (LIVE DRIVERS 12,463 → 12,495; CHECKS/SEC 1.5 CRORE);
+- labels as small mono tags pinned to objects in the world (`KHAALI CAB // 90 M`, `ASSIGNED // 5 MIN`).
+For a low-poly 3D night-city look use the `system-design-reel` skill if it is available; otherwise build the world
+as one large SVG/illustration and move a GSAP camera over it.
+
+**R13. Numbers are the punchlines.** Every beat lands on one big number reveal (90 m vs 5 min, 12,000 drivers,
+2 s, 1.5 crore, 200 m). Our only mid-reel like spike (Swiggy) was the "15 MIN" reveal.
 
 Where the sections below disagree (8 scenes ≤ 2:50, "Asked at" in the intro, interviewer opener, channel outro
 required), the Reach rules win for Reels. Those rules still apply to the 16:9 long-form video.

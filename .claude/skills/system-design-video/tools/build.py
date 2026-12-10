@@ -96,17 +96,40 @@ def caption_groups(words, max_chars=40, min_chars=24):
     return out
 
 
+def _roman_clause_times(times, roman, S):
+    """Map the spoken clause start times onto a Roman-script caption line (video.json "caption_text").
+    Same clause split as cues.py; index-wise when the counts match, else by character share."""
+    import re as _re
+    parts = [p for p in _re.split(r"(?<=[.!?:;,।])\s+", roman) if p.strip()]
+    if len(parts) == len(times):
+        return [(t, p) for (t, _), p in zip(times, parts)]
+    tot = sum(len(p) for p in parts) or 1
+    out, acc = [], 0
+    for p in parts:
+        out.append((round(acc / tot * S, 3), p))
+        acc += len(p)
+    return out
+
+
 def write_captions(project, cfg, track, texts, clips, starts, speech, total, W, H):
-    """Burned-in word-chunk captions (vertical videos): compositions/captions-<track>.html.
-    Each clause starts where cues.py finds it (pause-snapped); its chunks split the clause's time by
-    character share. Words listed in video.json "caption_highlight" are drawn in yellow."""
+    """Burned-in karaoke captions (vertical videos): compositions/captions-<track>.html.
+    Each clause starts where cues.py finds it (pause-snapped); words split the clause's time by character
+    share. Chunks of ~3-6 words pop in; inside a chunk the word being spoken turns bright (the rest dim).
+    video.json: "caption_text": {track: [one Roman-script line per scene]} shows Roman Hinglish instead of
+    the Devanagari narration; "caption_highlight": words drawn yellow; "caption_top": y in px (default 1140);
+    "caption_style": "karaoke" (default) or "chunk"."""
     import html as _html
     import re as _re
     cid = f"captions-{track}"
-    hl = [h.lower() for h in cfg.get("caption_highlight", [])]
+    hl = [_re.sub(r"[^\w\u0900-\u097F'-]", "", h).lower() for h in cfg.get("caption_highlight", [])]
+    roman = (cfg.get("caption_text") or {}).get(track)
+    karaoke = cfg.get("caption_style", "karaoke") == "karaoke"
+    top = cfg.get("caption_top", 1140)
     ev = []
     for i, (text, clip) in enumerate(zip(texts, clips)):
         times = clause_times(clip, text)
+        if roman and i < len(roman):
+            times = _roman_clause_times(times, roman[i], speech[i])
         words = []
         for k, (t0, clause) in enumerate(times):
             t1 = times[k + 1][0] if k + 1 < len(times) else speech[i]
@@ -117,22 +140,38 @@ def write_captions(project, cfg, track, texts, clips, starts, speech, total, W, 
                 a0 = t0 + (t1 - t0) * acc / tot
                 acc += len(w) + 1
                 words.append((starts[i] + a0, starts[i] + t0 + (t1 - t0) * acc / tot, w))
-        ev += [(round(a, 3), round(b, 3), p) for a, b, p in caption_groups(words)]
+        grouped = caption_groups(words, max_chars=30 if karaoke else 40, min_chars=16 if karaoke else 24)
+        k = 0
+        for a, b, p in grouped:
+            n = len(p.split())
+            ev.append((round(a, 3), round(b, 3), p, [round(w[0], 3) for w in words[k:k + n]]))
+            k += n
     divs, tweens = [], []
-    for n, (a, b, p) in enumerate(ev):
-        words = []
-        for w in p.split():
+    for n, (a, b, p, wt) in enumerate(ev):
+        spans = []
+        for j, w in enumerate(p.split()):
             core = _re.sub(r"[^\w\u0900-\u097F'-]", "", w).lower()
             e = _html.escape(w)
-            words.append(f"<b>{e}</b>" if core and core in hl else e)
-        divs.append(f'    <div class="v-cap" id="cap-{n}" data-layout-allow-overlap><span>{" ".join(words)}</span></div>')
+            cls = "w hl" if core and core in hl else "w"
+            spans.append(f'<i class="{cls}" id="cap-{n}-{j}">{e}</i>' if karaoke else (f"<b>{e}</b>" if "hl" in cls else e))
+        divs.append(f'    <div class="v-cap" id="cap-{n}" data-layout-allow-overlap><span>{" ".join(spans)}</span></div>')
         end = ev[n + 1][0] if n + 1 < len(ev) and ev[n + 1][0] - b < 0.6 else b + 0.3   # bridge short gaps
         tweens.append(f'      tl.fromTo("#cap-{n}", {{ opacity: 0, scale: 0.86, y: 18 }}, {{ opacity: 1, scale: 1, y: 0, duration: 0.16, ease: "back.out(2.5)" }}, {a});')
+        if karaoke:
+            for j, t in enumerate(wt):
+                tweens.append(f'      tl.set("#cap-{n}-{j}", {{ opacity: 1 }}, {max(a, t):.3f});')
         tweens.append(f'      tl.set("#cap-{n}", {{ opacity: 0 }}, {max(a + 0.17, end - 0.01):.3f});')
     body = "\n".join(divs)
     js = "\n".join(tweens)
     page = f"""<template>
-  <style>#root {{ position: absolute; inset: 0; pointer-events: none; }}</style>
+  <style>
+    #root {{ position: absolute; inset: 0; pointer-events: none; }}
+    #root .v-cap {{ position: absolute; left: 72px; right: 72px; top: {top}px; display: flex; justify-content: center; opacity: 0; z-index: 50; }}
+    #root .v-cap span {{ display: inline-block; padding: 12px 26px; border-radius: 20px; background: rgba(8, 11, 24, 0.72);
+      font: 800 54px/1.15 Inter, "Noto Sans Devanagari", sans-serif; color: #fff; text-align: center; text-shadow: 0 3px 10px rgba(0,0,0,.6); }}
+    #root .v-cap i {{ font-style: normal; opacity: {0.38 if karaoke else 1}; }}
+    #root .v-cap i.hl, #root .v-cap b {{ color: #FFC83D; }}
+  </style>
   <div id="root" data-composition-id="{cid}" data-width="{W}" data-height="{H}">
 {body}
   </div>
