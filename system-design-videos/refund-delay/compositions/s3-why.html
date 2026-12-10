@@ -1,0 +1,37 @@
+<template>
+  <div id="root" data-composition-id="s3-why" data-width="1080" data-height="1920"
+       data-composition-variables='[{"id":"T","type":"number","label":"Scene length (s)","default":13.82},{"id":"S","type":"number","label":"Narration length (s)","default":13.32}]'>
+   <div class="sw-scene">
+<div class="sw-dark"></div><svg class="sw-svg" viewBox="0 0 1080 1920"><defs><marker id="ah-4DA3FF" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4DA3FF"/></marker><marker id="ah-2FBF8A" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2FBF8A"/></marker><marker id="ah-F59A3C" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#F59A3C"/></marker><marker id="ah-FFC83D" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#FFC83D"/></marker><marker id="ah-F2594B" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#F2594B"/></marker><marker id="ah-a78bfa" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#a78bfa"/></marker></defs><path id="s3-a" d="M470,580 L600,580" pathLength="1" stroke-dasharray="1 1.2" stroke-dashoffset="1.1" fill="none" stroke="#4DA3FF" stroke-width="6" stroke-linecap="round" marker-end="url(#ah-4DA3FF)" opacity="0"/></svg><div class="sw-card " id="s3-b1" style="left:65px;top:520px;width:400px;"><div class="ic">🏦</div><div><div class="nm">Tumhara</div><div class="sb">bank</div></div></div><div class="sw-card v" id="s3-b2" style="left:615px;top:520px;width:400px;"><div class="ic">🏦</div><div><div class="nm">Saamne</div><div class="sb">wala bank</div></div></div><div class="sw-chip green" id="s3-d1" style="left:65px;top:680px;font-size:30px">① Debit −₹2000 ✓</div><div class="sw-chip red" id="s3-d2" style="left:615px;top:680px;font-size:30px">② Credit ✗</div><div class="sw-pin" id="s3-x" style="left:535px;top:580px;font-size:72px">📶</div><div class="sw-pin" id="s3-x2" style="left:535px;top:580px;font-size:90px;color:#F2594B;font-weight:900">✗</div><div class="sw-led" id="s3-L" style="left:65px"><h5>TUMHARA BANK</h5><div class="rw" id="s3-L0"><span>#A17</span><span>−500</span></div><div class="rw" id="s3-L1"><span>#A18</span><span>−150</span></div><div class="rw" id="s3-L2"><span>#A19</span><span>−2000</span></div></div><div class="sw-led" id="s3-R" style="left:615px"><h5>SAAMNE WALA</h5><div class="rw" id="s3-R0"><span>#A17</span><span>+500</span></div><div class="rw" id="s3-R1"><span>#A18</span><span>+150</span></div><div class="rw" id="s3-R2"><span>#A19</span><span>——</span></div></div><div class="sw-chip green" id="s3-ok" style="left:65px;top:1150px;font-size:40px">↩️ ₹2000 wapas</div>
+    <div class="sw-top"><span><b>SYSTEM DESIGN</b> · REFUND</span><span>@dsalgo_ai</span></div>
+    <div class="sw-h" id="s3-h0"><i>KYUN</i> HOTA HAI?</div>
+    <div class="sw-h" id="s3-h1">DEBIT ✓ CREDIT <i>✗</i></div>
+    <div class="sw-h" id="s3-h2"><i>RECONCILIATION</i></div>
+   </div>
+  </div>
+  <script>
+    (function () {
+      const { T, S = T } = window.__hyperframes.getVariables();
+      const tl = gsap.timeline({ paused: true });
+      const at = (f) => f * S;
+      SW.heads(tl, "s3", [0, at(0.43), at(0.64)], T);
+
+SW.pop(tl, "#s3-b1", at(0.11)); SW.pop(tl, "#s3-b2", at(0.15));
+SW.pop(tl, "#s3-d1", at(0.23), { x: -20 });
+SW.draw(tl, "#s3-a", at(0.32), 0.4);
+SW.pop(tl, "#s3-x", at(0.43), { scale: 0.3 });
+tl.to("#s3-a", { stroke: "#F2594B", duration: 0.2 }, at(0.47));
+SW.pop(tl, "#s3-x2", at(0.5), { scale: 2.2 });
+SW.glow(tl, "#s3-b1", at(0.55), "#2FBF8A");
+SW.pop(tl, "#s3-d2", at(0.64), { x: 20 }); SW.glow(tl, "#s3-b2", at(0.64), "#F2594B");
+SW.pop(tl, "#s3-L", at(0.66), { y: 30 }); SW.pop(tl, "#s3-R", at(0.68), { y: 30 });
+[["0", 0.78, "ok"], ["1", 0.83, "ok"], ["2", 0.88, "bad"]].forEach(([k, f, c]) => {
+  ["#s3-L", "#s3-R"].forEach((s) => tl.set(s + k, { className: "rw " + c }, at(f)));
+});
+SW.pop(tl, "#s3-ok", at(0.95), { scale: 0.6 });
+
+      tl.to({}, { duration: 0.01 }, T - 0.01);
+      window.__timelines["s3-why"] = tl;
+    })();
+  </script>
+</template>

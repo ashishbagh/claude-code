@@ -134,3 +134,16 @@ svg.sw-svg { position: absolute; inset: 0; width: 1080px; height: 1920px; z-inde
 .sw-cal .d { flex: 1; height: 70px; border-radius: 14px; background: rgba(11,18,38,.95); border: 2px solid var(--line);
   font: 800 28px/66px var(--mono); text-align: center; color: #cdd6ee; }
 .sw-cal .d.off { color: #5b6a90; background: rgba(40,46,70,.8); }
+/* refund v2: rule rows + ledgers */
+.sw-rule { position: absolute; left: 65px; width: 850px; height: 124px; display: flex; align-items: center; gap: 22px; padding: 0 26px;
+  border-radius: 24px; background: rgba(11,18,38,.95); border: 3px solid var(--sw); opacity: 0; z-index: 4; }
+.sw-rule.g { border-color: var(--green); }
+.sw-rule .ic { font-size: 60px; width: 80px; text-align: center; }
+.sw-rule .tx { flex: 1; } .sw-rule .nm { font: 800 40px/1.1 var(--sans); } .sw-rule .sb { font: 500 28px/1.2 var(--sans); color: #a9b8da; }
+.sw-rule .dl { font: 900 56px/1 var(--sans); color: #0b1226; background: var(--yellow); padding: 12px 22px; border-radius: 18px; opacity: 0; }
+.sw-rule.g .dl { background: var(--green); }
+.sw-led { position: absolute; top: 790px; width: 400px; padding: 20px 22px; border-radius: 22px; background: rgba(11,18,38,.95);
+  border: 3px solid var(--line); opacity: 0; z-index: 4; }
+.sw-led h5 { font: 700 28px/1 var(--mono); color: #b9c6e6; letter-spacing: 2px; margin-bottom: 14px; }
+.sw-led .rw { display: flex; justify-content: space-between; font: 700 34px/1 var(--mono); padding: 14px 12px; border-radius: 12px; margin-top: 8px; background: rgba(255,255,255,.05); }
+.sw-led .rw.ok { background: rgba(47,191,138,.3); } .sw-led .rw.bad { background: rgba(242,89,75,.55); }

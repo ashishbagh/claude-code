@@ -1,0 +1,33 @@
+<template>
+  <div id="root" data-composition-id="s1-atm" data-width="1080" data-height="1920"
+       data-composition-variables='[{"id":"T","type":"number","label":"Scene length (s)","default":7.796},{"id":"S","type":"number","label":"Narration length (s)","default":7.296}]'>
+   <div class="sw-scene">
+
+<div class="sw-art" id="s1-art" style="background-image:url(assets/img/d_atm.jpg)"></div><div class="sw-shade"></div>
+<div class="sw-chip red" id="s1-c1" style="left:65px;top:520px;">📩 −₹2000 debited</div><div class="sw-chip red" id="s1-c2" style="left:65px;top:615px;">🏧 Cash: ₹0</div><div class="sw-chip amber" id="s1-c3" style="left:65px;top:710px;">⏳ 5 din mein wapas</div><div class="sw-chip yellow" id="s1-ct" style="left:65px;top:805px;font-size:52px;padding:14px 28px;border-width:5px">₹<span id="s1-n">100</span> / din</div><div class="sw-chip green" id="s1-c4" style="left:65px;top:940px;">🏛️ RBI rule</div>
+    <div class="sw-top"><span><b>SYSTEM DESIGN</b> · REFUND</span><span>@dsalgo_ai</span></div>
+    <div class="sw-h" id="s1-h0">ATM NE <i>₹2000 KHAAYE</i></div>
+    <div class="sw-h" id="s1-h1">BANK DEGA <i>₹100 ROZ</i></div>
+    <div class="sw-h" id="s1-h2">YE <i>RBI</i> KA RULE HAI</div>
+   </div>
+  </div>
+  <script>
+    (function () {
+      const { T, S = T } = window.__hyperframes.getVariables();
+      const tl = gsap.timeline({ paused: true });
+      const at = (f) => f * S;
+      SW.heads(tl, "s1", [0, at(0.39), at(0.88)], T);
+
+SW.cam(tl, "#s1-art", [1.12, 70, 0], [1.17, 60, -20], 0, T);
+SW.pop(tl, "#s1-c1", 0.05, { x: -30 });
+SW.pop(tl, "#s1-c2", at(0.2), { x: -30 });
+SW.pop(tl, "#s1-c3", at(0.39), { x: -30 });
+SW.pop(tl, "#s1-ct", at(0.6), { scale: 0.5 });
+SW.count(tl, "#s1-n", 100, 500, at(0.66), at(0.86) - at(0.66), (n) => String(Math.round(n / 100) * 100));
+SW.pop(tl, "#s1-c4", at(0.88), { scale: 0.6 });
+
+      tl.to({}, { duration: 0.01 }, T - 0.01);
+      window.__timelines["s1-atm"] = tl;
+    })();
+  </script>
+</template>

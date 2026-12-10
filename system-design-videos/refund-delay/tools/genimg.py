@@ -9,6 +9,7 @@ RAJU="Raju: a 30-year-old Indian delivery rider, short black hair, thin moustach
 SHOTS={
 "a_bed":f"{ARJUN} sits on his bed in the evening frowning at his phone, annoyed and impatient; a wall calendar behind him has several days crossed out with red marks; a returned parcel box lies by the door; warm bedside lamp, cosy small Indian apartment room.",
 "b_shop":f"{ARJUN} stands at a small Indian kirana shop counter in daylight holding out his phone which shows a loading spinner, looking confused and worried; the older shopkeeper with grey moustache shakes his head and points at a silent QR code stand on the counter; shelves of colourful packets behind.",
+"d_atm":f"{ARJUN} stands at a roadside Indian ATM booth at night, staring in shock at the empty cash slot where no notes came out, his debit card still in the machine, phone in his other hand; cold fluorescent light inside the booth, glass door, dark street behind.",
 "c_share":f"{ARJUN} sits on a sofa in the evening showing his phone screen to his friend, a young Indian woman with a ponytail and a green kurta, who looks relieved and happy; warm lamp light, cosy living room.",
 }
 def gen(k):

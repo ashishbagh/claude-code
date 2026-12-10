@@ -42,106 +42,98 @@ def svg(paths):
 
 SCENES = {}
 
-# ---------------------------------------------------------------- s1: ₹499 in 2 s, refund in 5-7 days, undo? no
-SCENES["s1-hook"] = dict(times="[0, at(0.18), at(0.82)]", body="""
+# ---------------------------------------------------------------- s1: ATM ate ₹2000 → 5 days or ₹100 a day
+SCENES["s1-atm"] = dict(times="[0, at(0.39), at(0.88)]", body="""
+<div class="sw-art" id="P-art" style="background-image:url(assets/img/d_atm.jpg)"></div><div class="sw-shade"></div>
+""" + chip("P-c1", "red", "📩 −₹2000 debited", 65, 520) + chip("P-c2", "red", "🏧 Cash: ₹0", 65, 615)
+  + chip("P-c3", "amber", "⏳ 5 din mein wapas", 65, 710)
+  + '<div class="sw-chip yellow" id="P-ct" style="left:65px;top:805px;font-size:52px;padding:14px 28px;border-width:5px">₹<span id="P-n">100</span> / din</div>'
+  + chip("P-c4", "green", "🏛️ RBI rule", 65, 940), js="""
+SW.cam(tl, "#P-art", [1.12, 70, 0], [1.17, 60, -20], 0, T);
+SW.pop(tl, "#P-c1", 0.05, { x: -30 });
+SW.pop(tl, "#P-c2", at(0.2), { x: -30 });
+SW.pop(tl, "#P-c3", at(0.39), { x: -30 });
+SW.pop(tl, "#P-ct", at(0.6), { scale: 0.5 });
+SW.count(tl, "#P-n", 100, 500, at(0.66), at(0.86) - at(0.66), (n) => String(Math.round(n / 100) * 100));
+SW.pop(tl, "#P-c4", at(0.88), { scale: 0.6 });
+""")
+
+# ---------------------------------------------------------------- s2: three rules
+def rule(i, cls, icon, name, sub, dl, y):
+    return (f'<div class="sw-rule {cls}" id="{i}" style="top:{y}px"><div class="ic">{icon}</div><div class="tx"><div class="nm">{name}</div>'
+            f'<div class="sb">{sub}</div></div><div class="dl" id="{i}d">{dl}</div></div>')
+SCENES["s2-rules"] = dict(times="[0, at(0.4), at(0.74)]", body="""<div class="sw-dark"></div>"""
+  + rule("P-r1", "", "🏧", "ATM", "cash nahi nikla", "5 DIN", 500)
+  + rule("P-r2", "", "🏪", "Dukaan pe", "card ya UPI", "5 DIN", 650)
+  + rule("P-r3", "g", "👫", "Dost ko UPI", "use mila nahi", "1 DIN", 800)
+  + '<div class="sw-chip yellow" id="P-ct" style="left:65px;top:985px;font-size:52px;padding:14px 30px;border-width:5px">⏰ Deadline ke baad: ₹<span id="P-n">100</span></div>'
+  + chip("P-c2", "green", "✓ Apne aap account mein", 65, 1120), js="""
+SW.pop(tl, "#P-r1", at(0.15), { x: 40 }); SW.pop(tl, "#P-r2", at(0.22), { x: 40 });
+SW.pop(tl, "#P-r1d", at(0.34), { scale: 0.4 }); SW.pop(tl, "#P-r2d", at(0.35), { scale: 0.4 });
+SW.pop(tl, "#P-r3", at(0.4), { x: 40 });
+SW.pop(tl, "#P-r3d", at(0.62), { scale: 0.4 }); SW.glow(tl, "#P-r3", at(0.62), "#2FBF8A");
+SW.pop(tl, "#P-ct", at(0.74), { scale: 0.6 });
+SW.count(tl, "#P-n", 100, 400, at(0.8), at(0.95) - at(0.8), (n) => String(Math.round(n / 100) * 100));
+SW.pop(tl, "#P-c2", at(0.93), { x: -30 });
+""")
+
+# ---------------------------------------------------------------- s3: debit ✓ credit ✗ → reconciliation
+def led(i, title, rows, x):
+    r = "".join(f'<div class="rw" id="{i}{k}"><span>{a}</span><span>{b}</span></div>' for k, (a, b) in enumerate(rows))
+    return f'<div class="sw-led" id="{i}" style="left:{x}px"><h5>{title}</h5>{r}</div>'
+SCENES["s3-why"] = dict(times="[0, at(0.43), at(0.64)]", body="""<div class="sw-dark"></div>""" + svg([
+    arrow("P-a", "M470,580 L600,580", "#4DA3FF")])
+  + card("P-b1", "", "🏦", "Tumhara", "bank", x=65, y=520, w=400)
+  + card("P-b2", "v", "🏦", "Saamne", "wala bank", x=615, y=520, w=400)
+  + chip("P-d1", "green", "① Debit −₹2000 ✓", 65, 680, "font-size:30px")
+  + chip("P-d2", "red", "② Credit ✗", 615, 680, "font-size:30px")
+  + '<div class="sw-pin" id="P-x" style="left:535px;top:580px;font-size:72px">📶</div><div class="sw-pin" id="P-x2" style="left:535px;top:580px;font-size:90px;color:#F2594B;font-weight:900">✗</div>'
+  + led("P-L", "TUMHARA BANK", [("#A17", "−500"), ("#A18", "−150"), ("#A19", "−2000")], 65)
+  + led("P-R", "SAAMNE WALA", [("#A17", "+500"), ("#A18", "+150"), ("#A19", "——")], 615)
+  + chip("P-ok", "green", "↩️ ₹2000 wapas", 65, 1150, "font-size:40px"), js="""
+SW.pop(tl, "#P-b1", at(0.11)); SW.pop(tl, "#P-b2", at(0.15));
+SW.pop(tl, "#P-d1", at(0.23), { x: -20 });
+SW.draw(tl, "#P-a", at(0.32), 0.4);
+SW.pop(tl, "#P-x", at(0.43), { scale: 0.3 });
+tl.to("#P-a", { stroke: "#F2594B", duration: 0.2 }, at(0.47));
+SW.pop(tl, "#P-x2", at(0.5), { scale: 2.2 });
+SW.glow(tl, "#P-b1", at(0.55), "#2FBF8A");
+SW.pop(tl, "#P-d2", at(0.64), { x: 20 }); SW.glow(tl, "#P-b2", at(0.64), "#F2594B");
+SW.pop(tl, "#P-L", at(0.66), { y: 30 }); SW.pop(tl, "#P-R", at(0.68), { y: 30 });
+[["0", 0.78, "ok"], ["1", 0.83, "ok"], ["2", 0.88, "bad"]].forEach(([k, f, c]) => {
+  ["#P-L", "#P-R"].forEach((s) => tl.set(s + k, { className: "rw " + c }, at(f)));
+});
+SW.pop(tl, "#P-ok", at(0.95), { scale: 0.6 });
+""")
+
+# ---------------------------------------------------------------- s4: complain: bank, then RBI ombudsman
+SCENES["s4-complain"] = dict(times="[0, at(0.24), at(0.44)]", body="""
 <div class="sw-art" id="P-art" style="background-image:url(assets/img/a_bed.jpg)"></div><div class="sw-shade"></div>
-<div class="sw-phone" id="P-ph" style="left:596px;top:600px"><div class="scr"><div class="notch"></div>
-  <div class="bar">💳 Payment</div>
-  <div class="pane" style="text-align:center;padding-top:60px"><div class="tk" style="width:130px;height:130px;margin:0 auto 22px;border-radius:50%;background:#2FBF8A;color:#fff;font:900 84px/130px Inter">✓</div>
-    <div class="dn" style="font-size:44px">−₹499</div><div class="dp">Paid · 2 sec</div></div>
-  <div class="done" id="P-b2" style="padding-top:50px"><div style="font-size:84px">📦</div><div class="t1">Order cancelled</div>
-    <div class="t2" style="color:#1d2333;font-weight:800;font-size:34px">Refund ₹499</div><div class="t2" style="color:#F26B1D;font-weight:800">📅 5–7 working days</div></div>
-</div></div>
-""" + chip("P-c1", "amber", "↩️ Undo button?", 65, 560) + '<div class="sw-stamp" id="P-no" style="left:110px;top:700px">NAHI ✗</div>'
-  + chip("P-c2", "yellow", "🪙 ₹499 → ??? → 📱", 65, 560, "font-size:44px"), js="""
-SW.cam(tl, "#P-art", [1.0, 0, 0], [1.1, 30, -20], 0, T);
-SW.pop(tl, "#P-ph", 0.05, { x: 60 });
-SW.fadeIn(tl, "#P-b2", at(0.18), 0.3);
-SW.pop(tl, "#P-c1", at(0.44));
-tl.fromTo("#P-no", { opacity: 0, scale: 1.8 }, { opacity: 1, scale: 1, duration: 0.25, ease: "back.out(2)" }, at(0.6));
-SW.out(tl, "#P-c1", at(0.8)); SW.out(tl, "#P-no", at(0.8));
-SW.pop(tl, "#P-c2", at(0.83), { scale: 0.6 });
-""")
-
-# ---------------------------------------------------------------- s2: refund = new payment; shop hasn't got it yet
-SCENES["s2-newpay"] = dict(times="[0, at(0.4), at(0.75)]", body="""<div class="sw-dark"></div>""" + svg([
-    arrow("P-g1", "M450,995 L450,882", "#2FBF8A"), arrow("P-g2", "M450,755 L450,642", "#2FBF8A"),
-    arrow("P-o1", "M630,642 L630,755", "#F59A3C"), arrow("P-o2", "M630,882 L630,995", "#F59A3C"),
-]) + card("P-shop", "o", "🏬", "Dukaan", "online shop", x=340, y=520)
-  + card("P-gw", "v", "🏦", "Payment gateway", "beech wala", x=340, y=760)
-  + card("P-bank", "", "📱", "Tumhara bank", "", "−₹499", x=340, y=1000)
-  + chip("P-k1", "green", "✅ ₹499 → 2 sec", 65, 1150) + chip("P-k2", "amber", "↩️ Refund = nayi payment", 65, 1150)
-  + chip("P-k3", "red", "🏬 Dukaan: ₹0 abhi", 560, 440) + '<div class="sw-pkt" id="P-coin" style="left:820px;top:817px;font-size:34px">🪙 ₹499</div>'
-  + chip("P-k4", "yellow", "📅 Settlement: 1–2 din baad", 65, 1150), js="""
-SW.pop(tl, "#P-bank", 0.05); SW.pop(tl, "#P-gw", 0.1); SW.pop(tl, "#P-shop", 0.15);
-SW.draw(tl, "#P-g1", 0.2, 0.25); SW.draw(tl, "#P-g2", 0.45, 0.25); SW.pop(tl, "#P-k1", 0.3);
-SW.out(tl, "#P-k1", at(0.17)); SW.draw(tl, "#P-o1", at(0.18), 0.35); SW.draw(tl, "#P-o2", at(0.18) + 0.35, 0.35); SW.pop(tl, "#P-k2", at(0.19));
-SW.out(tl, "#P-k2", at(0.72));
-SW.pop(tl, "#P-k3", at(0.42), { scale: 0.6 }); SW.glow(tl, "#P-shop", at(0.42), "#F2594B");
-tl.fromTo("#P-coin", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, at(0.5));
-SW.pop(tl, "#P-k4", at(0.75));
-tl.to("#P-coin", { y: -240, duration: 1.4, ease: "power1.inOut" }, at(0.8));
-tl.to("#P-k3", { opacity: 0, duration: 0.3 }, at(0.8) + 1.2);
-""")
-
-# ---------------------------------------------------------------- s3: the refund route, batches, working days
-ROUTE = [("P-r1", "o", "🛍️", "Shopping app", "refund shuru"), ("P-r2", "v", "🏦", "Payment gateway", ""), ("P-r3", "", "🏛️", "Dukaan ka bank", ""),
-         ("P-r4", "y", "🔀", "NPCI / Visa", "network"), ("P-r5", "g", "📱", "Tumhara bank", "+₹499")]
-RT = [0.15, 0.24, 0.33, 0.42, 0.49]
-days = "".join(f'<div class="d{" off" if i >= 5 else ""}" id="P-d{i}">{d}</div>' for i, d in enumerate(["MON", "TUE", "WED", "THU", "FRI", "SAT", "SUN"]))
-SCENES["s3-route"] = dict(times="[0, at(0.55), at(0.86)]", body="""<div class="sw-dark"></div>
-<svg class="sw-svg" viewBox="0 0 1080 1920"><path id="P-line" d="M110,535 L110,1055" pathLength="1" stroke-dasharray="1 1.2" stroke-dashoffset="1.1" fill="none" stroke="#3a4c80" stroke-width="8" stroke-linecap="round"/></svg>
-""" + "".join(card(i, c, ic, nm, "" if nm != "Tumhara bank" else "", sb if nm == "Tumhara bank" else "", x=170, y=480 + k * 130, w=560) if nm == "Tumhara bank" else card(i, c, ic, nm, sb, x=170, y=480 + k * 130, w=560) for k, (i, c, ic, nm, sb) in enumerate(ROUTE))
-  + '<div class="sw-pkt" id="P-coin" style="left:110px;top:535px;font-size:40px;padding:4px 8px;background:none">🪙</div>'
-  + '<div class="sw-pin" id="P-ck1" style="left:800px;top:665px;font-size:56px">⏰</div><div class="sw-pin" id="P-ck2" style="left:800px;top:795px;font-size:56px">⏰</div>'
-  + chip("P-k1", "amber", "⏰ Batch: din mein 1–2 baar", 65, 1150)
-  + f'<div class="sw-cal" id="P-cal" style="top:1150px">{days}</div>', js="""
-const RT = """ + str(RT) + """;
-tl.fromTo("#P-line", { strokeDashoffset: 1.1 }, { strokeDashoffset: 0, duration: at(0.5) - at(0.12), ease: "none" }, at(0.12));
-RT.forEach((f, k) => SW.pop(tl, "#P-r" + (k + 1), at(f), { x: 40 }));
-SW.fadeIn(tl, "#P-coin", at(0.15), 0.2);
-SW.pop(tl, "#P-ck1", at(0.56), { scale: 0.3 }); SW.pop(tl, "#P-ck2", at(0.6), { scale: 0.3 });
-SW.ring(tl, "#P-ck1", at(0.6), 3, 0.5);
-SW.pop(tl, "#P-k1", at(0.57));
-// coin: quick hop to the gateway, waits for the batch, then on down to your bank
-tl.to("#P-coin", { y: 130, duration: 0.5 }, at(0.24));
-tl.to("#P-coin", { y: 260, duration: 0.5 }, at(0.7));
-tl.to("#P-coin", { y: 390, duration: 0.4 }, at(0.8));
-tl.to("#P-coin", { y: 520, duration: 0.4 }, at(0.9));
-SW.out(tl, "#P-k1", at(0.84));
-SW.fadeIn(tl, "#P-cal", at(0.86), 0.3);
-for (let i = 0; i < 5; i++) tl.to("#P-d" + i, { background: "#2FBF8A", color: "#0b1226", duration: 0.15 }, at(0.88) + i * 0.18);
-""")
-
-# ---------------------------------------------------------------- s4: failed UPI transaction → RBI T+1 or ₹100 a day
-SCENES["s4-rbi"] = dict(times="[0, at(0.57), at(0.81)]", body="""
-<div class="sw-art" id="P-art" style="background-image:url(assets/img/b_shop.jpg)"></div><div class="sw-shade"></div>
-""" + chip("P-c1", "red", "📱 Paisa kata ✓", 65, 540) + chip("P-c2", "red", "🏪 Dukaandar ko mila nahi ✗", 65, 640)
-  + chip("P-c3", "amber", "Refund nahi → FAILED TRANSACTION", 65, 740, "font-size:30px")
-  + """<div class="sw-concept" id="P-cc" style="top:500px"><div class="k">RBI RULE · UPI</div>
-  <div class="t" style="font-size:56px">Agle din tak paisa wapas</div><div class="s">Debit hua, credit nahi → bank ko T+1 tak lautana hai.</div></div>
-<div class="sw-chip yellow" id="P-ct" style="left:65px;top:850px;font-size:52px;padding:18px 34px;border-width:5px">₹<span id="P-n">100</span> × har din deri</div>
-""" + chip("P-c4", "green", "Apne aap account mein ✓", 65, 970), js="""
-SW.cam(tl, "#P-art", [1.0, 0, 40], [1.1, 20, 0], 0, T);
-SW.pop(tl, "#P-c1", at(0.09), { x: -30 }); SW.pop(tl, "#P-c2", at(0.25), { x: -30 }); SW.pop(tl, "#P-c3", at(0.4));
-["#P-c1", "#P-c2", "#P-c3"].forEach((s) => SW.out(tl, s, at(0.55)));
-SW.pop(tl, "#P-cc", at(0.57), { scale: 0.85 });
-SW.pop(tl, "#P-ct", at(0.81), { scale: 0.6 });
-SW.count(tl, "#P-n", 100, 300, at(0.84), T - at(0.84) - 0.6, (n) => String(Math.round(n / 100) * 100));
-SW.pop(tl, "#P-c4", at(0.9));
+""" + chip("P-c0", "red", "📅 Day 7: ₹0 aaya", 65, 500)
+  + chip("P-c1", "amber", "① 🏦 Bank mein complaint", 65, 582)
+  + chip("P-c2", "red", "⏳ 30 din, hal nahi?", 65, 664)
+  + chip("P-c3", "amber", "② 🏛️ RBI Ombudsman", 65, 746)
+  + '<div class="sw-chip yellow" id="P-url" style="left:65px;top:836px;font:800 46px/1.1 var(--mono);padding:14px 24px;border-width:5px">cms.rbi.org.in</div>', js="""
+SW.cam(tl, "#P-art", [1.2, 110, 190], [1.24, 110, 170], 0, T);
+SW.pop(tl, "#P-c0", 0.05, { x: -30 });
+SW.pop(tl, "#P-c1", at(0.24), { x: -30 });
+SW.pop(tl, "#P-c2", at(0.44), { x: -30 });
+SW.pop(tl, "#P-c3", at(0.58), { x: -30 });
+SW.pop(tl, "#P-url", at(0.75), { scale: 0.5 });
+SW.glow(tl, "#P-url", at(0.9), "#FFC83D");
 """)
 
 # ---------------------------------------------------------------- s5: send it to the friend, follow
-SCENES["s5-share"] = dict(times="[0, at(0.48)]", body="""
+SCENES["s5-share"] = dict(times="[0, at(0.42)]", body="""
 <div class="sw-art" id="P-art" style="background-image:url(assets/img/c_share.jpg)"></div><div class="sw-shade"></div>
-""" + chip("P-c1", "green", "📤 Jiska refund atka hai, use bhejo", 65, 520, "font-size:32px")
+""" + chip("P-c1", "green", "📤 Jiska paisa atka hai, use bhejo", 65, 520, "font-size:32px")
   + """<div class="sw-cta" id="P-cta" style="top:620px"><div class="q">👍 Kaam ki baat?</div>
   <div class="sub ig" id="P-sub"><span id="P-s1">+ FOLLOW</span><span id="P-s2">✓ FOLLOWING</span></div>
   <div class="h">@dsalgo_ai</div></div>""", js="""
 SW.cam(tl, "#P-art", [1.12, 0, 0], [1.0, 0, 0], 0, T);
 SW.pop(tl, "#P-c1", 0.1, { x: -30 });
-SW.pop(tl, "#P-cta", at(0.48), { scale: 0.85 });
-SW.pop(tl, "#P-sub", at(0.6), { scale: 0.6 });
+SW.pop(tl, "#P-cta", at(0.42), { scale: 0.85 });
+SW.pop(tl, "#P-sub", at(0.55), { scale: 0.6 });
 tl.to("#P-sub", { scale: 0.92, duration: 0.1, yoyo: true, repeat: 1 }, at(0.85));
 tl.set("#P-s1", { display: "none" }, at(0.86)); tl.set("#P-s2", { display: "inline" }, at(0.86));
 tl.set("#P-sub", { background: "#3a4466" }, at(0.86));

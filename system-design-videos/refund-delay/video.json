@@ -4,31 +4,31 @@
  "level": "Beginner",
  "slug": "refund_delay",
  "hook": {
-  "moment": "₹499 kata 2 second mein, refund 5-7 din",
-  "myth": "Refund matlab undo button? Nahi",
-  "question": "Paisa itne din kahan ghoomta hai?",
-  "audience": "everyone who has waited for a refund"
+  "moment": "ATM se cash nahi nikla, ₹2000 kat gaye",
+  "myth": "Paisa gaya? Nahi, bank ₹100 roz dega",
+  "question": "Kab tak wapas, aur kyun hota hai?",
+  "audience": "everyone who uses ATM / UPI"
  },
  "headlines": {
-  "s1-hook": [
-   "₹499 KATA: *2 SECOND*",
-   "REFUND: *5–7 DIN?*",
-   "PAISA *KAHAN* GHOOMTA HAI?"
+  "s1-atm": [
+   "ATM NE *₹2000 KHAAYE*",
+   "BANK DEGA *₹100 ROZ*",
+   "YE *RBI* KA RULE HAI"
   ],
-  "s2-newpay": [
-   "REFUND = *NAYI PAYMENT*",
-   "DUKAAN KO *MILA BHI NAHI*",
-   "SETTLEMENT: *1–2 DIN* BAAD"
+  "s2-rules": [
+   "*3 JAGAH* LAGTA HAI",
+   "DOST KO UPI: *1 DIN*",
+   "PHIR *₹100* HAR DIN"
   ],
-  "s3-route": [
-   "REFUND KA *RAASTA*",
-   "*BATCH* MEIN CHALTA HAI",
-   "SIRF *WORKING DAYS*"
+  "s3-why": [
+   "*KYUN* HOTA HAI?",
+   "DEBIT ✓ CREDIT *✗*",
+   "*RECONCILIATION*"
   ],
-  "s4-rbi": [
-   "PAISA KATA, *MILA NAHI?*",
-   "RBI: *AGLE DIN* TAK",
-   "WARNA *₹100* HAR DIN"
+  "s4-complain": [
+   "₹100 *NAHI AAYE?*",
+   "PEHLE *BANK*",
+   "30 DIN BAAD *RBI*"
   ],
   "s5-share": [
    "*BHEJO* US DOST KO",
@@ -36,10 +36,9 @@
   ]
  },
  "sources": [
-  "https://razorpay.com/blog/payment-gateway-refund-process/",
-  "https://business.phonepe.com/articles/refunds-guide-why-do-refunds-take-time-to-reach-customers",
   "https://www.rbi.org.in/scripts/FS_Notification.aspx?Id=11693",
-  "https://paytm.com/faqs/upi/why-does-it-take-3-to-5-days-for-a-refund"
+  "https://rbi.org.in/Commonperson/english/Scripts/Notification.aspx?Id=3074",
+  "https://cms.rbi.org.in"
  ],
  "width": 1080,
  "height": 1920,
@@ -50,10 +49,10 @@
  "caption_highlight": [],
  "cover_at": 1.2,
  "scenes": [
-  "s1-hook",
-  "s2-newpay",
-  "s3-route",
-  "s4-rbi",
+  "s1-atm",
+  "s2-rules",
+  "s3-why",
+  "s4-complain",
   "s5-share"
  ],
  "pad": 0.5,
@@ -72,166 +71,205 @@
  },
  "sfx": [
   {
-   "scene": "s1-hook",
+   "scene": "s1-atm",
    "sec": 0.08,
    "sound": "whoosh-short",
    "volume": 0.161,
    "align": "start"
   },
   {
-   "scene": "s1-hook",
-   "at": 0.02,
-   "sound": "success-chime",
-   "volume": 0.215
-  },
-  {
-   "scene": "s1-hook",
-   "at": 0.18,
-   "sound": "pop",
-   "volume": 0.226
-  },
-  {
-   "scene": "s1-hook",
-   "at": 0.44,
-   "sound": "pop",
-   "volume": 0.226
-  },
-  {
-   "scene": "s1-hook",
-   "at": 0.6,
+   "scene": "s1-atm",
+   "at": 0.03,
    "sound": "error-buzz",
    "volume": 0.085
   },
   {
-   "scene": "s1-hook",
-   "at": 0.83,
+   "scene": "s1-atm",
+   "at": 0.2,
    "sound": "pop",
    "volume": 0.226
   },
   {
-   "scene": "s2-newpay",
-   "sec": 0.08,
+   "scene": "s1-atm",
+   "at": 0.39,
    "sound": "pop",
-   "volume": 0.226,
-   "align": "start"
+   "volume": 0.226
   },
   {
-   "scene": "s2-newpay",
-   "at": 0.04,
+   "scene": "s1-atm",
+   "at": 0.6,
    "sound": "cash-register",
    "volume": 0.212
   },
   {
-   "scene": "s2-newpay",
-   "at": 0.19,
-   "sound": "whoosh-short",
-   "volume": 0.161
-  },
-  {
-   "scene": "s2-newpay",
-   "at": 0.42,
-   "sound": "error-buzz",
-   "volume": 0.085
-  },
-  {
-   "scene": "s2-newpay",
-   "at": 0.5,
-   "sound": "pop",
-   "volume": 0.226
-  },
-  {
-   "scene": "s2-newpay",
-   "at": 0.75,
-   "sound": "pop",
-   "volume": 0.226
-  },
-  {
-   "scene": "s3-route",
-   "sec": 0.08,
-   "sound": "whoosh-short",
-   "volume": 0.161,
-   "align": "start"
-  },
-  {
-   "scene": "s3-route",
-   "at": 0.15,
-   "sound": "pop",
-   "volume": 0.226
-  },
-  {
-   "scene": "s3-route",
-   "at": 0.24,
-   "sound": "pop",
-   "volume": 0.226
-  },
-  {
-   "scene": "s3-route",
-   "at": 0.33,
-   "sound": "pop",
-   "volume": 0.226
-  },
-  {
-   "scene": "s3-route",
-   "at": 0.42,
-   "sound": "pop",
-   "volume": 0.226
-  },
-  {
-   "scene": "s3-route",
-   "at": 0.49,
-   "sound": "pop",
-   "volume": 0.226
-  },
-  {
-   "scene": "s3-route",
-   "at": 0.57,
+   "scene": "s1-atm",
+   "at": 0.66,
    "sound": "tick",
    "volume": 0.5,
    "align": "start",
-   "dur": 1.8
+   "dur": 1.5
   },
   {
-   "scene": "s3-route",
+   "scene": "s1-atm",
    "at": 0.88,
    "sound": "ping",
    "volume": 0.275
   },
   {
-   "scene": "s4-rbi",
+   "scene": "s2-rules",
    "sec": 0.08,
-   "sound": "whoosh",
-   "volume": 0.18,
+   "sound": "whoosh-short",
+   "volume": 0.161,
    "align": "start"
   },
   {
-   "scene": "s4-rbi",
-   "at": 0.09,
+   "scene": "s2-rules",
+   "at": 0.15,
    "sound": "pop",
    "volume": 0.226
   },
   {
-   "scene": "s4-rbi",
-   "at": 0.25,
-   "sound": "error-buzz",
-   "volume": 0.085
+   "scene": "s2-rules",
+   "at": 0.22,
+   "sound": "pop",
+   "volume": 0.226
   },
   {
-   "scene": "s4-rbi",
+   "scene": "s2-rules",
+   "at": 0.34,
+   "sound": "ping",
+   "volume": 0.275
+  },
+  {
+   "scene": "s2-rules",
    "at": 0.4,
    "sound": "pop",
    "volume": 0.226
   },
   {
-   "scene": "s4-rbi",
-   "at": 0.57,
+   "scene": "s2-rules",
+   "at": 0.62,
+   "sound": "ping",
+   "volume": 0.275
+  },
+  {
+   "scene": "s2-rules",
+   "at": 0.74,
+   "sound": "cash-register",
+   "volume": 0.212
+  },
+  {
+   "scene": "s2-rules",
+   "at": 0.8,
+   "sound": "tick",
+   "volume": 0.5,
+   "align": "start",
+   "dur": 1.6
+  },
+  {
+   "scene": "s2-rules",
+   "at": 0.93,
    "sound": "success-chime",
    "volume": 0.215
   },
   {
-   "scene": "s4-rbi",
-   "at": 0.82,
-   "sound": "cash-register",
-   "volume": 0.212
+   "scene": "s3-why",
+   "sec": 0.08,
+   "sound": "whoosh-short",
+   "volume": 0.161,
+   "align": "start"
+  },
+  {
+   "scene": "s3-why",
+   "at": 0.11,
+   "sound": "pop",
+   "volume": 0.226
+  },
+  {
+   "scene": "s3-why",
+   "at": 0.15,
+   "sound": "pop",
+   "volume": 0.226
+  },
+  {
+   "scene": "s3-why",
+   "at": 0.23,
+   "sound": "pop",
+   "volume": 0.226
+  },
+  {
+   "scene": "s3-why",
+   "at": 0.32,
+   "sound": "whoosh-short",
+   "volume": 0.161
+  },
+  {
+   "scene": "s3-why",
+   "at": 0.47,
+   "sound": "glitch",
+   "volume": 0.12
+  },
+  {
+   "scene": "s3-why",
+   "at": 0.64,
+   "sound": "error-buzz",
+   "volume": 0.085
+  },
+  {
+   "scene": "s3-why",
+   "at": 0.78,
+   "sound": "pop",
+   "volume": 0.226
+  },
+  {
+   "scene": "s3-why",
+   "at": 0.83,
+   "sound": "pop",
+   "volume": 0.226
+  },
+  {
+   "scene": "s3-why",
+   "at": 0.88,
+   "sound": "error-buzz",
+   "volume": 0.085
+  },
+  {
+   "scene": "s3-why",
+   "at": 0.95,
+   "sound": "success-chime",
+   "volume": 0.215,
+   "dur": 1.0
+  },
+  {
+   "scene": "s4-complain",
+   "sec": 0.08,
+   "sound": "whoosh",
+   "volume": 0.18,
+   "align": "start"
+  },
+  {
+   "scene": "s4-complain",
+   "at": 0.24,
+   "sound": "pop",
+   "volume": 0.226
+  },
+  {
+   "scene": "s4-complain",
+   "at": 0.44,
+   "sound": "pop",
+   "volume": 0.226
+  },
+  {
+   "scene": "s4-complain",
+   "at": 0.58,
+   "sound": "pop",
+   "volume": 0.226
+  },
+  {
+   "scene": "s4-complain",
+   "at": 0.75,
+   "sound": "ping",
+   "volume": 0.275
   },
   {
    "scene": "s5-share",
@@ -242,7 +280,7 @@
   },
   {
    "scene": "s5-share",
-   "at": 0.48,
+   "at": 0.42,
    "sound": "pop",
    "volume": 0.226
   },

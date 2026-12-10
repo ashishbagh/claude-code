@@ -1,0 +1,31 @@
+<template>
+  <div id="root" data-composition-id="s2-rules" data-width="1080" data-height="1920"
+       data-composition-variables='[{"id":"T","type":"number","label":"Scene length (s)","default":11.972},{"id":"S","type":"number","label":"Narration length (s)","default":11.472}]'>
+   <div class="sw-scene">
+<div class="sw-dark"></div><div class="sw-rule " id="s2-r1" style="top:500px"><div class="ic">🏧</div><div class="tx"><div class="nm">ATM</div><div class="sb">cash nahi nikla</div></div><div class="dl" id="s2-r1d">5 DIN</div></div><div class="sw-rule " id="s2-r2" style="top:650px"><div class="ic">🏪</div><div class="tx"><div class="nm">Dukaan pe</div><div class="sb">card ya UPI</div></div><div class="dl" id="s2-r2d">5 DIN</div></div><div class="sw-rule g" id="s2-r3" style="top:800px"><div class="ic">👫</div><div class="tx"><div class="nm">Dost ko UPI</div><div class="sb">use mila nahi</div></div><div class="dl" id="s2-r3d">1 DIN</div></div><div class="sw-chip yellow" id="s2-ct" style="left:65px;top:985px;font-size:52px;padding:14px 30px;border-width:5px">⏰ Deadline ke baad: ₹<span id="s2-n">100</span></div><div class="sw-chip green" id="s2-c2" style="left:65px;top:1120px;">✓ Apne aap account mein</div>
+    <div class="sw-top"><span><b>SYSTEM DESIGN</b> · REFUND</span><span>@dsalgo_ai</span></div>
+    <div class="sw-h" id="s2-h0"><i>3 JAGAH</i> LAGTA HAI</div>
+    <div class="sw-h" id="s2-h1">DOST KO UPI: <i>1 DIN</i></div>
+    <div class="sw-h" id="s2-h2">PHIR <i>₹100</i> HAR DIN</div>
+   </div>
+  </div>
+  <script>
+    (function () {
+      const { T, S = T } = window.__hyperframes.getVariables();
+      const tl = gsap.timeline({ paused: true });
+      const at = (f) => f * S;
+      SW.heads(tl, "s2", [0, at(0.4), at(0.74)], T);
+
+SW.pop(tl, "#s2-r1", at(0.15), { x: 40 }); SW.pop(tl, "#s2-r2", at(0.22), { x: 40 });
+SW.pop(tl, "#s2-r1d", at(0.34), { scale: 0.4 }); SW.pop(tl, "#s2-r2d", at(0.35), { scale: 0.4 });
+SW.pop(tl, "#s2-r3", at(0.4), { x: 40 });
+SW.pop(tl, "#s2-r3d", at(0.62), { scale: 0.4 }); SW.glow(tl, "#s2-r3", at(0.62), "#2FBF8A");
+SW.pop(tl, "#s2-ct", at(0.74), { scale: 0.6 });
+SW.count(tl, "#s2-n", 100, 400, at(0.8), at(0.95) - at(0.8), (n) => String(Math.round(n / 100) * 100));
+SW.pop(tl, "#s2-c2", at(0.93), { x: -30 });
+
+      tl.to({}, { duration: 0.01 }, T - 0.01);
+      window.__timelines["s2-rules"] = tl;
+    })();
+  </script>
+</template>

@@ -1,10 +1,10 @@
 <template>
   <div id="root" data-composition-id="s5-share" data-width="1080" data-height="1920"
-       data-composition-variables='[{"id":"T","type":"number","label":"Scene length (s)","default":7.18},{"id":"S","type":"number","label":"Narration length (s)","default":5.88}]'>
+       data-composition-variables='[{"id":"T","type":"number","label":"Scene length (s)","default":5.764},{"id":"S","type":"number","label":"Narration length (s)","default":4.464}]'>
    <div class="sw-scene">
 
 <div class="sw-art" id="s5-art" style="background-image:url(assets/img/c_share.jpg)"></div><div class="sw-shade"></div>
-<div class="sw-chip green" id="s5-c1" style="left:65px;top:520px;font-size:32px">📤 Jiska refund atka hai, use bhejo</div><div class="sw-cta" id="s5-cta" style="top:620px"><div class="q">👍 Kaam ki baat?</div>
+<div class="sw-chip green" id="s5-c1" style="left:65px;top:520px;font-size:32px">📤 Jiska paisa atka hai, use bhejo</div><div class="sw-cta" id="s5-cta" style="top:620px"><div class="q">👍 Kaam ki baat?</div>
   <div class="sub ig" id="s5-sub"><span id="s5-s1">+ FOLLOW</span><span id="s5-s2">✓ FOLLOWING</span></div>
   <div class="h">@dsalgo_ai</div></div>
     <div class="sw-top"><span><b>SYSTEM DESIGN</b> · REFUND</span><span>@dsalgo_ai</span></div>
@@ -17,12 +17,12 @@
       const { T, S = T } = window.__hyperframes.getVariables();
       const tl = gsap.timeline({ paused: true });
       const at = (f) => f * S;
-      SW.heads(tl, "s5", [0, at(0.48)], T);
+      SW.heads(tl, "s5", [0, at(0.42)], T);
 
 SW.cam(tl, "#s5-art", [1.12, 0, 0], [1.0, 0, 0], 0, T);
 SW.pop(tl, "#s5-c1", 0.1, { x: -30 });
-SW.pop(tl, "#s5-cta", at(0.48), { scale: 0.85 });
-SW.pop(tl, "#s5-sub", at(0.6), { scale: 0.6 });
+SW.pop(tl, "#s5-cta", at(0.42), { scale: 0.85 });
+SW.pop(tl, "#s5-sub", at(0.55), { scale: 0.6 });
 tl.to("#s5-sub", { scale: 0.92, duration: 0.1, yoyo: true, repeat: 1 }, at(0.85));
 tl.set("#s5-s1", { display: "none" }, at(0.86)); tl.set("#s5-s2", { display: "inline" }, at(0.86));
 tl.set("#s5-sub", { background: "#3a4466" }, at(0.86));
