@@ -73,6 +73,14 @@ The 3D wireframe blueprint strip (CLIENT · API · REDIS · DB) is for long-form
 `python3 $T/reach_check.py <proj> <track>`. Any FAIL = rewrite, don't voice/render. Then still send the user the
 first 3 frames (0 s, 4 s, 9 s) for approval before the full render.
 
+**R9. Shareability beats polish.** Pick the fact by "would someone forward this with 'did you know?'": money,
+privacy, being overcharged or the app hiding something. Deliver the surprise by 15 s, keep the payoff before the
+average watch time (≈ 35 % of the length), and log each reel's Insights in the table below.
+
+| Reel | Length | Views | Skip rate | Avg watch | Share | Save | Like | Lesson |
+|---|---|---|---|---|---|---|---|---|
+| Swiggy order (Dec 2026) | 70 s | 1,367 | 45.9 % (better than typical) | 24 s | 0.2 % (worse) | 0.4 % (worse) | 2.7 % (better) | Hook rules helped the skip rate and likes; nobody forwarded it, so reach stopped after the first test batch. Payoff at 50 s came after most viewers had left. |
+
 Where the sections below disagree (8 scenes ≤ 2:50, "Asked at" in the intro, interviewer opener, channel outro
 required), the Reach rules win for Reels. Those rules still apply to the 16:9 long-form video.
 
