@@ -86,11 +86,25 @@ for k in range(5):
     it(f"cl{k}", "s6-diff", f'<div class="wi w-cell" id="P-cl{k}" style="{at_(5465, y)}"><div class="k">{L[k][0]}</div><div class="v">{L[k][1]}</div></div>')
     it(f"cr{k}", "s6-diff", f'<div class="wi w-cell" id="P-cr{k}" style="{at_(5955, y)}"><div class="k">{R[k][0]}</div><div class="v">{R[k][1]}</div></div>')
 
+# P6: the story (x 6480-7560)
+EV = [("e0", "SHURUAAT", "🍳 Wife ki recipes ke liye search", "violet"), ("e1", "2010", "🔍 Elasticsearch open source", "orange"),
+      ("e2", "2019", "⚖️ Elastic vs Amazon: naam ka case", "red"), ("e3", "2022", "✂️ AWS ne naam hataya: OpenSearch", "green")]
+for k, (i, y_, t_, c_) in enumerate(EV):
+    it(i, "s7-story", f'<div class="wi w-ev {c_}" id="P-{i}" style="{at_(6545, 560 + k * 135)}"><span class="y">{y_}</span><span class="t">{t_}</span></div>')
+
+# P7: the interview answer (x 7560-8640)
+it("a0", "s8-answer", '<div class="wi wt yellow" id="P-a0" style="%s">🎤 INTERVIEW ANSWER</div>' % at_(7625, 530))
+it("a1", "s8-answer", '<div class="wi w-dec os" id="P-a1" style="%s"><div class="if">☁️ AWS pe ho + pure Apache license</div></div>' % at_(7625, 620))
+it("a1t", "s8-answer", '<div class="wi w-then os" id="P-a1t" style="%s">→ OpenSearch</div>' % at_(7660, 690))
+it("a2", "s8-answer", '<div class="wi w-dec es" id="P-a2" style="%s"><div class="if">✨ Naye features + Elastic Cloud</div></div>' % at_(7625, 815))
+it("a2t", "s8-answer", '<div class="wi w-then es" id="P-a2t" style="%s">→ Elasticsearch</div>' % at_(7660, 885))
+it("a3", "s8-answer", '<div class="wi wt violet" id="P-a3" style="%s">📖 ANDAR ENGINE DONO KA: LUCENE</div>' % at_(7625, 1020))
+
 # extra classes on rows inside cards (final state once their scene is over)
 EXTRA = {"r2": ("s3-naive", "m"), "r4": ("s3-naive", "m"), "b2": ("s5-index", "hit")}
 
 # SVG paths (id, scene, d, colour, width)
-PATHS = [("p0", "s2-fork", "M1150,760 L1620,760", "#cdd6ee", 10),
+PATHS = [("tl", "s7-story", "M6580,600 L6580,1000", "#3a4a7a", 6), ("p0", "s2-fork", "M1150,760 L1620,760", "#cdd6ee", 10),
          ("p1", "s2-fork", "M1620,760 C1720,760 1760,640 1860,640 L2130,640", "#F59A3C", 10),
          ("p2", "s2-fork", "M1620,760 C1720,760 1760,900 1860,900 L2130,900", "#2dd4bf", 10)]
 HUB = (4880, 1000)
@@ -108,7 +122,7 @@ def world(cur):
         off = 0 if done(sc) else 1.1
         svg.append(f'<path id="P-{i}" d="{d_}" pathLength="1" stroke-dasharray="1 1.2" style="stroke-dashoffset:{off}" fill="none" '
                    f'stroke="{col}" stroke-width="{w}" stroke-linecap="round"/>')
-    parts.append(f'<svg class="w-svg" viewBox="0 0 6480 1920">{"".join(svg)}</svg>')
+    parts.append(f'<svg class="w-svg" viewBox="0 0 8640 1920">{"".join(svg)}</svg>')
     for i, sc, final, html in ITEMS:
         if done(sc):
             cls = "" if final == "off" else final
@@ -207,8 +221,27 @@ tl.set("#P-cr3", { className: "wi w-cell bad" }, at(0.68) + 0.3); tl.set("#P-cl3
 SW.pop(tl, "#P-cl4", at(0.94), { x: -30 }); SW.pop(tl, "#P-cr4", at(0.94), { x: 30 });
 """ + SEARCHES, body="")
 
-SCENES["s7-share"] = dict(times="[0, at(0.6)]", ctr=("LIVE SEARCHES/SEC", "2,004"), js="""
-WD.cam(tl, "#P-world", [[0, 5940, 800, 1.0], [0.0, 540, 960, 1.14, 1.4]]);
+SCENES["s7-story"] = dict(times="[0, at(0.51), at(0.76)]", ctr=("LIVE SEARCHES/SEC", "2,004"), js="""
+WD.cam(tl, "#P-world", [[0, 5940, 800, 1.0], [0.0, 7020, 780, 1.0, 1.0], [at(0.27), 7020, 770, 1.03, 0.8], [at(0.51), 7020, 795, 1.02, 0.8], [at(0.76), 7020, 805, 1.0, 0.8]]);
+SW.draw(tl, "#P-tl", 0.4, T * 0.9);
+SW.pop(tl, "#P-e0", at(0.12), { x: -30 });
+SW.pop(tl, "#P-e1", at(0.42), { x: -30 });
+SW.pop(tl, "#P-e2", at(0.52), { x: -30 });
+SW.pop(tl, "#P-e3", at(0.78), { x: -30 });
+""" + SEARCHES, body="")
+
+SCENES["s8-answer"] = dict(times="[0, at(0.14), at(0.47), at(0.79)]", ctr=("LIVE SEARCHES/SEC", "2,004"), js="""
+WD.cam(tl, "#P-world", [[0, 7020, 805, 1.0], [0.0, 8100, 780, 1.0, 1.0], [at(0.36), 8100, 770, 1.03, 0.6], [at(0.66), 8100, 800, 1.03, 0.6], [at(0.88), 8100, 810, 1.0, 0.6]]);
+SW.pop(tl, "#P-a0", 0.5, { scale: 0.6 });
+SW.pop(tl, "#P-a1", at(0.14), { x: -30 });
+SW.pop(tl, "#P-a1t", at(0.40), { scale: 0.6 });
+SW.pop(tl, "#P-a2", at(0.47), { x: 30 });
+SW.pop(tl, "#P-a2t", at(0.70), { scale: 0.6 });
+SW.pop(tl, "#P-a3", at(0.80), { scale: 0.6 });
+""" + SEARCHES, body="")
+
+SCENES["s9-share"] = dict(times="[0, at(0.6)]", ctr=("LIVE SEARCHES/SEC", "2,004"), js="""
+WD.cam(tl, "#P-world", [[0, 8100, 810, 1.0], [0.0, 540, 960, 1.14, 1.6]]);
 SW.out(tl, "#P-t0a", 0.2); SW.out(tl, "#P-t0b", 0.2);
 SW.pop(tl, "#P-c1", 0.6, { x: -30 });
 SW.pop(tl, "#P-cta", at(0.6), { scale: 0.85 });

@@ -87,7 +87,7 @@ if video.get("outro_hold", 3.0) > 1.5:
 total_words = sum(len(words(s)) for s in narr)
 est = total_words / 3.2
 built = os.path.exists(os.path.join(proj, f"timing_{track}.json")) and not draft
-if est > 75 and not built:                 # after build the measured length below decides
+if est > video.get("max_len", 75) and not built:                 # after build the measured length below decides
     fails.append(f"{total_words} words ≈ {est:.0f} s at 3.2 w/s (Orus Hinglish): cut to ≤ 75 s (≈ 240 words); split into part 1/part 2")
 for i, s in enumerate(narr, 1):
     n = len(words(s))
@@ -109,8 +109,9 @@ tp = os.path.join(proj, f"timing_{track}.json")
 if not draft and os.path.exists(tp):
     t = json.load(open(tp))
     total = t.get("total") or sum(s["length"] for s in t["scenes"])
-    if total > 75:
-        fails.append(f"built length {total:.1f} s > 75 s")
+    cap = video.get("max_len", 75)          # raised only when the user asks for a longer reel
+    if total > cap:
+        fails.append(f"built length {total:.1f} s > {cap} s")
     for s in t["scenes"]:
         nh = len(heads.get(s["id"], [])) if isinstance(heads.get(s["id"]), list) else 1
         if s["length"] / max(nh, 1) > 5.0:

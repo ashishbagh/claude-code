@@ -19,7 +19,9 @@
   "s4-fails": "# WHY IT FAILS",
   "s5-index": "# INVERTED INDEX",
   "s6-diff": "# AAJ KA FARAK",
-  "s7-share": "# SHARE"
+  "s9-share": "# SHARE",
+  "s7-story": "# STORY TWIST",
+  "s8-answer": "# INTERVIEW ANSWER"
  },
  "headlines": {
   "s1-paradox": [
@@ -55,9 +57,20 @@
    "*FEATURES*: FREE VS PAID",
    "QUERY *ALAG*: PPL VS ES|QL"
   ],
-  "s7-share": [
+  "s9-share": [
    "*BHEJO* US TEAM KO",
    "FOLLOW *@DSALGO_AI*"
+  ],
+  "s7-story": [
+   "SHURU HUA *RECIPE APP* SE",
+   "*2019*: NAAM KA CASE",
+   "*2022*: NAAM HATAYA"
+  ],
+  "s8-answer": [
+   "INTERVIEW KA *JAWAB*",
+   "AWS PE? *OPENSEARCH*",
+   "NAYE FEATURES? *ELASTIC*",
+   "ANDAR DONO: *LUCENE*"
   ]
  },
  "sources": [
@@ -65,7 +78,9 @@
   "https://aws.amazon.com/blogs/opensource/introducing-opensearch",
   "https://www.elastic.co/blog/elasticsearch-is-open-source-again",
   "https://linuxfoundation.org/press/linux-foundation-announces-opensearch-software-foundation-to-foster-open-collaboration-in-search-and-analytics",
-  "https://coralogix.com/guides/elasticsearch/elasticsearch-vs-opensearch-key-differences/"
+  "https://coralogix.com/guides/elasticsearch/elasticsearch-vs-opensearch-key-differences/",
+  "https://www.elastic.co/blog/elastic-and-amazon-reach-agreement-on-trademark-infringement-lawsuit",
+  "https://www.elastic.co/videos/building-elasticsearch-from-idea-to-code-to-adoption"
  ],
  "width": 1080,
  "height": 1920,
@@ -83,6 +98,8 @@
    "1000 rows pe ye chalega. Par 10 crore rows, aur har second 2000 searches? Har second 20,000 crore rows. Scale nahi karta.",
    "Isliye dono use karte hain Lucene ka inverted index: book ke peeche wala index. Har word ke aage, products ki list. iphone dhoondha, seedhe 3 products. Aur data 5 shards mein bant-ta hai, 5 machines pe.",
    "Toh aaj farak kya? OpenSearch: Apache 2.0, Linux Foundation ke paas, AWS pe managed. Elasticsearch: 2024 se AGPL bhi, par kai features paid. Query languages bhi alag: PPL aur ES QL.",
+   "Aur ek mazedaar baat. Ye sab shuru hua ek recipe app se: Shay Banon ne wife ki recipes dhoondhne ke liye search banaya. 2019 mein Elastic ne Amazon pe naam ka case kiya, aur 2022 mein AWS ko Elasticsearch naam hatana pada.",
+   "Toh interviewer ko jawab? AWS pe ho, aur pure Apache license chahiye: OpenSearch. Elastic ke naye features aur Elastic Cloud chahiye: Elasticsearch. Andar engine dono ka ek: Lucene.",
    "Jis dost ki team search engine chun rahi hai, use ye bhejo. Aur DSAlgo AI ko follow karo."
   ]
  },
@@ -110,7 +127,11 @@
   "PPL",
   "QL",
   "bhejo",
-  "Interviewer"
+  "Interviewer",
+  "recipe",
+  "2019",
+  "2022",
+  "jawab"
  ],
  "cover_at": 1.0,
  "scenes": [
@@ -120,7 +141,9 @@
   "s4-fails",
   "s5-index",
   "s6-diff",
-  "s7-share"
+  "s7-story",
+  "s8-answer",
+  "s9-share"
  ],
  "pad": 0.4,
  "tracks": {
@@ -369,20 +392,20 @@
    "dur": 0.5
   },
   {
-   "scene": "s7-share",
+   "scene": "s9-share",
    "sec": 0.08,
    "sound": "whoosh",
    "volume": 0.18,
    "align": "start"
   },
   {
-   "scene": "s7-share",
+   "scene": "s9-share",
    "at": 0.6,
    "sound": "pop",
    "volume": 0.226
   },
   {
-   "scene": "s7-share",
+   "scene": "s9-share",
    "at": 0.92,
    "sound": "ping",
    "volume": 0.275,
@@ -393,10 +416,78 @@
    "at": 0.43,
    "sound": "pop",
    "volume": 0.226
+  },
+  {
+   "scene": "s7-story",
+   "sec": 0.08,
+   "sound": "whoosh-short",
+   "volume": 0.161,
+   "align": "start"
+  },
+  {
+   "scene": "s8-answer",
+   "sec": 0.08,
+   "sound": "whoosh-short",
+   "volume": 0.161,
+   "align": "start"
+  },
+  {
+   "scene": "s7-story",
+   "at": 0.12,
+   "sound": "pop",
+   "volume": 0.226
+  },
+  {
+   "scene": "s7-story",
+   "at": 0.42,
+   "sound": "pop",
+   "volume": 0.226
+  },
+  {
+   "scene": "s7-story",
+   "at": 0.52,
+   "sound": "pop",
+   "volume": 0.226
+  },
+  {
+   "scene": "s7-story",
+   "at": 0.78,
+   "sound": "ping",
+   "volume": 0.275
+  },
+  {
+   "scene": "s8-answer",
+   "at": 0.14,
+   "sound": "pop",
+   "volume": 0.226
+  },
+  {
+   "scene": "s8-answer",
+   "at": 0.4,
+   "sound": "ping",
+   "volume": 0.275
+  },
+  {
+   "scene": "s8-answer",
+   "at": 0.47,
+   "sound": "pop",
+   "volume": 0.226
+  },
+  {
+   "scene": "s8-answer",
+   "at": 0.7,
+   "sound": "ping",
+   "volume": 0.275
+  },
+  {
+   "scene": "s8-answer",
+   "at": 0.8,
+   "sound": "pop",
+   "volume": 0.226
   }
  ],
  "music": {
-  "file": "assets/music/bed.mp3",
+  "file": "assets/music/bed_long.mp3",
   "volume": 0.057
  },
  "outro_hold": 0.8,
@@ -406,5 +497,6 @@
  ],
  "theme": "story",
  "cta_ok": true,
- "interview_ok": true
+ "interview_ok": true,
+ "max_len": 105
 }

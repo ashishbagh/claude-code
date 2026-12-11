@@ -1,8 +1,8 @@
 /* OpenSearch vs Elasticsearch: one continuous world (6 pages of 1080 px side by side) under a moving camera. */
 .w-view { position: absolute; inset: 0; overflow: hidden; background: #0b1226; }
-.w-world { position: absolute; left: 0; top: 0; width: 6480px; height: 1920px;
+.w-world { position: absolute; left: 0; top: 0; width: 8640px; height: 1920px;
   background: radial-gradient(circle, rgba(120,150,220,.16) 2px, transparent 2.6px) 0 0 / 48px 48px, linear-gradient(#0E1730, #0b1226); }
-.w-svg { position: absolute; left: 0; top: 0; width: 6480px; height: 1920px; overflow: visible; }
+.w-svg { position: absolute; left: 0; top: 0; width: 8640px; height: 1920px; overflow: visible; }
 .w-img { position: absolute; background-size: cover; background-position: center; }
 .w-img::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, transparent 78%, #0E1730); }
 .wi { position: absolute; opacity: 0; }
@@ -54,3 +54,12 @@
   background: rgba(10,14,28,.92); border: 3px solid #FFB020; border-radius: 22px; opacity: 0; }
 .sw-iq label { display: block; font: 800 34px/1.2 var(--mono, monospace); color: #FFB020; letter-spacing: 1px; }
 .sw-iq div { font: 900 58px/1.15 var(--sans); color: #fff; margin-top: 10px; }
+.w-ev { width: 950px; height: 104px; box-sizing: border-box; display: flex; align-items: center; gap: 22px; padding: 0 24px;
+  border-radius: 20px; background: rgba(11,18,38,.96); border: 3px solid #2b3a66; }
+.w-ev .y { font: 800 30px/1 var(--mono); padding: 10px 14px; border-radius: 12px; background: #1d2a50; color: #FFC83D; white-space: nowrap; }
+.w-ev .t { font: 800 36px/1.15 var(--sans); color: #fff; }
+.w-ev.violet { border-color: #a78bfa; } .w-ev.orange { border-color: #F59A3C; } .w-ev.red { border-color: #F2594B; } .w-ev.green { border-color: #2FBF8A; }
+.w-dec { width: 950px; height: 175px; box-sizing: border-box; padding: 18px 28px; border-radius: 22px; background: rgba(11,18,38,.96); border: 3px solid; }
+.w-dec.os { border-color: #2dd4bf; } .w-dec.es { border-color: #F59A3C; }
+.w-dec .if { font: 800 36px/1.2 var(--sans); color: #cdd6ee; }
+.w-then { font: 900 60px/1.1 var(--sans); } .w-then.os { color: #5eead4; } .w-then.es { color: #fdba74; }

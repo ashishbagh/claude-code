@@ -6,6 +6,8 @@
   "1000 rows पे ये चलेगा. पर 10 crore rows, और हर second 2000 searches? हर second 20,000 crore rows. Scale नहीं करता.",
   "इसलिए दोनों use करते हैं Lucene का inverted index: book के पीछे वाला index. हर word के आगे, products की list. iphone ढूँढा, सीधे 3 products. और data 5 shards में बँटता है, 5 machines पे.",
   "तो आज फ़र्क क्या? OpenSearch: Apache 2.0, Linux Foundation के पास, AWS पे managed. Elasticsearch: 2024 से AGPL भी, पर कई features paid. Query languages भी अलग: PPL और ES QL.",
+  "और एक मज़ेदार बात. ये सब शुरू हुआ एक recipe app से: Shay Banon ने wife की recipes ढूँढने के लिए search बनाया. 2019 में Elastic ने Amazon पे नाम का case किया, और 2022 में AWS को Elasticsearch नाम हटाना पड़ा.",
+  "तो interviewer को जवाब? AWS पे हो, और pure Apache license चाहिए: OpenSearch. Elastic के नए features और Elastic Cloud चाहिए: Elasticsearch. अंदर engine दोनों का एक: Lucene.",
   "जिस दोस्त की team search engine चुन रही है, उसे ये भेजो. और D S Algo A I को follow करो."
  ]
 }
