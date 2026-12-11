@@ -1,6 +1,6 @@
 <template>
   <div id="root" data-composition-id="s1-hook" data-width="1080" data-height="1920"
-       data-composition-variables='[{"id":"T","type":"number","label":"Scene length (s)","default":8.824},{"id":"S","type":"number","label":"Narration length (s)","default":8.424}]'>
+       data-composition-variables='[{"id":"T","type":"number","label":"Scene length (s)","default":10.456},{"id":"S","type":"number","label":"Narration length (s)","default":10.056}]'>
    <div class="sw-scene">
     <div class="w-view"><div class="w-world" id="s1-world">
 <div class="w-img" style="left:0;top:0;width:1080px;height:1920px;background-image:url(assets/img/hall.jpg)"></div>
@@ -12,10 +12,9 @@
 <div class="w-img pg" style="left:6480px;top:0;width:1080px;height:1920px;background-image:url(assets/img/mask.jpg)"></div>
 <svg class="w-svg" viewBox="0 0 8640 1920"></svg>
 <div class="wi mq" id="s1-mq" style="left:120px;top:740px;"><div class="m1">AVENGERS: DOOMSDAY</div><div class="m2"><span>🇮🇳 17 DEC</span><span>🇺🇸 18 DEC</span></div></div>
-<div class="wi w-stamp" id="s1-h40" style="left:150px;top:980px;;font-size:74px">40 GHANTE? NAHI ✗</div>
-<div class="wi wt yellow" id="s1-rl" style="left:120px;top:1010px;">🎬 JOE RUSSO KI LIST</div>
-<div class="wi mini" id="s1-rk1" style="left:120px;top:1095px;">✓ ENDGAME</div>
-<div class="wi mini" id="s1-rk2" style="left:540px;top:1095px;">✓ LOKI</div>
+<div class="wi w-stamp" id="s1-h40" style="left:110px;top:930px;;font-size:70px">POORA MARVEL? NAHI ✗</div>
+<div class="wi rc-card" id="s1-rc" style="left:110px;top:760px;"><div class="rc-h">📼 RECAP · 5 ZAROORI SCENES</div><div class="rc-r" id="s1-rr1"><b>1</b>🛡️ ENDGAME + ENCORE</div><div class="rc-r" id="s1-rr2"><b>2</b>🌳 LOKI · SEASON 2</div><div class="rc-r" id="s1-rr3"><b>3</b>👶 FANTASTIC FOUR</div><div class="rc-r" id="s1-rr4"><b>4</b>🛸 THUNDERBOLTS*</div><div class="rc-r" id="s1-rr5"><b>5</b>💀 DOOM KA COLLECTION</div></div>
+<div class="wi w-stamp" id="s1-r1m" style="left:700px;top:700px;;font-size:46px;color:#3ddc84;border-color:#3ddc84;background:rgba(6,40,20,.92)">⏱ 1 MINUTE</div>
 <div class="wi tk" id="s1-t1" style="left:1145px;top:560px;"><div class="tn">1</div><div class="tb"><div class="tt">AVENGERS: ENDGAME</div><div class="ts">+ ENCORE RE-RELEASE</div></div></div>
 <div class="wi wt yellow" id="s1-e1a" style="left:1120px;top:900px;">🛡️ STEVE + PEGGY // PAST</div>
 <div class="wi wt green" id="s1-e1b" style="left:1520px;top:790px;">🌀 ENCORE: LOKI PAHUNCHA</div>
@@ -44,8 +43,9 @@
     <div class="hud-tag"># DOOMSDAY HOMEWORK</div>
     <div class="hud-ctr"><div class="l">MUST-KNOW</div><div class="v" id="s1-cv">0/5</div></div>
     <div class="sw-h" id="s1-h0"><i>DOOMSDAY</i> SE PEHLE</div>
-    <div class="sw-h" id="s1-h1"><i>40 GHANTE</i> KA HOMEWORK?</div>
-    <div class="sw-h" id="s1-h2">SIRF <i>2</i> ZAROORI</div>
+    <div class="sw-h" id="s1-h1">POORA MARVEL? <i>NAHI</i></div>
+    <div class="sw-h" id="s1-h2"><i>5 SCENES</i> KA RECAP</div>
+    <div class="sw-h" id="s1-h3"><i>1 MINUTE</i> MEIN</div>
    </div>
   </div>
   <script>
@@ -53,14 +53,15 @@
       const { T, S = T } = window.__hyperframes.getVariables();
       const tl = gsap.timeline({ paused: true });
       const at = (f) => f * S;
-      SW.heads(tl, "s1", [0, at(0.33), at(0.59)], T);
+      SW.heads(tl, "s1", [0, at(0.26), at(0.5), at(0.88)], T);
 
-WD.cam(tl, "#s1-world", [[0, 540, 960, 1.15], [0.05, 540, 930, 1.2, at(0.3)], [at(0.33), 540, 900, 1.12, 0.8], [at(0.6), 540, 880, 1.08, 0.8]]);
+WD.cam(tl, "#s1-world", [[0, 540, 960, 1.12], [0.05, 540, 960, 1.0, at(0.45)], [at(0.5), 540, 960, 1.02, 3]]);
 SW.pop(tl, "#s1-mq", 0.1, { scale: 0.7 });
-tl.fromTo("#s1-h40", { opacity: 0, scale: 1.8, rotation: -6 }, { opacity: 1, scale: 1, rotation: -6, duration: 0.25, ease: "back.out(2)" }, at(0.59));
-SW.out(tl, "#s1-h40", at(0.85));
-SW.pop(tl, "#s1-rl", at(0.86), { x: -30 });
-SW.pop(tl, "#s1-rk1", at(0.89) + 0.1, { scale: 0.6 }); SW.pop(tl, "#s1-rk2", at(0.89) + 0.45, { scale: 0.6 });
+tl.fromTo("#s1-h40", { opacity: 0, scale: 1.8, rotation: -6 }, { opacity: 1, scale: 1, rotation: -6, duration: 0.25, ease: "back.out(2)" }, at(0.46));
+SW.out(tl, "#s1-h40", at(0.5) + 0.3);
+SW.out(tl, "#s1-mq", at(0.5)); SW.pop(tl, "#s1-rc", at(0.52), { scale: 0.7 });
+[1,2,3,4,5].forEach((k, i) => SW.pop(tl, "#s1-rr" + k, at(0.61) + i * 0.32, { x: -40 }));
+SW.pop(tl, "#s1-r1m", at(0.9), { scale: 0.6 });
 
       tl.to({}, { duration: 0.01 }, T - 0.01);
       window.__timelines["s1-hook"] = tl;
