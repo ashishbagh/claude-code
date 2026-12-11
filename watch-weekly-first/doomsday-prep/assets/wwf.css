@@ -40,3 +40,9 @@
 .face .l { font: 800 34px/1 var(--mono); color: #3ddc84; letter-spacing: 3px; margin-top: 34px; }
 .face .q { position: absolute; left: 0; right: 0; top: 100px; font: 900 190px/1 var(--sans); color: #3ddc84; }
 .face .a { position: absolute; left: 0; right: 0; top: 160px; font: 900 76px/1.05 var(--sans); color: #fff; opacity: 0; }
+.w-img.pg::after { background: linear-gradient(180deg, rgba(5,6,14,.72) 0, rgba(5,6,14,.25) 22%, transparent 40%, transparent 72%, rgba(5,6,14,.45) 100%); }
+.f4 { width: 96px; height: 96px; border-radius: 50%; background: #a78bfa; color: #0b0b12; font: 900 64px/96px var(--sans); text-align: center;
+  box-shadow: 0 0 30px rgba(167,139,250,.8); }
+.face { height: 300px; }
+.face .q { top: 90px; font-size: 160px; }
+.face .a { top: 130px; }

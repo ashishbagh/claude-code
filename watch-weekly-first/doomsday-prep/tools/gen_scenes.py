@@ -19,6 +19,7 @@ except FileNotFoundError:
     pass
 ORDER = v["scenes"]
 ITEMS = []
+IMGS = []
 
 
 def it(i, sc, html, final="on"):
@@ -47,56 +48,52 @@ it("rl", "s1-hook", '<div class="wi wt yellow" id="P-rl" style="%s">🎬 JOE RUS
 it("rk1", "s1-hook", '<div class="wi mini" id="P-rk1" style="%s">✓ ENDGAME</div>' % at_(120, 1095))
 it("rk2", "s1-hook", '<div class="wi mini" id="P-rk2" style="%s">✓ LOKI</div>' % at_(540, 1095))
 
+# P1..P6: one illustration per must-know; ticket on top, mono tags pinned onto the picture
+IMGS = [(1080, "past"), (2160, "tree"), (3240, "child"), (4320, "orbit"), (5400, "portals"), (6480, "forge")]
+
 # P1: Endgame (x 1080-2160)
-ticket("t1", "s2-endgame", 1145, 540, "1", "AVENGERS: ENDGAME", "+ ENCORE RE-RELEASE")
-it("e1a", "s2-endgame", '<div class="wi w-ev violet" id="P-e1a" style="%s"><span class="y">PAST</span><span class="t">🛡️ Steve ruk gaya Peggy ke paas</span></div>' % at_(1145, 750))
-it("e1b", "s2-endgame", '<div class="wi w-ev green" id="P-e1b" style="%s"><span class="y">ENCORE</span><span class="t">🌀 Wahan Loki pahuncha</span></div>' % at_(1145, 880))
-it("s1st", "s2-endgame", '<div class="wi w-stamp" id="P-s1st" style="%s;font-size:64px;color:#3ddc84;border-color:#3ddc84;background:rgba(6,40,20,.92)">DOOMSDAY YAHIN SE</div>' % at_(1250, 1000))
+ticket("t1", "s2-endgame", 1145, 560, "1", "AVENGERS: ENDGAME", "+ ENCORE RE-RELEASE")
+it("e1a", "s2-endgame", '<div class="wi wt yellow" id="P-e1a" style="%s">🛡️ STEVE + PEGGY // PAST</div>' % at_(1120, 900))
+it("e1b", "s2-endgame", '<div class="wi wt green" id="P-e1b" style="%s">🌀 ENCORE: LOKI PAHUNCHA</div>' % at_(1520, 790))
+it("s1st", "s2-endgame", '<div class="wi w-stamp" id="P-s1st" style="%s;font-size:60px;color:#3ddc84;border-color:#3ddc84;background:rgba(6,40,20,.92)">DOOMSDAY YAHIN SE</div>' % at_(1180, 1010))
 
 # P2: Loki season 2 (x 2160-3240)
-ticket("t2", "s3-loki", 2225, 540, "2", "LOKI · SEASON 2", "DISNEY+ SERIES")
-it("lk", "s3-loki", '<div class="wi wt green" id="P-lk" style="%s">🌳 MULTIVERSE // EK PED</div>' % at_(2225, 750))
-it("ld", "s3-loki", '<div class="wi wt yellow" id="P-ld" style="%s">HAR DUNIYA KI DOR // LOKI</div>' % at_(2440, 1010))
+ticket("t2", "s3-loki", 2225, 560, "2", "LOKI · SEASON 2", "DISNEY+ SERIES")
+it("lk", "s3-loki", '<div class="wi wt green" id="P-lk" style="%s">🌳 MULTIVERSE // EK PED</div>' % at_(2225, 770))
+it("ld", "s3-loki", '<div class="wi wt yellow" id="P-ld" style="%s">HAR DUNIYA KI DOR // LOKI</div>' % at_(2400, 1010))
 
 # P3: Fantastic Four (x 3240-4320)
-ticket("t3", "s4-ff", 3305, 540, "3", "FANTASTIC FOUR: FIRST STEPS", "MID-CREDITS SCENE")
-it("fr", "s4-ff", '<div class="wi pc" id="P-fr" style="%s"><div class="e">👶</div><div class="n">FRANKLIN</div><div class="d">4 SAAL · POWER ∞</div></div>' % at_(3330, 760))
-it("dm", "s4-ff", f'<div class="wi pc doom" id="P-dm" style="{at_(3840, 760)}">{HOOD}<div class="n">???</div></div>')
-it("dmn", "s4-ff", '<div class="wi wt green" id="P-dmn" style="%s">DOCTOR DOOM</div>' % at_(3860, 1020))
+ticket("t3", "s4-ff", 3305, 560, "3", "FANTASTIC FOUR: FIRST STEPS", "MID-CREDITS SCENE")
+it("fr", "s4-ff", '<div class="wi wt yellow" id="P-fr" style="%s">👶 FRANKLIN // POWER ∞</div>' % at_(3330, 1020))
+it("dq", "s4-ff", '<div class="wi wt green" id="P-dq" style="%s">??? // KAUN?</div>' % at_(3780, 790), "off")
+it("dmn", "s4-ff", '<div class="wi wt green" id="P-dmn" style="%s">DOCTOR DOOM</div>' % at_(3780, 790))
 
 # P4: Thunderbolts (x 4320-5400)
-ticket("t4", "s5-thunder", 4385, 540, "4", "THUNDERBOLTS*", "POST-CREDITS SCENE")
-it("orb", "s5-thunder", '<div class="wi orb" id="P-orb" style="%s"><div class="ring"></div><div class="earth">🌍</div></div>' % at_(4600, 720))
-it("ship", "s5-thunder", '<div class="wi ship" id="P-ship" style="%s">🛸<b>4</b></div>' % at_(4980, 740))
-it("shl", "s5-thunder", '<div class="wi wt violet" id="P-shl" style="%s">DOOSRI DUNIYA SE // SHIP</div>' % at_(4385, 1020))
+ticket("t4", "s5-thunder", 4385, 560, "4", "THUNDERBOLTS*", "POST-CREDITS SCENE")
+it("na", "s5-thunder", '<div class="wi wt violet" id="P-na" style="%s">NEW AVENGERS // WATCHTOWER</div>' % at_(4380, 1030))
+it("shl", "s5-thunder", '<div class="wi wt yellow" id="P-shl" style="%s">🛸 DOOSRI DUNIYA SE // SHIP</div>' % at_(4700, 790))
+it("f4", "s5-thunder", '<div class="wi f4" id="P-f4" style="%s">4</div>' % at_(5240, 1060))
 
-# P5: Doom collects heroes (x 5400-6480)
-it("dc", "s6-collect", f'<div class="wi pc doom sm" id="P-dc" style="{at_(5840, 540)}">{HOOD}<div class="n">DOOM</div></div>')
-for k, (x, y, e, n, s_) in enumerate([(5470, 840, "💚", "HULK", "ENDGAME ENCORE"), (5800, 900, "🔮", "SCARLET WITCH", "VISIONQUEST"),
-                                      (6130, 840, "🪄", "STRANGE + WONG", "SPIDER-MAN: BND")]):
+# P5: Doom's collection (x 5400-6480)
+it("dc", "s6-collect", '<div class="wi wt green" id="P-dc" style="%s">🟢 DOOM KA COLLECTION</div>' % at_(5465, 560))
+for k, (x, y, e, n, s_) in enumerate([(5440, 1000, "💚", "HULK", "ENDGAME ENCORE"), (5620, 860, "🔮", "SCARLET WITCH", "VISIONQUEST"),
+                                      (6020, 1000, "🪄", "STRANGE + WONG", "SPIDER-MAN: BND")]):
     it(f"hc{k}", "s6-collect", f'<div class="wi hc" id="P-hc{k}" style="{at_(x, y)}"><div class="n">{e} {n}</div><div class="d">{s_}</div></div>')
 
 # P6: the face (x 6480-7560)
 it("fq", "s7-face", '<div class="wi face" id="P-fq" style="%s"><div class="l">DOOM KA CHEHRA</div><div class="q" id="P-fqq">?</div>'
-    '<div class="a" id="P-fqa">ROBERT DOWNEY JR.</div></div>' % at_(6560, 560))
-it("im", "s7-face", '<div class="wi wt red" id="P-im" style="%s">🤯 WAHI, JO KABHI IRON MAN THA</div>' % at_(6600, 960))
+    '<div class="a" id="P-fqa">ROBERT DOWNEY JR.</div></div>' % at_(6570, 560))
+it("im", "s7-face", '<div class="wi wt red" id="P-im" style="%s">🤯 WAHI, JO KABHI IRON MAN THA</div>' % at_(6600, 940))
 
 EXTRA = {}
-PATHS = [("tr", "s3-loki", "M2700,1000 L2700,860", "#3ddc84", 18)]
-for k, d in enumerate(["M2700,880 C2640,840 2560,830 2470,800", "M2700,880 C2760,840 2840,830 2930,800",
-                       "M2700,860 C2650,800 2620,760 2560,730", "M2700,860 C2750,800 2780,760 2840,730",
-                       "M2700,860 L2700,720"]):
-    PATHS.append((f"br{k}", "s3-loki", d, "#3ddc84", 9))
-PATHS.append(("orbp", "s5-thunder", "M4580,830 A250,110 0 1 1 5080,830 A250,110 0 1 1 4580,830", "#a78bfa", 4))
-for k, (x, y) in enumerate([(5630, 850), (5960, 905), (6290, 850)]):
-    PATHS.append((f"st{k}", "s6-collect", f"M5940,760 L{x},{y}", "#F2594B", 5))
+PATHS = []
 
 
 def world(cur):
     ci = ORDER.index(cur)
     done = lambda sc: ORDER.index(sc) < ci
     parts = ['<div class="w-img" style="left:0;top:0;width:1080px;height:1920px;background-image:url(assets/img/hall.jpg)"></div>',
-             '<div class="w-road"></div>']
+             ] + [f'<div class="w-img pg" style="left:{x}px;top:0;width:1080px;height:1920px;background-image:url(assets/img/{k}.jpg)"></div>' for x, k in IMGS]
     svg = []
     for i, sc, d_, col, w in PATHS:
         off = 0 if done(sc) else 1.1
@@ -126,54 +123,53 @@ SW.pop(tl, "#P-rk1", at(0.89) + 0.1, { scale: 0.6 }); SW.pop(tl, "#P-rk2", at(0.
 """, body="")
 
 SCENES["s2-endgame"] = dict(times="[0, at(0.44), at(0.72)]", ctr=("MUST-KNOW", "1/5"), js="""
-WD.cam(tl, "#P-world", [[0, 540, 880, 1.08], [0.0, 1620, 790, 1.0, 1.0], [at(0.44), 1620, 820, 1.03, 0.8], [at(0.72), 1620, 850, 1.0, 0.8]]);
+WD.cam(tl, "#P-world", [[0, 540, 880, 1.08], [0.0, 1620, 790, 1, 1.0], [at(0.16), 1580, 790, 1.06, 2.2], [at(0.44), 1700, 790, 1.06, 1.6], [at(0.72), 1620, 790, 1.02, 1.2]]);
 SW.pop(tl, "#P-t1", 0.5, { y: 40 });
-SW.pop(tl, "#P-e1a", at(0.16), { x: -30 });
-SW.pop(tl, "#P-e1b", at(0.58), { x: -30 });
+SW.pop(tl, "#P-e1a", at(0.16), { scale: 0.6 });
+SW.pop(tl, "#P-e1b", at(0.58), { scale: 0.6 });
+SW.glow(tl, "#P-e1b", at(0.62), "#3ddc84");
 tl.fromTo("#P-s1st", { opacity: 0, scale: 1.8, rotation: -5 }, { opacity: 1, scale: 1, rotation: -5, duration: 0.25, ease: "back.out(2)" }, at(0.74));
 """, body="")
 
 SCENES["s3-loki"] = dict(times="[0, at(0.3), at(0.69)]", ctr=("MUST-KNOW", "2/5"), js="""
-WD.cam(tl, "#P-world", [[0, 1620, 850, 1.0], [0.0, 2700, 790, 1.0, 1.0], [at(0.3), 2700, 840, 1.06, 1.0], [at(0.69), 2700, 850, 1.0, 0.8]]);
+WD.cam(tl, "#P-world", [[0, 1620, 790, 1.02], [0.0, 2700, 790, 1, 1.0], [at(0.3), 2700, 790, 1.06, 3.0], [at(0.69), 2700, 790, 1.06, 2.5]]);
 SW.pop(tl, "#P-t2", 0.5, { y: 40 });
-SW.pop(tl, "#P-lk", at(0.12), { scale: 0.6 });
-SW.draw(tl, "#P-tr", at(0.3), 0.6);
-["#P-br0", "#P-br1", "#P-br2", "#P-br3", "#P-br4"].forEach((s, k) => SW.draw(tl, s, at(0.36) + k * 0.25, 0.7));
+SW.pop(tl, "#P-lk", at(0.3), { scale: 0.6 });
 SW.pop(tl, "#P-ld", at(0.7), { scale: 0.6 });
 SW.glow(tl, "#P-ld", at(0.92), "#3ddc84");
 """, body="")
 
 SCENES["s4-ff"] = dict(times="[0, at(0.36), at(0.81)]", ctr=("MUST-KNOW", "3/5"), js="""
-WD.cam(tl, "#P-world", [[0, 2700, 850, 1.0], [0.0, 3780, 790, 1.0, 1.0], [at(0.36), 3700, 840, 1.04, 0.8], [at(0.78), 3790, 850, 1.04, 0.7]]);
+WD.cam(tl, "#P-world", [[0, 2700, 790, 1.06], [0.0, 3780, 790, 1, 1.0], [at(0.36), 3740, 790, 1.04, 1.8], [at(0.7), 3800, 790, 1.04, 1.4]]);
 SW.pop(tl, "#P-t3", 0.5, { y: 40 });
 SW.pop(tl, "#P-fr", at(0.36), { scale: 0.6 });
 SW.glow(tl, "#P-fr", at(0.6), "#FFC83D");
-SW.pop(tl, "#P-dm", at(0.78), { scale: 0.6 });
-SW.pop(tl, "#P-dmn", at(0.86), { scale: 0.6 });
+SW.pop(tl, "#P-dq", at(0.66), { scale: 0.6 });
+SW.out(tl, "#P-dq", at(0.8));
+SW.pop(tl, "#P-dmn", at(0.82), { scale: 0.6 });
+SW.glow(tl, "#P-dmn", at(0.9), "#3ddc84");
 """, body="")
 
 SCENES["s5-thunder"] = dict(times="[0, at(0.22), at(0.77)]", ctr=("MUST-KNOW", "4/5"), js="""
-WD.cam(tl, "#P-world", [[0, 3790, 850, 1.04], [0.0, 4860, 790, 1.0, 1.0], [at(0.43), 4860, 830, 1.03, 0.8], [at(0.77), 4860, 850, 1.03, 0.6]]);
+WD.cam(tl, "#P-world", [[0, 3800, 790, 1.04], [0.0, 4860, 790, 1, 1.0], [at(0.22), 4820, 790, 1.05, 1.2], [at(0.43), 4900, 790, 1.05, 1.2], [at(0.77), 4860, 790, 1.04, 1.0]]);
 SW.pop(tl, "#P-t4", 0.45, { y: 40 });
-SW.pop(tl, "#P-orb", at(0.22), { scale: 0.7 });
-SW.draw(tl, "#P-orbp", at(0.22), 0.9);
-SW.pop(tl, "#P-ship", at(0.43), { x: 160, scale: 0.4 });
-SW.pop(tl, "#P-shl", at(0.5), { x: -30 });
-tl.to("#P-ship b", { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, at(0.78));
-SW.glow(tl, "#P-ship", at(0.8), "#a78bfa");
+SW.pop(tl, "#P-na", at(0.22), { scale: 0.6 });
+SW.pop(tl, "#P-shl", at(0.43), { scale: 0.6 });
+SW.pop(tl, "#P-f4", at(0.78), { scale: 0.3 });
+SW.glow(tl, "#P-f4", at(0.85), "#a78bfa");
 """, body="")
 
 SCENES["s6-collect"] = dict(times="[0, at(0.34), at(0.54), at(0.88)]", ctr=("HEROES COLLECTED", "0"), js="""
-WD.cam(tl, "#P-world", [[0, 4860, 850, 1.03], [0.0, 5940, 790, 1.0, 1.0], [at(0.3), 5800, 830, 1.04, 0.7], [at(0.52), 5940, 850, 1.04, 0.7], [at(0.84), 5965, 830, 1.0, 0.7]]);
+WD.cam(tl, "#P-world", [[0, 4860, 790, 1.04], [0.0, 5940, 790, 1, 1.0], [at(0.3), 5800, 790, 1.05, 1.2], [at(0.52), 5940, 790, 1.05, 1.2], [at(0.84), 5940, 790, 1, 1.0]]);
 SW.pop(tl, "#P-dc", 0.5, { scale: 0.6 });
-[[0, 0.34], [1, 0.54], [2, 0.88]].forEach(([k, f]) => { SW.draw(tl, "#P-st" + k, at(f) - 0.1, 0.4); SW.pop(tl, "#P-hc" + k, at(f) + 0.15, { scale: 0.6 }); });
+[[0, 0.34], [1, 0.54], [2, 0.88]].forEach(([k, f]) => SW.pop(tl, "#P-hc" + k, at(f) + 0.1, { scale: 0.6 }));
 tl.set("#P-cv", { textContent: "1" }, at(0.34) + 0.3); tl.set("#P-cv", { textContent: "2" }, at(0.54) + 0.3);
 tl.set("#P-cv", { textContent: "4" }, at(0.88) + 0.3);
 tl.to("#P-cv", { color: "#F2594B", duration: 0.2 }, at(0.88) + 0.3);
 """, body="")
 
 SCENES["s7-face"] = dict(times="[0, at(0.27)]", ctr=("MUST-KNOW", "5/5"), js="""
-WD.cam(tl, "#P-world", [[0, 5965, 830, 1.0], [0.0, 7020, 790, 1.0, 0.8], [at(0.27), 7020, 800, 1.08, 0.5], [at(0.75), 7020, 830, 1.02, 0.6]]);
+WD.cam(tl, "#P-world", [[0, 5940, 790, 1], [0.0, 7020, 790, 1, 0.8], [at(0.27), 7020, 790, 1.06, 1.2], [at(0.6), 7020, 790, 1.06, 1.6]]);
 SW.pop(tl, "#P-fq", 0.3, { scale: 0.7 });
 tl.to("#P-fqq", { opacity: 0, scale: 2.2, duration: 0.25 }, at(0.27) - 0.1);
 tl.fromTo("#P-fqa", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, at(0.27));
@@ -181,7 +177,7 @@ SW.pop(tl, "#P-im", at(0.75), { scale: 0.6 });
 """, body="")
 
 SCENES["s8-share"] = dict(times="[0, at(0.48)]", ctr=("MUST-KNOW", "5/5"), js="""
-WD.cam(tl, "#P-world", [[0, 7020, 830, 1.02], [0.0, 540, 960, 1.1, 1.2]]);
+WD.cam(tl, "#P-world", [[0, 7020, 790, 1.06], [0.0, 540, 960, 1.1, 1.2]]);
 SW.out(tl, "#P-rl", 0.2); SW.out(tl, "#P-rk1", 0.2); SW.out(tl, "#P-rk2", 0.2); SW.out(tl, "#P-mq", 0.2);
 SW.pop(tl, "#P-c1", 0.5, { x: -30 });
 SW.pop(tl, "#P-cta", at(0.48), { scale: 0.85 });
