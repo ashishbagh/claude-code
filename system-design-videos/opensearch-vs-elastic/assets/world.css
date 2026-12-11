@@ -50,3 +50,7 @@
 .hud-ctr .l { font: 700 28px/1.1 var(--mono); color: #8796bb; letter-spacing: 2px; } .hud-ctr .v { font: 800 40px/1.1 var(--mono); color: #fff; }
 .sw-h { top: 372px; z-index: 20; }
 .sw-cta, .sw-chip { z-index: 21; }
+.sw-iq { position: absolute; left: 65px; top: 900px; width: 950px; box-sizing: border-box; padding: 22px 30px;
+  background: rgba(10,14,28,.92); border: 3px solid #FFB020; border-radius: 22px; opacity: 0; }
+.sw-iq label { display: block; font: 800 34px/1.2 var(--mono, monospace); color: #FFB020; letter-spacing: 1px; }
+.sw-iq div { font: 900 58px/1.15 var(--sans); color: #fff; margin-top: 10px; }

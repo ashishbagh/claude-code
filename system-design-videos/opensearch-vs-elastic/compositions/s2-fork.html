@@ -7,7 +7,7 @@
 <div class="w-road"></div>
 <svg class="w-svg" viewBox="0 0 6480 1920"><path id="s2-p0" d="M1150,760 L1620,760" pathLength="1" stroke-dasharray="1 1.2" style="stroke-dashoffset:1.1" fill="none" stroke="#cdd6ee" stroke-width="10" stroke-linecap="round"/><path id="s2-p1" d="M1620,760 C1720,760 1760,640 1860,640 L2130,640" pathLength="1" stroke-dasharray="1 1.2" style="stroke-dashoffset:1.1" fill="none" stroke="#F59A3C" stroke-width="10" stroke-linecap="round"/><path id="s2-p2" d="M1620,760 C1720,760 1760,900 1860,900 L2130,900" pathLength="1" stroke-dasharray="1 1.2" style="stroke-dashoffset:1.1" fill="none" stroke="#2dd4bf" stroke-width="10" stroke-linecap="round"/><path id="s2-y0" d="M4880,1000 L4530,678" pathLength="1" stroke-dasharray="1 1.2" style="stroke-dashoffset:1.1" fill="none" stroke="#FFC83D" stroke-width="5" stroke-linecap="round"/><path id="s2-y1" d="M4880,1000 L4850,678" pathLength="1" stroke-dasharray="1 1.2" style="stroke-dashoffset:1.1" fill="none" stroke="#FFC83D" stroke-width="5" stroke-linecap="round"/><path id="s2-y2" d="M4880,1000 L5170,678" pathLength="1" stroke-dasharray="1 1.2" style="stroke-dashoffset:1.1" fill="none" stroke="#FFC83D" stroke-width="5" stroke-linecap="round"/><path id="s2-y3" d="M4880,1000 L4690,888" pathLength="1" stroke-dasharray="1 1.2" style="stroke-dashoffset:1.1" fill="none" stroke="#FFC83D" stroke-width="5" stroke-linecap="round"/><path id="s2-y4" d="M4880,1000 L5010,888" pathLength="1" stroke-dasharray="1 1.2" style="stroke-dashoffset:1.1" fill="none" stroke="#FFC83D" stroke-width="5" stroke-linecap="round"/></svg>
 <div class="wi on wt teal" id="s2-t0a" style="left:95px;top:700px;">OPENSEARCH // 2021</div>
-<div class="wi on wt orange" id="s2-t0b" style="left:560px;top:700px;">ELASTICSEARCH // 2010</div>
+<div class="wi on wt orange" id="s2-t0b" style="left:520px;top:700px;">ELASTICSEARCH // 2010</div>
 <div class="wi w-dot" id="s2-d0" style="left:1163px;top:743px;"></div>
 <div class="wi w-vl" id="s2-l0" style="left:1100px;top:800px;">1.0</div>
 <div class="wi w-dot" id="s2-d1" style="left:1313px;top:743px;"></div>
@@ -70,7 +70,7 @@
       const at = (f) => f * S;
       SW.heads(tl, "s2", [0, at(0.42), at(0.8)], T);
 
-WD.cam(tl, "#s2-world", [[0, 540, 950, 1.25], [0.0, 1380, 780, 1.05, 1.0], [at(0.42), 1640, 760, 1.05, 0.9], [at(0.78), 1660, 820, 1.05, 0.8], [at(0.92), 1620, 780, 0.95, 0.7]]);
+WD.cam(tl, "#s2-world", [[0, 540, 950, 1.17], [0.0, 1380, 780, 1.05, 1.0], [at(0.42), 1640, 760, 1.05, 0.9], [at(0.78), 1660, 820, 1.05, 0.8], [at(0.92), 1620, 780, 0.95, 0.7]]);
 SW.draw(tl, "#s2-p0", 0.5, at(0.25));
 ["#s2-d0", "#s2-d1", "#s2-d2"].forEach((s, k) => SW.pop(tl, s, 0.6 + k * 0.45, { scale: 0.3 }));
 ["#s2-l0", "#s2-l1", "#s2-l2"].forEach((s, k) => SW.pop(tl, s, 0.7 + k * 0.45));

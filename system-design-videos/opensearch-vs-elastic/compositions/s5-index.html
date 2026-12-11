@@ -1,13 +1,13 @@
 <template>
   <div id="root" data-composition-id="s5-index" data-width="1080" data-height="1920"
-       data-composition-variables='[{"id":"T","type":"number","label":"Scene length (s)","default":12.064},{"id":"S","type":"number","label":"Narration length (s)","default":11.664}]'>
+       data-composition-variables='[{"id":"T","type":"number","label":"Scene length (s)","default":12.448},{"id":"S","type":"number","label":"Narration length (s)","default":12.048}]'>
    <div class="sw-scene">
     <div class="w-view"><div class="w-world" id="s5-world">
 <div class="w-img" style="left:0;top:0;width:1080px;height:1920px;background-image:url(assets/img/twins.jpg)"></div>
 <div class="w-road"></div>
 <svg class="w-svg" viewBox="0 0 6480 1920"><path id="s5-p0" d="M1150,760 L1620,760" pathLength="1" stroke-dasharray="1 1.2" style="stroke-dashoffset:0" fill="none" stroke="#cdd6ee" stroke-width="10" stroke-linecap="round"/><path id="s5-p1" d="M1620,760 C1720,760 1760,640 1860,640 L2130,640" pathLength="1" stroke-dasharray="1 1.2" style="stroke-dashoffset:0" fill="none" stroke="#F59A3C" stroke-width="10" stroke-linecap="round"/><path id="s5-p2" d="M1620,760 C1720,760 1760,900 1860,900 L2130,900" pathLength="1" stroke-dasharray="1 1.2" style="stroke-dashoffset:0" fill="none" stroke="#2dd4bf" stroke-width="10" stroke-linecap="round"/><path id="s5-y0" d="M4880,1000 L4530,678" pathLength="1" stroke-dasharray="1 1.2" style="stroke-dashoffset:1.1" fill="none" stroke="#FFC83D" stroke-width="5" stroke-linecap="round"/><path id="s5-y1" d="M4880,1000 L4850,678" pathLength="1" stroke-dasharray="1 1.2" style="stroke-dashoffset:1.1" fill="none" stroke="#FFC83D" stroke-width="5" stroke-linecap="round"/><path id="s5-y2" d="M4880,1000 L5170,678" pathLength="1" stroke-dasharray="1 1.2" style="stroke-dashoffset:1.1" fill="none" stroke="#FFC83D" stroke-width="5" stroke-linecap="round"/><path id="s5-y3" d="M4880,1000 L4690,888" pathLength="1" stroke-dasharray="1 1.2" style="stroke-dashoffset:1.1" fill="none" stroke="#FFC83D" stroke-width="5" stroke-linecap="round"/><path id="s5-y4" d="M4880,1000 L5010,888" pathLength="1" stroke-dasharray="1 1.2" style="stroke-dashoffset:1.1" fill="none" stroke="#FFC83D" stroke-width="5" stroke-linecap="round"/></svg>
 <div class="wi on wt teal" id="s5-t0a" style="left:95px;top:700px;">OPENSEARCH // 2021</div>
-<div class="wi on wt orange" id="s5-t0b" style="left:560px;top:700px;">ELASTICSEARCH // 2010</div>
+<div class="wi on wt orange" id="s5-t0b" style="left:520px;top:700px;">ELASTICSEARCH // 2010</div>
 <div class="wi on w-dot" id="s5-d0" style="left:1163px;top:743px;"></div>
 <div class="wi on w-vl" id="s5-l0" style="left:1100px;top:800px;">1.0</div>
 <div class="wi on w-dot" id="s5-d1" style="left:1313px;top:743px;"></div>
@@ -69,19 +69,19 @@
       const { T, S = T } = window.__hyperframes.getVariables();
       const tl = gsap.timeline({ paused: true });
       const at = (f) => f * S;
-      SW.heads(tl, "s5", [0, at(0.26), at(0.6), at(0.73)], T);
+      SW.heads(tl, "s5", [0, at(0.28), at(0.62), at(0.77)], T);
 
-WD.cam(tl, "#s5-world", [[0, 2720, 830, 1.05], [0.0, 3780, 790, 1.0, 1.0], [at(0.39), 3780, 800, 1.05, 0.8], [at(0.56), 3760, 850, 1.1, 0.7], [at(0.72), 4860, 790, 1.0, 1.0]]);
+WD.cam(tl, "#s5-world", [[0, 2720, 830, 1.05], [0.0, 3780, 790, 1.0, 1.0], [at(0.39), 3780, 800, 1.05, 0.8], [at(0.56), 3760, 850, 1.1, 0.7], [at(0.75), 4860, 790, 1.0, 1.0]]);
 SW.pop(tl, "#s5-lu", 0.5, { scale: 0.6 });
 SW.pop(tl, "#s5-bk", 0.8, { y: 40 });
-SW.pop(tl, "#s5-q3", at(0.56), { scale: 0.6 });
-tl.to("#s5-q3", { y: -(1000 - 822), x: 560, scale: 0.8, duration: 0.45, ease: "power2.inOut" }, at(0.56) + 0.35);
-SW.out(tl, "#s5-q3", at(0.63) + 0.2, 0.2);
-tl.set("#s5-b2", { className: "b hit" }, at(0.63));
-SW.pop(tl, "#s5-rd", at(0.64), { scale: 0.6 });
-SW.count(tl, "#s5-cv", 100000000, 3, at(0.63), 0.35, WD.big);
-SW.pop(tl, "#s5-ht", at(0.73) + 0.4, { scale: 0.6 });
-[0, 1, 2, 3, 4].forEach((k) => SW.pop(tl, "#s5-sh" + k, at(0.76) + k * 0.12, { scale: 0.5 }));
+SW.pop(tl, "#s5-q3", at(0.58), { scale: 0.6 });
+tl.to("#s5-q3", { y: -(1000 - 822), x: 560, scale: 0.8, duration: 0.45, ease: "power2.inOut" }, at(0.58) + 0.3);
+SW.out(tl, "#s5-q3", at(0.66) + 0.2, 0.2);
+tl.set("#s5-b2", { className: "b hit" }, at(0.66));
+SW.pop(tl, "#s5-rd", at(0.67), { scale: 0.6 });
+SW.count(tl, "#s5-cv", 100000000, 3, at(0.66), 0.35, WD.big);
+SW.pop(tl, "#s5-ht", at(0.77) + 0.3, { scale: 0.6 });
+[0, 1, 2, 3, 4].forEach((k) => SW.pop(tl, "#s5-sh" + k, at(0.79) + k * 0.1, { scale: 0.5 }));
 SW.pop(tl, "#s5-hq", at(0.86), { scale: 0.6 });
 [0, 1, 2, 3, 4].forEach((k) => SW.draw(tl, "#s5-y" + k, at(0.9), 0.4));
 [0, 1, 2, 3, 4].forEach((k) => SW.glow(tl, "#s5-sh" + k, at(0.9) + 0.4, "#2FBF8A"));

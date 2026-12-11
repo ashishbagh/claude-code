@@ -23,6 +23,7 @@
  },
  "headlines": {
   "s1-paradox": [
+   "*INTERVIEWER* NE PUCHA",
    "*EK CODE*, DO NAAM",
    "CHORI? *NAHI*",
    "*LEGAL* KAISE?"
@@ -76,11 +77,11 @@
  "caption_top": 1150,
  "caption_text": {
   "hinglish": [
-   "2021 mein AWS ne Elasticsearch ka poora code copy kiya. Naam rakha OpenSearch. Chori? Nahi. Ye bilkul legal tha. Kyun?",
+   "Interviewer ne pucha: OpenSearch ya Elasticsearch? 2021 mein AWS ne Elasticsearch ka poora code copy kiya. Naam rakha OpenSearch. Chori? Nahi, bilkul legal. Kyun?",
    "Kyunki 7.10 tak Elasticsearch Apache 2.0 pe tha: koi bhi copy karke bech sakta tha. 2021 mein Elastic ne license badla, cloud companies ko rokne ke liye. AWS ne purana code uthaya, aur fork kar diya.",
    "Par andar se dono ek hi kaam karte hain. 10 crore products mein iphone dhoondhna hai. Seedha jawab: database mein LIKE iphone, har row padho.",
    "1000 rows pe ye chalega. Par 10 crore rows, aur har second 2000 searches? Har second 20,000 crore rows. Scale nahi karta.",
-   "Isliye dono use karte hain Lucene ka inverted index: book ke peeche wala index. Har word ke aage, products ki list. iphone dhoondha, seedhe 3 products. Aur data 5 shards mein bant-ta hai, har machine pe 2 crore.",
+   "Isliye dono use karte hain Lucene ka inverted index: book ke peeche wala index. Har word ke aage, products ki list. iphone dhoondha, seedhe 3 products. Aur data 5 shards mein bant-ta hai, 5 machines pe.",
    "Toh aaj farak kya? OpenSearch: Apache 2.0, Linux Foundation ke paas, AWS pe managed. Elasticsearch: 2024 se AGPL bhi, par kai features paid. Query languages bhi alag: PPL aur ES QL.",
    "Jis dost ki team search engine chun rahi hai, use ye bhejo. Aur DSAlgo AI ko follow karo."
   ]
@@ -108,7 +109,8 @@
   "paid",
   "PPL",
   "QL",
-  "bhejo"
+  "bhejo",
+  "Interviewer"
  ],
  "cover_at": 1.0,
  "scenes": [
@@ -144,25 +146,25 @@
   },
   {
    "scene": "s1-paradox",
-   "at": 0.12,
-   "sound": "pop",
-   "volume": 0.226
-  },
-  {
-   "scene": "s1-paradox",
-   "at": 0.49,
+   "at": 0.42,
    "sound": "pop",
    "volume": 0.226
   },
   {
    "scene": "s1-paradox",
    "at": 0.72,
+   "sound": "pop",
+   "volume": 0.226
+  },
+  {
+   "scene": "s1-paradox",
+   "at": 0.84,
    "sound": "error-buzz",
    "volume": 0.085
   },
   {
    "scene": "s1-paradox",
-   "at": 0.8,
+   "at": 0.88,
    "sound": "success-chime",
    "volume": 0.215,
    "dur": 1.0
@@ -288,31 +290,31 @@
   },
   {
    "scene": "s5-index",
-   "at": 0.26,
+   "at": 0.28,
    "sound": "pop",
    "volume": 0.226
   },
   {
    "scene": "s5-index",
-   "at": 0.56,
+   "at": 0.58,
    "sound": "pop",
    "volume": 0.226
   },
   {
    "scene": "s5-index",
-   "at": 0.63,
+   "at": 0.66,
    "sound": "ping",
    "volume": 0.275
   },
   {
    "scene": "s5-index",
-   "at": 0.72,
+   "at": 0.75,
    "sound": "whoosh-short",
    "volume": 0.161
   },
   {
    "scene": "s5-index",
-   "at": 0.78,
+   "at": 0.79,
    "sound": "pop",
    "volume": 0.226
   },
@@ -349,7 +351,7 @@
   },
   {
    "scene": "s6-diff",
-   "at": 0.54,
+   "at": 0.47,
    "sound": "pop",
    "volume": 0.226
   },
@@ -385,6 +387,12 @@
    "sound": "ping",
    "volume": 0.275,
    "dur": 0.8
+  },
+  {
+   "scene": "s1-paradox",
+   "at": 0.33,
+   "sound": "pop",
+   "volume": 0.226
   }
  ],
  "music": {
@@ -397,5 +405,6 @@
   "assets/world.js"
  ],
  "theme": "story",
- "cta_ok": true
+ "cta_ok": true,
+ "interview_ok": true
 }

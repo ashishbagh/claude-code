@@ -38,6 +38,8 @@ engineers: a real system-design concept with its real name (H3, idempotency key,
 which is what they save. Never open with "Interviewer poochega" / "TUMNE BOLA" / a title card / "Asked at" chips.
 The interview stakes may come once, *after* the paradox, at 6–10 s, as a number ("12,000 drivers. 2 second mein
 match?"), never as the first line.
+Exception: when the user asks for an "Interviewer ne pucha" hook, open with the question in ≤ 3 s (a quote box
+on the opening frame), then go straight into the paradox. Set `"interview_ok": true` so `reach_check.py` allows it.
 
 **R2. The hook is three beats in 13 s, written into `video.json` before anything else:**
 ```json

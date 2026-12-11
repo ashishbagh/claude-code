@@ -33,7 +33,7 @@ def at_(x, y, extra=""):
 
 # P0: the twins (x 0-1080)
 it("t0a", "s1-paradox", '<div class="wi wt teal" id="P-t0a" style="%s">OPENSEARCH // 2021</div>' % at_(95, 700))
-it("t0b", "s1-paradox", '<div class="wi wt orange" id="P-t0b" style="%s">ELASTICSEARCH // 2010</div>' % at_(560, 700))
+it("t0b", "s1-paradox", '<div class="wi wt orange" id="P-t0b" style="%s">ELASTICSEARCH // 2010</div>' % at_(520, 700))
 
 # P1: the fork (x 1080-2160)
 for k, (x, lab) in enumerate([(1180, "1.0"), (1330, "5.x"), (1480, "6.x")]):
@@ -127,21 +127,24 @@ def hl(text):
 SEARCHES = 'SW.count(tl, "#P-cv", 2004, 2061, 0, T, WD.inr);'
 SCENES = {}
 
-SCENES["s1-paradox"] = dict(times="[0, at(0.62), at(0.8)]", ctr=("LIVE SEARCHES/SEC", "2,004"), js="""
-WD.cam(tl, "#P-world", [[0, 540, 960, 1.2], [0.05, 660, 940, 1.32, at(0.42)], [at(0.47), 420, 940, 1.32, 0.9], [at(0.64), 540, 960, 1.2, 0.8], [at(0.9), 540, 950, 1.25, 0.6]]);
-SW.pop(tl, "#P-t0b", at(0.12), { scale: 0.6 });
-SW.pop(tl, "#P-t0a", at(0.49), { scale: 0.6 });
-SW.pop(tl, "#P-c1", 0.15, { x: -30 });
-SW.out(tl, "#P-c1", at(0.62));
-tl.fromTo("#P-no", { opacity: 0, scale: 1.8, rotation: -8 }, { opacity: 1, scale: 1, rotation: -8, duration: 0.25, ease: "back.out(2)" }, at(0.72));
-SW.pop(tl, "#P-c2", at(0.8), { x: -30 });
+SCENES["s1-paradox"] = dict(times="[0, at(0.31), at(0.78), at(0.95)]", ctr=("LIVE SEARCHES/SEC", "2,004"), js="""
+WD.cam(tl, "#P-world", [[0, 540, 960, 1.2], [0.05, 540, 950, 1.26, at(0.3)], [at(0.33), 660, 940, 1.32, 0.9], [at(0.70), 420, 940, 1.32, 0.8], [at(0.84), 540, 960, 1.14, 0.7], [at(0.95), 540, 950, 1.17, 0.5]]);
+tl.fromTo("#P-iq", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.3, ease: "back.out(1.6)" }, 0.05);
+SW.out(tl, "#P-iq", at(0.29));
+SW.pop(tl, "#P-t0b", at(0.42), { scale: 0.6 });
+SW.pop(tl, "#P-t0a", at(0.72), { scale: 0.6 });
+SW.pop(tl, "#P-c1", at(0.33), { x: -30 });
+SW.out(tl, "#P-c1", at(0.77));
+tl.fromTo("#P-no", { opacity: 0, scale: 1.8, rotation: -8 }, { opacity: 1, scale: 1, rotation: -8, duration: 0.25, ease: "back.out(2)" }, at(0.84));
+SW.pop(tl, "#P-c2", at(0.88), { x: -30 });
 """ + SEARCHES, body="""
-""" + '<div class="sw-chip yellow" id="P-c1" style="left:65px;top:1010px">📋 2021 · AWS ne copy kiya</div>'
+""" + '<div class="sw-iq" id="P-iq"><label>🎤 INTERVIEWER NE PUCHA:</label><div>"OpenSearch ya Elasticsearch?"</div></div>'
+    + '<div class="sw-chip yellow" id="P-c1" style="left:65px;top:1010px">📋 2021 · AWS ne copy kiya</div>'
     + '<div class="sw-stamp" id="P-no" style="left:110px;top:930px;font-size:96px">CHORI? NAHI ✗</div>'
     + '<div class="sw-chip green" id="P-c2" style="left:65px;top:1085px">⚖️ Bilkul legal ✓</div>')
 
 SCENES["s2-fork"] = dict(times="[0, at(0.42), at(0.8)]", ctr=("LIVE SEARCHES/SEC", "2,004"), js="""
-WD.cam(tl, "#P-world", [[0, 540, 950, 1.25], [0.0, 1380, 780, 1.05, 1.0], [at(0.42), 1640, 760, 1.05, 0.9], [at(0.78), 1660, 820, 1.05, 0.8], [at(0.92), 1620, 780, 0.95, 0.7]]);
+WD.cam(tl, "#P-world", [[0, 540, 950, 1.17], [0.0, 1380, 780, 1.05, 1.0], [at(0.42), 1640, 760, 1.05, 0.9], [at(0.78), 1660, 820, 1.05, 0.8], [at(0.92), 1620, 780, 0.95, 0.7]]);
 SW.draw(tl, "#P-p0", 0.5, at(0.25));
 ["#P-d0", "#P-d1", "#P-d2"].forEach((s, k) => SW.pop(tl, s, 0.6 + k * 0.45, { scale: 0.3 }));
 ["#P-l0", "#P-l1", "#P-l2"].forEach((s, k) => SW.pop(tl, s, 0.7 + k * 0.45));
@@ -177,35 +180,35 @@ tl.to("#P-cv", { color: "#F2594B", duration: 0.2 }, at(0.6));
 tl.fromTo("#P-st", { opacity: 0, scale: 1.8, rotation: -6 }, { opacity: 1, scale: 1, rotation: -6, duration: 0.25, ease: "back.out(2)" }, at(0.89));
 """, body="")
 
-SCENES["s5-index"] = dict(times="[0, at(0.26), at(0.6), at(0.73)]", ctr=("ROWS READ/SEARCH", "10 CR"), js="""
-WD.cam(tl, "#P-world", [[0, 2720, 830, 1.05], [0.0, 3780, 790, 1.0, 1.0], [at(0.39), 3780, 800, 1.05, 0.8], [at(0.56), 3760, 850, 1.1, 0.7], [at(0.72), 4860, 790, 1.0, 1.0]]);
+SCENES["s5-index"] = dict(times="[0, at(0.28), at(0.62), at(0.77)]", ctr=("ROWS READ/SEARCH", "10 CR"), js="""
+WD.cam(tl, "#P-world", [[0, 2720, 830, 1.05], [0.0, 3780, 790, 1.0, 1.0], [at(0.39), 3780, 800, 1.05, 0.8], [at(0.56), 3760, 850, 1.1, 0.7], [at(0.75), 4860, 790, 1.0, 1.0]]);
 SW.pop(tl, "#P-lu", 0.5, { scale: 0.6 });
 SW.pop(tl, "#P-bk", 0.8, { y: 40 });
-SW.pop(tl, "#P-q3", at(0.56), { scale: 0.6 });
-tl.to("#P-q3", { y: -(1000 - 822), x: 560, scale: 0.8, duration: 0.45, ease: "power2.inOut" }, at(0.56) + 0.35);
-SW.out(tl, "#P-q3", at(0.63) + 0.2, 0.2);
-tl.set("#P-b2", { className: "b hit" }, at(0.63));
-SW.pop(tl, "#P-rd", at(0.64), { scale: 0.6 });
-SW.count(tl, "#P-cv", 100000000, 3, at(0.63), 0.35, WD.big);
-SW.pop(tl, "#P-ht", at(0.73) + 0.4, { scale: 0.6 });
-[0, 1, 2, 3, 4].forEach((k) => SW.pop(tl, "#P-sh" + k, at(0.76) + k * 0.12, { scale: 0.5 }));
+SW.pop(tl, "#P-q3", at(0.58), { scale: 0.6 });
+tl.to("#P-q3", { y: -(1000 - 822), x: 560, scale: 0.8, duration: 0.45, ease: "power2.inOut" }, at(0.58) + 0.3);
+SW.out(tl, "#P-q3", at(0.66) + 0.2, 0.2);
+tl.set("#P-b2", { className: "b hit" }, at(0.66));
+SW.pop(tl, "#P-rd", at(0.67), { scale: 0.6 });
+SW.count(tl, "#P-cv", 100000000, 3, at(0.66), 0.35, WD.big);
+SW.pop(tl, "#P-ht", at(0.77) + 0.3, { scale: 0.6 });
+[0, 1, 2, 3, 4].forEach((k) => SW.pop(tl, "#P-sh" + k, at(0.79) + k * 0.1, { scale: 0.5 }));
 SW.pop(tl, "#P-hq", at(0.86), { scale: 0.6 });
 [0, 1, 2, 3, 4].forEach((k) => SW.draw(tl, "#P-y" + k, at(0.9), 0.4));
 [0, 1, 2, 3, 4].forEach((k) => SW.glow(tl, "#P-sh" + k, at(0.9) + 0.4, "#2FBF8A"));
 """, body="")
 
 SCENES["s6-diff"] = dict(times="[0, at(0.10), at(0.66), at(0.8)]", ctr=("LIVE SEARCHES/SEC", "2,004"), js="""
-WD.cam(tl, "#P-world", [[0, 4860, 790, 1.0], [0.0, 5940, 790, 1.0, 1.0], [at(0.12), 5720, 780, 1.08, 0.8], [at(0.46), 6160, 780, 1.08, 0.8], [at(0.8), 5940, 800, 1.0, 0.7]]);
+WD.cam(tl, "#P-world", [[0, 4860, 790, 1.0], [0.0, 5940, 790, 1.0, 1.0], [at(0.12), 5720, 780, 1.08, 0.8], [at(0.40), 6160, 780, 1.08, 0.8], [at(0.8), 5940, 800, 1.0, 0.7]]);
 SW.pop(tl, "#P-co", 0.5); SW.pop(tl, "#P-ce", 0.7);
 SW.pop(tl, "#P-cl0", at(0.1), { x: -30 }); SW.pop(tl, "#P-cl1", at(0.25), { x: -30 }); SW.pop(tl, "#P-cl2", at(0.36), { x: -30 });
-SW.pop(tl, "#P-cr0", at(0.54), { x: 30 }); SW.pop(tl, "#P-cr1", at(0.58), { x: 30 }); SW.pop(tl, "#P-cr2", at(0.62), { x: 30 });
+SW.pop(tl, "#P-cr0", at(0.40) + 0.6, { x: 30 }); SW.pop(tl, "#P-cr1", at(0.58), { x: 30 }); SW.pop(tl, "#P-cr2", at(0.62), { x: 30 });
 SW.pop(tl, "#P-cl3", at(0.68), { x: -30 }); SW.pop(tl, "#P-cr3", at(0.68), { x: 30 });
 tl.set("#P-cr3", { className: "wi w-cell bad" }, at(0.68) + 0.3); tl.set("#P-cl3", { className: "wi w-cell good" }, at(0.68) + 0.3);
 SW.pop(tl, "#P-cl4", at(0.94), { x: -30 }); SW.pop(tl, "#P-cr4", at(0.94), { x: 30 });
 """ + SEARCHES, body="")
 
 SCENES["s7-share"] = dict(times="[0, at(0.6)]", ctr=("LIVE SEARCHES/SEC", "2,004"), js="""
-WD.cam(tl, "#P-world", [[0, 5940, 800, 1.0], [0.0, 540, 960, 1.2, 1.4]]);
+WD.cam(tl, "#P-world", [[0, 5940, 800, 1.0], [0.0, 540, 960, 1.14, 1.4]]);
 SW.out(tl, "#P-t0a", 0.2); SW.out(tl, "#P-t0b", 0.2);
 SW.pop(tl, "#P-c1", 0.6, { x: -30 });
 SW.pop(tl, "#P-cta", at(0.6), { scale: 0.85 });
@@ -214,7 +217,7 @@ tl.to("#P-sub", { scale: 0.92, duration: 0.1, yoyo: true, repeat: 1 }, at(0.9));
 tl.set("#P-s1", { display: "none" }, at(0.92)); tl.set("#P-s2", { display: "inline" }, at(0.92));
 tl.set("#P-sub", { background: "#3a4466" }, at(0.92));
 """ + SEARCHES, body="""<div class="sw-chip green" id="P-c1" style="left:65px;top:480px;font-size:32px">📤 Search engine chun rahi team ko bhejo</div>
-<div class="sw-cta" id="P-cta" style="top:930px"><div class="q">👍 Kaam ki baat?</div>
+<div class="sw-cta" id="P-cta" style="top:850px"><div class="q">👍 Kaam ki baat?</div>
   <div class="sub ig" id="P-sub"><span id="P-s1">+ FOLLOW</span><span id="P-s2">✓ FOLLOWING</span></div>
   <div class="h">@dsalgo_ai</div></div>""")
 

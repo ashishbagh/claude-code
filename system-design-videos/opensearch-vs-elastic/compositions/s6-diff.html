@@ -7,7 +7,7 @@
 <div class="w-road"></div>
 <svg class="w-svg" viewBox="0 0 6480 1920"><path id="s6-p0" d="M1150,760 L1620,760" pathLength="1" stroke-dasharray="1 1.2" style="stroke-dashoffset:0" fill="none" stroke="#cdd6ee" stroke-width="10" stroke-linecap="round"/><path id="s6-p1" d="M1620,760 C1720,760 1760,640 1860,640 L2130,640" pathLength="1" stroke-dasharray="1 1.2" style="stroke-dashoffset:0" fill="none" stroke="#F59A3C" stroke-width="10" stroke-linecap="round"/><path id="s6-p2" d="M1620,760 C1720,760 1760,900 1860,900 L2130,900" pathLength="1" stroke-dasharray="1 1.2" style="stroke-dashoffset:0" fill="none" stroke="#2dd4bf" stroke-width="10" stroke-linecap="round"/><path id="s6-y0" d="M4880,1000 L4530,678" pathLength="1" stroke-dasharray="1 1.2" style="stroke-dashoffset:0" fill="none" stroke="#FFC83D" stroke-width="5" stroke-linecap="round"/><path id="s6-y1" d="M4880,1000 L4850,678" pathLength="1" stroke-dasharray="1 1.2" style="stroke-dashoffset:0" fill="none" stroke="#FFC83D" stroke-width="5" stroke-linecap="round"/><path id="s6-y2" d="M4880,1000 L5170,678" pathLength="1" stroke-dasharray="1 1.2" style="stroke-dashoffset:0" fill="none" stroke="#FFC83D" stroke-width="5" stroke-linecap="round"/><path id="s6-y3" d="M4880,1000 L4690,888" pathLength="1" stroke-dasharray="1 1.2" style="stroke-dashoffset:0" fill="none" stroke="#FFC83D" stroke-width="5" stroke-linecap="round"/><path id="s6-y4" d="M4880,1000 L5010,888" pathLength="1" stroke-dasharray="1 1.2" style="stroke-dashoffset:0" fill="none" stroke="#FFC83D" stroke-width="5" stroke-linecap="round"/></svg>
 <div class="wi on wt teal" id="s6-t0a" style="left:95px;top:700px;">OPENSEARCH // 2021</div>
-<div class="wi on wt orange" id="s6-t0b" style="left:560px;top:700px;">ELASTICSEARCH // 2010</div>
+<div class="wi on wt orange" id="s6-t0b" style="left:520px;top:700px;">ELASTICSEARCH // 2010</div>
 <div class="wi on w-dot" id="s6-d0" style="left:1163px;top:743px;"></div>
 <div class="wi on w-vl" id="s6-l0" style="left:1100px;top:800px;">1.0</div>
 <div class="wi on w-dot" id="s6-d1" style="left:1313px;top:743px;"></div>
@@ -71,10 +71,10 @@
       const at = (f) => f * S;
       SW.heads(tl, "s6", [0, at(0.10), at(0.66), at(0.8)], T);
 
-WD.cam(tl, "#s6-world", [[0, 4860, 790, 1.0], [0.0, 5940, 790, 1.0, 1.0], [at(0.12), 5720, 780, 1.08, 0.8], [at(0.46), 6160, 780, 1.08, 0.8], [at(0.8), 5940, 800, 1.0, 0.7]]);
+WD.cam(tl, "#s6-world", [[0, 4860, 790, 1.0], [0.0, 5940, 790, 1.0, 1.0], [at(0.12), 5720, 780, 1.08, 0.8], [at(0.40), 6160, 780, 1.08, 0.8], [at(0.8), 5940, 800, 1.0, 0.7]]);
 SW.pop(tl, "#s6-co", 0.5); SW.pop(tl, "#s6-ce", 0.7);
 SW.pop(tl, "#s6-cl0", at(0.1), { x: -30 }); SW.pop(tl, "#s6-cl1", at(0.25), { x: -30 }); SW.pop(tl, "#s6-cl2", at(0.36), { x: -30 });
-SW.pop(tl, "#s6-cr0", at(0.54), { x: 30 }); SW.pop(tl, "#s6-cr1", at(0.58), { x: 30 }); SW.pop(tl, "#s6-cr2", at(0.62), { x: 30 });
+SW.pop(tl, "#s6-cr0", at(0.40) + 0.6, { x: 30 }); SW.pop(tl, "#s6-cr1", at(0.58), { x: 30 }); SW.pop(tl, "#s6-cr2", at(0.62), { x: 30 });
 SW.pop(tl, "#s6-cl3", at(0.68), { x: -30 }); SW.pop(tl, "#s6-cr3", at(0.68), { x: 30 });
 tl.set("#s6-cr3", { className: "wi w-cell bad" }, at(0.68) + 0.3); tl.set("#s6-cl3", { className: "wi w-cell good" }, at(0.68) + 0.3);
 SW.pop(tl, "#s6-cl4", at(0.94), { x: -30 }); SW.pop(tl, "#s6-cr4", at(0.94), { x: 30 });

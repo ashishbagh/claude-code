@@ -38,7 +38,10 @@ for k, why in [("moment", "real place + price/number + app everyone uses (0-3 s)
         fails.append(f'video.json "hook.{k}" missing: {why}')
 
 # --- first sentence ---------------------------------------------------------------------------------------
-first = sentences(narr[0])[0] if narr else ""
+sent0 = sentences(narr[0]) if narr else []
+if video.get("interview_ok") and sent0 and re.search(r"interview|इंटरव्यू", sent0[0].lower()):
+    sent0 = sent0[1:]                    # the hook rules apply to what follows the interviewer's question
+first = sent0[0] if sent0 else ""
 fw = words(first)
 if not 4 <= len(fw) <= 14:
     fails.append(f"first sentence has {len(fw)} words (want 4-14, ~3 s): {first!r}")
@@ -47,10 +50,12 @@ if not re.search(r"[0-9₹]", first):
 banned = ["interviewer", "interview", "socha", "aaj hum", "in this video", "namaste", "hello", "doston", "welcome",
           "system design", "let's", "chalo", "trending way", "is video"]
 low = first.lower()
+if video.get("interview_ok"):          # the user asked for an "Interviewer ne pucha" opener
+    banned = [b for b in banned if not b.startswith("interview")]
 for b in banned:
     if b in low:
         fails.append(f"first sentence opens with throat-clearing / jargon '{b}': {first!r}")
-opening = " ".join(sentences(narr[0])[:3]).lower() if narr else ""
+opening = " ".join(sent0[:3]).lower()
 if not re.search(r"\b(nahi|nahin|na|not|never|galat|myth|jhooth|sach nahi|wrong)\b|नहीं|ना\b|गलत", opening):
     fails.append("no myth-break in the first 3 sentences (a 'nahi / galat / not' line that breaks a belief)")
 if "?" not in opening:
@@ -66,7 +71,7 @@ if not re.search(r"scale nahi|nahi chalega|toot|crash|crore|लाख|करो�
     warns.append("R10: no 'why it fails at scale' beat with a big number (crore checks/sec, 'scale nahi karta')")
 if not video.get("chapters"):
     warns.append('R12: no "chapters" (HUD tags per scene: "# THE PARADOX", "# NAIVE ANSWER", "# WHY IT FAILS", "# <FIX>")')
-if re.search(r"interview|इंटरव्यू", " ".join(sentences(narr[0])[:2]).lower() if narr else ""):
+if not video.get("interview_ok") and re.search(r"interview|इंटरव्यू", " ".join(sentences(narr[0])[:2]).lower() if narr else ""):
     fails.append("R1: interview stakes in the first 2 sentences: put the paradox first, stakes at 6-10 s")
 
 # --- ending -----------------------------------------------------------------------------------------------
@@ -79,7 +84,8 @@ if video.get("outro_hold", 3.0) > 1.5:
 # --- words / pacing -----------------------------------------------------------------------------------------
 total_words = sum(len(words(s)) for s in narr)
 est = total_words / 3.2
-if est > 75:
+built = os.path.exists(os.path.join(proj, f"timing_{track}.json")) and not draft
+if est > 75 and not built:                 # after build the measured length below decides
     fails.append(f"{total_words} words ≈ {est:.0f} s at 3.2 w/s (Orus Hinglish): cut to ≤ 75 s (≈ 240 words); split into part 1/part 2")
 for i, s in enumerate(narr, 1):
     n = len(words(s))
