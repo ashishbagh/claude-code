@@ -17,7 +17,7 @@
  "caption_top": 1150,
  "caption_text": {
   "hinglish": [
-   "Avengers Doomsday, 17 December ko India mein. Poora Marvel dekhne mein 40 ghante lagenge? Nahi. Director Joe Russo ne kaha: sirf do. Endgame aur Loki.",
+   "Avengers Doomsday, 17 December ko aa rahi hai. Usse pehle poora Marvel dobara dekhna? Nahi. Ye hai recap: wo 5 scenes, jo Doomsday se pehle pata hone chahiye. Ek minute mein. Chalo.",
    "Pehla: Endgame. Tony gaya, aur Steve past mein Peggy ke paas ruk gaya. Naye Encore version mein, wahan Loki pahunchta hai. Russo ke hisaab se, Doomsday wahin se shuru hota hai.",
    "Doosra: Loki season 2. Aakhir mein Loki ne poora multiverse apne haathon mein thaam liya, ek ped ki tarah. Ab har duniya ki dor, usi ke haath mein hai.",
    "Teesra: Fantastic Four, First Steps. Credits mein, chaar saal ka Franklin, jiske paas behisaab power hai. Uske saamne aata hai, Doctor Doom.",
@@ -98,8 +98,9 @@
  "headlines": {
   "s1-hook": [
    "*DOOMSDAY* SE PEHLE",
-   "*40 GHANTE* KA HOMEWORK?",
-   "SIRF *2* ZAROORI"
+   "POORA MARVEL? *NAHI*",
+   "*5 SCENES* KA RECAP",
+   "*1 MINUTE* MEIN"
   ],
   "s2-endgame": [
    "*ENDGAME*: STEVE + PEGGY",
@@ -137,37 +138,6 @@
   ]
  },
  "sfx": [
-  {
-   "scene": "s1-hook",
-   "sec": 0.08,
-   "sound": "whoosh-short",
-   "volume": 0.161,
-   "align": "start"
-  },
-  {
-   "scene": "s1-hook",
-   "sec": 0.2,
-   "sound": "pop",
-   "volume": 0.226
-  },
-  {
-   "scene": "s1-hook",
-   "at": 0.59,
-   "sound": "error-buzz",
-   "volume": 0.085
-  },
-  {
-   "scene": "s1-hook",
-   "at": 0.86,
-   "sound": "pop",
-   "volume": 0.226
-  },
-  {
-   "scene": "s1-hook",
-   "at": 0.91,
-   "sound": "ping",
-   "volume": 0.275
-  },
   {
    "scene": "s2-endgame",
    "sec": 0.08,
@@ -326,6 +296,67 @@
    "sound": "ping",
    "volume": 0.275,
    "dur": 0.8
+  },
+  {
+   "scene": "s1-hook",
+   "sec": 0.08,
+   "sound": "whoosh-short",
+   "volume": 0.161,
+   "align": "start"
+  },
+  {
+   "scene": "s1-hook",
+   "sec": 0.2,
+   "sound": "pop",
+   "volume": 0.226
+  },
+  {
+   "scene": "s1-hook",
+   "at": 0.46,
+   "sound": "error-buzz",
+   "volume": 0.085
+  },
+  {
+   "scene": "s1-hook",
+   "at": 0.52,
+   "sound": "whoosh-short",
+   "volume": 0.161
+  },
+  {
+   "scene": "s1-hook",
+   "sec": 6.13,
+   "sound": "pop",
+   "volume": 0.2
+  },
+  {
+   "scene": "s1-hook",
+   "sec": 6.45,
+   "sound": "pop",
+   "volume": 0.2
+  },
+  {
+   "scene": "s1-hook",
+   "sec": 6.77,
+   "sound": "pop",
+   "volume": 0.2
+  },
+  {
+   "scene": "s1-hook",
+   "sec": 7.09,
+   "sound": "pop",
+   "volume": 0.2
+  },
+  {
+   "scene": "s1-hook",
+   "sec": 7.41,
+   "sound": "pop",
+   "volume": 0.2
+  },
+  {
+   "scene": "s1-hook",
+   "at": 0.9,
+   "sound": "ping",
+   "volume": 0.275
   }
  ],
  "sources": [

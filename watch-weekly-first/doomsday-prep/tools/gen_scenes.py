@@ -43,10 +43,11 @@ HOOD = ('<svg viewBox="0 0 200 240" class="hood"><path d="M100 8 C52 8 30 52 30 
 # P0: the cinema hall (x 0-1080)
 it("mq", "s1-hook", '<div class="wi mq" id="P-mq" style="%s"><div class="m1">AVENGERS: DOOMSDAY</div>'
     '<div class="m2"><span>🇮🇳 17 DEC</span><span>🇺🇸 18 DEC</span></div></div>' % at_(120, 740))
-it("h40", "s1-hook", '<div class="wi w-stamp" id="P-h40" style="%s;font-size:74px">40 GHANTE? NAHI ✗</div>' % at_(150, 980), "off")
-it("rl", "s1-hook", '<div class="wi wt yellow" id="P-rl" style="%s">🎬 JOE RUSSO KI LIST</div>' % at_(120, 1010))
-it("rk1", "s1-hook", '<div class="wi mini" id="P-rk1" style="%s">✓ ENDGAME</div>' % at_(120, 1095))
-it("rk2", "s1-hook", '<div class="wi mini" id="P-rk2" style="%s">✓ LOKI</div>' % at_(540, 1095))
+it("h40", "s1-hook", '<div class="wi w-stamp" id="P-h40" style="%s;font-size:70px">POORA MARVEL? NAHI ✗</div>' % at_(110, 930), "off")
+it("rc", "s1-hook", '<div class="wi rc-card" id="P-rc" style="%s"><div class="rc-h">📼 RECAP · 5 ZAROORI SCENES</div>' % at_(110, 760)
+   + "".join('<div class="rc-r" id="P-rr%s"><b>%s</b>%s</div>' % (k, k, t) for k, t in [('1', '🛡️ ENDGAME + ENCORE'), ('2', '🌳 LOKI · SEASON 2'), ('3', '👶 FANTASTIC FOUR'), ('4', '🛸 THUNDERBOLTS*'), ('5', '💀 DOOM KA COLLECTION')])
+   + '</div>', "off")
+it("r1m", "s1-hook", '<div class="wi w-stamp" id="P-r1m" style="%s;font-size:46px;color:#3ddc84;border-color:#3ddc84;background:rgba(6,40,20,.92)">⏱ 1 MINUTE</div>' % at_(700, 700), "off")
 
 # P1..P6: one illustration per must-know; ticket on top, mono tags pinned onto the picture
 IMGS = [(1080, "past"), (2160, "tree"), (3240, "child"), (4320, "orbit"), (5400, "portals2"), (6480, "mask")]
@@ -113,13 +114,14 @@ def hl(text):
 
 
 SCENES = {}
-SCENES["s1-hook"] = dict(times="[0, at(0.33), at(0.59)]", ctr=("MUST-KNOW", "0/5"), js="""
-WD.cam(tl, "#P-world", [[0, 540, 960, 1.15], [0.05, 540, 930, 1.2, at(0.3)], [at(0.33), 540, 900, 1.12, 0.8], [at(0.6), 540, 880, 1.08, 0.8]]);
+SCENES["s1-hook"] = dict(times="[0, at(0.26), at(0.5), at(0.88)]", ctr=("MUST-KNOW", "0/5"), js="""
+WD.cam(tl, "#P-world", [[0, 540, 960, 1.12], [0.05, 540, 960, 1.0, at(0.45)], [at(0.5), 540, 960, 1.02, 3]]);
 SW.pop(tl, "#P-mq", 0.1, { scale: 0.7 });
-tl.fromTo("#P-h40", { opacity: 0, scale: 1.8, rotation: -6 }, { opacity: 1, scale: 1, rotation: -6, duration: 0.25, ease: "back.out(2)" }, at(0.59));
-SW.out(tl, "#P-h40", at(0.85));
-SW.pop(tl, "#P-rl", at(0.86), { x: -30 });
-SW.pop(tl, "#P-rk1", at(0.89) + 0.1, { scale: 0.6 }); SW.pop(tl, "#P-rk2", at(0.89) + 0.45, { scale: 0.6 });
+tl.fromTo("#P-h40", { opacity: 0, scale: 1.8, rotation: -6 }, { opacity: 1, scale: 1, rotation: -6, duration: 0.25, ease: "back.out(2)" }, at(0.46));
+SW.out(tl, "#P-h40", at(0.5) + 0.3);
+SW.out(tl, "#P-mq", at(0.5)); SW.pop(tl, "#P-rc", at(0.52), { scale: 0.7 });
+[1,2,3,4,5].forEach((k, i) => SW.pop(tl, "#P-rr" + k, at(0.61) + i * 0.32, { x: -40 }));
+SW.pop(tl, "#P-r1m", at(0.9), { scale: 0.6 });
 """, body="")
 
 SCENES["s2-endgame"] = dict(times="[0, at(0.44), at(0.72)]", ctr=("MUST-KNOW", "1/5"), js="""
