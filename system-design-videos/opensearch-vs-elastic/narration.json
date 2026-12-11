@@ -1,6 +1,6 @@
 {
  "hinglish": [
-  "Interviewer ने पूछा: OpenSearch या Elasticsearch? 2021 में AWS ने Elasticsearch का पूरा code copy किया. नाम रखा OpenSearch. चोरी? नहीं, बिल्कुल legal. क्यों?",
+  "Interviewer ने पूछा: OpenSearch या Elasticsearch? चलो, पहले समझते हैं. 2021 में AWS ने Elasticsearch का पूरा code copy किया. नाम रखा OpenSearch. चोरी? नहीं, बिल्कुल legal. क्यों?",
   "क्योंकि 7.10 तक Elasticsearch Apache 2.0 पे था: कोई भी copy करके बेच सकता था. 2021 में Elastic ने license बदला, cloud companies को रोकने के लिए. AWS ने पुराना code उठाया, और fork कर दिया.",
   "पर अंदर से दोनों एक ही काम करते हैं. 10 crore products में iphone ढूँढना है. सीधा जवाब: database में LIKE iphone, हर row पढ़ो.",
   "1000 rows पे ये चलेगा. पर 10 crore rows, और हर second 2000 searches? हर second 20,000 crore rows. Scale नहीं करता.",

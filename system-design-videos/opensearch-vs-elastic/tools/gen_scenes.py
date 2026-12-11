@@ -127,16 +127,16 @@ def hl(text):
 SEARCHES = 'SW.count(tl, "#P-cv", 2004, 2061, 0, T, WD.inr);'
 SCENES = {}
 
-SCENES["s1-paradox"] = dict(times="[0, at(0.31), at(0.78), at(0.95)]", ctr=("LIVE SEARCHES/SEC", "2,004"), js="""
-WD.cam(tl, "#P-world", [[0, 540, 960, 1.2], [0.05, 540, 950, 1.26, at(0.3)], [at(0.33), 660, 940, 1.32, 0.9], [at(0.70), 420, 940, 1.32, 0.8], [at(0.84), 540, 960, 1.14, 0.7], [at(0.95), 540, 950, 1.17, 0.5]]);
+SCENES["s1-paradox"] = dict(times="[0, at(0.42), at(0.83), at(0.96)]", ctr=("LIVE SEARCHES/SEC", "2,004"), js="""
+WD.cam(tl, "#P-world", [[0, 540, 960, 1.2], [0.05, 540, 950, 1.26, at(0.4)], [at(0.42), 660, 940, 1.32, 0.9], [at(0.70), 420, 940, 1.32, 0.8], [at(0.85), 540, 960, 1.14, 0.7], [at(0.95), 540, 950, 1.17, 0.5]]);
 tl.fromTo("#P-iq", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.3, ease: "back.out(1.6)" }, 0.05);
-SW.out(tl, "#P-iq", at(0.29));
-SW.pop(tl, "#P-t0b", at(0.42), { scale: 0.6 });
+SW.out(tl, "#P-iq", at(0.40));
+SW.pop(tl, "#P-t0b", at(0.50), { scale: 0.6 });
 SW.pop(tl, "#P-t0a", at(0.72), { scale: 0.6 });
-SW.pop(tl, "#P-c1", at(0.33), { x: -30 });
-SW.out(tl, "#P-c1", at(0.77));
-tl.fromTo("#P-no", { opacity: 0, scale: 1.8, rotation: -8 }, { opacity: 1, scale: 1, rotation: -8, duration: 0.25, ease: "back.out(2)" }, at(0.84));
-SW.pop(tl, "#P-c2", at(0.88), { x: -30 });
+SW.pop(tl, "#P-c1", at(0.43), { x: -30 });
+SW.out(tl, "#P-c1", at(0.81));
+tl.fromTo("#P-no", { opacity: 0, scale: 1.8, rotation: -8 }, { opacity: 1, scale: 1, rotation: -8, duration: 0.25, ease: "back.out(2)" }, at(0.85));
+SW.pop(tl, "#P-c2", at(0.89), { x: -30 });
 """ + SEARCHES, body="""
 """ + '<div class="sw-iq" id="P-iq"><label>🎤 INTERVIEWER NE PUCHA:</label><div>"OpenSearch ya Elasticsearch?"</div></div>'
     + '<div class="sw-chip yellow" id="P-c1" style="left:65px;top:1010px">📋 2021 · AWS ne copy kiya</div>'

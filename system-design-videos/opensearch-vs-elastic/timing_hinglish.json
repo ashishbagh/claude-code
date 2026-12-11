@@ -3,45 +3,45 @@
   {
    "id": "s1-paradox",
    "start": 0,
-   "length": 11.872,
-   "speech": 11.472
+   "length": 13.096,
+   "speech": 12.696
   },
   {
    "id": "s2-fork",
-   "start": 11.872,
+   "start": 13.096,
    "length": 11.8,
    "speech": 11.4
   },
   {
    "id": "s3-naive",
-   "start": 23.672,
+   "start": 24.896,
    "length": 9.04,
    "speech": 8.64
   },
   {
    "id": "s4-fails",
-   "start": 32.712,
+   "start": 33.936,
    "length": 9.904,
    "speech": 9.504
   },
   {
    "id": "s5-index",
-   "start": 42.616,
+   "start": 43.84,
    "length": 12.448,
    "speech": 12.048
   },
   {
    "id": "s6-diff",
-   "start": 55.064,
+   "start": 56.288,
    "length": 11.824,
    "speech": 11.424
   },
   {
    "id": "s7-share",
-   "start": 66.888,
+   "start": 68.112,
    "length": 6.168,
    "speech": 4.968
   }
  ],
- "total": 73.056
+ "total": 74.28
 }

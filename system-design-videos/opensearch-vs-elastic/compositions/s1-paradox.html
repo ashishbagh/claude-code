@@ -70,17 +70,17 @@
       const { T, S = T } = window.__hyperframes.getVariables();
       const tl = gsap.timeline({ paused: true });
       const at = (f) => f * S;
-      SW.heads(tl, "s1", [0, at(0.31), at(0.78), at(0.95)], T);
+      SW.heads(tl, "s1", [0, at(0.42), at(0.83), at(0.96)], T);
 
-WD.cam(tl, "#s1-world", [[0, 540, 960, 1.2], [0.05, 540, 950, 1.26, at(0.3)], [at(0.33), 660, 940, 1.32, 0.9], [at(0.70), 420, 940, 1.32, 0.8], [at(0.84), 540, 960, 1.14, 0.7], [at(0.95), 540, 950, 1.17, 0.5]]);
+WD.cam(tl, "#s1-world", [[0, 540, 960, 1.2], [0.05, 540, 950, 1.26, at(0.4)], [at(0.42), 660, 940, 1.32, 0.9], [at(0.70), 420, 940, 1.32, 0.8], [at(0.85), 540, 960, 1.14, 0.7], [at(0.95), 540, 950, 1.17, 0.5]]);
 tl.fromTo("#s1-iq", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.3, ease: "back.out(1.6)" }, 0.05);
-SW.out(tl, "#s1-iq", at(0.29));
-SW.pop(tl, "#s1-t0b", at(0.42), { scale: 0.6 });
+SW.out(tl, "#s1-iq", at(0.40));
+SW.pop(tl, "#s1-t0b", at(0.50), { scale: 0.6 });
 SW.pop(tl, "#s1-t0a", at(0.72), { scale: 0.6 });
-SW.pop(tl, "#s1-c1", at(0.33), { x: -30 });
-SW.out(tl, "#s1-c1", at(0.77));
-tl.fromTo("#s1-no", { opacity: 0, scale: 1.8, rotation: -8 }, { opacity: 1, scale: 1, rotation: -8, duration: 0.25, ease: "back.out(2)" }, at(0.84));
-SW.pop(tl, "#s1-c2", at(0.88), { x: -30 });
+SW.pop(tl, "#s1-c1", at(0.43), { x: -30 });
+SW.out(tl, "#s1-c1", at(0.81));
+tl.fromTo("#s1-no", { opacity: 0, scale: 1.8, rotation: -8 }, { opacity: 1, scale: 1, rotation: -8, duration: 0.25, ease: "back.out(2)" }, at(0.85));
+SW.pop(tl, "#s1-c2", at(0.89), { x: -30 });
 SW.count(tl, "#s1-cv", 2004, 2061, 0, T, WD.inr);
       tl.to({}, { duration: 0.01 }, T - 0.01);
       window.__timelines["s1-paradox"] = tl;

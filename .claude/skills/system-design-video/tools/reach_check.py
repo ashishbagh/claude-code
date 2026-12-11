@@ -41,6 +41,8 @@ for k, why in [("moment", "real place + price/number + app everyone uses (0-3 s)
 sent0 = sentences(narr[0]) if narr else []
 if video.get("interview_ok") and sent0 and re.search(r"interview|इंटरव्यू", sent0[0].lower()):
     sent0 = sent0[1:]                    # the hook rules apply to what follows the interviewer's question
+    while sent0 and re.search(r"चलो|chalo|पहले समझ|pehle samajh", sent0[0].lower()):
+        sent0 = sent0[1:]                # ...and the "Chalo, pehle samajhte hain" bridge after it
 first = sent0[0] if sent0 else ""
 fw = words(first)
 if not 4 <= len(fw) <= 14:
