@@ -8,8 +8,8 @@
 <div class="w-img pg" style="left:2160px;top:0;width:1080px;height:1920px;background-image:url(assets/img/tree.jpg)"></div>
 <div class="w-img pg" style="left:3240px;top:0;width:1080px;height:1920px;background-image:url(assets/img/child.jpg)"></div>
 <div class="w-img pg" style="left:4320px;top:0;width:1080px;height:1920px;background-image:url(assets/img/orbit.jpg)"></div>
-<div class="w-img pg" style="left:5400px;top:0;width:1080px;height:1920px;background-image:url(assets/img/portals.jpg)"></div>
-<div class="w-img pg" style="left:6480px;top:0;width:1080px;height:1920px;background-image:url(assets/img/forge.jpg)"></div>
+<div class="w-img pg" style="left:5400px;top:0;width:1080px;height:1920px;background-image:url(assets/img/portals2.jpg)"></div>
+<div class="w-img pg" style="left:6480px;top:0;width:1080px;height:1920px;background-image:url(assets/img/mask.jpg)"></div>
 <svg class="w-svg" viewBox="0 0 8640 1920"></svg>
 <div class="wi on mq" id="s7-mq" style="left:120px;top:740px;"><div class="m1">AVENGERS: DOOMSDAY</div><div class="m2"><span>🇮🇳 17 DEC</span><span>🇺🇸 18 DEC</span></div></div>
 <div class="wi  w-stamp" id="s7-h40" style="left:150px;top:980px;;font-size:74px">40 GHANTE? NAHI ✗</div>
@@ -32,11 +32,12 @@
 <div class="wi on wt yellow" id="s7-shl" style="left:4700px;top:790px;">🛸 DOOSRI DUNIYA SE // SHIP</div>
 <div class="wi on f4" id="s7-f4" style="left:5240px;top:1060px;">4</div>
 <div class="wi on wt green" id="s7-dc" style="left:5465px;top:560px;">🟢 DOOM KA COLLECTION</div>
-<div class="wi on hc" id="s7-hc0" style="left:5440px;top:1000px;"><div class="n">💚 HULK</div><div class="d">ENDGAME ENCORE</div></div>
-<div class="wi on hc" id="s7-hc1" style="left:5620px;top:860px;"><div class="n">🔮 SCARLET WITCH</div><div class="d">VISIONQUEST</div></div>
-<div class="wi on hc" id="s7-hc2" style="left:6020px;top:1000px;"><div class="n">🪄 STRANGE + WONG</div><div class="d">SPIDER-MAN: BND</div></div>
-<div class="wi face" id="s7-fq" style="left:6570px;top:560px;"><div class="l">DOOM KA CHEHRA</div><div class="q" id="s7-fqq">?</div><div class="a" id="s7-fqa">ROBERT DOWNEY JR.</div></div>
-<div class="wi wt red" id="s7-im" style="left:6600px;top:940px;">🤯 WAHI, JO KABHI IRON MAN THA</div>
+<div class="wi on wt green pin" id="s7-hc0" style="left:5440px;top:800px;">💚 HULK</div>
+<div class="wi on wt red pin" id="s7-hc1" style="left:5770px;top:700px;">🔮 SCARLET WITCH</div>
+<div class="wi on wt violet pin" id="s7-hc2" style="left:6060px;top:800px;">🪄 STRANGE + WONG</div>
+<div class="wi wt green" id="s7-fq" style="left:6545px;top:560px;">🎭 DOOM KA CHEHRA?</div>
+<div class="wi nm" id="s7-fqa" style="left:6545px;top:820px;">ROBERT<br>DOWNEY JR.</div>
+<div class="wi wt red" id="s7-im" style="left:6545px;top:1050px;">🤯 WAHI, JO KABHI IRON MAN THA</div>
     </div></div>
     <div class="w-shade"></div>
 
@@ -53,10 +54,9 @@
       const at = (f) => f * S;
       SW.heads(tl, "s7", [0, at(0.27)], T);
 
-WD.cam(tl, "#s7-world", [[0, 5940, 790, 1], [0.0, 7020, 790, 1, 0.8], [at(0.27), 7020, 790, 1.06, 1.2], [at(0.6), 7020, 790, 1.06, 1.6]]);
-SW.pop(tl, "#s7-fq", 0.3, { scale: 0.7 });
-tl.to("#s7-fqq", { opacity: 0, scale: 2.2, duration: 0.25 }, at(0.27) - 0.1);
-tl.fromTo("#s7-fqa", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, at(0.27));
+WD.cam(tl, "#s7-world", [[0, 5940, 790, 1], [0.0, 7020, 790, 1, 0.8], [at(0.27), 7020, 790, 1.03, 1.2], [at(0.6), 7020, 790, 1.04, 1.6]]);
+SW.pop(tl, "#s7-fq", 0.3, { scale: 0.6 });
+tl.fromTo("#s7-fqa", { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2)" }, at(0.27));
 SW.pop(tl, "#s7-im", at(0.75), { scale: 0.6 });
 
       tl.to({}, { duration: 0.01 }, T - 0.01);

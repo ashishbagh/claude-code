@@ -10,12 +10,14 @@ SHOTS={
 "child":"A cosy retro-futuristic 1960s living room at night with rounded furniture, a big round window showing a starry sky; a small four-year-old boy in striped pyjamas sits on the carpet, tiny swirls of blue cosmic light glowing around his hands; in the dark corner behind him stands a very tall figure wrapped in a dark green hooded cloak, face completely hidden in shadow; suspenseful, quiet, eerie.",
 "orbit":"A high-tech dark command room inside a tall tower; five people of different builds seen from behind as silhouettes stand in front of a giant curved screen; the screen shows planet Earth from orbit and a strange glowing retro-futuristic spaceship with rounded fins approaching it; blue and violet screen glow, dramatic sci-fi mood.",
 "portals":"A huge dark gothic stone hall with tall arches and green flame torches; in the hall stand three tall glass capsules glowing with swirling green energy, each holding only a faint shadowy shape; floating green magic portals crackle in the air above; ominous, powerful, cinematic.",
+"portals2":"A huge dark gothic stone hall with tall arches and green flame torches; in the foreground centre stands a very tall imposing figure in a dark green hooded cloak seen from behind, arms raised and crackling with green energy; facing him stand three tall glass capsules glowing green, each holding a sleeping figure in a trance: the left capsule holds an enormous muscular giant whose skin glows faintly green; the middle capsule holds a young woman with long hair surrounded by swirling crimson mist; the right capsule holds two robed sorcerers side by side, one in a long flowing cape and one in simple monk robes; green magic portals crackle above; ominous, epic, cinematic.",
+"mask":"A dark workshop lit by a roaring orange forge; a tall figure in a dark green hooded cloak has turned towards the viewer, his face completely hidden in black shadow under the hood; in his armoured gloved hands he holds up a freshly forged plain metal face mask with simple eye slits, still glowing hot orange; sparks drift in the air; intense dramatic lighting, mysterious and powerful.",
 "forge":"A dark medieval-meets-modern workshop lit only by a roaring forge; a tall figure in a dark green hooded cloak, seen from behind, hammers a glowing piece of metal on an anvil; bright orange sparks fly everywhere; deep shadows, intense dramatic lighting.",
 }
 def gen(k):
     body={"contents":[{"parts":[{"text":STYLE+"\nScene: "+SHOTS[k]}]}],"generationConfig":{"responseModalities":["IMAGE"],"imageConfig":{"aspectRatio":"9:16"}}}
     r=json.load(urllib.request.urlopen(urllib.request.Request(url,json.dumps(body).encode(),{"Content-Type":"application/json"}),timeout=600))
-    for p in r["candidates"][0]["content"]["parts"]:
+    for p in r["candidates"][0].get("content", {}).get("parts", []):
         if "inlineData" in p:
             open(f"assets/img/{k}.png","wb").write(base64.b64decode(p["inlineData"]["data"])); return k+" ok"
     return k+" NO IMAGE "+json.dumps(r)[:300]

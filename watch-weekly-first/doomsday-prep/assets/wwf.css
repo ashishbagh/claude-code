@@ -46,3 +46,12 @@
 .face { height: 300px; }
 .face .q { top: 90px; font-size: 160px; }
 .face .a { top: 130px; }
+/* lighter title strip instead of a heavy ticket box */
+.tk { height: 120px; background: transparent; }
+.tk .tn { width: 110px; font-size: 70px; background: rgba(10,6,8,.72); border-right: 4px dashed #FFC83D; border-radius: 22px 0 0 22px; }
+.tk .tb { background: linear-gradient(90deg, rgba(10,6,8,.72), rgba(10,6,8,0)); padding: 16px 26px; }
+.tk .tt { font-size: 44px; text-shadow: 0 3px 12px #000; } .tk .ts { font-size: 26px; margin-top: 8px; }
+.wt.pin { box-shadow: 0 6px 20px rgba(0,0,0,.6); }
+.wt.pin::after { content: ""; position: absolute; left: 40px; top: 100%; width: 3px; height: 70px; background: currentColor; opacity: .8; }
+.nm { font: 900 96px/1 var(--sans); color: #fff; text-shadow: 0 0 30px rgba(61,220,132,.9), 0 6px 18px #000; }
+.nm { width: 950px; text-align: center; }
