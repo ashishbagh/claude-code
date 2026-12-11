@@ -1,0 +1,401 @@
+{
+ "badge": "System Design",
+ "title": "OpenSearch vs Elasticsearch",
+ "level": "Intermediate",
+ "slug": "opensearch_vs_elastic",
+ "hook": {
+  "moment": "2021: AWS ne Elasticsearch ka poora code copy kiya",
+  "myth": "Chori? Nahi, legal tha",
+  "question": "Kyun legal tha, aur aaj kaunsa chunein?",
+  "audience": "every engineer whose team uses search / logs",
+  "paradox": "Ek hi code, do naam: AWS ne copy kiya aur Elastic kuch nahi kar paya",
+  "naive": "LIKE '%iphone%' on 10 crore products, har row padho",
+  "fix": "Lucene inverted index (book ke peeche wala index) + shards"
+ },
+ "chapters": {
+  "s1-paradox": "# THE PARADOX",
+  "s2-fork": "# THE FORK",
+  "s3-naive": "# NAIVE ANSWER",
+  "s4-fails": "# WHY IT FAILS",
+  "s5-index": "# INVERTED INDEX",
+  "s6-diff": "# AAJ KA FARAK",
+  "s7-share": "# SHARE"
+ },
+ "headlines": {
+  "s1-paradox": [
+   "*EK CODE*, DO NAAM",
+   "CHORI? *NAHI*",
+   "*LEGAL* KAISE?"
+  ],
+  "s2-fork": [
+   "7.10 TAK: *APACHE 2.0*",
+   "2021: *LICENSE BADLA*",
+   "AWS NE *FORK* KIYA"
+  ],
+  "s3-naive": [
+   "ANDAR SE *EK HI* KAAM",
+   "*10 CRORE* PRODUCTS",
+   "SEEDHA JAWAB: *LIKE*"
+  ],
+  "s4-fails": [
+   "1000 ROWS: *CHALEGA*",
+   "*2000* SEARCHES/SEC",
+   "*20,000 CRORE* ROWS/SEC"
+  ],
+  "s5-index": [
+   "*LUCENE* INVERTED INDEX",
+   "BOOK KA *INDEX*",
+   "SIRF *3 ROWS* PADHE",
+   "*5 SHARDS*, 5 MACHINES"
+  ],
+  "s6-diff": [
+   "AAJ *FARAK* KYA?",
+   "*LICENSE* AUR MALIK",
+   "*FEATURES*: FREE VS PAID",
+   "QUERY *ALAG*: PPL VS ES|QL"
+  ],
+  "s7-share": [
+   "*BHEJO* US TEAM KO",
+   "FOLLOW *@DSALGO_AI*"
+  ]
+ },
+ "sources": [
+  "https://aws.amazon.com/blogs/opensource/stepping-up-for-a-truly-open-source-elasticsearch",
+  "https://aws.amazon.com/blogs/opensource/introducing-opensearch",
+  "https://www.elastic.co/blog/elasticsearch-is-open-source-again",
+  "https://linuxfoundation.org/press/linux-foundation-announces-opensearch-software-foundation-to-foster-open-collaboration-in-search-and-analytics",
+  "https://coralogix.com/guides/elasticsearch/elasticsearch-vs-opensearch-key-differences/"
+ ],
+ "width": 1080,
+ "height": 1920,
+ "styles": [
+  "assets/sw.css",
+  "assets/world.css"
+ ],
+ "captions": true,
+ "caption_top": 1150,
+ "caption_text": {
+  "hinglish": [
+   "2021 mein AWS ne Elasticsearch ka poora code copy kiya. Naam rakha OpenSearch. Chori? Nahi. Ye bilkul legal tha. Kyun?",
+   "Kyunki 7.10 tak Elasticsearch Apache 2.0 pe tha: koi bhi copy karke bech sakta tha. 2021 mein Elastic ne license badla, cloud companies ko rokne ke liye. AWS ne purana code uthaya, aur fork kar diya.",
+   "Par andar se dono ek hi kaam karte hain. 10 crore products mein iphone dhoondhna hai. Seedha jawab: database mein LIKE iphone, har row padho.",
+   "1000 rows pe ye chalega. Par 10 crore rows, aur har second 2000 searches? Har second 20,000 crore rows. Scale nahi karta.",
+   "Isliye dono use karte hain Lucene ka inverted index: book ke peeche wala index. Har word ke aage, products ki list. iphone dhoondha, seedhe 3 products. Aur data 5 shards mein bant-ta hai, har machine pe 2 crore.",
+   "Toh aaj farak kya? OpenSearch: Apache 2.0, Linux Foundation ke paas, AWS pe managed. Elasticsearch: 2024 se AGPL bhi, par kai features paid. Query languages bhi alag: PPL aur ES QL.",
+   "Jis dost ki team search engine chun rahi hai, use ye bhejo. Aur DSAlgo AI ko follow karo."
+  ]
+ },
+ "caption_highlight": [
+  "2021",
+  "AWS",
+  "copy",
+  "legal",
+  "Apache",
+  "fork",
+  "10",
+  "crore",
+  "LIKE",
+  "1000",
+  "2000",
+  "20,000",
+  "Lucene",
+  "inverted",
+  "index",
+  "3",
+  "shards",
+  "5",
+  "AGPL",
+  "paid",
+  "PPL",
+  "QL",
+  "bhejo"
+ ],
+ "cover_at": 1.0,
+ "scenes": [
+  "s1-paradox",
+  "s2-fork",
+  "s3-naive",
+  "s4-fails",
+  "s5-index",
+  "s6-diff",
+  "s7-share"
+ ],
+ "pad": 0.4,
+ "tracks": {
+  "hinglish": {
+   "audio": "assets/audio/hinglish",
+   "out": "out/opensearch_vs_elastic_hinglish.mp4"
+  }
+ },
+ "voice": {
+  "hinglish": {
+   "engine": "gemini",
+   "voice": "Orus",
+   "model": "gemini-3.8-flash-tts"
+  }
+ },
+ "sfx": [
+  {
+   "scene": "s1-paradox",
+   "sec": 0.08,
+   "sound": "whoosh-short",
+   "volume": 0.161,
+   "align": "start"
+  },
+  {
+   "scene": "s1-paradox",
+   "at": 0.12,
+   "sound": "pop",
+   "volume": 0.226
+  },
+  {
+   "scene": "s1-paradox",
+   "at": 0.49,
+   "sound": "pop",
+   "volume": 0.226
+  },
+  {
+   "scene": "s1-paradox",
+   "at": 0.72,
+   "sound": "error-buzz",
+   "volume": 0.085
+  },
+  {
+   "scene": "s1-paradox",
+   "at": 0.8,
+   "sound": "success-chime",
+   "volume": 0.215,
+   "dur": 1.0
+  },
+  {
+   "scene": "s2-fork",
+   "sec": 0.08,
+   "sound": "whoosh-short",
+   "volume": 0.161,
+   "align": "start"
+  },
+  {
+   "scene": "s2-fork",
+   "at": 0.18,
+   "sound": "pop",
+   "volume": 0.226
+  },
+  {
+   "scene": "s2-fork",
+   "at": 0.27,
+   "sound": "pop",
+   "volume": 0.226
+  },
+  {
+   "scene": "s2-fork",
+   "at": 0.42,
+   "sound": "error-buzz",
+   "volume": 0.085
+  },
+  {
+   "scene": "s2-fork",
+   "at": 0.5,
+   "sound": "whoosh-short",
+   "volume": 0.161
+  },
+  {
+   "scene": "s2-fork",
+   "at": 0.8,
+   "sound": "pop",
+   "volume": 0.226
+  },
+  {
+   "scene": "s2-fork",
+   "at": 0.84,
+   "sound": "whoosh-short",
+   "volume": 0.161
+  },
+  {
+   "scene": "s2-fork",
+   "at": 0.93,
+   "sound": "ping",
+   "volume": 0.275,
+   "dur": 0.6
+  },
+  {
+   "scene": "s3-naive",
+   "sec": 0.08,
+   "sound": "whoosh-short",
+   "volume": 0.161,
+   "align": "start"
+  },
+  {
+   "scene": "s3-naive",
+   "at": 0.27,
+   "sound": "typing-short",
+   "volume": 0.3,
+   "align": "start",
+   "dur": 0.8
+  },
+  {
+   "scene": "s3-naive",
+   "at": 0.65,
+   "sound": "pop",
+   "volume": 0.226
+  },
+  {
+   "scene": "s3-naive",
+   "at": 0.78,
+   "sound": "tick",
+   "volume": 0.5,
+   "align": "start",
+   "dur": 1.2
+  },
+  {
+   "scene": "s4-fails",
+   "at": 0.02,
+   "sound": "pop",
+   "volume": 0.226
+  },
+  {
+   "scene": "s4-fails",
+   "at": 0.16,
+   "sound": "whoosh",
+   "volume": 0.18
+  },
+  {
+   "scene": "s4-fails",
+   "at": 0.4,
+   "sound": "tick",
+   "volume": 0.5,
+   "align": "start",
+   "dur": 1.6
+  },
+  {
+   "scene": "s4-fails",
+   "at": 0.6,
+   "sound": "error-buzz",
+   "volume": 0.085
+  },
+  {
+   "scene": "s4-fails",
+   "at": 0.89,
+   "sound": "impact-bass-1",
+   "volume": 0.25,
+   "dur": 0.8
+  },
+  {
+   "scene": "s5-index",
+   "sec": 0.08,
+   "sound": "whoosh-short",
+   "volume": 0.161,
+   "align": "start"
+  },
+  {
+   "scene": "s5-index",
+   "at": 0.26,
+   "sound": "pop",
+   "volume": 0.226
+  },
+  {
+   "scene": "s5-index",
+   "at": 0.56,
+   "sound": "pop",
+   "volume": 0.226
+  },
+  {
+   "scene": "s5-index",
+   "at": 0.63,
+   "sound": "ping",
+   "volume": 0.275
+  },
+  {
+   "scene": "s5-index",
+   "at": 0.72,
+   "sound": "whoosh-short",
+   "volume": 0.161
+  },
+  {
+   "scene": "s5-index",
+   "at": 0.78,
+   "sound": "pop",
+   "volume": 0.226
+  },
+  {
+   "scene": "s5-index",
+   "at": 0.9,
+   "sound": "whoosh-short",
+   "volume": 0.161
+  },
+  {
+   "scene": "s6-diff",
+   "sec": 0.08,
+   "sound": "whoosh-short",
+   "volume": 0.161,
+   "align": "start"
+  },
+  {
+   "scene": "s6-diff",
+   "at": 0.1,
+   "sound": "pop",
+   "volume": 0.226
+  },
+  {
+   "scene": "s6-diff",
+   "at": 0.25,
+   "sound": "pop",
+   "volume": 0.226
+  },
+  {
+   "scene": "s6-diff",
+   "at": 0.36,
+   "sound": "pop",
+   "volume": 0.226
+  },
+  {
+   "scene": "s6-diff",
+   "at": 0.54,
+   "sound": "pop",
+   "volume": 0.226
+  },
+  {
+   "scene": "s6-diff",
+   "at": 0.68,
+   "sound": "error-buzz",
+   "volume": 0.085
+  },
+  {
+   "scene": "s6-diff",
+   "at": 0.94,
+   "sound": "pop",
+   "volume": 0.226,
+   "dur": 0.5
+  },
+  {
+   "scene": "s7-share",
+   "sec": 0.08,
+   "sound": "whoosh",
+   "volume": 0.18,
+   "align": "start"
+  },
+  {
+   "scene": "s7-share",
+   "at": 0.6,
+   "sound": "pop",
+   "volume": 0.226
+  },
+  {
+   "scene": "s7-share",
+   "at": 0.92,
+   "sound": "ping",
+   "volume": 0.275,
+   "dur": 0.8
+  }
+ ],
+ "music": {
+  "file": "assets/music/bed.mp3",
+  "volume": 0.057
+ },
+ "outro_hold": 0.8,
+ "scripts": [
+  "assets/sw.js",
+  "assets/world.js"
+ ],
+ "theme": "story",
+ "cta_ok": true
+}
