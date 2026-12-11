@@ -1,0 +1,341 @@
+{
+ "badge": "Watch Weekly First",
+ "title": "Before Avengers: Doomsday",
+ "slug": "doomsday_prep",
+ "width": 1080,
+ "height": 1920,
+ "styles": [
+  "assets/sw.css",
+  "assets/world.css",
+  "assets/wwf.css"
+ ],
+ "scripts": [
+  "assets/sw.js",
+  "assets/world.js"
+ ],
+ "captions": true,
+ "caption_top": 1150,
+ "caption_text": {
+  "hinglish": [
+   "Avengers Doomsday, 17 December ko India mein. Poora Marvel dekhne mein 40 ghante lagenge? Nahi. Director Joe Russo ne kaha: sirf do. Endgame aur Loki.",
+   "Pehla: Endgame. Tony gaya, aur Steve past mein Peggy ke paas ruk gaya. Naye Encore version mein, wahan Loki pahunchta hai. Russo ke hisaab se, Doomsday wahin se shuru hota hai.",
+   "Doosra: Loki season 2. Aakhir mein Loki ne poora multiverse apne haathon mein thaam liya, ek ped ki tarah. Ab har duniya ki dor, usi ke haath mein hai.",
+   "Teesra: Fantastic Four, First Steps. Credits mein, chaar saal ka Franklin, jiske paas behisaab power hai. Uske saamne aata hai, Doctor Doom.",
+   "Chautha: Thunderbolts. New Avengers ko orbit mein, doosri duniya se aaya ek ship dikhta hai. Us par Fantastic Four ka nishaan.",
+   "Paanchvaan, sabse bada: Doom heroes jama kar raha hai. Endgame Encore mein Hulk pe hamla. VisionQuest mein: Scarlet Witch, jaago. Aur Spider-Man ke naye scene mein, Strange aur Wong gaayab.",
+   "Aur Doom ka chehra? Robert Downey Junior. Wahi, jo kabhi Iron Man tha.",
+   "Marvel wale dost ko bhejo, aur Watch Weekly First ko follow karo."
+  ]
+ },
+ "caption_highlight": [
+  "Doomsday",
+  "17",
+  "December",
+  "40",
+  "Nahi",
+  "Endgame",
+  "Loki",
+  "Encore",
+  "multiverse",
+  "Franklin",
+  "Doom",
+  "Thunderbolts",
+  "Fantastic",
+  "Four",
+  "Hulk",
+  "Scarlet",
+  "Witch",
+  "Strange",
+  "Wong",
+  "Robert",
+  "Downey",
+  "Iron",
+  "Man",
+  "bhejo",
+  "follow"
+ ],
+ "cover_at": 1.0,
+ "scenes": [
+  "s1-hook",
+  "s2-endgame",
+  "s3-loki",
+  "s4-ff",
+  "s5-thunder",
+  "s6-collect",
+  "s7-face",
+  "s8-share"
+ ],
+ "pad": 0.4,
+ "tracks": {
+  "hinglish": {
+   "audio": "assets/audio/hinglish",
+   "out": "out/doomsday_prep_hinglish.mp4"
+  }
+ },
+ "voice": {
+  "hinglish": {
+   "engine": "gemini",
+   "voice": "Orus",
+   "model": "gemini-3.8-flash-tts"
+  }
+ },
+ "music": {
+  "file": "assets/music/doom_bed.mp3",
+  "volume": 0.08
+ },
+ "outro_hold": 0.8,
+ "theme": "story",
+ "chapters": {
+  "s1-hook": "# DOOMSDAY HOMEWORK",
+  "s2-endgame": "# MUST-KNOW 1",
+  "s3-loki": "# MUST-KNOW 2",
+  "s4-ff": "# MUST-KNOW 3",
+  "s5-thunder": "# MUST-KNOW 4",
+  "s6-collect": "# MUST-KNOW 5",
+  "s7-face": "# THE TWIST",
+  "s8-share": "# SHARE"
+ },
+ "headlines": {
+  "s1-hook": [
+   "*DOOMSDAY* SE PEHLE",
+   "*40 GHANTE* KA HOMEWORK?",
+   "SIRF *2* ZAROORI"
+  ],
+  "s2-endgame": [
+   "*ENDGAME*: STEVE + PEGGY",
+   "ENCORE: *LOKI* PAHUNCHA",
+   "DOOMSDAY *YAHIN SE*"
+  ],
+  "s3-loki": [
+   "*LOKI* SEASON 2",
+   "MULTIVERSE = *EK PED*",
+   "DOR *LOKI KE HAATH*"
+  ],
+  "s4-ff": [
+   "*FANTASTIC FOUR*",
+   "*FRANKLIN* · POWER ∞",
+   "SAAMNE *DOCTOR DOOM*"
+  ],
+  "s5-thunder": [
+   "*THUNDERBOLTS*",
+   "ORBIT MEIN *SHIP*",
+   "*FANTASTIC 4* KA NISHAAN"
+  ],
+  "s6-collect": [
+   "DOOM *HEROES* JAMA KAR RAHA",
+   "*HULK* PE HAMLA",
+   "*SCARLET WITCH*, JAAGO",
+   "*STRANGE + WONG* GAAYAB"
+  ],
+  "s7-face": [
+   "DOOM KA *CHEHRA*?",
+   "*ROBERT DOWNEY JR.* 🤯"
+  ],
+  "s8-share": [
+   "*MARVEL* DOST KO BHEJO",
+   "FOLLOW *WATCH WEEKLY FIRST*"
+  ]
+ },
+ "sfx": [
+  {
+   "scene": "s1-hook",
+   "sec": 0.08,
+   "sound": "whoosh-short",
+   "volume": 0.161,
+   "align": "start"
+  },
+  {
+   "scene": "s1-hook",
+   "sec": 0.2,
+   "sound": "pop",
+   "volume": 0.226
+  },
+  {
+   "scene": "s1-hook",
+   "at": 0.59,
+   "sound": "error-buzz",
+   "volume": 0.085
+  },
+  {
+   "scene": "s1-hook",
+   "at": 0.86,
+   "sound": "pop",
+   "volume": 0.226
+  },
+  {
+   "scene": "s1-hook",
+   "at": 0.91,
+   "sound": "ping",
+   "volume": 0.275
+  },
+  {
+   "scene": "s2-endgame",
+   "sec": 0.08,
+   "sound": "whoosh-short",
+   "volume": 0.161,
+   "align": "start"
+  },
+  {
+   "scene": "s2-endgame",
+   "at": 0.16,
+   "sound": "pop",
+   "volume": 0.226
+  },
+  {
+   "scene": "s2-endgame",
+   "at": 0.58,
+   "sound": "pop",
+   "volume": 0.226
+  },
+  {
+   "scene": "s2-endgame",
+   "at": 0.74,
+   "sound": "ping",
+   "volume": 0.275
+  },
+  {
+   "scene": "s3-loki",
+   "sec": 0.08,
+   "sound": "whoosh-short",
+   "volume": 0.161,
+   "align": "start"
+  },
+  {
+   "scene": "s3-loki",
+   "at": 0.12,
+   "sound": "pop",
+   "volume": 0.226
+  },
+  {
+   "scene": "s3-loki",
+   "at": 0.36,
+   "sound": "sparkle",
+   "volume": 0.2,
+   "dur": 1.2
+  },
+  {
+   "scene": "s3-loki",
+   "at": 0.7,
+   "sound": "pop",
+   "volume": 0.226
+  },
+  {
+   "scene": "s4-ff",
+   "sec": 0.08,
+   "sound": "whoosh-short",
+   "volume": 0.161,
+   "align": "start"
+  },
+  {
+   "scene": "s4-ff",
+   "at": 0.36,
+   "sound": "pop",
+   "volume": 0.226
+  },
+  {
+   "scene": "s4-ff",
+   "at": 0.78,
+   "sound": "glitch",
+   "volume": 0.15
+  },
+  {
+   "scene": "s5-thunder",
+   "sec": 0.08,
+   "sound": "whoosh-short",
+   "volume": 0.161,
+   "align": "start"
+  },
+  {
+   "scene": "s5-thunder",
+   "at": 0.22,
+   "sound": "pop",
+   "volume": 0.226
+  },
+  {
+   "scene": "s5-thunder",
+   "at": 0.43,
+   "sound": "whoosh-short",
+   "volume": 0.161
+  },
+  {
+   "scene": "s5-thunder",
+   "at": 0.78,
+   "sound": "ping",
+   "volume": 0.275
+  },
+  {
+   "scene": "s6-collect",
+   "sec": 0.08,
+   "sound": "whoosh-short",
+   "volume": 0.161,
+   "align": "start"
+  },
+  {
+   "scene": "s6-collect",
+   "at": 0.34,
+   "sound": "pop",
+   "volume": 0.226
+  },
+  {
+   "scene": "s6-collect",
+   "at": 0.54,
+   "sound": "pop",
+   "volume": 0.226
+  },
+  {
+   "scene": "s6-collect",
+   "at": 0.88,
+   "sound": "glitch",
+   "volume": 0.15
+  },
+  {
+   "scene": "s7-face",
+   "sec": 0.08,
+   "sound": "whoosh-short",
+   "volume": 0.161,
+   "align": "start"
+  },
+  {
+   "scene": "s7-face",
+   "at": 0.27,
+   "sound": "impact-bass-1",
+   "volume": 0.3
+  },
+  {
+   "scene": "s7-face",
+   "at": 0.75,
+   "sound": "pop",
+   "volume": 0.226
+  },
+  {
+   "scene": "s8-share",
+   "sec": 0.08,
+   "sound": "whoosh",
+   "volume": 0.18,
+   "align": "start"
+  },
+  {
+   "scene": "s8-share",
+   "at": 0.48,
+   "sound": "pop",
+   "volume": 0.226
+  },
+  {
+   "scene": "s8-share",
+   "at": 0.92,
+   "sound": "ping",
+   "volume": 0.275,
+   "dur": 0.8
+  }
+ ],
+ "sources": [
+  "https://www.cinemablend.com/movies/avengers-doomsday-joe-russo-says-watch-endgame-loki-before-film",
+  "https://www.9to5marvel.com/avengers-doomsday-india-release-date-17-december-report/",
+  "https://www.thewrap.com/creative-content/movies/whats-in-avengers-endgame-encore-new-footage-doomsday/",
+  "https://www.denofgeek.com/tv/loki-season-2-finale-ending-explained",
+  "https://www.thewrap.com/fantastic-four-post-credits-scene-explained",
+  "https://www.denofgeek.com/movies/thunderbolts-post-credit-scenes-explained/",
+  "https://www.tvline.com/2313193/visionquest-post-credits-scene-scarlet-witch-avengers-doomsday-questions/",
+  "https://www.laughingplace.com/disney-entertainment/spider-man-brand-new-day-doomsday-tease/"
+ ]
+}

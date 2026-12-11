@@ -1,0 +1,53 @@
+{
+ "scenes": [
+  {
+   "id": "s1-hook",
+   "start": 0,
+   "length": 8.824,
+   "speech": 8.424
+  },
+  {
+   "id": "s2-endgame",
+   "start": 8.824,
+   "length": 9.976,
+   "speech": 9.576
+  },
+  {
+   "id": "s3-loki",
+   "start": 18.8,
+   "length": 10.648,
+   "speech": 10.248
+  },
+  {
+   "id": "s4-ff",
+   "start": 29.448,
+   "length": 8.56,
+   "speech": 8.16
+  },
+  {
+   "id": "s5-thunder",
+   "start": 38.008,
+   "length": 7.072,
+   "speech": 6.672
+  },
+  {
+   "id": "s6-collect",
+   "start": 45.08,
+   "length": 10.6,
+   "speech": 10.2
+  },
+  {
+   "id": "s7-face",
+   "start": 55.68,
+   "length": 5.608,
+   "speech": 5.208
+  },
+  {
+   "id": "s8-share",
+   "start": 61.288,
+   "length": 3.888,
+   "speech": 2.688
+  }
+ ],
+ "total": 65.176
+}

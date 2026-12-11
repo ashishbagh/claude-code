@@ -1,0 +1,42 @@
+/* Watch Weekly First: cinema-ticket look on top of world.css. Original shapes only, no studio art. */
+.w-world { background-color: #0a0a14; }
+.mq { width: 840px; box-sizing: border-box; padding: 26px 30px 24px; border-radius: 26px; text-align: center;
+  background: rgba(20,8,10,.93); border: 6px dotted #FFC83D; box-shadow: 0 0 40px rgba(255,200,61,.35); }
+.mq .m1 { font: 900 66px/1.05 var(--sans); color: #fff; letter-spacing: 1px; }
+.mq .m2 { display: flex; justify-content: center; gap: 22px; margin-top: 16px; }
+.mq .m2 span { font: 800 36px/1 var(--mono); color: #0b0b12; background: #FFC83D; padding: 10px 18px; border-radius: 12px; }
+.mini { font: 900 44px/1 var(--sans); color: #c9f7e4; background: rgba(6,40,24,.94); border: 4px solid #2FBF8A;
+  padding: 18px 28px; border-radius: 18px; }
+
+.tk { width: 950px; height: 170px; display: flex; border-radius: 22px; overflow: hidden; background: #FFC83D; }
+.tk .tn { width: 150px; display: flex; align-items: center; justify-content: center; font: 900 96px/1 var(--sans); color: #FFC83D;
+  background: #1a0d0f; border-right: 6px dashed #FFC83D; }
+.tk .tb { flex: 1; padding: 22px 30px; background: #1a0d0f; }
+.tk .tt { font: 900 50px/1.05 var(--sans); color: #fff; }
+.tk .ts { font: 700 30px/1 var(--mono); color: #FFC83D; margin-top: 14px; letter-spacing: 2px; }
+
+.pc { width: 400px; height: 230px; box-sizing: border-box; border-radius: 24px; background: rgba(20,22,40,.95); border: 4px solid #FFC83D;
+  text-align: center; padding-top: 18px; }
+.pc .e { font-size: 90px; line-height: 1; }
+.pc .n { font: 900 44px/1.1 var(--sans); color: #fff; margin-top: 8px; }
+.pc .d { font: 700 28px/1 var(--mono); color: #FFC83D; margin-top: 8px; letter-spacing: 1px; }
+.pc.doom { border-color: #3ddc84; background: rgba(4,24,12,.96); padding-top: 10px; }
+.pc.doom .hood { width: 120px; height: 144px; display: block; margin: 0 auto; }
+.pc.doom .n { color: #3ddc84; margin-top: 4px; }
+.pc.doom.sm { width: 200px; height: 220px; }
+.pc.doom.sm .n { font-size: 36px; }
+
+.orb { width: 500px; height: 230px; }
+.orb .earth { position: absolute; left: 190px; top: 40px; font-size: 120px; line-height: 1; }
+.ship { font-size: 90px; line-height: 1; }
+.ship b { position: absolute; right: -40px; top: -20px; font: 900 48px/1 var(--sans); color: #0b0b12; background: #a78bfa;
+  border-radius: 50%; width: 70px; height: 70px; display: flex; align-items: center; justify-content: center; opacity: 0; transform: scale(.4); }
+
+.hc { width: 330px; box-sizing: border-box; padding: 16px 18px; border-radius: 18px; background: rgba(30,10,12,.96); border: 3px solid #F2594B; }
+.hc .n { font: 900 34px/1.1 var(--sans); color: #fff; }
+.hc .d { font: 700 24px/1 var(--mono); color: #ffb4ab; margin-top: 8px; letter-spacing: 1px; }
+
+.face { width: 900px; height: 360px; box-sizing: border-box; border-radius: 30px; background: rgba(4,24,12,.96); border: 5px solid #3ddc84; text-align: center; }
+.face .l { font: 800 34px/1 var(--mono); color: #3ddc84; letter-spacing: 3px; margin-top: 34px; }
+.face .q { position: absolute; left: 0; right: 0; top: 100px; font: 900 190px/1 var(--sans); color: #3ddc84; }
+.face .a { position: absolute; left: 0; right: 0; top: 160px; font: 900 76px/1.05 var(--sans); color: #fff; opacity: 0; }

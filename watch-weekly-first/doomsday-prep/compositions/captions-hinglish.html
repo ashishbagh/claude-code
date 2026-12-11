@@ -1,0 +1,346 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; pointer-events: none; }
+    #root .v-cap { position: absolute; left: 72px; right: 72px; top: 1150px; display: flex; justify-content: center; opacity: 0; z-index: 50; }
+    #root .v-cap span { display: inline-block; padding: 12px 26px; border-radius: 20px; background: rgba(8, 11, 24, 0.72);
+      font: 800 54px/1.15 Inter, "Noto Sans Devanagari", sans-serif; color: #fff; text-align: center; text-shadow: 0 3px 10px rgba(0,0,0,.6); }
+    #root .v-cap i { font-style: normal; opacity: 0.38; }
+    #root .v-cap i.hl, #root .v-cap b { color: #FFC83D; }
+  </style>
+  <div id="root" data-composition-id="captions-hinglish" data-width="1080" data-height="1920">
+    <div class="v-cap" id="cap-0" data-layout-allow-overlap><span><i class="w" id="cap-0-0">Avengers</i> <i class="w hl" id="cap-0-1">Doomsday,</i> <i class="w hl" id="cap-0-2">17</i> <i class="w hl" id="cap-0-3">December</i></span></div>
+    <div class="v-cap" id="cap-1" data-layout-allow-overlap><span><i class="w" id="cap-1-0">ko</i> <i class="w" id="cap-1-1">India</i> <i class="w" id="cap-1-2">mein.</i></span></div>
+    <div class="v-cap" id="cap-2" data-layout-allow-overlap><span><i class="w" id="cap-2-0">Poora</i> <i class="w" id="cap-2-1">Marvel</i> <i class="w" id="cap-2-2">dekhne</i> <i class="w" id="cap-2-3">mein</i> <i class="w hl" id="cap-2-4">40</i></span></div>
+    <div class="v-cap" id="cap-3" data-layout-allow-overlap><span><i class="w" id="cap-3-0">ghante</i> <i class="w" id="cap-3-1">lagenge?</i></span></div>
+    <div class="v-cap" id="cap-4" data-layout-allow-overlap><span><i class="w hl" id="cap-4-0">Nahi.</i> <i class="w" id="cap-4-1">Director</i> <i class="w" id="cap-4-2">Joe</i> <i class="w" id="cap-4-3">Russo</i> <i class="w" id="cap-4-4">ne</i></span></div>
+    <div class="v-cap" id="cap-5" data-layout-allow-overlap><span><i class="w" id="cap-5-0">kaha:</i> <i class="w" id="cap-5-1">sirf</i> <i class="w" id="cap-5-2">do.</i></span></div>
+    <div class="v-cap" id="cap-6" data-layout-allow-overlap><span><i class="w hl" id="cap-6-0">Endgame</i> <i class="w" id="cap-6-1">aur</i> <i class="w hl" id="cap-6-2">Loki.</i></span></div>
+    <div class="v-cap" id="cap-7" data-layout-allow-overlap><span><i class="w" id="cap-7-0">Pehla:</i> <i class="w hl" id="cap-7-1">Endgame.</i></span></div>
+    <div class="v-cap" id="cap-8" data-layout-allow-overlap><span><i class="w" id="cap-8-0">Tony</i> <i class="w" id="cap-8-1">gaya,</i> <i class="w" id="cap-8-2">aur</i> <i class="w" id="cap-8-3">Steve</i> <i class="w" id="cap-8-4">past</i> <i class="w" id="cap-8-5">mein</i></span></div>
+    <div class="v-cap" id="cap-9" data-layout-allow-overlap><span><i class="w" id="cap-9-0">Peggy</i> <i class="w" id="cap-9-1">ke</i> <i class="w" id="cap-9-2">paas</i> <i class="w" id="cap-9-3">ruk</i> <i class="w" id="cap-9-4">gaya.</i></span></div>
+    <div class="v-cap" id="cap-10" data-layout-allow-overlap><span><i class="w" id="cap-10-0">Naye</i> <i class="w hl" id="cap-10-1">Encore</i> <i class="w" id="cap-10-2">version</i> <i class="w" id="cap-10-3">mein,</i></span></div>
+    <div class="v-cap" id="cap-11" data-layout-allow-overlap><span><i class="w" id="cap-11-0">wahan</i> <i class="w hl" id="cap-11-1">Loki</i> <i class="w" id="cap-11-2">pahunchta</i> <i class="w" id="cap-11-3">hai.</i></span></div>
+    <div class="v-cap" id="cap-12" data-layout-allow-overlap><span><i class="w" id="cap-12-0">Russo</i> <i class="w" id="cap-12-1">ke</i> <i class="w" id="cap-12-2">hisaab</i> <i class="w" id="cap-12-3">se,</i> <i class="w hl" id="cap-12-4">Doomsday</i></span></div>
+    <div class="v-cap" id="cap-13" data-layout-allow-overlap><span><i class="w" id="cap-13-0">wahin</i> <i class="w" id="cap-13-1">se</i> <i class="w" id="cap-13-2">shuru</i> <i class="w" id="cap-13-3">hota</i> <i class="w" id="cap-13-4">hai.</i></span></div>
+    <div class="v-cap" id="cap-14" data-layout-allow-overlap><span><i class="w" id="cap-14-0">Doosra:</i> <i class="w hl" id="cap-14-1">Loki</i> <i class="w" id="cap-14-2">season</i> <i class="w" id="cap-14-3">2.</i></span></div>
+    <div class="v-cap" id="cap-15" data-layout-allow-overlap><span><i class="w" id="cap-15-0">Aakhir</i> <i class="w" id="cap-15-1">mein</i> <i class="w hl" id="cap-15-2">Loki</i></span></div>
+    <div class="v-cap" id="cap-16" data-layout-allow-overlap><span><i class="w" id="cap-16-0">ne</i> <i class="w" id="cap-16-1">poora</i> <i class="w hl" id="cap-16-2">multiverse</i></span></div>
+    <div class="v-cap" id="cap-17" data-layout-allow-overlap><span><i class="w" id="cap-17-0">apne</i> <i class="w" id="cap-17-1">haathon</i> <i class="w" id="cap-17-2">mein</i></span></div>
+    <div class="v-cap" id="cap-18" data-layout-allow-overlap><span><i class="w" id="cap-18-0">thaam</i> <i class="w" id="cap-18-1">liya,</i> <i class="w" id="cap-18-2">ek</i> <i class="w" id="cap-18-3">ped</i> <i class="w" id="cap-18-4">ki</i> <i class="w" id="cap-18-5">tarah.</i></span></div>
+    <div class="v-cap" id="cap-19" data-layout-allow-overlap><span><i class="w" id="cap-19-0">Ab</i> <i class="w" id="cap-19-1">har</i> <i class="w" id="cap-19-2">duniya</i> <i class="w" id="cap-19-3">ki</i></span></div>
+    <div class="v-cap" id="cap-20" data-layout-allow-overlap><span><i class="w" id="cap-20-0">dor,</i> <i class="w" id="cap-20-1">usi</i> <i class="w" id="cap-20-2">ke</i> <i class="w" id="cap-20-3">haath</i> <i class="w" id="cap-20-4">mein</i> <i class="w" id="cap-20-5">hai.</i></span></div>
+    <div class="v-cap" id="cap-21" data-layout-allow-overlap><span><i class="w" id="cap-21-0">Teesra:</i> <i class="w hl" id="cap-21-1">Fantastic</i></span></div>
+    <div class="v-cap" id="cap-22" data-layout-allow-overlap><span><i class="w hl" id="cap-22-0">Four,</i> <i class="w" id="cap-22-1">First</i> <i class="w" id="cap-22-2">Steps.</i></span></div>
+    <div class="v-cap" id="cap-23" data-layout-allow-overlap><span><i class="w" id="cap-23-0">Credits</i> <i class="w" id="cap-23-1">mein,</i> <i class="w" id="cap-23-2">chaar</i></span></div>
+    <div class="v-cap" id="cap-24" data-layout-allow-overlap><span><i class="w" id="cap-24-0">saal</i> <i class="w" id="cap-24-1">ka</i> <i class="w hl" id="cap-24-2">Franklin,</i></span></div>
+    <div class="v-cap" id="cap-25" data-layout-allow-overlap><span><i class="w" id="cap-25-0">jiske</i> <i class="w" id="cap-25-1">paas</i> <i class="w" id="cap-25-2">behisaab</i> <i class="w" id="cap-25-3">power</i> <i class="w" id="cap-25-4">hai.</i></span></div>
+    <div class="v-cap" id="cap-26" data-layout-allow-overlap><span><i class="w" id="cap-26-0">Uske</i> <i class="w" id="cap-26-1">saamne</i> <i class="w" id="cap-26-2">aata</i> <i class="w" id="cap-26-3">hai,</i> <i class="w" id="cap-26-4">Doctor</i></span></div>
+    <div class="v-cap" id="cap-27" data-layout-allow-overlap><span><i class="w hl" id="cap-27-0">Doom.</i></span></div>
+    <div class="v-cap" id="cap-28" data-layout-allow-overlap><span><i class="w" id="cap-28-0">Chautha:</i> <i class="w hl" id="cap-28-1">Thunderbolts.</i></span></div>
+    <div class="v-cap" id="cap-29" data-layout-allow-overlap><span><i class="w" id="cap-29-0">New</i> <i class="w" id="cap-29-1">Avengers</i> <i class="w" id="cap-29-2">ko</i> <i class="w" id="cap-29-3">orbit</i> <i class="w" id="cap-29-4">mein,</i></span></div>
+    <div class="v-cap" id="cap-30" data-layout-allow-overlap><span><i class="w" id="cap-30-0">doosri</i> <i class="w" id="cap-30-1">duniya</i> <i class="w" id="cap-30-2">se</i> <i class="w" id="cap-30-3">aaya</i> <i class="w" id="cap-30-4">ek</i> <i class="w" id="cap-30-5">ship</i></span></div>
+    <div class="v-cap" id="cap-31" data-layout-allow-overlap><span><i class="w" id="cap-31-0">dikhta</i> <i class="w" id="cap-31-1">hai.</i></span></div>
+    <div class="v-cap" id="cap-32" data-layout-allow-overlap><span><i class="w" id="cap-32-0">Us</i> <i class="w" id="cap-32-1">par</i> <i class="w hl" id="cap-32-2">Fantastic</i> <i class="w hl" id="cap-32-3">Four</i> <i class="w" id="cap-32-4">ka</i></span></div>
+    <div class="v-cap" id="cap-33" data-layout-allow-overlap><span><i class="w" id="cap-33-0">nishaan.</i></span></div>
+    <div class="v-cap" id="cap-34" data-layout-allow-overlap><span><i class="w" id="cap-34-0">Paanchvaan,</i> <i class="w" id="cap-34-1">sabse</i></span></div>
+    <div class="v-cap" id="cap-35" data-layout-allow-overlap><span><i class="w" id="cap-35-0">bada:</i> <i class="w hl" id="cap-35-1">Doom</i> <i class="w" id="cap-35-2">heroes</i> <i class="w" id="cap-35-3">jama</i> <i class="w" id="cap-35-4">kar</i></span></div>
+    <div class="v-cap" id="cap-36" data-layout-allow-overlap><span><i class="w" id="cap-36-0">raha</i> <i class="w" id="cap-36-1">hai.</i> <i class="w hl" id="cap-36-2">Endgame</i> <i class="w hl" id="cap-36-3">Encore</i> <i class="w" id="cap-36-4">mein</i></span></div>
+    <div class="v-cap" id="cap-37" data-layout-allow-overlap><span><i class="w hl" id="cap-37-0">Hulk</i> <i class="w" id="cap-37-1">pe</i> <i class="w" id="cap-37-2">hamla.</i></span></div>
+    <div class="v-cap" id="cap-38" data-layout-allow-overlap><span><i class="w" id="cap-38-0">VisionQuest</i> <i class="w" id="cap-38-1">mein:</i> <i class="w hl" id="cap-38-2">Scarlet</i></span></div>
+    <div class="v-cap" id="cap-39" data-layout-allow-overlap><span><i class="w hl" id="cap-39-0">Witch,</i> <i class="w" id="cap-39-1">jaago.</i></span></div>
+    <div class="v-cap" id="cap-40" data-layout-allow-overlap><span><i class="w" id="cap-40-0">Aur</i> <i class="w" id="cap-40-1">Spider-Man</i> <i class="w" id="cap-40-2">ke</i> <i class="w" id="cap-40-3">naye</i> <i class="w" id="cap-40-4">scene</i></span></div>
+    <div class="v-cap" id="cap-41" data-layout-allow-overlap><span><i class="w" id="cap-41-0">mein,</i> <i class="w hl" id="cap-41-1">Strange</i> <i class="w" id="cap-41-2">aur</i> <i class="w hl" id="cap-41-3">Wong</i> <i class="w" id="cap-41-4">gaayab.</i></span></div>
+    <div class="v-cap" id="cap-42" data-layout-allow-overlap><span><i class="w" id="cap-42-0">Aur</i> <i class="w hl" id="cap-42-1">Doom</i> <i class="w" id="cap-42-2">ka</i> <i class="w" id="cap-42-3">chehra?</i></span></div>
+    <div class="v-cap" id="cap-43" data-layout-allow-overlap><span><i class="w hl" id="cap-43-0">Robert</i> <i class="w hl" id="cap-43-1">Downey</i> <i class="w" id="cap-43-2">Junior.</i></span></div>
+    <div class="v-cap" id="cap-44" data-layout-allow-overlap><span><i class="w" id="cap-44-0">Wahi,</i> <i class="w" id="cap-44-1">jo</i> <i class="w" id="cap-44-2">kabhi</i> <i class="w hl" id="cap-44-3">Iron</i> <i class="w hl" id="cap-44-4">Man</i> <i class="w" id="cap-44-5">tha.</i></span></div>
+    <div class="v-cap" id="cap-45" data-layout-allow-overlap><span><i class="w" id="cap-45-0">Marvel</i> <i class="w" id="cap-45-1">wale</i> <i class="w" id="cap-45-2">dost</i> <i class="w" id="cap-45-3">ko</i> <i class="w hl" id="cap-45-4">bhejo,</i> <i class="w" id="cap-45-5">aur</i></span></div>
+    <div class="v-cap" id="cap-46" data-layout-allow-overlap><span><i class="w" id="cap-46-0">Watch</i> <i class="w" id="cap-46-1">Weekly</i> <i class="w" id="cap-46-2">First</i> <i class="w" id="cap-46-3">ko</i> <i class="w hl" id="cap-46-4">follow</i></span></div>
+    <div class="v-cap" id="cap-47" data-layout-allow-overlap><span><i class="w" id="cap-47-0">karo.</i></span></div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#cap-0", { opacity: 0, scale: 0.86, y: 18 }, { opacity: 1, scale: 1, y: 0, duration: 0.16, ease: "back.out(2.5)" }, 0.0);
+      tl.set("#cap-0-0", { opacity: 1 }, 0.000);
+      tl.set("#cap-0-1", { opacity: 1 }, 0.521);
+      tl.set("#cap-0-2", { opacity: 1 }, 1.099);
+      tl.set("#cap-0-3", { opacity: 1 }, 1.285);
+      tl.set("#cap-0", { opacity: 0 }, 1.833);
+      tl.fromTo("#cap-1", { opacity: 0, scale: 0.86, y: 18 }, { opacity: 1, scale: 1, y: 0, duration: 0.16, ease: "back.out(2.5)" }, 1.843);
+      tl.set("#cap-1-0", { opacity: 1 }, 1.843);
+      tl.set("#cap-1-1", { opacity: 1 }, 2.028);
+      tl.set("#cap-1-2", { opacity: 1 }, 2.400);
+      tl.set("#cap-1", { opacity: 0 }, 2.762);
+      tl.fromTo("#cap-2", { opacity: 0, scale: 0.86, y: 18 }, { opacity: 1, scale: 1, y: 0, duration: 0.16, ease: "back.out(2.5)" }, 2.772);
+      tl.set("#cap-2-0", { opacity: 1 }, 2.772);
+      tl.set("#cap-2-1", { opacity: 1 }, 3.073);
+      tl.set("#cap-2-2", { opacity: 1 }, 3.425);
+      tl.set("#cap-2-3", { opacity: 1 }, 3.777);
+      tl.set("#cap-2-4", { opacity: 1 }, 4.028);
+      tl.set("#cap-2", { opacity: 0 }, 4.168);
+      tl.fromTo("#cap-3", { opacity: 0, scale: 0.86, y: 18 }, { opacity: 1, scale: 1, y: 0, duration: 0.16, ease: "back.out(2.5)" }, 4.178);
+      tl.set("#cap-3-0", { opacity: 1 }, 4.178);
+      tl.set("#cap-3-1", { opacity: 1 }, 4.530);
+      tl.set("#cap-3", { opacity: 0 }, 4.972);
+      tl.fromTo("#cap-4", { opacity: 0, scale: 0.86, y: 18 }, { opacity: 1, scale: 1, y: 0, duration: 0.16, ease: "back.out(2.5)" }, 4.982);
+      tl.set("#cap-4-0", { opacity: 1 }, 4.982);
+      tl.set("#cap-4-1", { opacity: 1 }, 4.982);
+      tl.set("#cap-4-2", { opacity: 1 }, 5.778);
+      tl.set("#cap-4-3", { opacity: 1 }, 6.132);
+      tl.set("#cap-4-4", { opacity: 1 }, 6.663);
+      tl.set("#cap-4", { opacity: 0 }, 6.918);
+      tl.fromTo("#cap-5", { opacity: 0, scale: 0.86, y: 18 }, { opacity: 1, scale: 1, y: 0, duration: 0.16, ease: "back.out(2.5)" }, 6.928);
+      tl.set("#cap-5-0", { opacity: 1 }, 6.928);
+      tl.set("#cap-5-1", { opacity: 1 }, 7.459);
+      tl.set("#cap-5-2", { opacity: 1 }, 7.459);
+      tl.set("#cap-5", { opacity: 0 }, 7.449);
+      tl.fromTo("#cap-6", { opacity: 0, scale: 0.86, y: 18 }, { opacity: 1, scale: 1, y: 0, duration: 0.16, ease: "back.out(2.5)" }, 7.459);
+      tl.set("#cap-6-0", { opacity: 1 }, 7.459);
+      tl.set("#cap-6-1", { opacity: 1 }, 7.888);
+      tl.set("#cap-6-2", { opacity: 1 }, 8.102);
+      tl.set("#cap-6", { opacity: 0 }, 8.814);
+      tl.fromTo("#cap-7", { opacity: 0, scale: 0.86, y: 18 }, { opacity: 1, scale: 1, y: 0, duration: 0.16, ease: "back.out(2.5)" }, 8.824);
+      tl.set("#cap-7-0", { opacity: 1 }, 8.824);
+      tl.set("#cap-7-1", { opacity: 1 }, 9.524);
+      tl.set("#cap-7", { opacity: 0 }, 9.514);
+      tl.fromTo("#cap-8", { opacity: 0, scale: 0.86, y: 18 }, { opacity: 1, scale: 1, y: 0, duration: 0.16, ease: "back.out(2.5)" }, 9.524);
+      tl.set("#cap-8-0", { opacity: 1 }, 9.524);
+      tl.set("#cap-8-1", { opacity: 1 }, 9.881);
+      tl.set("#cap-8-2", { opacity: 1 }, 10.310);
+      tl.set("#cap-8-3", { opacity: 1 }, 10.557);
+      tl.set("#cap-8-4", { opacity: 1 }, 10.926);
+      tl.set("#cap-8-5", { opacity: 1 }, 11.235);
+      tl.set("#cap-8", { opacity: 0 }, 11.533);
+      tl.fromTo("#cap-9", { opacity: 0, scale: 0.86, y: 18 }, { opacity: 1, scale: 1, y: 0, duration: 0.16, ease: "back.out(2.5)" }, 11.543);
+      tl.set("#cap-9-0", { opacity: 1 }, 11.543);
+      tl.set("#cap-9-1", { opacity: 1 }, 11.913);
+      tl.set("#cap-9-2", { opacity: 1 }, 12.097);
+      tl.set("#cap-9-3", { opacity: 1 }, 12.406);
+      tl.set("#cap-9-4", { opacity: 1 }, 12.652);
+      tl.set("#cap-9", { opacity: 0 }, 13.012);
+      tl.fromTo("#cap-10", { opacity: 0, scale: 0.86, y: 18 }, { opacity: 1, scale: 1, y: 0, duration: 0.16, ease: "back.out(2.5)" }, 13.022);
+      tl.set("#cap-10-0", { opacity: 1 }, 13.022);
+      tl.set("#cap-10-1", { opacity: 1 }, 13.290);
+      tl.set("#cap-10-2", { opacity: 1 }, 13.664);
+      tl.set("#cap-10-3", { opacity: 1 }, 14.092);
+      tl.set("#cap-10", { opacity: 0 }, 14.403);
+      tl.fromTo("#cap-11", { opacity: 0, scale: 0.86, y: 18 }, { opacity: 1, scale: 1, y: 0, duration: 0.16, ease: "back.out(2.5)" }, 14.413);
+      tl.set("#cap-11-0", { opacity: 1 }, 14.413);
+      tl.set("#cap-11-1", { opacity: 1 }, 14.708);
+      tl.set("#cap-11-2", { opacity: 1 }, 14.953);
+      tl.set("#cap-11-3", { opacity: 1 }, 15.444);
+      tl.set("#cap-11", { opacity: 0 }, 15.680);
+      tl.fromTo("#cap-12", { opacity: 0, scale: 0.86, y: 18 }, { opacity: 1, scale: 1, y: 0, duration: 0.16, ease: "back.out(2.5)" }, 15.69);
+      tl.set("#cap-12-0", { opacity: 1 }, 15.690);
+      tl.set("#cap-12-1", { opacity: 1 }, 15.690);
+      tl.set("#cap-12-2", { opacity: 1 }, 15.690);
+      tl.set("#cap-12-3", { opacity: 1 }, 15.690);
+      tl.set("#cap-12-4", { opacity: 1 }, 15.690);
+      tl.set("#cap-12", { opacity: 0 }, 16.397);
+      tl.fromTo("#cap-13", { opacity: 0, scale: 0.86, y: 18 }, { opacity: 1, scale: 1, y: 0, duration: 0.16, ease: "back.out(2.5)" }, 16.407);
+      tl.set("#cap-13-0", { opacity: 1 }, 16.407);
+      tl.set("#cap-13-1", { opacity: 1 }, 16.886);
+      tl.set("#cap-13-2", { opacity: 1 }, 17.125);
+      tl.set("#cap-13-3", { opacity: 1 }, 17.603);
+      tl.set("#cap-13-4", { opacity: 1 }, 18.001);
+      tl.set("#cap-13", { opacity: 0 }, 18.790);
+      tl.fromTo("#cap-14", { opacity: 0, scale: 0.86, y: 18 }, { opacity: 1, scale: 1, y: 0, duration: 0.16, ease: "back.out(2.5)" }, 18.8);
+      tl.set("#cap-14-0", { opacity: 1 }, 18.800);
+      tl.set("#cap-14-1", { opacity: 1 }, 19.710);
+      tl.set("#cap-14-2", { opacity: 1 }, 19.710);
+      tl.set("#cap-14-3", { opacity: 1 }, 19.710);
+      tl.set("#cap-14", { opacity: 0 }, 19.700);
+      tl.fromTo("#cap-15", { opacity: 0, scale: 0.86, y: 18 }, { opacity: 1, scale: 1, y: 0, duration: 0.16, ease: "back.out(2.5)" }, 19.71);
+      tl.set("#cap-15-0", { opacity: 1 }, 19.710);
+      tl.set("#cap-15-1", { opacity: 1 }, 20.312);
+      tl.set("#cap-15-2", { opacity: 1 }, 20.742);
+      tl.set("#cap-15", { opacity: 0 }, 21.163);
+      tl.fromTo("#cap-16", { opacity: 0, scale: 0.86, y: 18 }, { opacity: 1, scale: 1, y: 0, duration: 0.16, ease: "back.out(2.5)" }, 21.173);
+      tl.set("#cap-16-0", { opacity: 1 }, 21.173);
+      tl.set("#cap-16-1", { opacity: 1 }, 21.431);
+      tl.set("#cap-16-2", { opacity: 1 }, 21.947);
+      tl.set("#cap-16", { opacity: 0 }, 22.883);
+      tl.fromTo("#cap-17", { opacity: 0, scale: 0.86, y: 18 }, { opacity: 1, scale: 1, y: 0, duration: 0.16, ease: "back.out(2.5)" }, 22.893);
+      tl.set("#cap-17-0", { opacity: 1 }, 22.893);
+      tl.set("#cap-17-1", { opacity: 1 }, 23.323);
+      tl.set("#cap-17-2", { opacity: 1 }, 24.011);
+      tl.set("#cap-17", { opacity: 0 }, 24.432);
+      tl.fromTo("#cap-18", { opacity: 0, scale: 0.86, y: 18 }, { opacity: 1, scale: 1, y: 0, duration: 0.16, ease: "back.out(2.5)" }, 24.442);
+      tl.set("#cap-18-0", { opacity: 1 }, 24.442);
+      tl.set("#cap-18-1", { opacity: 1 }, 24.958);
+      tl.set("#cap-18-2", { opacity: 1 }, 25.474);
+      tl.set("#cap-18-3", { opacity: 1 }, 25.540);
+      tl.set("#cap-18-4", { opacity: 1 }, 25.628);
+      tl.set("#cap-18-5", { opacity: 1 }, 25.694);
+      tl.set("#cap-18", { opacity: 0 }, 25.838);
+      tl.fromTo("#cap-19", { opacity: 0, scale: 0.86, y: 18 }, { opacity: 1, scale: 1, y: 0, duration: 0.16, ease: "back.out(2.5)" }, 25.848);
+      tl.set("#cap-19-0", { opacity: 1 }, 25.848);
+      tl.set("#cap-19-1", { opacity: 1 }, 26.169);
+      tl.set("#cap-19-2", { opacity: 1 }, 26.597);
+      tl.set("#cap-19-3", { opacity: 1 }, 27.347);
+      tl.set("#cap-19", { opacity: 0 }, 27.658);
+      tl.fromTo("#cap-20", { opacity: 0, scale: 0.86, y: 18 }, { opacity: 1, scale: 1, y: 0, duration: 0.16, ease: "back.out(2.5)" }, 27.668);
+      tl.set("#cap-20-0", { opacity: 1 }, 27.668);
+      tl.set("#cap-20-1", { opacity: 1 }, 28.203);
+      tl.set("#cap-20-2", { opacity: 1 }, 28.350);
+      tl.set("#cap-20-3", { opacity: 1 }, 28.460);
+      tl.set("#cap-20-4", { opacity: 1 }, 28.681);
+      tl.set("#cap-20-5", { opacity: 1 }, 28.864);
+      tl.set("#cap-20", { opacity: 0 }, 29.438);
+      tl.fromTo("#cap-21", { opacity: 0, scale: 0.86, y: 18 }, { opacity: 1, scale: 1, y: 0, duration: 0.16, ease: "back.out(2.5)" }, 29.448);
+      tl.set("#cap-21-0", { opacity: 1 }, 29.448);
+      tl.set("#cap-21-1", { opacity: 1 }, 30.230);
+      tl.set("#cap-21", { opacity: 0 }, 30.853);
+      tl.fromTo("#cap-22", { opacity: 0, scale: 0.86, y: 18 }, { opacity: 1, scale: 1, y: 0, duration: 0.16, ease: "back.out(2.5)" }, 30.863);
+      tl.set("#cap-22-0", { opacity: 1 }, 30.863);
+      tl.set("#cap-22-1", { opacity: 1 }, 31.243);
+      tl.set("#cap-22-2", { opacity: 1 }, 31.243);
+      tl.set("#cap-22", { opacity: 0 }, 31.233);
+      tl.fromTo("#cap-23", { opacity: 0, scale: 0.86, y: 18 }, { opacity: 1, scale: 1, y: 0, duration: 0.16, ease: "back.out(2.5)" }, 31.243);
+      tl.set("#cap-23-0", { opacity: 1 }, 31.243);
+      tl.set("#cap-23-1", { opacity: 1 }, 31.885);
+      tl.set("#cap-23-2", { opacity: 1 }, 32.366);
+      tl.set("#cap-23", { opacity: 0 }, 32.830);
+      tl.fromTo("#cap-24", { opacity: 0, scale: 0.86, y: 18 }, { opacity: 1, scale: 1, y: 0, duration: 0.16, ease: "back.out(2.5)" }, 32.84);
+      tl.set("#cap-24-0", { opacity: 1 }, 32.840);
+      tl.set("#cap-24-1", { opacity: 1 }, 33.236);
+      tl.set("#cap-24-2", { opacity: 1 }, 33.473);
+      tl.set("#cap-24", { opacity: 0 }, 34.254);
+      tl.fromTo("#cap-25", { opacity: 0, scale: 0.86, y: 18 }, { opacity: 1, scale: 1, y: 0, duration: 0.16, ease: "back.out(2.5)" }, 34.264);
+      tl.set("#cap-25-0", { opacity: 1 }, 34.264);
+      tl.set("#cap-25-1", { opacity: 1 }, 34.619);
+      tl.set("#cap-25-2", { opacity: 1 }, 34.914);
+      tl.set("#cap-25-3", { opacity: 1 }, 35.447);
+      tl.set("#cap-25-4", { opacity: 1 }, 35.801);
+      tl.set("#cap-25", { opacity: 0 }, 36.087);
+      tl.fromTo("#cap-26", { opacity: 0, scale: 0.86, y: 18 }, { opacity: 1, scale: 1, y: 0, duration: 0.16, ease: "back.out(2.5)" }, 36.097);
+      tl.set("#cap-26-0", { opacity: 1 }, 36.097);
+      tl.set("#cap-26-1", { opacity: 1 }, 36.097);
+      tl.set("#cap-26-2", { opacity: 1 }, 36.097);
+      tl.set("#cap-26-3", { opacity: 1 }, 36.097);
+      tl.set("#cap-26-4", { opacity: 1 }, 36.097);
+      tl.set("#cap-26", { opacity: 0 }, 36.901);
+      tl.fromTo("#cap-27", { opacity: 0, scale: 0.86, y: 18 }, { opacity: 1, scale: 1, y: 0, duration: 0.16, ease: "back.out(2.5)" }, 36.911);
+      tl.set("#cap-27-0", { opacity: 1 }, 36.911);
+      tl.set("#cap-27", { opacity: 0 }, 37.998);
+      tl.fromTo("#cap-28", { opacity: 0, scale: 0.86, y: 18 }, { opacity: 1, scale: 1, y: 0, duration: 0.16, ease: "back.out(2.5)" }, 38.008);
+      tl.set("#cap-28-0", { opacity: 1 }, 38.008);
+      tl.set("#cap-28-1", { opacity: 1 }, 38.578);
+      tl.set("#cap-28", { opacity: 0 }, 39.490);
+      tl.fromTo("#cap-29", { opacity: 0, scale: 0.86, y: 18 }, { opacity: 1, scale: 1, y: 0, duration: 0.16, ease: "back.out(2.5)" }, 39.5);
+      tl.set("#cap-29-0", { opacity: 1 }, 39.500);
+      tl.set("#cap-29-1", { opacity: 1 }, 39.699);
+      tl.set("#cap-29-2", { opacity: 1 }, 40.145);
+      tl.set("#cap-29-3", { opacity: 1 }, 40.294);
+      tl.set("#cap-29-4", { opacity: 1 }, 40.592);
+      tl.set("#cap-29", { opacity: 0 }, 40.880);
+      tl.fromTo("#cap-30", { opacity: 0, scale: 0.86, y: 18 }, { opacity: 1, scale: 1, y: 0, duration: 0.16, ease: "back.out(2.5)" }, 40.89);
+      tl.set("#cap-30-0", { opacity: 1 }, 40.890);
+      tl.set("#cap-30-1", { opacity: 1 }, 41.269);
+      tl.set("#cap-30-2", { opacity: 1 }, 41.647);
+      tl.set("#cap-30-3", { opacity: 1 }, 41.810);
+      tl.set("#cap-30-4", { opacity: 1 }, 42.080);
+      tl.set("#cap-30-5", { opacity: 1 }, 42.242);
+      tl.set("#cap-30", { opacity: 0 }, 42.503);
+      tl.fromTo("#cap-31", { opacity: 0, scale: 0.86, y: 18 }, { opacity: 1, scale: 1, y: 0, duration: 0.16, ease: "back.out(2.5)" }, 42.513);
+      tl.set("#cap-31-0", { opacity: 1 }, 42.513);
+      tl.set("#cap-31-1", { opacity: 1 }, 42.892);
+      tl.set("#cap-31", { opacity: 0 }, 43.152);
+      tl.fromTo("#cap-32", { opacity: 0, scale: 0.86, y: 18 }, { opacity: 1, scale: 1, y: 0, duration: 0.16, ease: "back.out(2.5)" }, 43.162);
+      tl.set("#cap-32-0", { opacity: 1 }, 43.162);
+      tl.set("#cap-32-1", { opacity: 1 }, 43.296);
+      tl.set("#cap-32-2", { opacity: 1 }, 43.475);
+      tl.set("#cap-32-3", { opacity: 1 }, 43.921);
+      tl.set("#cap-32-4", { opacity: 1 }, 44.144);
+      tl.set("#cap-32", { opacity: 0 }, 44.268);
+      tl.fromTo("#cap-33", { opacity: 0, scale: 0.86, y: 18 }, { opacity: 1, scale: 1, y: 0, duration: 0.16, ease: "back.out(2.5)" }, 44.278);
+      tl.set("#cap-33-0", { opacity: 1 }, 44.278);
+      tl.set("#cap-33", { opacity: 0 }, 45.070);
+      tl.fromTo("#cap-34", { opacity: 0, scale: 0.86, y: 18 }, { opacity: 1, scale: 1, y: 0, duration: 0.16, ease: "back.out(2.5)" }, 45.08);
+      tl.set("#cap-34-0", { opacity: 1 }, 45.080);
+      tl.set("#cap-34-1", { opacity: 1 }, 45.678);
+      tl.set("#cap-34", { opacity: 0 }, 46.178);
+      tl.fromTo("#cap-35", { opacity: 0, scale: 0.86, y: 18 }, { opacity: 1, scale: 1, y: 0, duration: 0.16, ease: "back.out(2.5)" }, 46.188);
+      tl.set("#cap-35-0", { opacity: 1 }, 46.188);
+      tl.set("#cap-35-1", { opacity: 1 }, 46.699);
+      tl.set("#cap-35-2", { opacity: 1 }, 47.004);
+      tl.set("#cap-35-3", { opacity: 1 }, 47.431);
+      tl.set("#cap-35-4", { opacity: 1 }, 47.736);
+      tl.set("#cap-35", { opacity: 0 }, 47.970);
+      tl.fromTo("#cap-36", { opacity: 0, scale: 0.86, y: 18 }, { opacity: 1, scale: 1, y: 0, duration: 0.16, ease: "back.out(2.5)" }, 47.98);
+      tl.set("#cap-36-0", { opacity: 1 }, 47.980);
+      tl.set("#cap-36-1", { opacity: 1 }, 48.285);
+      tl.set("#cap-36-2", { opacity: 1 }, 48.590);
+      tl.set("#cap-36-3", { opacity: 1 }, 49.044);
+      tl.set("#cap-36-4", { opacity: 1 }, 49.441);
+      tl.set("#cap-36", { opacity: 0 }, 49.714);
+      tl.fromTo("#cap-37", { opacity: 0, scale: 0.86, y: 18 }, { opacity: 1, scale: 1, y: 0, duration: 0.16, ease: "back.out(2.5)" }, 49.724);
+      tl.set("#cap-37-0", { opacity: 1 }, 49.724);
+      tl.set("#cap-37-1", { opacity: 1 }, 50.008);
+      tl.set("#cap-37-2", { opacity: 1 }, 50.178);
+      tl.set("#cap-37", { opacity: 0 }, 50.565);
+      tl.fromTo("#cap-38", { opacity: 0, scale: 0.86, y: 18 }, { opacity: 1, scale: 1, y: 0, duration: 0.16, ease: "back.out(2.5)" }, 50.575);
+      tl.set("#cap-38-0", { opacity: 1 }, 50.575);
+      tl.set("#cap-38-1", { opacity: 1 }, 50.575);
+      tl.set("#cap-38-2", { opacity: 1 }, 50.575);
+      tl.set("#cap-38", { opacity: 0 }, 51.539);
+      tl.fromTo("#cap-39", { opacity: 0, scale: 0.86, y: 18 }, { opacity: 1, scale: 1, y: 0, duration: 0.16, ease: "back.out(2.5)" }, 51.549);
+      tl.set("#cap-39-0", { opacity: 1 }, 51.549);
+      tl.set("#cap-39-1", { opacity: 1 }, 52.401);
+      tl.set("#cap-39", { opacity: 0 }, 52.391);
+      tl.fromTo("#cap-40", { opacity: 0, scale: 0.86, y: 18 }, { opacity: 1, scale: 1, y: 0, duration: 0.16, ease: "back.out(2.5)" }, 52.401);
+      tl.set("#cap-40-0", { opacity: 1 }, 52.401);
+      tl.set("#cap-40-1", { opacity: 1 }, 52.590);
+      tl.set("#cap-40-2", { opacity: 1 }, 53.109);
+      tl.set("#cap-40-3", { opacity: 1 }, 53.250);
+      tl.set("#cap-40-4", { opacity: 1 }, 53.486);
+      tl.set("#cap-40", { opacity: 0 }, 53.759);
+      tl.fromTo("#cap-41", { opacity: 0, scale: 0.86, y: 18 }, { opacity: 1, scale: 1, y: 0, duration: 0.16, ease: "back.out(2.5)" }, 53.769);
+      tl.set("#cap-41-0", { opacity: 1 }, 53.769);
+      tl.set("#cap-41-1", { opacity: 1 }, 54.052);
+      tl.set("#cap-41-2", { opacity: 1 }, 54.445);
+      tl.set("#cap-41-3", { opacity: 1 }, 54.641);
+      tl.set("#cap-41-4", { opacity: 1 }, 54.887);
+      tl.set("#cap-41", { opacity: 0 }, 55.670);
+      tl.fromTo("#cap-42", { opacity: 0, scale: 0.86, y: 18 }, { opacity: 1, scale: 1, y: 0, duration: 0.16, ease: "back.out(2.5)" }, 55.68);
+      tl.set("#cap-42-0", { opacity: 1 }, 55.680);
+      tl.set("#cap-42-1", { opacity: 1 }, 55.966);
+      tl.set("#cap-42-2", { opacity: 1 }, 56.324);
+      tl.set("#cap-42-3", { opacity: 1 }, 56.539);
+      tl.set("#cap-42", { opacity: 0 }, 57.102);
+      tl.fromTo("#cap-43", { opacity: 0, scale: 0.86, y: 18 }, { opacity: 1, scale: 1, y: 0, duration: 0.16, ease: "back.out(2.5)" }, 57.112);
+      tl.set("#cap-43-0", { opacity: 1 }, 57.112);
+      tl.set("#cap-43-1", { opacity: 1 }, 57.639);
+      tl.set("#cap-43-2", { opacity: 1 }, 58.166);
+      tl.set("#cap-43", { opacity: 0 }, 58.758);
+      tl.fromTo("#cap-44", { opacity: 0, scale: 0.86, y: 18 }, { opacity: 1, scale: 1, y: 0, duration: 0.16, ease: "back.out(2.5)" }, 58.768);
+      tl.set("#cap-44-0", { opacity: 1 }, 58.768);
+      tl.set("#cap-44-1", { opacity: 1 }, 59.596);
+      tl.set("#cap-44-2", { opacity: 1 }, 59.765);
+      tl.set("#cap-44-3", { opacity: 1 }, 60.102);
+      tl.set("#cap-44-4", { opacity: 1 }, 60.382);
+      tl.set("#cap-44-5", { opacity: 1 }, 60.607);
+      tl.set("#cap-44", { opacity: 0 }, 61.278);
+      tl.fromTo("#cap-45", { opacity: 0, scale: 0.86, y: 18 }, { opacity: 1, scale: 1, y: 0, duration: 0.16, ease: "back.out(2.5)" }, 61.288);
+      tl.set("#cap-45-0", { opacity: 1 }, 61.288);
+      tl.set("#cap-45-1", { opacity: 1 }, 61.623);
+      tl.set("#cap-45-2", { opacity: 1 }, 61.862);
+      tl.set("#cap-45-3", { opacity: 1 }, 62.101);
+      tl.set("#cap-45-4", { opacity: 1 }, 62.245);
+      tl.set("#cap-45-5", { opacity: 1 }, 62.580);
+      tl.set("#cap-45", { opacity: 0 }, 62.713);
+      tl.fromTo("#cap-46", { opacity: 0, scale: 0.86, y: 18 }, { opacity: 1, scale: 1, y: 0, duration: 0.16, ease: "back.out(2.5)" }, 62.723);
+      tl.set("#cap-46-0", { opacity: 1 }, 62.723);
+      tl.set("#cap-46-1", { opacity: 1 }, 62.938);
+      tl.set("#cap-46-2", { opacity: 1 }, 63.189);
+      tl.set("#cap-46-3", { opacity: 1 }, 63.403);
+      tl.set("#cap-46-4", { opacity: 1 }, 63.511);
+      tl.set("#cap-46", { opacity: 0 }, 63.751);
+      tl.fromTo("#cap-47", { opacity: 0, scale: 0.86, y: 18 }, { opacity: 1, scale: 1, y: 0, duration: 0.16, ease: "back.out(2.5)" }, 63.761);
+      tl.set("#cap-47-0", { opacity: 1 }, 63.761);
+      tl.set("#cap-47", { opacity: 0 }, 64.266);
+      tl.set({}, {}, 65.176);
+      window.__timelines["captions-hinglish"] = tl;
+    })();
+  </script>
+</template>
