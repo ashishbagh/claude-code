@@ -242,7 +242,7 @@ F.rotation_euler = (Vector((0, 3, 0)) - F.location).to_track_quat('-Z', 'Y').to_
 
 # ---------------------------------------------------------------- camera: close on the pearls, then crane up and back to Hanuman
 bpy.ops.object.camera_add(); cam = bpy.context.object; sc.camera = cam
-cam.data.lens = 32; cam.data.dof.use_dof = True; cam.data.dof.aperture_fstop = 1.4
+cam.data.lens = 32; cam.data.dof.use_dof = True; cam.data.dof.aperture_fstop = float(__import__("os").environ.get("FSTOP", "1.4"))
 for f, lens in ((1, 50), (40, 50), (170, 32), (END, 32)):
     cam.data.lens = lens; cam.data.keyframe_insert("lens", frame=f)
 bpy.ops.object.empty_add(location=(0, LY - 0.1, LT)); focus = bpy.context.object; cam.data.dof.focus_object = focus
