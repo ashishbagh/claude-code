@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<title>God and Stories – Haar tod diya (2D)</title>
+<style>
+  @font-face { font-family: "Tiro"; src: url("assets/tiro-devanagari-hindi-devanagari-400-normal.woff2") format("woff2"); unicode-range: U+0900-097F, U+1CD0-1CF9, U+200C-200D, U+20A8, U+20B9, U+25CC, U+A830-A839, U+A8E0-A8FF; }
+  @font-face { font-family: "Tiro"; src: url("assets/tiro-devanagari-hindi-latin-400-normal.woff2") format("woff2"); }
+  html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #2a0b16; }
+  #stage { position: absolute; inset: 0; }
+  svg { position: absolute; inset: 0; display: block; }
+  .txt { position: absolute; left: 0; right: 0; text-align: center; font-family: "Tiro", serif; opacity: 0; }
+  #brand { top: 92px; font-size: 40px; letter-spacing: 3px; color: #ffe3a3; }
+  #line1 { top: 140px; font-size: 68px; color: #fff4dc; text-shadow: 0 4px 0 #5a1020, 0 6px 18px rgba(0,0,0,.45); }
+  #line2 { top: 208px; font-size: 100px; color: #ffd24a; text-shadow: 0 5px 0 #5a1020, 0 8px 22px rgba(0,0,0,.5); }
+  #fade { position: absolute; inset: 0; background: #000; }
+</style>
+<script src="assets/lib/gsap.min.js"></script>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="10" data-width="1080" data-height="1920">
+  <div id="stage"></div>
+  <div class="txt" id="brand">✦ God and Stories ✦</div>
+  <div class="txt" id="line1">माँ सीता का दिया हार…</div>
+  <div class="txt" id="line2">तोड़ क्यों दिया?</div>
+  <div id="fade"></div>
+  <audio id="music" class="clip" src="assets/soundtrack.wav" data-start="0" data-duration="10" data-track-index="1" data-volume="1"></audio>
+</div>
+<script>
+(function () {
+  // ---------- deterministic random ----------
+  let seed = 7;
+  const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const R = (a, b) => a + (b - a) * rnd();
+
+  // ---------- palette ----------
+  const C = {
+    ink: "#4a1410", saff: "#F58A1F", saffD: "#D9681A", saffL: "#FFAA48", cream: "#FFE8C8",
+    gold: "#F7C431", goldD: "#C98A12", red: "#D7263D", redD: "#9E1630", yel: "#FFCE3A",
+    teal: "#169C9C", tealD: "#0E7377", green: "#2E9E5B", maroon: "#7A1430", maroonD: "#560D22",
+    pink: "#F06BA0", violet: "#3A1C6E", white: "#FFFDF7"
+  };
+  const OUT = `stroke="${C.ink}" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"`;
+  // limb: outlined rounded stroke (dark under, colour on top)
+  const limb = (pts, w, col) => {
+    const d = "M" + pts.map(p => p.join(" ")).join(" L");
+    return `<path d="${d}" fill="none" stroke="${C.ink}" stroke-width="${w + 8}" stroke-linecap="round" stroke-linejoin="round"/>` +
+           `<path d="${d}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+  };
+  const marigold = (x, y, r, col) => {
+    let s = `<g transform="translate(${x} ${y})"><circle r="${r}" fill="${col}" ${OUT.replace('4"', '3"')}/>`;
+    for (let i = 0; i < 8; i++) {
+      const a = i * Math.PI / 4;
+      s += `<circle cx="${(r * 0.55 * Math.cos(a)).toFixed(1)}" cy="${(r * 0.55 * Math.sin(a)).toFixed(1)}" r="${(r * 0.42).toFixed(1)}" fill="${col}" opacity="0.9" stroke="rgba(0,0,0,.18)" stroke-width="1.5"/>`;
+    }
+    return s + `<circle r="${r * 0.3}" fill="${C.redD}" opacity=".55"/></g>`;
+  };
+  const pearl = (x, y, r, half, rot = 0) => half
+    ? `<g transform="translate(${x} ${y}) rotate(${rot})"><path d="M ${-r} 0 A ${r} ${r} 0 0 1 ${r} 0 L ${r * 0.5} 3 L 0 -2 L ${-r * 0.5} 3 Z" fill="url(#pearlG)" ${OUT.replace('4"', '3"')}/></g>`
+    : `<g transform="translate(${x} ${y})"><circle r="${r}" fill="url(#pearlG)" ${OUT.replace('4"', '3"')}/><circle cx="${-r * 0.35}" cy="${-r * 0.38}" r="${r * 0.22}" fill="#fff"/></g>`;
+
+  // ---------- defs ----------
+  const defs = `<defs>
+    <radialGradient id="pearlG" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#ffffff"/><stop offset=".6" stop-color="#f3ede4"/><stop offset="1" stop-color="#cdbfb0"/></radialGradient>
+    <radialGradient id="glowG"><stop offset="0" stop-color="#fffbe6" stop-opacity="1"/><stop offset=".35" stop-color="#ffe9a0" stop-opacity=".7"/><stop offset="1" stop-color="#ffd27a" stop-opacity="0"/></radialGradient>
+    <radialGradient id="sunG" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff3c4"/><stop offset=".55" stop-color="#ffd166"/><stop offset="1" stop-color="#ffa53d"/></radialGradient>
+    <radialGradient id="flameG" cx="50%" cy="70%" r="60%"><stop offset="0" stop-color="#fffbe0"/><stop offset=".5" stop-color="#ffcf3a"/><stop offset="1" stop-color="#ff7a1a"/></radialGradient>
+    <radialGradient id="gadaG" cx="35%" cy="30%" r="70%"><stop offset="0" stop-color="#fff0a8"/><stop offset=".5" stop-color="#f7c431"/><stop offset="1" stop-color="#b8780c"/></radialGradient>
+    <linearGradient id="skyG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b1258"/><stop offset=".55" stop-color="#5b2486"/><stop offset="1" stop-color="#a8357f"/></linearGradient>
+    <filter id="sh" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="8" stdDeviation="7" flood-color="#1a0410" flood-opacity=".45"/></filter>
+    <filter id="shS" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="4" stdDeviation="3" flood-color="#1a0410" flood-opacity=".4"/></filter>
+    <clipPath id="archClip"><path id="archPath" d="M 140 1500 L 140 760 A 400 400 0 0 1 940 760 L 940 1500 Z"/></clipPath>
+  </defs>`;
+
+  // ---------- SKY (inside arch) ----------
+  let sky = `<rect x="0" y="0" width="1080" height="1600" fill="url(#skyG)"/>`;
+  let stars = "";
+  for (let i = 0; i < 46; i++) {
+    const x = R(150, 930), y = R(370, 880), s = R(4, 10);
+    stars += `<path class="star" d="M ${x} ${y - s} L ${x + s * .28} ${y - s * .28} L ${x + s} ${y} L ${x + s * .28} ${y + s * .28} L ${x} ${y + s} L ${x - s * .28} ${y + s * .28} L ${x - s} ${y} L ${x - s * .28} ${y - s * .28} Z" fill="#fff6d6" opacity="${R(.5, 1).toFixed(2)}"/>`;
+  }
+  sky += `<g id="stars">${stars}</g>`;
+  // paper bands of sunset
+  const band = (top, amp, f, ph, col) => {
+    let d = `M 100 1700 L 100 ${top}`;
+    for (let x = 100; x <= 980; x += 20) d += ` L ${x} ${(top + amp * Math.sin(x / 1080 * Math.PI * f + ph)).toFixed(1)}`;
+    return `<path d="${d} L 980 1700 Z" fill="${col}" filter="url(#sh)"/>`;
+  };
+  // sun with rays
+  let rays = "";
+  for (let i = 0; i < 20; i++) {
+    const a = i * 18;
+    rays += `<path d="M -16 -150 L 0 -${i % 2 ? 245 : 290} L 16 -150 Z" fill="${i % 2 ? "#ffc94d" : "#ffe08a"}" transform="rotate(${a})"/>`;
+  }
+  sky += band(880, 26, 3, 0.3, "#c2417f");
+  sky += `<g transform="translate(560 860)"><g id="rays" transform="rotate(0)">${rays}</g>
+    <circle r="176" fill="#ffb347" opacity=".55"/><circle r="152" fill="url(#sunG)" filter="url(#sh)"/>
+    <circle r="118" fill="none" stroke="#fff0c0" stroke-width="5" opacity=".7"/><circle r="86" fill="none" stroke="#fff0c0" stroke-width="4" opacity=".55"/></g>`;
+  sky += band(990, 22, 4, 1.4, "#ec5f6e");
+  sky += band(1070, 20, 3.4, 2.1, "#f58c3f");
+  // paper clouds
+  const cloud = (id, x, y, s, col) => `<g id="${id}" transform="translate(${x} ${y}) scale(${s})"><path d="M -110 20 Q -120 -20 -75 -22 Q -60 -60 -15 -48 Q 10 -80 55 -55 Q 100 -60 105 -15 Q 135 -5 120 20 Z" fill="${col}" filter="url(#sh)" stroke="rgba(255,255,255,.6)" stroke-width="3"/></g>`;
+  sky += cloud("cl1", 260, 600, 1.0, "#f6c7d9") + cloud("cl2", 840, 700, 0.8, "#f3b7cf");
+  // hills + temple
+  sky += `<path d="M 100 1240 Q 250 1100 420 1190 Q 560 1110 700 1200 Q 860 1100 980 1180 L 980 1700 L 100 1700 Z" fill="#6b2d8f" filter="url(#sh)"/>`;
+  sky += `<g filter="url(#sh)" transform="translate(820 1140)">
+    <path d="M -60 120 L -60 20 Q -55 -70 0 -150 Q 55 -70 60 20 L 60 120 Z" fill="#3d1a6b"/>
+    <path d="M -40 20 L 40 20 M -50 60 L 50 60" stroke="#6a3ba0" stroke-width="5"/>
+    <circle cx="0" cy="-158" r="10" fill="${C.gold}"/><line x1="0" y1="-165" x2="0" y2="-215" stroke="${C.ink}" stroke-width="4"/>
+    <path id="flag" d="M 0 -215 L 46 -203 L 0 -190 Z" fill="${C.red}"/>
+    <path d="M -18 120 L -18 75 A 18 18 0 0 1 18 75 L 18 120 Z" fill="#ffb347"/></g>`;
+  sky += `<path d="M 100 1330 Q 300 1250 540 1300 Q 780 1250 980 1320 L 980 1700 L 100 1700 Z" fill="#4c1f7a" filter="url(#sh)"/>`;
+  sky += `<path d="M 100 1420 Q 540 1370 980 1420 L 980 1700 L 100 1700 Z" fill="${C.teal}" filter="url(#sh)"/>`;
+  sky += `<path d="M 100 1450 Q 540 1415 980 1450 L 980 1700 L 100 1700 Z" fill="${C.tealD}" opacity=".5"/>`;
+
+  // ---------- HANUMAN (local coords, kneeling, facing right) ----------
+  let gadaRidges = "";
+  for (let i = -2; i <= 2; i++) gadaRidges += `<path d="M ${i * 16} -46 Q ${i * 22} 0 ${i * 16} 46" fill="none" stroke="${C.goldD}" stroke-width="3" opacity=".8"/>`;
+  const han = `
+  <g id="tail" transform="rotate(0 -60 150)">
+    ${limb([[-60, 150], [-150, 130], [-215, 50], [-230, -60], [-205, -150], [-160, -190], [-130, -170]], 26, C.saff)}
+    <circle cx="-128" cy="-168" r="17" fill="${C.saff}" ${OUT}/>
+  </g>
+  <g id="gada">
+    <line x1="-178" y1="318" x2="-128" y2="-60" stroke="${C.ink}" stroke-width="26" stroke-linecap="round"/>
+    <line x1="-178" y1="318" x2="-128" y2="-60" stroke="${C.gold}" stroke-width="18" stroke-linecap="round"/>
+    <g transform="translate(-122 -112)">
+      <path d="M -6 -60 L 0 -88 L 6 -60 Z" fill="${C.gold}" ${OUT}/>
+      <circle r="56" fill="url(#gadaG)" ${OUT}/>${gadaRidges}
+      <ellipse rx="58" ry="10" fill="${C.red}" ${OUT}/>
+      <circle cx="-20" cy="-22" r="8" fill="#fff8d0" opacity=".8"/>
+    </g>
+    <rect x="-150" y="-50" width="34" height="14" rx="5" fill="${C.red}" ${OUT} transform="rotate(7 -133 -43)"/>
+  </g>
+  ${limb([[-50, -40], [-118, 40], [-140, 92]], 44, C.saffD)}
+  <circle cx="-142" cy="96" r="25" fill="${C.saffD}" ${OUT}/>
+  <rect x="-128" y="10" width="30" height="16" rx="6" fill="${C.gold}" ${OUT} transform="rotate(48 -113 18)"/>
+  ${limb([[-40, 175], [-100, 300], [-215, 312]], 54, C.saffD)}
+  <path d="M -215 290 Q -262 300 -258 322 Q -240 336 -205 332 Z" fill="${C.saffD}" ${OUT}/>
+  <g id="torso">
+    <path d="M -72 -40 Q -86 -86 -30 -92 L 62 -92 Q 108 -86 100 -30 L 80 132 L -58 132 Z" fill="${C.saff}" ${OUT}/>
+    <path d="M -40 -40 Q 0 -10 20 -40 M 26 -40 Q 50 -10 78 -38" fill="none" stroke="${C.saffD}" stroke-width="4" stroke-linecap="round"/>
+    <path d="M -22 20 Q 15 0 52 20 Q 15 120 -22 20 Z" fill="${C.saffL}" opacity=".85"/>
+    <path d="M 15 30 L 15 100 M -10 50 Q 15 60 40 50 M -8 78 Q 15 88 38 78" fill="none" stroke="${C.saffD}" stroke-width="3.5" stroke-linecap="round"/>
+    <path d="M -45 -82 L 78 125" stroke="${C.ink}" stroke-width="11" stroke-linecap="round"/>
+    <path d="M -45 -82 L 78 125" stroke="${C.cream}" stroke-width="6" stroke-linecap="round"/>
+    <path d="M -30 -84 Q 20 -20 82 -82" fill="none" stroke="${C.ink}" stroke-width="15" stroke-linecap="round"/>
+    <path d="M -30 -84 Q 20 -20 82 -82" fill="none" stroke="${C.gold}" stroke-width="9" stroke-linecap="round" stroke-dasharray="0.1 14"/>
+    <path d="M -30 -84 Q 20 -20 82 -82" fill="none" stroke="${C.gold}" stroke-width="5" stroke-linecap="round"/>
+    <path d="M 18 -50 L 10 -26 L 26 -26 Z" fill="${C.red}" ${OUT.replace('4"', '3"')}/>
+  </g>
+  <g id="dhoti">
+    <path d="M -64 108 L 86 108 Q 182 130 178 200 L 128 214 Q 50 212 18 232 L -66 322 L -128 290 Q -118 190 -64 108 Z" fill="${C.yel}" ${OUT}/>
+    <path d="M 128 214 Q 50 212 18 232 L -66 322" fill="none" stroke="${C.red}" stroke-width="12"/>
+    <path d="M 20 150 Q 40 190 60 205 M -30 160 Q -50 230 -70 280" fill="none" stroke="#e8a51e" stroke-width="4" stroke-linecap="round"/>
+    <rect x="-70" y="96" width="160" height="28" rx="10" fill="${C.red}" ${OUT}/>
+    <path d="M 70 122 Q 82 160 66 190 L 84 186 Q 96 150 86 122 Z" fill="${C.red}" ${OUT}/>
+    <path d="M -60 110 L 80 110" stroke="${C.gold}" stroke-width="4" stroke-dasharray="10 10"/>
+  </g>
+  ${limb([[150, 205], [158, 312]], 50, C.saff)}
+  <path d="M 140 300 Q 140 336 168 336 L 222 336 Q 236 324 214 312 Z" fill="${C.saff}" ${OUT}/>
+  <g id="head" transform="rotate(0 30 -100)">
+    <circle cx="-36" cy="-142" r="28" fill="${C.saff}" ${OUT}/>
+    <circle cx="-36" cy="-142" r="15" fill="#f6a9a0"/>
+    <circle cx="-34" cy="-106" r="13" fill="${C.gold}" ${OUT}/><circle cx="-34" cy="-106" r="5" fill="${C.red}"/>
+    <circle cx="42" cy="-150" r="90" fill="${C.saff}" ${OUT}/>
+    <path d="M 18 -190 Q 60 -214 112 -196 Q 150 -170 146 -124 Q 140 -70 84 -62 Q 30 -60 20 -104 Q 6 -150 18 -190 Z" fill="${C.cream}" ${OUT}/>
+    <ellipse cx="114" cy="-108" rx="34" ry="24" fill="${C.cream}" ${OUT}/>
+    <circle cx="44" cy="-118" r="13" fill="#f79a9a" opacity=".55"/><circle cx="132" cy="-130" r="9" fill="#f79a9a" opacity=".45"/>
+    <g id="eyes">
+      <ellipse cx="62" cy="-160" rx="17" ry="21" fill="#fff" ${OUT.replace('4"', '3"')}/>
+      <ellipse cx="112" cy="-160" rx="15" ry="20" fill="#fff" ${OUT.replace('4"', '3"')}/>
+      <g id="iris" transform="translate(0 0)">
+        <circle cx="69" cy="-164" r="10" fill="#3a1a0a"/><circle cx="118" cy="-164" r="9" fill="#3a1a0a"/>
+        <circle cx="72" cy="-168" r="3.5" fill="#fff"/><circle cx="121" cy="-168" r="3.2" fill="#fff"/>
+      </g>
+      <g id="lids" opacity="0">
+        <ellipse cx="62" cy="-160" rx="19" ry="23" fill="${C.cream}" ${OUT.replace('4"', '3"')}/>
+        <ellipse cx="112" cy="-160" rx="17" ry="22" fill="${C.cream}" ${OUT.replace('4"', '3"')}/>
+      </g>
+    </g>
+    <path id="brows" d="M 42 -192 Q 62 -202 80 -192 M 98 -192 Q 115 -200 130 -188" fill="none" stroke="${C.ink}" stroke-width="7" stroke-linecap="round"/>
+    <ellipse cx="136" cy="-122" rx="9" ry="7" fill="${C.ink}"/>
+    <path id="mouth" d="M 98 -94 Q 118 -80 140 -96" fill="none" stroke="${C.redD}" stroke-width="5" stroke-linecap="round"/>
+    <path d="M 86 -238 L 86 -206 Q 96 -196 106 -206 L 106 -238" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
+    <path d="M 96 -236 L 96 -208" stroke="${C.red}" stroke-width="6" stroke-linecap="round"/>
+    <g id="mukut">
+      <path d="M -36 -214 Q 42 -258 124 -214 L 116 -236 Q 42 -276 -28 -236 Z" fill="${C.gold}" ${OUT}/>
+      <path d="M -20 -238 L -8 -298 L 22 -270 L 42 -330 L 62 -270 L 92 -298 L 104 -238 Q 42 -270 -20 -238 Z" fill="${C.gold}" ${OUT}/>
+      <path d="M 26 -300 Q 42 -380 58 -300 Z" fill="${C.gold}" ${OUT}/>
+      <circle cx="42" cy="-384" r="8" fill="${C.red}" ${OUT.replace('4"', '3"')}/>
+      <circle cx="42" cy="-262" r="13" fill="${C.red}" ${OUT.replace('4"', '3"')}/>
+      <circle cx="4" cy="-252" r="8" fill="${C.green}" ${OUT.replace('4"', '3"')}/><circle cx="80" cy="-252" r="8" fill="${C.green}" ${OUT.replace('4"', '3"')}/>
+      <path d="M -30 -230 Q 42 -262 116 -230" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-dasharray="0.1 13"/>
+      <circle cx="40" cy="-322" r="5" fill="#fff"/>
+    </g>
+  </g>
+  <g id="arm" transform="rotate(0 58 -48)">
+    ${limb([[58, -48], [140, 28], [170, -86]], 46, C.saff)}
+    <rect x="80" y="-24" width="40" height="16" rx="6" fill="${C.gold}" ${OUT} transform="rotate(43 100 -16)"/>
+    <rect x="148" y="-54" width="38" height="14" rx="6" fill="${C.gold}" ${OUT} transform="rotate(-76 167 -47)"/>
+    <circle id="pglow" cx="186" cy="-128" r="120" fill="url(#glowG)" opacity="0"/>
+    <circle cx="188" cy="-130" r="20" fill="url(#pearlG)" ${OUT.replace('4"', '3"')}/>
+    <circle cx="181" cy="-138" r="5" fill="#fff"/>
+    <path d="M 150 -88 Q 150 -126 176 -122 Q 200 -114 198 -96 Q 196 -70 172 -70 Q 150 -70 150 -88 Z" fill="${C.saff}" ${OUT}/>
+    <path d="M 196 -112 Q 214 -124 206 -140 Q 196 -148 188 -128" fill="${C.saff}" ${OUT}/>
+    <path d="M 160 -100 L 186 -100 M 160 -88 L 188 -88" stroke="${C.saffD}" stroke-width="3" stroke-linecap="round"/>
+  </g>
+`;
+
+  // ---------- ARCH FRAME ----------
+  let toran = "";
+  const archPts = [];
+  for (let i = 0; i <= 60; i++) { const a = Math.PI + i / 60 * Math.PI; archPts.push([540 + 400 * Math.cos(a), 760 + 400 * Math.sin(a)]); }
+  let leaves = "";
+  archPts.forEach(([x, y], i) => {
+    if (i % 5 === 2 && i > 3 && i < 57) {
+      leaves += `<path d="M ${x} ${y} q -8 26 0 46 q 8 -20 0 -46 Z" fill="${C.green}" stroke="${C.ink}" stroke-width="2"/>`;
+      leaves += `<line x1="${x}" y1="${y}" x2="${x}" y2="${y + 60}" stroke="${C.ink}" stroke-width="2"/>` + marigold(x, y + 66, 13, i % 10 === 2 ? C.yel : "#ff8c1a");
+    }
+  });
+  archPts.forEach(([x, y], i) => toran += marigold(x, y, 17, i % 2 ? C.yel : "#ff8c1a"));
+  for (let y = 780; y <= 1480; y += 34) { toran += marigold(140, y, 15, (y / 34) % 2 ? C.yel : "#ff8c1a") + marigold(940, y, 15, (y / 34) % 2 ? "#ff8c1a" : C.yel); }
+  let scallops = "";
+  for (let i = 0; i < 18; i++) scallops += `<circle cx="${40 + i * 60}" cy="40" r="22" fill="${C.gold}" ${OUT}/>`;
+  const pillar = (x) => `<g filter="url(#sh)">
+    <rect x="${x}" y="420" width="80" height="1120" fill="#a8233f" ${OUT}/>
+    <rect x="${x + 22}" y="440" width="36" height="1080" fill="#8a1834"/>
+    ${[460, 700, 940, 1180, 1420].map(y => `<rect x="${x - 8}" y="${y}" width="96" height="26" rx="6" fill="${C.gold}" ${OUT}/><circle cx="${x + 40}" cy="${y + 13}" r="7" fill="${C.red}"/>`).join("")}
+    <path d="M ${x - 12} 420 L ${x + 92} 420 L ${x + 70} 390 L ${x + 10} 390 Z" fill="${C.gold}" ${OUT}/></g>`;
+  const frame = `
+    <path d="M 0 0 L 1080 0 L 1080 1600 L 0 1600 Z M 140 1500 L 140 760 A 400 400 0 0 1 940 760 L 940 1500 Z" fill="${C.maroon}" fill-rule="evenodd" filter="url(#sh)"/>
+    <path d="M 0 0 L 1080 0 L 1080 60 L 0 60 Z" fill="${C.maroonD}"/>${scallops}
+    <path d="M 140 1500 L 140 760 A 400 400 0 0 1 940 760 L 940 1500" fill="none" stroke="${C.gold}" stroke-width="16"/>
+    <path d="M 118 1500 L 118 760 A 422 422 0 0 1 962 760 L 962 1500" fill="none" stroke="#ffde7a" stroke-width="6" stroke-dasharray="0.1 18" stroke-linecap="round"/>
+    ${pillar(14)}${pillar(986)}
+    <g filter="url(#shS)">${leaves}${toran}</g>
+    `;
+
+  // ---------- LEDGE + BROKEN NECKLACE ----------
+  let zig = "";
+  for (let x = 0; x < 1080; x += 54) zig += `<path d="M ${x} 1588 L ${x + 27} 1640 L ${x + 54} 1588 Z" fill="${C.gold}" stroke="${C.ink}" stroke-width="3" stroke-linejoin="round"/>`;
+  let paisley = "";
+  for (let x = 90; x < 1080; x += 180) paisley += `<g transform="translate(${x} 1760)"><path d="M 0 30 Q -40 0 -10 -36 Q 20 -60 34 -26 Q 40 10 0 30 Z" fill="${C.gold}" ${OUT}/><circle cx="6" cy="-14" r="10" fill="${C.red}"/></g>
+    <g transform="translate(${x + 90} 1760)">${marigold(0, 0, 20, C.yel)}</g>`;
+  // string + pearls
+  const strPts = [[230, 1548], [300, 1530], [380, 1552], [440, 1538], [500, 1556], [560, 1540], [610, 1528], [680, 1552], [760, 1536], [830, 1550]];
+  let str = `<path d="M ${strPts.map(p => p.join(" ")).join(" L ")}" fill="none" stroke="${C.ink}" stroke-width="9" stroke-linejoin="round"/>` +
+            `<path d="M ${strPts.map(p => p.join(" ")).join(" L ")}" fill="none" stroke="${C.gold}" stroke-width="5" stroke-linejoin="round"/>`;
+  let pearls = "";
+  for (let i = 0; i < 26; i++) {
+    const x = R(220, 860), y = R(1514, 1572);
+    pearls += i % 5 === 3 ? pearl(x.toFixed(0), y.toFixed(0), R(15, 19), true, R(-30, 30).toFixed(0)) : pearl(x.toFixed(0), y.toFixed(0), R(13, 19));
+  }
+  const roll = `<g id="roller" transform="translate(0 0)">${pearl(470, 1562, 18)}</g>`;
+  const diya = (x) => `<g transform="translate(${x} 1530)" filter="url(#sh)">
+    <g class="flame" transform="translate(0 -38) scale(1 1)">
+      <circle r="70" fill="url(#glowG)" opacity=".75" cy="-20"/>
+      <path d="M 0 -60 Q 22 -20 12 0 Q 0 10 -12 0 Q -22 -20 0 -60 Z" fill="url(#flameG)" stroke="${C.ink}" stroke-width="3"/></g>
+    <path d="M -70 -30 Q 0 -12 70 -30 Q 60 30 0 34 Q -60 30 -70 -30 Z" fill="#c8552a" ${OUT}/>
+    <path d="M -56 -4 Q 0 12 56 -4" fill="none" stroke="${C.gold}" stroke-width="6" stroke-dasharray="0.1 14" stroke-linecap="round"/>
+    <ellipse cy="-28" rx="62" ry="10" fill="#7a2a12" ${OUT}/></g>`;
+  const lotus = (x, y, s) => {
+    let p = "";
+    [[-60, "#f47aa8"], [60, "#f47aa8"], [-32, "#ff9cc2"], [32, "#ff9cc2"], [0, "#ffc1d8"]].forEach(([a, c]) =>
+      p += `<path d="M 0 0 Q -34 -60 0 -120 Q 34 -60 0 0 Z" fill="${c}" ${OUT} transform="rotate(${a})"/>`);
+    return `<g transform="translate(${x} ${y}) scale(${s})" filter="url(#sh)">
+      <path d="M -120 20 Q -60 -30 0 10 Q 60 -30 120 20 Q 60 50 0 34 Q -60 50 -120 20 Z" fill="${C.green}" ${OUT}/>${p}
+      <circle cy="-14" r="16" fill="${C.yel}" ${OUT}/></g>`;
+  };
+  const ledge = `
+    <rect x="0" y="1500" width="1080" height="800" fill="${C.red}" filter="url(#sh)"/>
+    <rect x="0" y="1500" width="1080" height="90" fill="#e0384f"/>
+    <rect x="0" y="1584" width="1080" height="10" fill="${C.ink}" opacity=".35"/>
+    ${zig}
+    <rect x="0" y="1660" width="1080" height="14" fill="${C.gold}"/>
+    <rect x="0" y="1850" width="1080" height="14" fill="${C.gold}"/>
+    ${paisley}
+    ${str}<g filter="url(#shS)">${pearls}${roll}</g>
+    ${diya(190)}${diya(890)}
+    ${lotus(80, 1890, 1.0)}${lotus(1010, 1900, 0.9)}`;
+
+  // petals (screen space, foreground)
+  let petals = "";
+  const petalData = [];
+  for (let i = 0; i < 22; i++) {
+    const d = { x: R(40, 1040), y: R(-1700, 1400), r: R(0, 360), drift: R(-140, 140), spin: R(-360, 360), s: R(0.7, 1.3), c: rnd() < 0.5 ? "#ff8c1a" : C.yel };
+    petalData.push(d);
+    petals += `<g class="petal" id="pt${i}" transform="translate(${d.x} ${d.y}) rotate(${d.r})"><path d="M 0 -14 Q 12 -2 0 14 Q -12 -2 0 -14 Z" transform="scale(${d.s})" fill="${d.c}" stroke="${C.ink}" stroke-width="2"/></g>`;
+  }
+
+  document.getElementById("stage").innerHTML = `
+  <svg width="1080" height="1920" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">${defs}
+    <rect width="1080" height="1920" fill="${C.maroonD}"/>
+    <g id="world" transform="translate(-432 -1731) scale(1.8)">
+      <g clip-path="url(#archClip)"><g id="skyL" transform="translate(0 0)">${sky}</g>
+        <g id="han" transform="translate(500 1080) scale(1.22)" filter="url(#sh)">${han}</g></g>
+      ${frame}
+      ${ledge}
+    </g>
+    <g id="petals">${petals}</g>
+  </svg>`;
+
+  // ---------- TIMELINE ----------
+  const tl = gsap.timeline({ paused: true });
+  const T = 10;
+  // camera: open tight on the broken pearls, pull back to reveal Hanuman inside the arch
+  tl.fromTo("#world", { attr: { transform: "translate(-432 -1731) scale(1.8)" } },
+                      { attr: { transform: "translate(0 0) scale(1)" }, duration: 3.8, ease: "power2.inOut" }, 0.6);
+  tl.fromTo("#world", { attr: { transform: "translate(0 0) scale(1)" } },
+                      { attr: { transform: "translate(-16 -20) scale(1.03)" }, duration: 5.6, ease: "none", immediateRender: false }, 4.4);
+  tl.fromTo("#skyL", { attr: { transform: "translate(0 60)" } }, { attr: { transform: "translate(0 0)" }, duration: 6.5, ease: "power1.out" }, 0);
+  tl.fromTo("#rays", { attr: { transform: "rotate(0)" } }, { attr: { transform: "rotate(24)" }, duration: T, ease: "none" }, 0);
+  tl.fromTo("#cl1", { attr: { transform: "translate(230 600) scale(1)" } }, { attr: { transform: "translate(330 600) scale(1)" }, duration: T, ease: "none" }, 0);
+  tl.fromTo("#cl2", { attr: { transform: "translate(870 700) scale(0.8)" } }, { attr: { transform: "translate(790 700) scale(0.8)" }, duration: T, ease: "none" }, 0);
+  // a loose pearl rolls
+  tl.fromTo("#roller", { attr: { transform: "translate(-60 0)" } }, { attr: { transform: "translate(40 0)" }, duration: 2.2, ease: "power2.out" }, 0.1);
+  // stars twinkle
+  gsap.utils.toArray(".star").forEach((s, i) =>
+    tl.to(s, { opacity: 0.15, duration: 0.5 + (i % 5) * 0.15, yoyo: true, repeat: 9, ease: "sine.inOut" }, (i % 7) * 0.13));
+  // diya flames flicker
+  document.querySelectorAll(".flame").forEach((f, i) =>
+    tl.fromTo(f, { attr: { transform: "translate(0 -38) scale(1 1)" } }, { attr: { transform: "translate(0 -38) scale(0.92 1.12)" }, duration: 0.17 + i * 0.04, yoyo: true, repeat: 50, ease: "sine.inOut" }, 0));
+  // Hanuman: tail sway, breathing, arm raises the pearl, looks, blinks, head tilt
+  tl.fromTo("#tail", { attr: { transform: "rotate(-3 -60 150)" } }, { attr: { transform: "rotate(4 -60 150)" }, duration: 1.6, yoyo: true, repeat: 5, ease: "sine.inOut" }, 0);
+  tl.fromTo("#arm", { attr: { transform: "rotate(38 58 -48)" } }, { attr: { transform: "rotate(0 58 -48)" }, duration: 1.6, ease: "power2.inOut" }, 3.4);
+  tl.fromTo("#iris", { attr: { transform: "translate(-4 8)" } }, { attr: { transform: "translate(3 0)" }, duration: 1.2, ease: "power2.inOut" }, 3.7);
+  tl.fromTo("#head", { attr: { transform: "rotate(0 30 -100)" } }, { attr: { transform: "rotate(5 30 -100)" }, duration: 1.4, ease: "sine.inOut" }, 5.2);
+  tl.to("#head", { attr: { transform: "rotate(-3 30 -100)" }, duration: 0.5, yoyo: true, repeat: 3, ease: "sine.inOut" }, 7.2);
+  [2.4, 6.6, 8.9].forEach(t => { tl.set("#lids", { opacity: 1 }, t); tl.set("#lids", { opacity: 0 }, t + 0.13); });
+  tl.fromTo("#brows", { attr: { transform: "translate(0 0)" } }, { attr: { transform: "translate(0 -6)" }, duration: 0.4, ease: "power2.out" }, 5.3);
+  tl.fromTo("#pglow", { opacity: 0, attr: { r: 40 } }, { opacity: 1, attr: { r: 150 }, duration: 1.4, ease: "power2.out" }, 5.3);
+  tl.to("#pglow", { attr: { r: 130 }, duration: 0.6, yoyo: true, repeat: 5, ease: "sine.inOut" }, 6.7);
+  // petals fall
+  petalData.forEach((d, i) => tl.fromTo("#pt" + i,
+    { attr: { transform: `translate(${d.x} ${d.y}) rotate(${d.r})` } },
+    { attr: { transform: `translate(${(d.x + d.drift).toFixed(0)} ${(d.y + 1900).toFixed(0)}) rotate(${(d.r + d.spin).toFixed(0)})` }, duration: T, ease: "none" }, 0));
+  // text + fades
+  tl.fromTo("#fade", { opacity: 1 }, { opacity: 0, duration: 0.5, ease: "none" }, 0);
+  tl.fromTo("#brand", { opacity: 0 }, { opacity: 1, duration: 0.6 }, 4.2);
+  tl.fromTo("#line1", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, 4.3);
+  tl.fromTo("#line2", { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(2)" }, 5.8);
+  tl.to(["#line1", "#line2"], { opacity: 0, duration: 0.8 }, 8.9);
+  tl.set({}, {}, T);
+  window.__timelines = window.__timelines || {};
+  window.__timelines["main"] = tl;
+})();
+</script>
+</body>
+</html>
