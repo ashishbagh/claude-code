@@ -6,10 +6,10 @@ ffmpeg -v error -y -framerate 24 -i frames/f_%04d.png \
   -loop 1 -framerate 24 -i text_brand.png -loop 1 -framerate 24 -i text_line1.png -loop 1 -framerate 24 -i text_line2.png \
   -i soundtrack.wav -filter_complex "
   [0]scale=1080:1920:flags=lanczos,split[a][b];
-  [b]curves=all='0/0 0.62/0 1/1',gblur=sigma=26[g];
-  [a][g]blend=all_mode=screen:all_opacity=0.5,
-     eq=contrast=1.06:saturation=1.25,
-     vignette=PI/4.5,unsharp=5:5:0.4,noise=alls=5:allf=t,fade=in:st=0:d=0.5[v0];
+  [b]curves=all='0/0 0.75/0 1/1',gblur=sigma=22[g];
+  [a][g]blend=all_mode=screen:all_opacity=0.35,
+     eq=saturation=1.1,
+     vignette=PI/5,unsharp=5:5:0.4,noise=alls=5:allf=t,fade=in:st=0:d=0.5[v0];
   [1]format=rgba,fade=in:st=0.6:d=0.8:alpha=1[t0];
   [2]format=rgba,fade=in:st=2.6:d=0.6:alpha=1,fade=out:st=8.9:d=0.6:alpha=1[t1];
   [3]format=rgba,fade=in:st=4.3:d=0.5:alpha=1,fade=out:st=8.9:d=0.6:alpha=1[t2];
