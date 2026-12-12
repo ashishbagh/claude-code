@@ -50,21 +50,21 @@ floor_m = bpy.data.materials.new("floor"); floor_m.use_nodes=True
 nt = floor_m.node_tree; b = nt.nodes["Principled BSDF"]
 noise = nt.nodes.new("ShaderNodeTexNoise"); noise.inputs["Scale"].default_value = 1.6; noise.inputs["Detail"].default_value = 8
 ramp = nt.nodes.new("ShaderNodeValToRGB")
-ramp.color_ramp.elements[0].color = (0.035,0.02,0.012,1); ramp.color_ramp.elements[1].color = (0.11,0.065,0.035,1)
+ramp.color_ramp.elements[0].color = (0.02,0.012,0.03,1); ramp.color_ramp.elements[1].color = (0.07,0.03,0.06,1)
 nt.links.new(noise.outputs["Fac"], ramp.inputs["Fac"]); nt.links.new(ramp.outputs["Color"], b.inputs["Base Color"])
 b.inputs["Roughness"].default_value = 0.14
-stone = mat("stone", (0.09,0.055,0.035), rough=0.75)
-dark = mat("silhouette", (0.006,0.005,0.004), rough=0.35)
+stone = mat("stone", (0.32,0.07,0.04), rough=0.6)   # red sandstone
+dark = mat("silhouette", (0.07,0.014,0.004), rough=0.35)   # sindoor-orange Hanuman
 pearl = mat("pearl", (0.93,0.89,0.82), rough=0.12, coat=0.6)
 gold = mat("gold", (0.9,0.62,0.25), rough=0.25, metal=1.0)
 clay = mat("clay", (0.35,0.13,0.05), rough=0.8)
 flame = mat("flame", (1,0.5,0.12), em=60)
-dust_m = mat("dust", (1,0.75,0.4), em=2.5)
+dust_m = mat("dust", (1,0.6,0.25), em=3)
 held = mat("heldpearl", (1,0.92,0.75), em=6)
 
 # ---------- world, floor, wall with arched doorway, light behind
 w = bpy.data.worlds.new("w"); sc.world = w; w.use_nodes = True
-w.node_tree.nodes["Background"].inputs[0].default_value = (0.004,0.005,0.01,1)
+w.node_tree.nodes["Background"].inputs[0].default_value = (0.004,0.008,0.02,1)
 bpy.ops.mesh.primitive_plane_add(size=40); put(bpy.context.object, floor_m)
 bpy.ops.mesh.primitive_cube_add(location=(0,9,4.5)); wall = bpy.context.object; wall.scale=(8,0.3,4.5); put(wall, stone)
 bpy.ops.mesh.primitive_cube_add(location=(0,9,1.8)); cut1 = bpy.context.object; cut1.scale=(1.3,1,1.8)
@@ -72,17 +72,28 @@ bpy.ops.mesh.primitive_cylinder_add(radius=1.3, depth=2, location=(0,9,3.6), rot
 for c in (cut1, cut2):
     mod = wall.modifiers.new("arch", 'BOOLEAN'); mod.operation='DIFFERENCE'; mod.object=c; c.hide_render=True; c.hide_viewport=True
 bpy.ops.mesh.primitive_plane_add(size=1, location=(0,11,3), rotation=(math.pi/2,0,0)); glow = bpy.context.object
-glow.scale=(8,8,1); put(glow, mat("doorglow", (1,0.7,0.36), em=7))
+glow.scale=(8,8,1)
+sky = bpy.data.materials.new("sky"); sky.use_nodes=True; snt = sky.node_tree
+snt.nodes.remove(snt.nodes["Principled BSDF"]); em = snt.nodes.new("ShaderNodeEmission"); em.inputs["Strength"].default_value = 1.3
+tc = snt.nodes.new("ShaderNodeTexCoord"); sep = snt.nodes.new("ShaderNodeSeparateXYZ"); sr = snt.nodes.new("ShaderNodeValToRGB")
+snt.links.new(tc.outputs["Generated"], sep.inputs[0]); snt.links.new(sep.outputs["Y"], sr.inputs["Fac"])
+cr = sr.color_ramp; cr.elements[0].position=0.3; cr.elements[0].color=(1,0.42,0.06,1); cr.elements[1].position=0.85; cr.elements[1].color=(0.12,0.1,0.55,1)
+e = cr.elements.new(0.48); e.color=(1,0.2,0.32,1); e = cr.elements.new(0.64); e.color=(0.55,0.12,0.5,1)
+snt.links.new(sr.outputs["Color"], em.inputs["Color"]); snt.links.new(em.outputs[0], snt.nodes["Material Output"].inputs["Surface"]); put(glow, sky)
+sun = sphere((0.35,10.6,2.3), 1.0, mat("sun", (1,0.42,0.06), em=3.5))
 bpy.ops.object.light_add(type='AREA', location=(0,9.6,2.2), rotation=(math.radians(90),0,math.pi))
-L = bpy.context.object; L.data.size=2.4; L.data.energy=900; L.data.color=(1,0.72,0.42)
+L = bpy.context.object; L.data.size=2.4; L.data.energy=900; L.data.color=(1,0.55,0.25)
 bpy.ops.object.light_add(type='SPOT', location=(0,12,5.5)); S = bpy.context.object
-S.data.energy=6000; S.data.color=(1,0.78,0.5); S.data.spot_size=math.radians(38); S.data.spot_blend=0.6; S.data.shadow_soft_size=0.3
+S.data.energy=6000; S.data.color=(1,0.55,0.22); S.data.spot_size=math.radians(38); S.data.spot_blend=0.6; S.data.shadow_soft_size=0.3
 S.rotation_euler = (Vector((0,0,0.2))-S.location).to_track_quat('-Z','Y').to_euler()
+for loc, col, en in (((-4.5,2,4),(0.25,0.5,1.0),500), ((4.5,6,3),(1.0,0.25,0.6),350)):
+    bpy.ops.object.light_add(type='AREA', location=loc); A = bpy.context.object; A.data.size=3; A.data.energy=en; A.data.color=col
+    A.rotation_euler = (Vector((0,4,1))-A.location).to_track_quat('-Z','Y').to_euler()
 # god rays: thin volume in the hall
 bpy.ops.mesh.primitive_cube_add(location=(0,3.5,3)); vol = bpy.context.object; vol.scale=(5,6.2,3)
 vm = bpy.data.materials.new("vol"); vm.use_nodes=True; vnt = vm.node_tree
 vnt.nodes.remove(vnt.nodes["Principled BSDF"]); vs = vnt.nodes.new("ShaderNodeVolumeScatter")
-vs.inputs["Density"].default_value = 0.012; vs.inputs["Color"].default_value=(1,0.85,0.7,1)
+vs.inputs["Density"].default_value = 0.012; vs.inputs["Color"].default_value=(1,0.8,0.6,1)
 vnt.links.new(vs.outputs[0], vnt.nodes["Material Output"].inputs["Volume"]); put(vol, vm)
 
 # pillars
@@ -136,7 +147,7 @@ for n in set(bpy.data.objects.keys()) - FIG_START:
 fig.scale = (1.3,1.3,1.3)
 # soft warm key light from above the camera so the pearls shine
 bpy.ops.object.light_add(type='AREA', location=(0.3,-1.5,2.6)); K = bpy.context.object
-K.data.size=2.5; K.data.energy=120; K.data.color=(1,0.82,0.6)
+K.data.size=2.5; K.data.energy=120; K.data.color=(1,0.78,0.55)
 K.rotation_euler = (Vector((0,1.8,0))-K.location).to_track_quat('-Z','Y').to_euler()
 # ---------- broken necklace on the floor: gold string, scattered pearls, bitten halves
 string_pts = [(-0.7,0.3,0.012),(-0.2,0.7,0.012),(0.1,0.5,0.012),(0.45,1.1,0.012),(0.3,1.7,0.012),(0.75,2.3,0.012)]
@@ -154,6 +165,35 @@ for i in range(46):
         cb.rotation_euler = (random.uniform(-0.4,0.4), random.uniform(-0.4,0.4), 0)
         mod = o.modifiers.new("bite", 'BOOLEAN'); mod.operation='DIFFERENCE'; mod.object=cb; cb.hide_render=True; cb.hide_viewport=True
 
+RANG = [mat("rg_pink",(0.7,0.03,0.22),rough=0.95), mat("rg_yel",(0.9,0.55,0.02),rough=0.95), mat("rg_grn",(0.02,0.35,0.12),rough=0.95),
+        mat("rg_blu",(0.02,0.1,0.5),rough=0.95), mat("rg_wht",(0.75,0.7,0.62),rough=0.95), mat("rg_org",(0.85,0.22,0.01),rough=0.95)]
+cx, cy, SC = 0.25, 1.9, 0.62     # smaller, more detailed rangoli
+for k, (rad, m) in enumerate(((1.0,0),(0.94,4),(0.88,3),(0.6,2),(0.55,4),(0.36,5),(0.3,4),(0.16,1))):
+    bpy.ops.mesh.primitive_cylinder_add(radius=rad*SC, depth=0.002, location=(cx,cy,0.001+k*0.0006), vertices=96); put(bpy.context.object, RANG[m])
+for i in range(24):          # outer lotus petals
+    a = i*math.pi/12; rr = 0.74*SC
+    o = sphere((cx+rr*math.cos(a), cy+rr*math.sin(a), 0.0065), 0.13*SC, RANG[1 if i%2 else 5], scale=(1,0.45,0.02), seg=16); o.rotation_euler=(0,0,a)
+for i in range(12):          # inner petals
+    a = i*math.pi/6+0.26; rr = 0.45*SC
+    o = sphere((cx+rr*math.cos(a), cy+rr*math.sin(a), 0.0068), 0.1*SC, RANG[0], scale=(1,0.4,0.02), seg=16); o.rotation_euler=(0,0,a)
+for i in range(48):          # dot border
+    a = i*math.pi/24; rr = 1.07*SC
+    sphere((cx+rr*math.cos(a), cy+rr*math.sin(a), 0.004), 0.025, RANG[4], scale=(1,1,0.1), seg=8)
+mari = [mat("marigold_o",(1,0.32,0.0),rough=0.8), mat("marigold_y",(1,0.62,0.0),rough=0.8)]
+leaf = mat("leaf",(0.05,0.35,0.08),rough=0.6)
+def garland(p1, p2, sag, n=34):
+    p1, p2 = Vector(p1), Vector(p2)
+    for i in range(n+1):
+        t = i/n; p = p1.lerp(p2, t); p.z -= sag*4*t*(1-t)
+        sphere(tuple(p), 0.065, mari[i%2], seg=10)
+        if i % 4 == 2: sphere((p.x, p.y-0.02, p.z-0.12), 0.05, leaf, scale=(0.5,0.2,1.6), seg=8)
+garland((-1.6,8.65,5.2),(1.6,8.65,5.2),0.5)            # toran across the doorway
+for y in (1.2,4.4,7.4):
+    garland((-3.0,y-0.4,4.6),(-3.0,y+0.4,4.6),0.0,6); garland((3.0,y-0.4,4.6),(3.0,y+0.4,4.6),0.0,6)
+for y0, y1 in ((1.2,4.4),(4.4,7.4)):
+    garland((-3.0,y0,4.4),(-3.0,y1,4.4),0.9); garland((3.0,y0,4.4),(3.0,y1,4.4),0.9)
+for (x,y) in ((-1.55,0.9),(1.95,1.5),(-2.05,4.6),(2.25,5.2)):
+    for j in range(7): sphere((x+random.uniform(-0.12,0.12), y+random.uniform(-0.12,0.12), 0.05), 0.06, mari[j%2], seg=10)
 # ---------- diyas with flickering flames
 for (x,y) in ((-1.7,0.9),(1.8,1.5),(-2.2,4.6),(2.1,5.2),(-1.1,7.4),(1.6,7.6)):
     bpy.ops.mesh.primitive_cylinder_add(radius=0.1, depth=0.05, location=(x,y,0.025), vertices=24); put(bpy.context.object, clay)
