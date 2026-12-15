@@ -106,6 +106,13 @@
     }
     if (HUD.PAL[kind] != null) HUD.tint(g, HUD.PAL[kind]);
     g.traverse((o) => { if (o.isMesh) o.material.opacity = Math.min(0.35, o.material.opacity * 2.5 + 0.06); });   // tinted fill so the colour reads
+    // app-screen mockups drawn onto the phone glass (flat UI inside the hologram)
+    if (kind === "phone") {
+      const scr = HUD.screen(1.0, 1.92, 512, 984); scr.mesh.position.z = 0.075; g.add(scr.mesh); g.userData.screen = scr;
+    } else if (kind === "phones") {
+      if (!HUD._mini) { HUD._mini = HUD.screen(0.26, 0.5, 128, 246); HUD.player(HUD._mini.ctx, 128, 246, { t: 0, mini: true }); HUD._mini.tex.needsUpdate = true; }
+      [-0.5, 0, 0.5].forEach((x) => { const m = new THREE.Mesh(HUD._mini.mesh.geometry, HUD._mini.mesh.material.clone()); m.position.set(x, 0, 0.03); g.add(m); });
+    }
     return g;
   };
 
@@ -126,6 +133,105 @@
     group.visible = a > 0.01;
   };
   HUD.tint = function (group, hex) { group.traverse((o) => { if (o.material) o.material.color.setHex(hex); }); };
+
+  /** A flat screen in the hologram: plane + canvas texture you can draw into every frame. */
+  HUD.screen = function (w, h, cw, ch) {
+    const cv = document.createElement("canvas"); cv.width = cw; cv.height = ch;
+    const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace || tex.colorSpace;
+    const mesh = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: tex, transparent: true, opacity: 0.94, depthWrite: false }));
+    return { mesh, tex, ctx: cv.getContext("2d"), W: cw, H: ch };
+  };
+
+  // --- app-screen mockup: a generic live-cricket player (no real brand) -------------------------
+  const F = (w, px) => w + " " + px + 'px "HUD Sans", "Rajdhani", sans-serif';
+  const rr = (c, x, y, w, h, r) => { c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); };
+  function pitchScene(c, w, h, t) {
+    const sky = c.createLinearGradient(0, 0, 0, h * 0.42); sky.addColorStop(0, "#0b1a3a"); sky.addColorStop(1, "#1d3b6e");
+    c.fillStyle = sky; c.fillRect(0, 0, w, h);
+    for (let i = 0; i < 90; i++) {                       // crowd dots
+      const x = ((i * 53) % 97) / 97 * w, y = h * (0.12 + ((i * 29) % 23) / 23 * 0.26);
+      c.fillStyle = ["#ff3ea5", "#ffd23f", "#00d9ff", "#ffffff", "#ff5470"][i % 5]; c.globalAlpha = 0.55; c.fillRect(x, y, w / 90, w / 90);
+    }
+    c.globalAlpha = 1;
+    const fg = c.createLinearGradient(0, h * 0.4, 0, h); fg.addColorStop(0, "#1f7a3a"); fg.addColorStop(1, "#2fae55");
+    c.fillStyle = fg; c.beginPath(); c.ellipse(w / 2, h * 1.05, w * 0.9, h * 0.66, 0, Math.PI, 2 * Math.PI); c.fill();
+    for (let k = 0; k < 6; k++) { c.fillStyle = k % 2 ? "rgba(255,255,255,0.05)" : "rgba(0,0,0,0.05)"; c.fillRect(0, h * (0.45 + k * 0.1), w, h * 0.05); }
+    c.fillStyle = "#d9c08a"; c.beginPath(); c.moveTo(w * 0.46, h * 0.5); c.lineTo(w * 0.54, h * 0.5); c.lineTo(w * 0.6, h); c.lineTo(w * 0.4, h); c.closePath(); c.fill();
+    c.strokeStyle = "#fff"; c.lineWidth = Math.max(1, w / 260);
+    [[0.48, 0.52, 0.5], [0.45, 0.55, 0.88]].forEach(([a, b, y]) => { for (let s = 0; s < 3; s++) { const x = w * (a + (b - a) * (s / 2) * 0.35 + (b - a) * 0.32); c.beginPath(); c.moveTo(x, h * y); c.lineTo(x, h * (y - 0.07)); c.stroke(); } });
+    // batter
+    const bx = w * 0.53, by = h * 0.86;
+    c.fillStyle = "#1e88ff"; c.fillRect(bx - w * 0.018, by - h * 0.2, w * 0.036, h * 0.14);
+    c.fillStyle = "#f2c49b"; c.beginPath(); c.arc(bx, by - h * 0.23, w * 0.017, 0, Math.PI * 2); c.fill();
+    c.strokeStyle = "#e8d7b0"; c.lineWidth = w / 90; const sw = Math.sin(t * 3.9) * 0.9;
+    c.beginPath(); c.moveTo(bx + w * 0.02, by - h * 0.15); c.lineTo(bx + w * 0.02 + Math.cos(1.2 + sw) * w * 0.07, by - h * 0.15 + Math.sin(1.2 + sw) * h * 0.12); c.stroke();
+    // ball travelling down the pitch
+    const ph = (t * 0.62) % 1; c.fillStyle = "#fff"; c.beginPath(); c.arc(w * (0.5 + ph * 0.02), h * (0.52 + ph * 0.34), w * (0.006 + ph * 0.01), 0, Math.PI * 2); c.fill();
+  }
+  let _off = null;
+  /** st: { t, q ("1080p"|"480p"), pix (1 crisp .. 8 blocky), bars 0..4, toast 0..1, mini } */
+  HUD.player = function (c, W, H, st) {
+    const t = st.t || 0;
+    c.clearRect(0, 0, W, H);
+    c.fillStyle = "#070b14"; rr(c, 0, 0, W, H, W * 0.07); c.fill();
+    const vw = W, vh = Math.round(W * 9 / 16), vy = st.mini ? H * 0.18 : H * 0.075;
+    if (st.mini) {
+      c.save(); c.translate(0, vy); pitchScene(c, vw, vh, t); c.restore();
+      c.fillStyle = "#ff2d55"; rr(c, 6, vy + vh + 10, 44, 18, 4); c.fill();
+      c.fillStyle = "#fff"; c.font = F(700, 13); c.fillText("LIVE", 13, vy + vh + 24);
+      c.fillStyle = "#cfe8ff"; c.font = F(700, 16); c.fillText("MI 186/4", 8, vy + vh + 52);
+      c.fillStyle = "rgba(255,255,255,0.25)"; for (let i = 0; i < 3; i++) c.fillRect(8, vy + vh + 66 + i * 14, W - 16 - i * 22, 6);
+      return;
+    }
+    // status bar
+    c.fillStyle = "#dfe8ff"; c.font = F(700, 26); c.fillText("9:41", 34, 44);
+    const bars = st.bars == null ? 4 : st.bars;
+    for (let i = 0; i < 4; i++) { c.fillStyle = i < bars ? "#dfe8ff" : "rgba(223,232,255,0.25)"; c.fillRect(W - 150 + i * 14, 44 - (i + 1) * 7, 9, (i + 1) * 7); }
+    c.fillStyle = bars <= 1 ? "#ff5470" : "#dfe8ff"; c.font = F(700, 20); c.fillText(bars <= 1 ? "3G" : "4G", W - 92, 44);
+    c.strokeStyle = "#dfe8ff"; c.lineWidth = 2; rr(c, W - 60, 28, 34, 17, 4); c.stroke(); c.fillStyle = "#5ff0b0"; c.fillRect(W - 57, 31, 22, 11);
+    // video: draw small then scale up for low quality (visible blockiness)
+    const pix = Math.max(1, st.pix || 1);
+    if (!_off) _off = document.createElement("canvas");
+    _off.width = Math.max(8, Math.round(vw / pix)); _off.height = Math.max(5, Math.round(vh / pix));
+    const oc = _off.getContext("2d"); oc.save(); oc.scale(_off.width / vw, _off.height / vh); pitchScene(oc, vw, vh, t); oc.restore();
+    c.imageSmoothingEnabled = pix < 1.5; c.drawImage(_off, 0, vy, vw, vh); c.imageSmoothingEnabled = true;
+    // overlays on the video
+    c.fillStyle = "#ff2d55"; rr(c, 18, vy + 16, 82, 32, 6); c.fill();
+    c.fillStyle = "#fff"; c.font = F(700, 22); c.fillText("● LIVE", 26, vy + 40);
+    const q = st.q || "1080p", hd = q === "1080p";
+    c.fillStyle = "rgba(0,0,0,0.55)"; rr(c, W - 170, vy + 16, 152, 32, 6); c.fill();
+    c.fillStyle = hd ? "#00d9ff" : "#ffaa00"; c.font = F(700, 22); c.fillText("AUTO · " + q, W - 160, vy + 40);
+    c.fillStyle = "rgba(0,0,0,0.6)"; rr(c, 18, vy + vh - 54, 250, 38, 6); c.fill();
+    c.fillStyle = "#fff"; c.font = F(700, 24); c.fillText("MI 186/4  (18.2)", 30, vy + vh - 27);
+    // progress bar (live edge)
+    c.fillStyle = "rgba(255,255,255,0.2)"; c.fillRect(0, vy + vh - 6, vw, 6); c.fillStyle = "#ff2d55"; c.fillRect(0, vy + vh - 6, vw, 6);
+    // match info
+    let y = vy + vh + 56;
+    c.fillStyle = "#ffffff"; c.font = F(700, 38); c.fillText("MI vs CSK", 30, y);
+    c.fillStyle = "#8fa3c7"; c.font = F(600, 24); c.fillText("T20 · Match 42 · Live", 30, y + 34);
+    c.fillStyle = "#ff3ea5"; c.font = F(700, 26); c.fillText("◉ 6.5 Cr watching", 30, y + 76);
+    // score card
+    y += 100; c.fillStyle = "#101827"; rr(c, 24, y, W - 48, 140, 14); c.fill();
+    c.fillStyle = "#fff"; c.font = F(700, 34); c.fillText("MI   186/4", 48, y + 50);
+    c.fillStyle = "#8fa3c7"; c.font = F(600, 24); c.fillText("18.2 ov · CRR 10.1", 48, y + 86);
+    c.fillText("CSK need 187 to win", 48, y + 122);
+    // quality menu
+    y += 172; c.fillStyle = "#8fa3c7"; c.font = F(700, 22); c.fillText("VIDEO QUALITY", 30, y);
+    ["Auto", "1080p", "720p", "480p", "240p"].forEach((r, i) => {
+      const yy = y + 14 + i * 50, sel = (r === "Auto") || r === q;
+      c.fillStyle = sel ? "rgba(0,217,255,0.10)" : "#0d1422"; rr(c, 24, yy, W - 48, 44, 10); c.fill();
+      c.fillStyle = r === q ? (hd ? "#00d9ff" : "#ffaa00") : sel ? "#ffffff" : "#8fa3c7"; c.font = F(700, 26);
+      c.fillText(r === "Auto" ? "Auto (" + q + ")" : r, 44, yy + 31);
+      c.strokeStyle = c.fillStyle; c.lineWidth = 3; c.beginPath(); c.arc(W - 60, yy + 22, 11, 0, Math.PI * 2); c.stroke();
+      if (r === q) { c.beginPath(); c.arc(W - 60, yy + 22, 5, 0, Math.PI * 2); c.fill(); }
+    });
+    // toast: quality switched, no buffering
+    const k = st.toast || 0;
+    if (k > 0.01) {
+      c.globalAlpha = k; c.fillStyle = "#1c2433"; rr(c, 40, vy + vh * 0.38, W - 80, 66, 33); c.fill();
+      c.fillStyle = "#ffaa00"; c.font = F(700, 25); c.fillText("Weak network · switched to 480p", 66, vy + vh * 0.38 + 42); c.globalAlpha = 1;
+    }
+  };
 
   HUD.px = function (S, v) {
     const p = (v.isVector3 ? v.clone() : new THREE.Vector3(...v)).project(S.camera);
