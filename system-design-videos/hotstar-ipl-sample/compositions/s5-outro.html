@@ -1,0 +1,24 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+  </style>
+  <div id="root" data-composition-id="s5-outro" data-width="1080" data-height="1920"
+       data-composition-variables='[{"id":"T","type":"number","label":"Scene length (s)","default":4.5}]'>
+    <canvas id="s5-canvas" class="h-canvas"></canvas>
+    <div class="h-frame"><i></i><i></i><i></i><i></i></div>
+    <div class="h-meta top"><span>IPL // <b>SCAN COMPLETE</b></span><span>3 SYSTEMS</span></div>
+    <div class="h-outro" id="s5-o" data-hold><h2>THANKS FOR WATCHING</h2><p>Subscribe · <b>@dsalgo_ai</b></p></div>
+  </div>
+  <script>
+    (function () {
+      const { T } = window.__hyperframes.getVariables();
+      const tl = gsap.timeline({ paused: true });
+      const S = HUD.stage(document.getElementById("s5-canvas"), { cam: [0, 7.5, 24], look: [0, 0.8, 0], centerY: 620 });
+      const plat = HUD.platform(3.5); S.scene.add(plat);
+      const st = HUD.stadium(); S.scene.add(st);
+      tl.fromTo("#s5-o", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.5 }, 0.4);
+      LC.drive(tl, T, (t) => { st.rotation.y = 0.8 + t * 0.25; plat.rotation.y = t * 0.1; S.render(); });
+      window.__timelines["s5-outro"] = tl;
+    })();
+  </script>
+</template>

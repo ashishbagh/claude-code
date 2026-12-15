@@ -1,0 +1,69 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #s4-title h1 { font-size: 72px; letter-spacing: 0.12em; }
+    #s4-title hr { width: 360px; margin: 12px 0 8px; }
+    #s4-graph { position: absolute; left: 76px; top: 820px; width: 928px; height: 290px; opacity: 0;
+      filter: drop-shadow(0 0 4px rgba(243, 184, 96, 0.8)); }
+    #s4-graph text { font: 700 28px "HUD Sans", sans-serif; letter-spacing: 0.1em; }
+    #s4-cnt { left: 636px; top: 318px; width: 368px; }
+  </style>
+  <div id="root" data-composition-id="s4-spike" data-width="1080" data-height="1920"
+       data-composition-variables='[{"id":"T","type":"number","label":"Scene length (s)","default":11}]'>
+    <canvas id="s4-canvas" class="h-canvas"></canvas>
+    <div class="h-frame"><i></i><i></i><i></i><i></i></div>
+    <div class="h-meta top"><span>IPL // <b>CAPACITY</b></span><span id="s4-st">SERVERS 4</span></div>
+    <div class="h-title" id="s4-title" style="opacity:1"><h1>THE SPIKE</h1><hr><p>Match-day traffic</p></div>
+    <div class="h-card" id="s4-cnt"><div class="r"><span class="lb">Servers</span></div><div class="r"><span class="v"><span id="s4-n">4</span><small>× ready</small></span></div><div class="s" id="s4-cs">normal load</div></div>
+    <svg id="s4-graph" viewBox="0 0 928 290">
+      <line x1="0" y1="250" x2="928" y2="250" stroke="#1f5866" stroke-width="2"/>
+      <path id="s4-area" d="" fill="rgba(243,184,96,0.12)"/>
+      <path id="s4-line" d="" fill="none" stroke="#f3b860" stroke-width="5" stroke-linejoin="round"/>
+      <line id="s4-toss" x1="250" y1="30" x2="250" y2="250" stroke="#5fe3ff" stroke-width="2" stroke-dasharray="6 8" opacity="0"/>
+      <text id="s4-tt" x="262" y="40" fill="#5fe3ff" opacity="0">TOSS</text>
+      <text id="s4-pk" x="560" y="40" fill="#f3b860" opacity="0">DHONI WALKS IN</text>
+    </svg>
+    <div class="h-lock" id="s4-lock"><i></i><i></i><i></i><i></i><b>PEAK · ABSORBED</b></div>
+    <div class="h-sub" id="s4-s0"><span>Autoscaling <em>slow</em> hai, spike seconds mein aata hai</span></div>
+    <div class="h-sub" id="s4-s1"><span>Isliye toss se pehle hi <em>pre-scale</em></span></div>
+    <div class="h-sub" id="s4-s2"><span>Spike aaya, servers <em>pehle se ready</em> ✓</span></div>
+  </div>
+  <script>
+    (function () {
+      const { T } = window.__hyperframes.getVariables();
+      const tl = gsap.timeline({ paused: true });
+      const S = HUD.stage(document.getElementById("s4-canvas"), { cam: [0, 1.6, 20], look: [0, 0, 0], centerY: 640 });
+      const racks = [];
+      for (let r = 0; r < 2; r++) for (let c = 0; c < 6; c++) {
+        const n = HUD.node("rack"); n.position.set(-1.875 + c * 0.75, r ? -0.55 : 0.55, r * 0.4); n.scale.setScalar(0.85); S.scene.add(n); racks.push(n);
+      }
+      const PRE0 = 2.0, PRE1 = 4.4, TOSS = 3.6, PEAK = 7.0;
+      [["#s4-s0", 0.4, PRE0], ["#s4-s1", PRE0 + 0.2, PEAK - 0.3], ["#s4-s2", PEAK - 0.1, 99]].forEach(([s, a, b]) => {
+        tl.fromTo(s, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.3 }, a);
+        if (b < 99) tl.to(s, { opacity: 0, duration: 0.2 }, b);
+      });
+      tl.fromTo("#s4-cnt", { opacity: 0, x: 30 }, { opacity: 1, x: 0, duration: 0.35 }, 0.5);
+      tl.fromTo("#s4-graph", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 0.6);
+      tl.fromTo(["#s4-toss", "#s4-tt"], { opacity: 0 }, { opacity: 1, duration: 0.3 }, TOSS);
+      tl.fromTo("#s4-pk", { opacity: 0 }, { opacity: 1, duration: 0.3 }, PEAK - 0.4);
+      // concurrency curve: slow rise, toss bump, huge spike at the star batter
+      const f = (x) => { const a = 0.18 + 0.25 * LC.smooth((x - 0.15) / 0.25); const sp = 0.55 * Math.exp(-Math.pow((x - 0.68) / 0.05, 2)); return Math.min(0.95, a + sp + 0.25 * LC.smooth((x - 0.62) / 0.06)); };
+      const line = document.getElementById("s4-line"), area = document.getElementById("s4-area");
+      const n = document.getElementById("s4-n"), cs = document.getElementById("s4-cs"), stt = document.getElementById("s4-st"), lock = document.getElementById("s4-lock");
+      LC.drive(tl, T, (t) => {
+        const ready = 4 + Math.round(8 * LC.prog(t, PRE0, PRE1 - PRE0));
+        racks.forEach((rk, i) => { HUD.reveal(rk, i < ready ? LC.prog(t, i < 4 ? 0.2 : PRE0 + (i - 4) * 0.28, 0.5) : 0, -0.6, 0.6); rk.rotation.y = 0.35 + 0.08 * Math.sin(t + i); });
+        S.render();
+        HUD.text(n, String(ready)); HUD.text(stt, "SERVERS " + ready);
+        HUD.text(cs, t < PRE0 ? "normal load" : t < PEAK - 0.3 ? "pre-scaling · before toss" : "spike absorbed");
+        // draw the curve up to "now"
+        const xe = LC.clamp(t / (T - 1.2)), pts = [];
+        for (let i = 0; i <= 80; i++) { const x = (i / 80) * xe; pts.push([x * 928, 250 - f(x) * 220]); }
+        const d = pts.map((p, i) => (i ? "L" : "M") + p[0].toFixed(1) + " " + p[1].toFixed(1)).join(" ");
+        line.setAttribute("d", d); area.setAttribute("d", d + ` L ${(xe * 928).toFixed(1)} 250 L 0 250 Z`);
+        HUD.lock(lock, 76 + 0.68 * 928, 820 + 250 - f(0.68) * 220, 120, 120, LC.prog(t, PEAK, 0.5));
+      });
+      window.__timelines["s4-spike"] = tl;
+    })();
+  </script>
+</template>

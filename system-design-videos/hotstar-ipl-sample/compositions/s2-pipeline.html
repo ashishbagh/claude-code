@@ -1,0 +1,73 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #s2-title h1 { font-size: 72px; letter-spacing: 0.12em; }
+    #s2-title hr { width: 360px; margin: 12px 0 8px; }
+    .s2-card { left: 444px; width: 560px; padding: 8px 20px 10px; }
+    .s2-card .v { font-size: 48px; }
+    .s2-card .s { font-size: 28px; margin-top: 0; }
+  </style>
+  <div id="root" data-composition-id="s2-pipeline" data-width="1080" data-height="1920"
+       data-composition-variables='[{"id":"T","type":"number","label":"Scene length (s)","default":14}]'>
+    <canvas id="s2-canvas" class="h-canvas"></canvas>
+    <div class="h-frame"><i></i><i></i><i></i><i></i></div>
+    <div class="h-meta top"><span>IPL // <b>LIVE PIPELINE</b></span><span id="s2-st">TARGET 0/5</span></div>
+    <div class="h-title" id="s2-title" style="opacity:1"><h1>PIPELINE</h1><hr><p>Stadium → your phone</p></div>
+    <div class="h-lock" id="s2-lock"><i></i><i></i><i></i><i></i><b id="s2-tag">TGT 01 · LOCK</b></div>
+    <div class="h-card s2-card" id="s2-c0"><div class="r"><span><span class="ix">01</span><span class="lb">Camera</span></span><span class="v"><span id="s2-v0">1</span><small>feed</small></span></div><div class="s">stadium se live</div></div>
+    <div class="h-card s2-card" id="s2-c1"><div class="r"><span><span class="ix">02</span><span class="lb">Transcode</span></span><span class="v"><span id="s2-v1">4</span><small>qualities</small></span></div><div class="s">1080p · 720p · 480p · 240p</div></div>
+    <div class="h-card s2-card" id="s2-c2"><div class="r"><span><span class="ix">03</span><span class="lb">Package</span></span><span class="v"><span id="s2-v2">~4</span><small>sec</small></span></div><div class="s">chhote HLS chunks</div></div>
+    <div class="h-card s2-card" id="s2-c3"><div class="r"><span><span class="ix">04</span><span class="lb">Multi-CDN</span></span><span class="v"><span id="s2-v3">EDGE</span></span></div><div class="s">shahar ke paas cache</div></div>
+    <div class="h-card s2-card" id="s2-c4"><div class="r"><span><span class="ix">05</span><span class="lb">Viewers</span></span><span class="v"><span id="s2-v4">6.5</span><small>Cr</small></span></div><div class="s">har phone apna chunk</div></div>
+    <div class="h-sub" id="s2-s0"><span>Stadium camera → <em>ek live feed</em></span></div>
+    <div class="h-sub" id="s2-s1"><span>Transcoder: same feed, <em>4 qualities</em></span></div>
+    <div class="h-sub" id="s2-s2"><span>Packager: video ko <em>chhote chunks</em> mein kaato</span></div>
+    <div class="h-sub" id="s2-s3"><span>CDN: chunks <em>tumhare shahar</em> ke paas</span></div>
+    <div class="h-sub" id="s2-s4"><span>Crore phones, <em>origin pe load nahi</em></span></div>
+  </div>
+  <script>
+    (function () {
+      const { T } = window.__hyperframes.getVariables();
+      const tl = gsap.timeline({ paused: true });
+      const S = HUD.stage(document.getElementById("s2-canvas"), { cam: [0, 0.6, 25], look: [0, 0, 0], centerY: 822 });
+      const kinds = ["camera", "ladder", "packager", "cdn", "phones"], X = -2.0, GAP = 1.0;
+      const ys = kinds.map((_, i) => 2 * GAP - i * GAP);
+      const nodes = kinds.map((k, i) => { const n = HUD.node(k); n.position.set(X, ys[i], 0); S.scene.add(n); return n; });
+      const spine = HUD.lines([new THREE.Vector3(X, ys[0], 0), new THREE.Vector3(X, ys[4], 0)], { opacity: 0.25 }); S.scene.add(spine);
+      const chunks = Array.from({ length: 10 }, () => { const c = HUD.wire(new THREE.BoxGeometry(0.16, 0.16, 0.16), { face: 0.5, color: HUD.AMB }); S.scene.add(c); return c; });
+      const at = (i) => 0.3 + i * 2.6;                       // when node i scans in
+      kinds.forEach((_, i) => {
+        tl.fromTo("#s2-c" + i, { opacity: 0, x: 30 }, { opacity: 1, x: 0, duration: 0.35 }, at(i) + 0.6);
+        tl.fromTo("#s2-s" + i, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.3 }, at(i) + 0.2);
+        if (i < kinds.length - 1) tl.to("#s2-s" + i, { opacity: 0, duration: 0.2 }, at(i + 1) + 0.1);
+      });
+      const lock = document.getElementById("s2-lock"), tag = document.getElementById("s2-tag"), stt = document.getElementById("s2-st");
+      const vals = ["1", "4", "~4", "EDGE", "6.5"].map((s, i) => [document.getElementById("s2-v" + i), s]);
+      const tags = ["CAMERA", "TRANSCODER", "PACKAGER", "CDN EDGE", "PLAYERS"];
+      LC.drive(tl, T, (t) => {
+        let cur = 0;
+        nodes.forEach((n, i) => {
+          if (t >= at(i)) cur = i;
+          n.rotation.y = 0.5 + 0.25 * Math.sin(t * 0.6 + i);
+          HUD.reveal(n, LC.prog(t, at(i), 0.9), ys[i] - 0.7, ys[i] + 0.7);
+        });
+        HUD.alpha(spine, LC.prog(t, 0.2, 1));
+        // chunks stream down the spine once a stage below exists
+        chunks.forEach((c, j) => {
+          const ph = (t * 0.35 + j / chunks.length) % 1, y = ys[0] - ph * (ys[0] - ys[4]);
+          const reached = Math.floor((ys[0] - y) / GAP);
+          c.visible = t > at(1) && t >= at(Math.min(4, reached + 1)) - 0.2;
+          c.position.set(X + 0.75, y, 0.3); c.rotation.set(t * 2 + j, t * 1.5, 0);
+        });
+        S.render();
+        const p = HUD.px(S, [X, ys[cur], 0]);
+        HUD.lock(lock, p.x, p.y, 230, 120, LC.prog(t, at(cur) + 0.3, 0.5));
+        HUD.text(tag, "TGT 0" + (cur + 1) + " · " + tags[cur]);
+        HUD.text(stt, "TARGET " + (t < at(0) + 0.3 ? 0 : cur + 1) + "/5");
+        vals.forEach(([el, s], i) => HUD.text(el, HUD.scramble(s, LC.prog(t, at(i) + 0.7, 0.9), t)));
+        document.querySelectorAll(".s2-card").forEach((el, i) => { el.style.top = (HUD.px(S, [X, ys[i], 0]).y - 48) + "px"; });
+      });
+      window.__timelines["s2-pipeline"] = tl;
+    })();
+  </script>
+</template>

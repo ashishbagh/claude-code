@@ -1,0 +1,45 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #s1-card { left: 76px; top: 1005px; width: 600px; }
+  </style>
+  <div id="root" data-composition-id="s1-hook" data-width="1080" data-height="1920"
+       data-composition-variables='[{"id":"T","type":"number","label":"Scene length (s)","default":9}]'>
+    <canvas id="s1-canvas" class="h-canvas"></canvas>
+    <div class="h-frame"><i></i><i></i><i></i><i></i></div>
+    <div class="h-meta top"><span>IPL // <b>LIVE SCAN</b></span><span id="s1-st">STREAM · ARMED</span></div>
+    <div class="h-title" id="s1-title"><h1>IPL LIVE</h1><hr><p>Hotstar · System Design</p><small>Crore log. Ek hi second.</small></div>
+    <div class="h-lock" id="s1-lock"><i></i><i></i><i></i><i></i><b>TGT 01 · STADIUM FEED</b></div>
+    <div class="h-card" id="s1-card"><div class="r"><span><span class="ix">01</span><span class="lb">Peak viewers</span></span><span class="v"><span id="s1-v">6.52</span><small>Cr</small></span></div>
+      <div class="s">ek saath · JioHotstar, T20 WC 2026 semi</div></div>
+    <div class="h-sub" id="s1-sub"><span>Ek ball. <em>6.5 crore</em> phones. Same second.</span></div>
+    <div class="h-meta bot"><span id="s1-m1">HOLO.0418 · Y 1.16 M</span><span id="s1-m2">35.5° · 9.7°</span></div>
+  </div>
+  <script>
+    (function () {
+      const { T } = window.__hyperframes.getVariables();
+      const tl = gsap.timeline({ paused: true });
+      const S = HUD.stage(document.getElementById("s1-canvas"), { cam: [0, 7.0, 23], look: [0, 0.5, 0], centerY: 820 });
+      const plat = HUD.platform(3.5); S.scene.add(plat);
+      const st = HUD.stadium(); S.scene.add(st);
+      tl.fromTo("#s1-title", { opacity: 1, y: 0 }, { opacity: 1, y: 0, duration: 0.1 }, 0);     // on screen from frame 0
+      tl.fromTo("#s1-card", { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.4 }, 3.2);
+      tl.fromTo("#s1-sub", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.35 }, 5.0);
+      const lock = document.getElementById("s1-lock"), v = document.getElementById("s1-v");
+      const m1 = document.getElementById("s1-m1"), m2 = document.getElementById("s1-m2"), stt = document.getElementById("s1-st");
+      LC.drive(tl, T, (t) => {
+        plat.rotation.y = t * 0.08; st.rotation.y = -0.05 + t * 0.035;
+        HUD.alpha(plat, LC.prog(t, 0.1, 0.8));
+        HUD.reveal(st, LC.prog(t, 0.3, 2.6), -0.2, 1.7);
+        S.render();
+        const c = HUD.px(S, [0, 0.3, 0]);
+        HUD.lock(lock, c.x, c.y, 300, 170, LC.prog(t, 2.8, 0.6));
+        HUD.text(v, HUD.scramble("6.52", LC.prog(t, 3.3, 1.3), t));
+        HUD.text(m1, "HOLO." + String(418 + Math.floor(t * 37)).padStart(4, "0") + " · Y 1.16 M");
+        HUD.text(m2, (35.5 + 0.4 * Math.sin(t)).toFixed(1) + "° · " + (9.7 + 0.3 * Math.cos(t * 0.7)).toFixed(1) + "°");
+        HUD.text(stt, t > 2.9 ? "SCAN COMPLETE · 1 VENUE" : "STREAM · ARMED");
+      });
+      window.__timelines["s1-hook"] = tl;
+    })();
+  </script>
+</template>

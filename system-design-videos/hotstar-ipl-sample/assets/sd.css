@@ -1,0 +1,85 @@
+/* "Hologram HUD" theme (9:16): near-black teal stage, glowing cyan wireframe holograms on a projector
+   platform, thin corner brackets with HUD metadata, target-lock boxes, numbered spec cards with amber
+   values, scrambling numbers, a subtitle bar. Text inside x 65–1015, y 269–1248 (Reels safe area). */
+@font-face { font-family: "HUD Sans"; src: url("fonts/rajdhani-latin-400-normal.woff2"); font-weight: 400; }
+@font-face { font-family: "HUD Sans"; src: url("fonts/rajdhani-latin-500-normal.woff2"); font-weight: 500; }
+@font-face { font-family: "HUD Sans"; src: url("fonts/rajdhani-latin-600-normal.woff2"); font-weight: 600; }
+@font-face { font-family: "HUD Sans"; src: url("fonts/rajdhani-latin-700-normal.woff2"); font-weight: 700; }
+@font-face { font-family: "HUD Display"; src: url("fonts/exo-2-latin-200-normal.woff2"); font-weight: 200; }
+@font-face { font-family: "HUD Display"; src: url("fonts/exo-2-latin-300-normal.woff2"); font-weight: 300; }
+:root {
+  --h-bg: #03080b; --h-cyan: #5fe3ff; --h-cyan-dim: #2b7f92; --h-line: #1f5866; --h-ink: #dcf6fb;
+  --h-muted: #7fb3bf; --h-amber: #f3b860; --h-red: #ff6b7d; --h-green: #5ff0b0;
+  --hs: "HUD Sans", sans-serif; --hd: "HUD Display", sans-serif;
+}
+html, body, [data-composition-id="main"], #bg {
+  background: radial-gradient(ellipse 80% 45% at 50% 44%, rgba(40, 140, 165, 0.20), rgba(10, 40, 52, 0.08) 55%, transparent 80%),
+    radial-gradient(rgba(120, 220, 255, 0.05) 1.4px, transparent 1.6px) 0 0 / 40px 40px, var(--h-bg) !important; }
+[data-composition-id] { background: transparent !important; }
+
+/* hologram canvas glow */
+.h-canvas { position: absolute; inset: 0; width: 1080px; height: 1920px;
+  filter: drop-shadow(0 0 3px rgba(95, 227, 255, 0.95)) drop-shadow(0 0 14px rgba(95, 227, 255, 0.45)); }
+
+/* frame corners + metadata */
+.h-frame { position: absolute; left: 44px; right: 44px; top: 250px; bottom: 640px; pointer-events: none; }
+.h-frame i { position: absolute; width: 48px; height: 48px; border: 0 solid var(--h-cyan-dim); }
+.h-frame i:nth-child(1) { left: 0; top: 0; border-left-width: 2px; border-top-width: 2px; }
+.h-frame i:nth-child(2) { right: 0; top: 0; border-right-width: 2px; border-top-width: 2px; }
+.h-frame i:nth-child(3) { left: 0; bottom: 0; border-left-width: 2px; border-bottom-width: 2px; }
+.h-frame i:nth-child(4) { right: 0; bottom: 0; border-right-width: 2px; border-bottom-width: 2px; }
+.h-meta { position: absolute; left: 76px; right: 76px; display: flex; justify-content: space-between;
+  color: var(--h-muted); font: 500 28px var(--hs); letter-spacing: 0.2em; text-transform: uppercase; }
+.h-meta b { color: var(--h-cyan); font-weight: 600; }
+.h-meta.top { top: 274px; } .h-meta.bot { top: 1236px; font-size: 28px; letter-spacing: 0.14em; }
+
+/* big thin title */
+.h-title { position: absolute; left: 76px; right: 76px; top: 330px; color: var(--h-ink); opacity: 0; }
+.h-title h1 { font: 200 124px/1 var(--hd); letter-spacing: 0.16em; }
+.h-title hr { border: 0; border-top: 2px solid var(--h-cyan-dim); width: 520px; margin: 18px 0 14px; }
+.h-title p { color: var(--h-cyan); font: 600 30px var(--hs); letter-spacing: 0.24em; text-transform: uppercase; }
+.h-title small { display: block; margin-top: 8px; color: var(--h-ink); font: 500 36px var(--hs); letter-spacing: 0.02em; }
+
+/* spec card: index · label · amber value · sub line */
+.h-card { position: absolute; padding: 14px 22px 16px; border: 1.5px solid var(--h-line); background: rgba(4, 18, 24, 0.72);
+  font-family: var(--hs); opacity: 0; }
+.h-card::before { content: ""; position: absolute; left: 22px; top: -1px; width: 26px; border-top: 3px solid var(--h-cyan); }
+.h-card .r { display: flex; align-items: baseline; justify-content: space-between; gap: 20px; }
+.h-card .ix { color: var(--h-muted); font: 600 28px var(--hs); margin-right: 14px; }
+.h-card .lb { color: var(--h-cyan); font: 700 30px var(--hs); letter-spacing: 0.16em; text-transform: uppercase; }
+.h-card .v { color: var(--h-amber); font: 500 56px/1 var(--hs); white-space: nowrap; }
+.h-card .v small { font-size: 30px; margin-left: 6px; }
+.h-card .s { color: var(--h-ink); opacity: 0.85; font: 500 30px var(--hs); margin-top: 4px; }
+
+/* target lock box (four corners) + tag */
+.h-lock { position: absolute; width: 100px; height: 100px; opacity: 0; pointer-events: none; }
+.h-lock i { position: absolute; width: 22px; height: 22px; border: 0 solid var(--h-cyan); }
+.h-lock i:nth-child(1) { left: 0; top: 0; border-left-width: 3px; border-top-width: 3px; }
+.h-lock i:nth-child(2) { right: 0; top: 0; border-right-width: 3px; border-top-width: 3px; }
+.h-lock i:nth-child(3) { left: 0; bottom: 0; border-left-width: 3px; border-bottom-width: 3px; }
+.h-lock i:nth-child(4) { right: 0; bottom: 0; border-right-width: 3px; border-bottom-width: 3px; }
+.h-lock b { position: absolute; left: 0; top: -44px; padding: 2px 10px; background: rgba(95, 227, 255, 0.16);
+  border: 1.5px solid var(--h-cyan); color: var(--h-cyan); font: 700 28px var(--hs); letter-spacing: 0.12em; white-space: nowrap; }
+
+/* index badge on a hologram part */
+.h-ix { position: absolute; padding: 0 10px; background: #e9fbff; color: #04121a; font: 700 30px/40px var(--hs); opacity: 0; }
+
+/* subtitle bar (no narration: this carries the words) */
+.h-sub { position: absolute; left: 76px; right: 76px; top: 1152px; display: flex; justify-content: center; opacity: 0; }
+.h-sub span { display: inline-flex; align-items: center; gap: 16px; padding: 12px 26px; background: rgba(3, 12, 16, 0.86);
+  border: 1px solid var(--h-line); color: var(--h-ink); font: 600 36px/1.25 var(--hs); text-align: center; }
+.h-sub span::before { content: "▍▍▍"; color: var(--h-cyan); font-size: 22px; letter-spacing: -4px; }
+.h-sub em { font-style: normal; color: var(--h-amber); }
+
+/* ladder list (ABR) */
+.h-ladder { position: absolute; display: flex; flex-direction: column; gap: 10px; opacity: 0; }
+.h-ladder div { display: flex; justify-content: space-between; gap: 30px; padding: 6px 18px; border: 1.5px solid var(--h-line);
+  color: var(--h-muted); font: 600 34px var(--hs); letter-spacing: 0.08em; background: rgba(4, 18, 24, 0.6); }
+.h-ladder div b { color: inherit; font-weight: 500; }
+
+/* outro */
+.h-outro { position: absolute; left: 0; right: 0; top: 960px; text-align: center; opacity: 0; }
+.h-outro h2 { color: var(--h-ink); font: 200 76px var(--hd); letter-spacing: 0.14em; }
+.h-outro p { margin-top: 18px; color: var(--h-cyan); font: 700 40px var(--hs); letter-spacing: 0.18em; }
+.h-outro p b { color: var(--h-amber); }
+.h-lock.below b { top: auto; bottom: -44px; }

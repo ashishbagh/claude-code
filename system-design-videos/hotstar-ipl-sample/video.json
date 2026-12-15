@@ -1,0 +1,128 @@
+{
+  "badge": "System Design",
+  "title": "Hotstar IPL Live (sample)",
+  "level": "Intermediate",
+  "slug": "hotstar_ipl_sample",
+  "width": 1080,
+  "height": 1920,
+  "styles": [],
+  "captions": false,
+  "cover_at": 0.9,
+  "scenes": [
+    "s1-hook",
+    "s2-pipeline",
+    "s3-abr",
+    "s4-spike",
+    "s5-outro"
+  ],
+  "pad": 0,
+  "outro_hold": 0,
+  "tracks": {
+    "silent": {
+      "audio": "assets/audio/silent",
+      "out": "out/hotstar_ipl_sample.mp4"
+    }
+  },
+  "theme": "hologram-hud (inspired by lemo-opuscar No.69 Sci-fi Hologram HUD)",
+  "facts_sources": [
+    "https://www.icc-cricket.com/media-releases/icc-men-s-t20-world-cup-2026-sets-new-global-streaming-record-on-jiohotstar-during-india-england-semi-final",
+    "https://techcrunch.com/2023/11/19/india-and-australia-world-cup-final-shatters-streaming-records-on-hotstar"
+  ],
+  "sfx_queries": {},
+  "music": null,
+  "scripts": [
+    "assets/lib/hud.js"
+  ],
+  "sfx": [
+    {
+      "scene": "s1-hook",
+      "sec": 0.3,
+      "sound": "riser",
+      "volume": 0.22
+    },
+    {
+      "scene": "s1-hook",
+      "sec": 2.9,
+      "sound": "ping",
+      "volume": 0.25
+    },
+    {
+      "scene": "s1-hook",
+      "sec": 3.3,
+      "sound": "typing",
+      "volume": 0.18
+    },
+    {
+      "scene": "s2-pipeline",
+      "sec": 0.7,
+      "sound": "click-soft",
+      "volume": 0.3
+    },
+    {
+      "scene": "s2-pipeline",
+      "sec": 3.3,
+      "sound": "click-soft",
+      "volume": 0.3
+    },
+    {
+      "scene": "s2-pipeline",
+      "sec": 5.9,
+      "sound": "click-soft",
+      "volume": 0.3
+    },
+    {
+      "scene": "s2-pipeline",
+      "sec": 8.5,
+      "sound": "click-soft",
+      "volume": 0.3
+    },
+    {
+      "scene": "s2-pipeline",
+      "sec": 11.1,
+      "sound": "ping",
+      "volume": 0.25
+    },
+    {
+      "scene": "s3-abr",
+      "sec": 1.5,
+      "sound": "ping",
+      "volume": 0.2
+    },
+    {
+      "scene": "s3-abr",
+      "sec": 5.0,
+      "sound": "impact-bass-1",
+      "volume": 0.25
+    },
+    {
+      "scene": "s3-abr",
+      "sec": 5.8,
+      "sound": "chime",
+      "volume": 0.25
+    },
+    {
+      "scene": "s4-spike",
+      "sec": 2.0,
+      "sound": "whoosh-short",
+      "volume": 0.22
+    },
+    {
+      "scene": "s4-spike",
+      "sec": 7.0,
+      "sound": "impact-bass-1",
+      "volume": 0.3
+    },
+    {
+      "scene": "s4-spike",
+      "sec": 7.6,
+      "sound": "chime",
+      "volume": 0.25
+    },
+    {
+      "scene": "s5-outro",
+      "sec": 0.4,
+      "sound": "sparkle",
+      "volume": 0.25
+    }
+  ]
+}
