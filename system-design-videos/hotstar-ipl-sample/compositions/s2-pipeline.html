@@ -32,6 +32,8 @@
       const S = HUD.stage(document.getElementById("s2-canvas"), { cam: [0, 0.6, 25], look: [0, 0, 0], centerY: 822 });
       const kinds = ["camera", "ladder", "packager", "cdn", "phones"], X = -2.0, GAP = 1.0;
       const ys = kinds.map((_, i) => 2 * GAP - i * GAP);
+      const cols = kinds.map((k) => HUD.PAL[k]);
+      kinds.forEach((_, i) => { document.getElementById("s2-c" + i).style.setProperty("--c", HUD.css(cols[i])); });
       const nodes = kinds.map((k, i) => { const n = HUD.node(k); n.position.set(X, ys[i], 0); S.scene.add(n); return n; });
       const spine = HUD.lines([new THREE.Vector3(X, ys[0], 0), new THREE.Vector3(X, ys[4], 0)], { opacity: 0.25 }); S.scene.add(spine);
       const chunks = Array.from({ length: 10 }, () => { const c = HUD.wire(new THREE.BoxGeometry(0.16, 0.16, 0.16), { face: 0.5, color: HUD.AMB }); S.scene.add(c); return c; });
@@ -58,9 +60,11 @@
           const reached = Math.floor((ys[0] - y) / GAP);
           c.visible = t > at(1) && t >= at(Math.min(4, reached + 1)) - 0.2;
           c.position.set(X + 0.75, y, 0.3); c.rotation.set(t * 2 + j, t * 1.5, 0);
+          HUD.tint(c, cols[Math.max(0, Math.min(3, reached))]);   // chunk takes the colour of the stage it just left
         });
         S.render();
         const p = HUD.px(S, [X, ys[cur], 0]);
+        lock.style.setProperty("--c", HUD.css(cols[cur]));
         HUD.lock(lock, p.x, p.y, 230, 120, LC.prog(t, at(cur) + 0.3, 0.5));
         HUD.text(tag, "TGT 0" + (cur + 1) + " · " + tags[cur]);
         HUD.text(stt, "TARGET " + (t < at(0) + 0.3 ? 0 : cur + 1) + "/5");

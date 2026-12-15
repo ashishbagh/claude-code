@@ -7,6 +7,9 @@
   const HUD = {};
   const CY = 0x5fe3ff, AMB = 0xf3b860;
   HUD.CY = CY; HUD.AMB = AMB;
+  /** One colour per component type, used for the 3D part, its card, the lock box and the chunks it emits. */
+  HUD.PAL = { camera: 0x5ff0b0, ladder: 0xa78bfa, packager: 0xf3b860, cdn: 0x5fe3ff, phones: 0xf472b6, phone: 0xf472b6, rack: 0x5fe3ff };
+  HUD.css = (hex) => "#" + hex.toString(16).padStart(6, "0");
 
   HUD.stage = function (canvas, { cam = [0, 2.2, 9], look = [0, 0.6, 0], fov = 32, centerY = 960 } = {}) {
     const W = window.LC_W || 1080, H = window.LC_H || 1920;
@@ -101,6 +104,7 @@
       const sl = []; for (let i = 0; i < 4; i++) { const y = -0.32 + i * 0.2; sl.push(new THREE.Vector3(-0.2, y, 0.26), new THREE.Vector3(0.2, y, 0.26)); }
       g.add(HUD.lines(sl, { opacity: 0.8 }));
     }
+    if (HUD.PAL[kind] != null) HUD.tint(g, HUD.PAL[kind]);
     return g;
   };
 
