@@ -8,7 +8,7 @@
   const CY = 0x5fe3ff, AMB = 0xf3b860;
   HUD.CY = CY; HUD.AMB = AMB;
   /** One colour per component type, used for the 3D part, its card, the lock box and the chunks it emits. */
-  HUD.PAL = { camera: 0x5ff0b0, ladder: 0xa78bfa, packager: 0xf3b860, cdn: 0x5fe3ff, phones: 0xf472b6, phone: 0xf472b6, rack: 0x5fe3ff };
+  HUD.PAL = { stands: [0x00d9ff, 0x3d7bff, 0x8b5cf6, 0xc026d3, 0xff3ea5, 0xff5470], field: 0x22ff88, pitch: 0xffaa00, flood: 0xffd23f, server: 0x22ff88, serverNew: 0x9b5cff, camera: 0x22ff88, ladder: 0x9b5cff, packager: 0xffaa00, cdn: 0x00d9ff, phones: 0xff3ea5, phone: 0xff3ea5, rack: 0x22ff88 };
   HUD.css = (hex) => "#" + hex.toString(16).padStart(6, "0");
 
   HUD.stage = function (canvas, { cam = [0, 2.2, 9], look = [0, 0.6, 0], fov = 32, centerY = 960 } = {}) {
@@ -63,19 +63,19 @@
   /** Cricket stadium hologram: tiered elliptical stands, field, pitch and floodlight towers. */
   HUD.stadium = function () {
     const g = new THREE.Group();
-    for (let i = 0; i < 6; i++) g.add(HUD.loop(ell(2.0 + 0.26 * i, 1.45 + 0.22 * i, 0.06 + 0.2 * i), { opacity: 0.9 - i * 0.08 }));
+    for (let i = 0; i < 6; i++) g.add(HUD.loop(ell(2.0 + 0.26 * i, 1.45 + 0.22 * i, 0.06 + 0.2 * i), { opacity: 0.9 - i * 0.08, color: HUD.PAL.stands[i] }));
     const rad = [];
     for (let k = 0; k < 24; k++) {
       const a = (k / 24) * Math.PI * 2;
       rad.push(new THREE.Vector3(Math.cos(a) * 2.0, 0.06, Math.sin(a) * 1.45), new THREE.Vector3(Math.cos(a) * 3.3, 1.06, Math.sin(a) * 2.55));
     }
-    g.add(HUD.lines(rad, { opacity: 0.45 }));
-    g.add(HUD.loop(ell(1.75, 1.25, 0.02), { opacity: 0.5 }));
-    g.add(HUD.loop(ell(0.6, 0.45, 0.02, 64), { opacity: 0.35 }));
-    const pitch = HUD.wire(new THREE.BoxGeometry(0.22, 0.02, 0.8), { face: 0.25 }); pitch.position.y = 0.03; g.add(pitch);
+    g.add(HUD.lines(rad, { opacity: 0.4, color: 0x3d7bff }));
+    g.add(HUD.loop(ell(1.75, 1.25, 0.02), { opacity: 0.7, color: HUD.PAL.field }));
+    g.add(HUD.loop(ell(0.6, 0.45, 0.02, 64), { opacity: 0.5, color: HUD.PAL.field }));
+    const pitch = HUD.wire(new THREE.BoxGeometry(0.22, 0.02, 0.8), { face: 0.35, color: HUD.PAL.pitch }); pitch.position.y = 0.03; g.add(pitch);
     [[2.9, 2.2], [-2.9, 2.2], [2.9, -2.2], [-2.9, -2.2]].forEach(([x, z]) => {
-      const t = HUD.wire(new THREE.BoxGeometry(0.06, 1.4, 0.06), { face: 0 }); t.position.set(x, 0.7, z); g.add(t);
-      const h = HUD.wire(new THREE.BoxGeometry(0.42, 0.22, 0.08), { face: 0.3 }); h.position.set(x, 1.45, z); h.lookAt(0, 1.45, 0); g.add(h);
+      const t = HUD.wire(new THREE.BoxGeometry(0.06, 1.4, 0.06), { face: 0, color: 0x3d7bff }); t.position.set(x, 0.7, z); g.add(t);
+      const h = HUD.wire(new THREE.BoxGeometry(0.42, 0.22, 0.08), { face: 0.45, color: HUD.PAL.flood }); h.position.set(x, 1.45, z); h.lookAt(0, 1.45, 0); g.add(h);
     });
     return g;
   };
@@ -105,6 +105,7 @@
       g.add(HUD.lines(sl, { opacity: 0.8 }));
     }
     if (HUD.PAL[kind] != null) HUD.tint(g, HUD.PAL[kind]);
+    g.traverse((o) => { if (o.isMesh) o.material.opacity = Math.min(0.35, o.material.opacity * 2.5 + 0.06); });   // tinted fill so the colour reads
     return g;
   };
 

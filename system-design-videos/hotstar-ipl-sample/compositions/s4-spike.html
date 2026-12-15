@@ -35,7 +35,7 @@
       const S = HUD.stage(document.getElementById("s4-canvas"), { cam: [0, 1.6, 20], look: [0, 0, 0], centerY: 640 });
       const racks = [];
       for (let r = 0; r < 2; r++) for (let c = 0; c < 6; c++) {
-        const n = HUD.node("rack"); n.position.set(-1.875 + c * 0.75, r ? -0.55 : 0.55, r * 0.4); n.scale.setScalar(0.85); S.scene.add(n); racks.push(n);
+        const n = HUD.node("rack"); n.position.set(-1.875 + c * 0.75, r ? -0.55 : 0.55, r * 0.4); n.scale.setScalar(0.85); HUD.tint(n, racks.length < 4 ? HUD.PAL.server : HUD.PAL.serverNew); S.scene.add(n); racks.push(n);
       }
       const PRE0 = 2.0, PRE1 = 4.4, TOSS = 3.6, PEAK = 7.0;
       [["#s4-s0", 0.4, PRE0], ["#s4-s1", PRE0 + 0.2, PEAK - 0.3], ["#s4-s2", PEAK - 0.1, 99]].forEach(([s, a, b]) => {
