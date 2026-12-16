@@ -1,18 +1,19 @@
 ---
 name: system-design-video
-description: Make an animated, narrated system-design explainer video – 16:9 + Reel, or a native 9:16 immersive Reel ("9:16", "vertical", "reel only", "immersive") (e.g. "Design TinyURL", "Design WhatsApp", rate limiter, news feed) - requirements, back-of-envelope estimates, API + data model, a 3D architecture diagram with request packets flowing between services (Three.js), scale-out; HyperFrames (HTML + GSAP) frames, Kokoro or ElevenLabs voice-over (English and/or Hinglish), SFX, rendered to 1080p MP4 plus an FFmpeg Instagram Reel (9:16). Use when the user asks for a system design video / animation / explainer / reel, or invokes /system-design-video. Args - the system, optionally "hinglish", "both", "elevenlabs", "no-reel", "beginner|intermediate|advanced".
+description: Make an animated, narrated system-design explainer video – 16:9 + Reel, or a native 9:16 immersive Reel ("9:16", "vertical", "reel only", "immersive") (e.g. "Design TinyURL", "Design WhatsApp", rate limiter, news feed) - requirements, back-of-envelope estimates, API + data model, a 3D architecture diagram with request packets flowing between services (Three.js), scale-out; HyperFrames (HTML + GSAP) frames, Gemini TTS voice-over (English and/or Hinglish), SFX, rendered to 1080p MP4 plus an FFmpeg Instagram Reel (9:16). Use when the user asks for a system design video / animation / explainer / reel, or invokes /system-design-video. Args - the system, optionally "hinglish", "both", "no-reel", "beginner|intermediate|advanced".
 ---
 
 # System-design explainer video
 
-`/system-design-video Design TinyURL [hinglish|both] [elevenlabs] [no-reel] [beginner|intermediate|advanced] [9:16 immersive]`
+`/system-design-video Design TinyURL [hinglish|both] [no-reel] [beginner|intermediate|advanced] [9:16 immersive]`
 
 Sister skill of `leetcode-video` (same engine, look and channel outro). Output in
 `system-design-videos/<slug>/out/`: `<slug>.mp4` (1920×1080), `<slug>_reel.mp4` + `_reel_cover.jpg`
 (1080×1920 Reel), `<slug>_hinglish.mp4` when asked. Send them to the user, commit the project, push.
 
-Defaults, no questions unless the system is ambiguous: English narration with **Kokoro** (local, free,
-`am_michael`, speed 1.12); `elevenlabs` → ElevenLabs. Hinglish → ElevenLabs (Kokoro `hm_omega` fallback).
+Defaults, no questions unless the system is ambiguous: **all narration uses Gemini TTS voices** (the
+user's standing choice – English and Hinglish, voice `Charon`). Do not use ElevenLabs or Kokoro unless the
+user asks for them by name in that request; Kokoro only as a stated fallback when Gemini is unreachable.
 Reel for the English track unless `no-reel`. Level default Intermediate.
 
 **Reference project** – read it before writing scenes: `system-design-videos/tiny-url/`
@@ -86,7 +87,7 @@ for any later part of that series, or when the user asks for "the rate limiter s
 |---|---|---|
 | Frames | HyperFrames (HTML + GSAP, seek-driven, headless Chrome) | `compositions/*.html`, `index.html` (generated) |
 | 3D architecture | Three.js r159 + `SD.Arch` (nodes, edges, packets) driven from the timeline | `assets/lib/sd3d.js`, `assets/<system>3d.js` |
-| Voice | Kokoro-82M via `hyperframes tts` (`tools/voice.py`) or ElevenLabs MCP | `assets/audio/<track>/s<i>.mp3` |
+| Voice | Gemini TTS (`tools/voice.py`, REST `generativelanguage.googleapis.com`) | `assets/audio/<track>/s<i>.mp3` |
 | Cues | `tools/cues.py`: each clause's start as a fraction of the narration, snapped to pauses | stdout |
 | Sound | Freesound (CC0/CC BY) → bundled library (`tools/sfx.py`) | `assets/sfx/` + `CREDITS.md` |
 | Timing | `tools/build.py`: scene i lasts clip i + pad; SFX peak-aligned | `index.html`, `timing_<track>.json` |
@@ -94,7 +95,7 @@ for any later part of that series, or when the user asks for "the rate limiter s
 
 `T=.claude/skills/system-design-video/tools`. HyperFrames CLI (`$HF`): `npx --yes hyperframes@0.9.67`
 (or the `hyperframes` skill's launcher if installed). Needs Node ≥ 22, FFmpeg, Chrome (`$HF doctor`), and
-for Kokoro `pip install kokoro-onnx soundfile` (model downloads from github.com on first run).
+for Gemini voices the host `generativelanguage.googleapis.com` plus a Gemini API key (see §4).
 
 ## 1. Plan (8 scenes, ≤ 2:50 total so the Reel fits under 3:00)
 
@@ -147,11 +148,25 @@ Hinglish "देखने के लिए धन्यवाद! ऐसी औ�
 
 ## 4. Voice, then cues
 
-- **Kokoro** (default English): `python3 $T/voice.py <proj> en` (voice + `speed` from `video.json`).
-  Sum the clip lengths; if clips + 0.6 s/scene + 3 s outro > 175 s, raise `speed` (≤ 1.15) or cut words.
-- **ElevenLabs**: English Daniel `onwK4e9ZLuTAKqWW03F9`, Hinglish Prashant `j7yQHuKNC1hdt1LBPAks`,
-  `eleven_v4`, one scene at a time (generate → poll → `curl -sSfo .../s<i>.mp3 "<content_url>"`),
-  never re-send a completed scene. Needs `elevenlabsusercontent.com` allowed.
+- **Gemini TTS (default, every track)**: `python3 $T/voice.py <proj> <track>` – engine, voice, `style`
+  and optional `model` come from `video.json` → `voice.<track>`; e.g.
+  `"hinglish": {"engine": "gemini", "voice": "Charon", "style": "Read in natural Hinglish like an Indian tech
+  YouTuber: warm, energetic, brisk pace:"}`. Models tried in order: `gemini-3.1-flash-tts-preview`,
+  `gemini-2.5-flash-preview-tts` (pin one with `"model"`). Output is raw 24 kHz PCM → trimmed 48 kHz mp3.
+  - Voices: `Charon` (informative, male – default), `Puck` (upbeat, male), `Kore` (firm, female),
+    `Sulafat` (warm, female); the API has ~30 prebuilt voices. For Hinglish keep Hindi in Devanagari and
+    English tech words in Latin script; Hindi is a supported language.
+  - Tone/pace go in `style` (natural-language direction), not ElevenLabs-style `[tags]`.
+  - Access: the session needs host `generativelanguage.googleapis.com` and a key. Ask for the key with
+    `request_credential` (host `generativelanguage.googleapis.com`, header `x-goog-api-key`) so the proxy
+    injects it – never paste keys in chat or commit them; `$GEMINI_API_KEY` also works locally.
+  - Generate one scene with `--only <i>`, listen-check its length, then the rest; never re-generate a
+    scene that is already fine (each call costs quota).
+  - No word timestamps: time visuals with `cues.py` (below), then nudge after a snapshot check.
+  Sum the clip lengths; if clips + 0.6 s/scene + 3 s outro > 175 s, ask for a brisker `style` or cut words.
+- **Kokoro** (offline fallback only, or when the user asks): `python3 $T/voice.py <proj> en --engine kokoro`.
+- **ElevenLabs**: only if the user explicitly asks for it in that request (Prashant `j7yQHuKNC1hdt1LBPAks`,
+  `eleven_v4`, via the ElevenLabs MCP tools).
 - `python3 $T/cues.py <proj> en` prints every clause's start as a fraction of S. Time each visual to the
   clause that names it (`0.41 * S` when "key generation service" is said).
 
