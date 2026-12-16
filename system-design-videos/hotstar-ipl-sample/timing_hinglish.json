@@ -1,0 +1,35 @@
+{
+ "scenes": [
+  {
+   "id": "s1-hook",
+   "start": 0,
+   "length": 11.441,
+   "speech": 10.841
+  },
+  {
+   "id": "s2-pipeline",
+   "start": 11.441,
+   "length": 20.636,
+   "speech": 20.036
+  },
+  {
+   "id": "s3-abr",
+   "start": 32.077,
+   "length": 16.247,
+   "speech": 15.647
+  },
+  {
+   "id": "s4-spike",
+   "start": 48.324,
+   "length": 12.878,
+   "speech": 12.278
+  },
+  {
+   "id": "s5-outro",
+   "start": 61.202,
+   "length": 6.619,
+   "speech": 4.519
+  }
+ ],
+ "total": 67.821
+}
