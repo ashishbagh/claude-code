@@ -37,7 +37,8 @@
       for (let r = 0; r < 2; r++) for (let c = 0; c < 6; c++) {
         const n = HUD.node("rack"); n.position.set(-1.875 + c * 0.75, r ? -0.55 : 0.55, r * 0.4); n.scale.setScalar(0.85); HUD.tint(n, racks.length < 4 ? HUD.PAL.server : HUD.PAL.serverNew); S.scene.add(n); racks.push(n);
       }
-      const PRE0 = 2.0, PRE1 = 4.4, TOSS = 3.6, PEAK = 7.0;
+      const PRE0 = 4.9, PRE1 = 7.4, TOSS = 5.0, PEAK = 9.5;   // synced to the voice-over
+      const xOf = (t) => t <= TOSS ? 0.27 * t / TOSS : t <= PEAK ? 0.27 + 0.41 * (t - TOSS) / (PEAK - TOSS) : Math.min(1, 0.68 + 0.32 * (t - PEAK) / (T - 0.8 - PEAK));
       [["#s4-s0", 0.4, PRE0], ["#s4-s1", PRE0 + 0.2, PEAK - 0.3], ["#s4-s2", PEAK - 0.1, 99]].forEach(([s, a, b]) => {
         tl.fromTo(s, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.3 }, a);
         if (b < 99) tl.to(s, { opacity: 0, duration: 0.2 }, b);
@@ -57,7 +58,7 @@
         HUD.text(n, String(ready)); HUD.text(stt, "SERVERS " + ready);
         HUD.text(cs, t < PRE0 ? "normal load" : t < PEAK - 0.3 ? "pre-scaling · before toss" : "spike absorbed");
         // draw the curve up to "now"
-        const xe = LC.clamp(t / (T - 1.2)), pts = [];
+        const xe = xOf(t), pts = [];
         for (let i = 0; i <= 80; i++) { const x = (i / 80) * xe; pts.push([x * 928, 250 - f(x) * 220]); }
         const d = pts.map((p, i) => (i ? "L" : "M") + p[0].toFixed(1) + " " + p[1].toFixed(1)).join(" ");
         line.setAttribute("d", d); area.setAttribute("d", d + ` L ${(xe * 928).toFixed(1)} 250 L 0 250 Z`);

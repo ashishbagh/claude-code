@@ -1,9 +1,9 @@
 {
-  "silent": [
-    "",
-    "",
-    "",
-    "",
-    ""
+  "hinglish": [
+    "IPL का last over. एक ball, और साढ़े छह करोड़ लोग एक साथ live देख रहे हैं. Hotstar इतना load कैसे संभालता है? चलो समझते हैं.",
+    "Stadium का camera एक live feed भेजता है. Transcoder उसी feed को चार qualities में बनाता है. Packager video को चार second के छोटे chunks में काटता है. CDN ये chunks हर शहर के पास cache करता है. तो करोड़ों phones पास वाले server से video लेते हैं, origin पर load नहीं पड़ता.",
+    "अब मान लो आप metro tunnel में हो, और network गिर गया. Player खुद अगला chunk 1080p की जगह 480p में मँगाता है. Picture थोड़ी soft होती है, पर buffering नहीं होती. इसे Adaptive Bitrate कहते हैं.",
+    "Normal autoscaling धीमा है, और spike seconds में आता है. इसलिए toss से पहले ही servers बढ़ा दिए जाते हैं. Dhoni batting पर आए, spike आया, और servers पहले से ready थे.",
+    "ऐसे ही system design के लिए follow करो, dsalgo AI."
   ]
 }

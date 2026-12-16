@@ -37,7 +37,7 @@
       const nodes = kinds.map((k, i) => { const n = HUD.node(k); n.position.set(X, ys[i], 0); S.scene.add(n); return n; });
       const spine = HUD.lines([new THREE.Vector3(X, ys[0], 0), new THREE.Vector3(X, ys[4], 0)], { opacity: 0.25 }); S.scene.add(spine);
       const chunks = Array.from({ length: 10 }, () => { const c = HUD.wire(new THREE.BoxGeometry(0.16, 0.16, 0.16), { face: 0.5, color: HUD.AMB }); S.scene.add(c); return c; });
-      const at = (i) => 0.3 + i * 2.6;                       // when node i scans in
+      const AT = [0.1, 3.2, 6.85, 11.2, 14.8], at = (i) => AT[i];   // synced to the voice-over
       kinds.forEach((_, i) => {
         tl.fromTo("#s2-c" + i, { opacity: 0, x: 30 }, { opacity: 1, x: 0, duration: 0.35 }, at(i) + 0.6);
         tl.fromTo("#s2-s" + i, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.3 }, at(i) + 0.2);

@@ -15,12 +15,16 @@
     "s4-spike",
     "s5-outro"
   ],
-  "pad": 0,
-  "outro_hold": 0,
+  "pad": 0.6,
+  "outro_hold": 1.5,
   "tracks": {
     "silent": {
       "audio": "assets/audio/silent",
       "out": "out/hotstar_ipl_sample.mp4"
+    },
+    "hinglish": {
+      "audio": "assets/audio/hinglish",
+      "out": "out/hotstar_ipl_hinglish.mp4"
     }
   },
   "theme": "hologram-hud (inspired by lemo-opuscar No.69 Sci-fi Hologram HUD)",
@@ -42,7 +46,7 @@
     },
     {
       "scene": "s1-hook",
-      "sec": 2.9,
+      "sec": 3.0,
       "sound": "ping",
       "volume": 0.25
     },
@@ -54,7 +58,7 @@
     },
     {
       "scene": "s2-pipeline",
-      "sec": 0.7,
+      "sec": 0.3,
       "sound": "click-soft",
       "volume": 0.3
     },
@@ -66,19 +70,19 @@
     },
     {
       "scene": "s2-pipeline",
-      "sec": 5.9,
+      "sec": 7.0,
       "sound": "click-soft",
       "volume": 0.3
     },
     {
       "scene": "s2-pipeline",
-      "sec": 8.5,
+      "sec": 11.3,
       "sound": "click-soft",
       "volume": 0.3
     },
     {
       "scene": "s2-pipeline",
-      "sec": 11.1,
+      "sec": 15.0,
       "sound": "ping",
       "volume": 0.25
     },
@@ -90,31 +94,31 @@
     },
     {
       "scene": "s3-abr",
-      "sec": 5.0,
+      "sec": 3.1,
       "sound": "impact-bass-1",
       "volume": 0.25
     },
     {
       "scene": "s3-abr",
-      "sec": 5.8,
+      "sec": 7.8,
       "sound": "chime",
       "volume": 0.25
     },
     {
       "scene": "s4-spike",
-      "sec": 2.0,
+      "sec": 4.9,
       "sound": "whoosh-short",
       "volume": 0.22
     },
     {
       "scene": "s4-spike",
-      "sec": 7.0,
+      "sec": 9.5,
       "sound": "impact-bass-1",
       "volume": 0.3
     },
     {
       "scene": "s4-spike",
-      "sec": 7.6,
+      "sec": 11.6,
       "sound": "chime",
       "volume": 0.25
     },
@@ -124,5 +128,13 @@
       "sound": "sparkle",
       "volume": 0.25
     }
-  ]
+  ],
+  "voice": {
+    "hinglish": {
+      "engine": "elevenlabs",
+      "voice": "j7yQHuKNC1hdt1LBPAks",
+      "name": "Prashant - Warm, Clear Hindi Explainer",
+      "model": "eleven_v4"
+    }
+  }
 }
