@@ -130,6 +130,31 @@ Where it shows: the scaffolded `s1` stub puts an `.sd-asked` row on the title ca
 strip above the caption band once the requirements are up (`LC.askedAt(tl, sel, atSec)`). Optionally
 say it in the first narration sentence ("…a favourite at Google and Amazon.").
 
+## 2a. The first 3 seconds (hard rules – learned from a 23-view Reel)
+
+Instagram tests every Reel on a small group first; if they swipe in the first 1–2 s it is never shown
+further. The Hotstar hologram Reel opened on an almost empty dark frame (tiny HUD text, stadium still
+scanning in) and paid off its hook at 12 s – it got 23 views, the account's lowest. So:
+
+1. **Frame 0 = big, readable text** that already makes a claim or asks a question – ≥ 96 px, white or
+   bright on dark, in the upper half of the safe zone (y 300–900). No fade-in, no scan-in, no empty
+   stage at t = 0. `$HF check` must not report `first_frame_empty`; also *look* at frame 0.
+2. **The hook pays off by 3 s.** The twist / wrong answer / surprising number lands in the first
+   sentence of the voice-over (≤ 3 s), then explain. Never read a long question before the twist.
+   Good: *"'Bas servers scale kar do.' Galat jawab!"* then the context. Bad: an 8-second question first.
+3. **Frame 0 doubles as the feed thumbnail** – the cover image may be the payoff frame (e.g. the stamp
+   at ~2.5 s), but frame 0 must stand on its own.
+4. **Readable on a phone in daylight:** no thin-line-only visuals as the main content; holograms get
+   solid tinted fills and a strong glow; key text ≥ 44 px.
+5. **Keep the series look.** A brand-new visual style needs an especially strong frame 0, because
+   followers won't recognise it as yours in the feed.
+6. **Hooks that fit:** a wrong-answer stamp, a huge number ("6.5 crore log, ek second"), a myth
+   ("MCP API ko replace karta hai? ❌"), or the interviewer's question as big text – always on frame 0.
+
+Check before rendering: snapshot at `0, 1, 2.5` and confirm (a) frame 0 is legible at thumbnail size,
+(b) the payoff is visible by 2.5 s. When the user reports weak views, ask for Insights (3-s hold, avg
+watch time, non-follower reach) before guessing.
+
 ## 3. Scaffold + narration
 
 ```
@@ -220,7 +245,7 @@ bundled library (`sfx-library/`). Keep `assets/sfx/CREDITS.md`.
 ```
 python3 $T/build.py <proj> en
 cd <proj> && $HF check --json            # fix errors; fix text_below_floor, first_frame_empty, dead_stretch
-$HF snapshot --at <t1,t2,…>              # 2 per scene (times from timing_en.json); read the contact sheet,
+$HF snapshot --at 0,1,2.5,<t1,t2,…>      # first-3-s rule (§2a) + 2 per scene (times from timing_en.json); read the contact sheet,
                                          # then one full frame of each 3D scene: labels overlapping? cut off?
 $HF render -o out/<slug>.mp4             # ~20 min for 2:45 (software WebGL); run in background
 python3 $T/insta.py <proj> en            # Reel + cover (vertical project: loudness + cover only)
