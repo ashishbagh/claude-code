@@ -3,10 +3,11 @@
     #root { position: absolute; inset: 0; }
     #s3-title h1 { font-size: 72px; letter-spacing: 0.12em; }
     #s3-title hr { width: 360px; margin: 12px 0 8px; }
-    #s3-bw { left: 76px; top: 520px; width: 272px; }
-    #s3-lad { left: 724px; top: 520px; width: 280px; }
-    #s3-q { position: absolute; width: 300px; text-align: center; font: 300 78px var(--hd); letter-spacing: 0.06em; color: var(--h-cyan); }
-    #s3-q small { display: block; font: 700 28px var(--hs); letter-spacing: 0.18em; color: var(--h-muted); }
+    #s3-bw, #s3-qc { top: 486px; width: 440px; padding: 10px 22px 12px; }
+    #s3-bw { left: 76px; } #s3-qc { left: 564px; }
+    #s3-bw .r, #s3-qc .r { align-items: center; }
+    #s3-bw .v, #s3-qc .v { font-size: 52px; }
+    #s3-sw { position: absolute; left: 76px; right: 76px; top: 1180px; text-align: center; opacity: 0; }
   </style>
   <div id="root" data-composition-id="s3-abr" data-width="1080" data-height="1920"
        data-composition-variables='[{"id":"T","type":"number","label":"Scene length (s)","default":10}]'>
@@ -14,10 +15,8 @@
     <div class="h-frame"><i></i><i></i><i></i><i></i></div>
     <div class="h-meta top"><span>IPL // <b>PLAYER</b></span><span id="s3-st">ABR · AUTO</span></div>
     <div class="h-title" id="s3-title" style="opacity:1"><h1>ADAPTIVE</h1><hr><p>Bitrate · ABR</p></div>
-    <div class="h-card" id="s3-bw"><div class="r"><span class="lb">Bandwidth</span></div>
-      <div class="r"><span class="v"><span id="s3-bv">8.0</span><small>Mbps</small></span></div><div class="s" id="s3-net">4G · strong</div></div>
-    <div class="h-ladder" id="s3-lad"><div id="s3-l0">1080p <b>HD</b></div><div id="s3-l1">720p</div><div id="s3-l2">480p</div><div id="s3-l3">240p</div></div>
-    <div id="s3-q" style="display:none"><span id="s3-qv">1080p</span><small>NOW PLAYING</small></div>
+    <div class="h-card" id="s3-bw"><div class="r"><span class="lb">Network</span><span class="v"><span id="s3-bv">8.0</span><small>Mbps</small></span></div></div>
+    <div class="h-card" id="s3-qc" style="--c:#00d9ff"><div class="r"><span class="lb">Quality</span><span class="v" id="s3-qv">1080p</span></div></div>
     <div class="h-lock" id="s3-lock" style="--c:#f472b6"><i></i><i></i><i></i><i></i><b>TGT · PLAYER</b></div>
     <div class="h-sub" id="s3-s0"><span>Network gira? <em>Player khud quality badalta hai</em></span></div>
     <div class="h-sub" id="s3-s1"><span>1080p → 480p · <em>buffering nahi</em></span></div>
@@ -26,43 +25,29 @@
     (function () {
       const { T } = window.__hyperframes.getVariables();
       const tl = gsap.timeline({ paused: true });
-      const S = HUD.stage(document.getElementById("s3-canvas"), { cam: [0, 0.4, 11.5], look: [0, 0, 0], centerY: 850 });
-      const plat = HUD.platform(1.25); plat.position.y = -1.24; S.scene.add(plat);
-      const phone = HUD.node("phone"); S.scene.add(phone);
-      const drops = Array.from({ length: 4 }, () => { const c = HUD.wire(new THREE.BoxGeometry(0.16, 0.16, 0.16), { face: 0.5 }); S.scene.add(c); return c; });
+      const S = HUD.stage(document.getElementById("s3-canvas"), { cam: [0, 0, 8.3], look: [0, 0, 0], centerY: 895 });
+      const phone = HUD.node("phoneL"); S.scene.add(phone);
       const SW = 5.0;                                           // network drops here, quality switches at SW + 0.8
       tl.fromTo("#s3-bw", { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.35 }, 0.6);
-      tl.fromTo("#s3-lad", { opacity: 0, x: 30 }, { opacity: 1, x: 0, duration: 0.35 }, 0.9);
+      tl.fromTo("#s3-qc", { opacity: 0, x: 30 }, { opacity: 1, x: 0, duration: 0.35 }, 0.9);
       tl.fromTo("#s3-s0", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.3 }, 0.5);
       tl.to("#s3-s0", { opacity: 0, duration: 0.2 }, SW + 0.9);
       tl.fromTo("#s3-s1", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.3 }, SW + 1.0);
-      const rows = [0, 1, 2, 3].map((i) => document.getElementById("s3-l" + i));
-      const lock = document.getElementById("s3-lock"), q = document.getElementById("s3-q"), qv = document.getElementById("s3-qv");
-      const bv = document.getElementById("s3-bv"), net = document.getElementById("s3-net");
+      const lock = document.getElementById("s3-lock"), qv = document.getElementById("s3-qv"), qc = document.getElementById("s3-qc");
+      const bv = document.getElementById("s3-bv");
       LC.drive(tl, T, (t) => {
-        phone.rotation.y = -0.12 + 0.1 * Math.sin(t * 0.5);
-        const scr = phone.userData.screen, toast = LC.prog(t, SW + 0.8, 0.3) * (1 - LC.prog(t, SW + 2.8, 0.4));
-        HUD.player(scr.ctx, scr.W, scr.H, { t, q: t >= SW + 0.8 ? "480p" : "1080p", pix: t >= SW + 0.8 ? 10 : 1, bars: t < SW ? 4 : 1, toast }); scr.tex.needsUpdate = true; plat.rotation.y = t * 0.2;
-        HUD.reveal(phone, LC.prog(t, 0.2, 1.2), -1.3, 1.3); HUD.alpha(plat, LC.prog(t, 0.1, 0.6));
         const low = t >= SW + 0.8;
-        drops.forEach((c, j) => {
-          const ph = (t * 0.55 + j / drops.length) % 1;
-          c.position.set(0, 1.42 - ph * 0.5, 0.3); c.rotation.set(t * 2 + j, t, 0);
-          c.scale.setScalar(low ? 0.6 : 1);
-          HUD.tint(c, low ? HUD.AMB : HUD.CY); c.visible = t > 1.2 && ph < 0.55;
-        });
+        phone.rotation.y = -0.05 + 0.05 * Math.sin(t * 0.5); phone.rotation.x = -0.03;
+        const scr = phone.userData.screen, toast = LC.prog(t, SW + 0.8, 0.3) * (1 - LC.prog(t, SW + 3.0, 0.4));
+        HUD.playerL(scr.ctx, scr.W, scr.H, { t, q: low ? "480p" : "1080p", pix: low ? 12 : 1, bars: t < SW ? 4 : 1, toast }); scr.tex.needsUpdate = true;
+        HUD.reveal(phone, LC.prog(t, 0.2, 1.0), -0.7, 0.7);
         S.render();
-        const sc = HUD.px(S, [0, 0.1, 0.1]);
-        q.style.left = (sc.x - 150) + "px"; q.style.top = (sc.y - 60) + "px"; q.style.opacity = LC.prog(t, 1.2, 0.5);
-        q.style.color = low ? "#f3b860" : "#5fe3ff";
-        HUD.text(qv, low ? HUD.scramble("480p", LC.prog(t, SW + 0.8, 0.5), t) : "1080p");
-        HUD.lock(lock, sc.x, sc.y, 360, 620, LC.prog(t, 1.4, 0.6));
-        // bandwidth drops 8.0 -> 1.5 at SW
+        const sc = HUD.px(S, [0, 0, 0]);
+        HUD.lock(lock, sc.x, sc.y, 980, 520, LC.prog(t, 1.3, 0.6));
         HUD.text(bv, t < SW ? HUD.scramble("8.0", LC.prog(t, 0.7, 0.8), t) : HUD.scramble("1.5", LC.prog(t, SW, 0.6), t));
         bv.parentElement.style.color = t < SW ? "" : "#ff6b7d";
-        HUD.text(net, t < SW ? "4G · strong" : "metro tunnel · weak");
-        const sel = low ? 2 : 0;
-        rows.forEach((r, i) => { r.style.color = i === sel ? (low ? "#f3b860" : "#5fe3ff") : ""; r.style.borderColor = i === sel ? (low ? "#f3b860" : "#5fe3ff") : ""; });
+        HUD.text(qv, low ? HUD.scramble("480p", LC.prog(t, SW + 0.8, 0.5), t) : "1080p");
+        qv.style.color = low ? "#ffaa00" : "#00d9ff"; qc.style.setProperty("--c", low ? "#ffaa00" : "#00d9ff");
       });
       window.__timelines["s3-abr"] = tl;
     })();

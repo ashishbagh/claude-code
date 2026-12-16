@@ -8,7 +8,7 @@
   const CY = 0x5fe3ff, AMB = 0xf3b860;
   HUD.CY = CY; HUD.AMB = AMB;
   /** One colour per component type, used for the 3D part, its card, the lock box and the chunks it emits. */
-  HUD.PAL = { stands: [0x00d9ff, 0x3d7bff, 0x8b5cf6, 0xc026d3, 0xff3ea5, 0xff5470], field: 0x22ff88, pitch: 0xffaa00, flood: 0xffd23f, server: 0x22ff88, serverNew: 0x9b5cff, camera: 0x22ff88, ladder: 0x9b5cff, packager: 0xffaa00, cdn: 0x00d9ff, phones: 0xff3ea5, phone: 0xff3ea5, rack: 0x22ff88 };
+  HUD.PAL = { stands: [0x00d9ff, 0x3d7bff, 0x8b5cf6, 0xc026d3, 0xff3ea5, 0xff5470], field: 0x22ff88, pitch: 0xffaa00, flood: 0xffd23f, server: 0x22ff88, serverNew: 0x9b5cff, camera: 0x22ff88, ladder: 0x9b5cff, packager: 0xffaa00, cdn: 0x00d9ff, phones: 0xff3ea5, phone: 0xff3ea5, phoneL: 0xff3ea5, rack: 0x22ff88 };
   HUD.css = (hex) => "#" + hex.toString(16).padStart(6, "0");
 
   HUD.stage = function (canvas, { cam = [0, 2.2, 9], look = [0, 0.6, 0], fov = 32, centerY = 960 } = {}) {
@@ -99,6 +99,9 @@
       g.add(HUD.wire(new THREE.BoxGeometry(1.2, 2.3, 0.12), { face: 0.04 }));
       const scr = HUD.wire(new THREE.PlaneGeometry(1.02, 1.95), { face: 0.06 }); scr.position.z = 0.07; g.add(scr);
       const notch = HUD.wire(new THREE.BoxGeometry(0.3, 0.05, 0.02), { face: 0 }); notch.position.set(0, 1.06, 0.07); g.add(notch);
+    } else if (kind === "phoneL") {
+      g.add(HUD.wire(new THREE.BoxGeometry(2.3, 1.2, 0.1), { face: 0.04 }));
+      const cam = HUD.wire(new THREE.BoxGeometry(0.04, 0.22, 0.02), { face: 0 }); cam.position.set(-1.1, 0, 0.06); g.add(cam);
     } else if (kind === "rack") {
       g.add(HUD.wire(new THREE.BoxGeometry(0.5, 0.9, 0.5), { face: 0.06 }));
       const sl = []; for (let i = 0; i < 4; i++) { const y = -0.32 + i * 0.2; sl.push(new THREE.Vector3(-0.2, y, 0.26), new THREE.Vector3(0.2, y, 0.26)); }
@@ -107,7 +110,9 @@
     if (HUD.PAL[kind] != null) HUD.tint(g, HUD.PAL[kind]);
     g.traverse((o) => { if (o.isMesh) o.material.opacity = Math.min(0.35, o.material.opacity * 2.5 + 0.06); });   // tinted fill so the colour reads
     // app-screen mockups drawn onto the phone glass (flat UI inside the hologram)
-    if (kind === "phone") {
+    if (kind === "phoneL") {
+      const scr = HUD.screen(2.12, 1.06, 1024, 512); scr.mesh.position.z = 0.075; g.add(scr.mesh); g.userData.screen = scr;
+    } else if (kind === "phone") {
       const scr = HUD.screen(1.0, 1.92, 512, 984); scr.mesh.position.z = 0.075; g.add(scr.mesh); g.userData.screen = scr;
     } else if (kind === "phones") {
       if (!HUD._mini) { HUD._mini = HUD.screen(0.26, 0.5, 128, 246); HUD.player(HUD._mini.ctx, 128, 246, { t: 0, mini: true }); HUD._mini.tex.needsUpdate = true; }
@@ -231,6 +236,48 @@
       c.globalAlpha = k; c.fillStyle = "#1c2433"; rr(c, 40, vy + vh * 0.38, W - 80, 66, 33); c.fill();
       c.fillStyle = "#ffaa00"; c.font = F(700, 25); c.fillText("Weak network · switched to 480p", 66, vy + vh * 0.38 + 42); c.globalAlpha = 1;
     }
+  };
+
+  /** Landscape full-screen player, big type for a phone screen. st: { t, q, pix, bars, toast } */
+  HUD.playerL = function (c, W, H, st) {
+    const t = st.t || 0, q = st.q || "1080p", hd = q === "1080p", acc = hd ? "#00d9ff" : "#ffaa00";
+    c.clearRect(0, 0, W, H);
+    c.save(); rr(c, 0, 0, W, H, 34); c.clip();
+    const pix = Math.max(1, st.pix || 1);
+    if (!_off) _off = document.createElement("canvas");
+    _off.width = Math.max(8, Math.round(W / pix)); _off.height = Math.max(5, Math.round(H / pix));
+    const oc = _off.getContext("2d"); oc.save(); oc.scale(_off.width / W, _off.height / H); pitchScene(oc, W, H, t); oc.restore();
+    c.imageSmoothingEnabled = pix < 1.5; c.drawImage(_off, 0, 0, W, H); c.imageSmoothingEnabled = true;
+    const tg = c.createLinearGradient(0, 0, 0, 120); tg.addColorStop(0, "rgba(0,0,0,0.75)"); tg.addColorStop(1, "rgba(0,0,0,0)"); c.fillStyle = tg; c.fillRect(0, 0, W, 120);
+    // top-left: LIVE + match
+    c.fillStyle = "#ff2d55"; rr(c, 28, 24, 120, 50, 10); c.fill();
+    c.fillStyle = "#fff"; c.font = F(700, 34); c.fillText("● LIVE", 40, 61);
+    c.font = F(700, 36); c.fillText("MI vs CSK", 166, 62);
+    // top-right: signal + network
+    const bars = st.bars == null ? 4 : st.bars;
+    for (let i = 0; i < 4; i++) { c.fillStyle = i < bars ? "#ffffff" : "rgba(255,255,255,0.28)"; c.fillRect(W - 200 + i * 20, 66 - (i + 1) * 10, 13, (i + 1) * 10); }
+    c.fillStyle = bars <= 1 ? "#ff5470" : "#ffffff"; c.font = F(700, 32); c.fillText(bars <= 1 ? "3G" : "4G", W - 106, 64);
+    // quality badge under it
+    c.fillStyle = "rgba(0,0,0,0.65)"; rr(c, W - 268, 88, 240, 52, 10); c.fill();
+    c.strokeStyle = acc; c.lineWidth = 3; rr(c, W - 268, 88, 240, 52, 10); c.stroke();
+    c.fillStyle = acc; c.font = F(700, 34); c.fillText("AUTO · " + q, W - 252, 126);
+    // bottom-left: score bug
+    c.fillStyle = "rgba(0,0,0,0.7)"; rr(c, 28, H - 104, 380, 64, 10); c.fill();
+    c.fillStyle = "#fff"; c.font = F(700, 40); c.fillText("MI 186/4", 46, H - 58);
+    c.fillStyle = "#cfd8ea"; c.font = F(600, 30); c.fillText("18.2 ov", 260, H - 60);
+    // bottom-right: viewers
+    c.fillStyle = "rgba(0,0,0,0.7)"; rr(c, W - 330, H - 104, 302, 64, 10); c.fill();
+    c.fillStyle = "#ff3ea5"; c.font = F(700, 34); c.fillText("◉ 6.5 Cr live", W - 312, H - 60);
+    // live edge bar
+    c.fillStyle = "#ff2d55"; c.fillRect(0, H - 14, W, 14);
+    // toast: switched, no buffering
+    const k = st.toast || 0;
+    if (k > 0.01) {
+      c.globalAlpha = k; c.fillStyle = "rgba(16,22,34,0.92)"; rr(c, W / 2 - 330, H / 2 - 48, 660, 96, 48); c.fill();
+      c.strokeStyle = "#ffaa00"; c.lineWidth = 3; rr(c, W / 2 - 330, H / 2 - 48, 660, 96, 48); c.stroke();
+      c.fillStyle = "#ffaa00"; c.font = F(700, 38); c.textAlign = "center"; c.fillText("Weak network → 480p", W / 2, H / 2 + 13); c.textAlign = "left"; c.globalAlpha = 1;
+    }
+    c.restore();
   };
 
   HUD.px = function (S, v) {
