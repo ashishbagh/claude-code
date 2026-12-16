@@ -3,39 +3,39 @@
   {
    "id": "s1-hook",
    "start": 0,
-   "length": 19.356,
-   "speech": 18.756
+   "length": 14.304,
+   "speech": 13.704
   },
   {
    "id": "s2-pipeline",
-   "start": 19.356,
+   "start": 14.304,
    "length": 20.636,
    "speech": 20.036
   },
   {
    "id": "s3-abr",
-   "start": 39.992,
+   "start": 34.94,
    "length": 16.247,
    "speech": 15.647
   },
   {
    "id": "s3b-others",
-   "start": 56.239,
+   "start": 51.187,
    "length": 25.286,
    "speech": 24.686
   },
   {
    "id": "s4-spike",
-   "start": 81.525,
+   "start": 76.473,
    "length": 22.569,
    "speech": 21.969
   },
   {
    "id": "s5-outro",
-   "start": 104.094,
+   "start": 99.042,
    "length": 6.619,
    "speech": 4.519
   }
  ],
- "total": 110.713
+ "total": 105.661
 }
