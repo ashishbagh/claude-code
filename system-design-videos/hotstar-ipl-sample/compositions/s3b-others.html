@@ -1,0 +1,122 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #s3b-title h1 { font-size: 72px; letter-spacing: 0.12em; }
+    #s3b-title hr { width: 360px; margin: 12px 0 8px; }
+    .s3b-card { left: 76px; top: 486px; width: 928px; padding: 12px 24px 14px; opacity: 0; }
+    .s3b-card .lb { font-size: 32px; }
+    .s3b-card .v { font-size: 40px; }
+    .s3b-card .s { font-size: 32px; margin-top: 6px; }
+    .s3b-page { position: absolute; left: 76px; top: 680px; width: 928px; height: 440px; opacity: 0; }
+    .s3b-page text { font-family: "HUD Sans", sans-serif; }
+    #s3b-src { position: absolute; left: 76px; right: 76px; top: 1112px; color: var(--h-muted); font: 500 24px var(--hs);
+      letter-spacing: 0.08em; text-align: right; opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="s3b-others" data-width="1080" data-height="1920"
+       data-composition-variables='[{"id":"T","type":"number","label":"Scene length (s)","default":20}]'>
+    <canvas id="s3b-canvas" class="h-canvas"></canvas>
+    <div class="h-frame"><i></i><i></i><i></i><i></i></div>
+    <div class="h-meta top"><span>STREAMING // <b>BEYOND HOTSTAR</b></span><span id="s3b-st">FACT 0/3</span></div>
+    <div class="h-title" id="s3b-title" style="opacity:1"><h1>BIG PLAYERS</h1><hr><p>Netflix · YouTube · Apple</p></div>
+
+    <!-- fact 1: Netflix per-title encoding -->
+    <div class="h-card s3b-card" id="s3b-c0" style="--c:#ff3e55"><div class="r"><span><span class="ix">01</span><span class="lb">Netflix</span></span><span class="v">since 2015</span></div>
+      <div class="s">Per-title encoding: har title ka <b style="color:#ffaa00">apna</b> quality ladder</div></div>
+    <svg class="s3b-page" id="s3b-p0" viewBox="0 0 928 440">
+      <text x="0" y="34" fill="#22ff88" font-size="34" font-weight="700" letter-spacing="3">CARTOON</text>
+      <text x="480" y="34" fill="#ff5470" font-size="34" font-weight="700" letter-spacing="3">ACTION FILM</text>
+      <g id="s3b-lad"></g>
+      <text x="0" y="430" fill="#7fb3bf" font-size="26">bar = bits needed per quality (illustrative)</text>
+    </svg>
+
+    <!-- fact 2: Netflix Open Connect -->
+    <div class="h-card s3b-card" id="s3b-c1" style="--c:#00d9ff"><div class="r"><span><span class="ix">02</span><span class="lb">Open Connect</span></span><span class="v">~95%</span></div>
+      <div class="s">Netflix ke servers ISP ke network ke andar · traffic direct</div></div>
+    <div class="s3b-page" id="s3b-p1"></div>
+
+    <!-- fact 3: DASH / HLS -->
+    <div class="h-card s3b-card" id="s3b-c2" style="--c:#9b5cff"><div class="r"><span><span class="ix">03</span><span class="lb">YouTube · Apple</span></span><span class="v">DASH · HLS</span></div>
+      <div class="s">Same idea: chhote chunks, har chunk alag quality</div></div>
+    <svg class="s3b-page" id="s3b-p2" viewBox="0 0 928 440">
+      <g id="s3b-chunks"></g>
+      <text x="0" y="400" fill="#7fb3bf" font-size="28">network ↓ → agla chunk kam quality · network ↑ → wapas HD</text>
+    </svg>
+    <div id="s3b-src">Sources: Netflix TechBlog 2015 · Netflix/APNIC 2018 · ISO MPEG-DASH 2012</div>
+
+    <div class="h-sub" id="s3b-s0"><span>Yahi trick <em>Netflix aur YouTube</em> bhi</span></div>
+    <div class="h-sub" id="s3b-s1"><span>Har movie ka <em>alag ladder</em></span></div>
+    <div class="h-sub" id="s3b-s2"><span>Servers <em>ISP ke andar</em></span></div>
+    <div class="h-sub" id="s3b-s3"><span>DASH / HLS: <em>chunk-by-chunk quality</em></span></div>
+  </div>
+  <script>
+    (function () {
+      const { T } = window.__hyperframes.getVariables();
+      const tl = gsap.timeline({ paused: true });
+      // voice cues (s): fact 1 / fact 2 / fact 3 start
+      const F = [3.5, 10.5, 17.1];
+      const NS = "http://www.w3.org/2000/svg";
+      const mk = (tag, a, parent) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, a[k]); parent.appendChild(e); return e; };
+
+      // fact 1: two bitrate ladders
+      const lad = document.getElementById("s3b-lad"), Q = ["1080p", "720p", "480p", "240p"];
+      const cart = [0.34, 0.22, 0.13, 0.06], act = [1.0, 0.62, 0.34, 0.14], bars = [];
+      [[cart, 0, "#22ff88"], [act, 480, "#ff5470"]].forEach(([v, x0, col]) => Q.forEach((q, i) => {
+        const y = 70 + i * 82;
+        mk("text", { x: x0, y: y + 44, fill: "#dcf6fb", "font-size": 30, "font-weight": 600 }, lad).textContent = q;
+        mk("rect", { x: x0 + 110, y: y + 14, width: 330, height: 40, fill: "rgba(255,255,255,0.05)", stroke: "#1f5866" }, lad);
+        bars.push([mk("rect", { x: x0 + 110, y: y + 14, width: 0, height: 40, fill: col, opacity: 0.85 }, lad), 330 * v[i], i]);
+      }));
+      // fact 3: chunk strip with per-chunk quality
+      const ch = document.getElementById("s3b-chunks");
+      const seq = ["1080p", "1080p", "720p", "480p", "480p", "720p", "1080p", "1080p"], qc = { "1080p": "#00d9ff", "720p": "#9b5cff", "480p": "#ffaa00" };
+      const chunks = seq.map((q, i) => {
+        const g = mk("g", { opacity: 0 }, ch), x = i * 116;
+        mk("rect", { x, y: 120, width: 104, height: 150, rx: 10, fill: qc[q], opacity: 0.18, stroke: qc[q], "stroke-width": 3 }, g);
+        mk("text", { x: x + 52, y: 190, fill: qc[q], "font-size": 30, "font-weight": 700, "text-anchor": "middle" }, g).textContent = q;
+        mk("text", { x: x + 52, y: 236, fill: "#7fb3bf", "font-size": 24, "text-anchor": "middle" }, g).textContent = "#" + (i + 1);
+        return g;
+      });
+      mk("text", { x: 0, y: 80, fill: "#dcf6fb", "font-size": 30, "font-weight": 600 }, ch).textContent = "4-sec chunks →";
+
+      // fact 2: hologram – ISP box with Netflix server inside, homes nearby
+      const S = HUD.stage(document.getElementById("s3b-canvas"), { cam: [0, 1.4, 16.5], look: [0, 0, 0], centerY: 870 });
+      const isp = HUD.wire(new THREE.BoxGeometry(3.8, 1.7, 1.8), { face: 0.03, color: 0x3d7bff }); S.scene.add(isp);
+      const oca = HUD.node("cdn"); oca.scale.setScalar(0.9); oca.position.set(-0.95, 0, 0); HUD.tint(oca, 0xff3e55); S.scene.add(oca);
+      const homes = HUD.node("phones"); homes.position.set(1.0, 0, 0); homes.scale.setScalar(1.25); S.scene.add(homes);
+      const link = HUD.lines([new THREE.Vector3(-0.45, 0, 0), new THREE.Vector3(0.3, 0, 0)], { color: 0xff3e55, opacity: 0.9 }); S.scene.add(link);
+      const far = HUD.wire(new THREE.SphereGeometry(0.35, 12, 8), { face: 0.02, color: 0x7fb3bf, angle: 1 }); far.position.set(-2.9, 0.9, -1.5); 
+      const farL = HUD.lines([new THREE.Vector3(-2.6, 0.75, -1.3), new THREE.Vector3(-1.3, 0.2, 0)], { color: 0x7fb3bf, opacity: 0.35 }); 
+      const p1 = document.getElementById("s3b-p1");
+      const tag = (txt, col) => { const d = document.createElement("div"); d.style.cssText = `position:absolute;font:700 30px var(--hs);letter-spacing:.12em;color:${col};white-space:nowrap`; d.textContent = txt; document.getElementById("root").appendChild(d); return d; };
+      const tIsp = tag("YOUR ISP NETWORK", "#3d7bff"), tOca = tag("NETFLIX SERVER", "#ff3e55"), tHome = tag("HOMES", "#ff3ea5");
+
+      // timeline: pages + subs
+      const page = (i, a, b) => {
+        tl.fromTo("#s3b-c" + i, { opacity: 0, x: 30 }, { opacity: 1, x: 0, duration: 0.35 }, a);
+        tl.to("#s3b-c" + i, { opacity: 0, duration: 0.25 }, b);
+        if (i !== 1) { tl.fromTo("#s3b-p" + i, { opacity: 0 }, { opacity: 1, duration: 0.35 }, a + 0.2); tl.to("#s3b-p" + i, { opacity: 0, duration: 0.25 }, b); }
+      };
+      page(0, F[0], F[1] - 0.1); page(1, F[1], F[2] - 0.1); page(2, F[2], 99);
+      tl.fromTo("#s3b-src", { opacity: 0 }, { opacity: 1, duration: 0.4 }, F[0] + 0.5);
+      [[0, 0.2, F[0]], [1, F[0] + 0.1, F[1]], [2, F[1] + 0.1, F[2]], [3, F[2] + 0.1, 99]].forEach(([i, a, b]) => {
+        tl.fromTo("#s3b-s" + i, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.3 }, a);
+        if (b < 99) tl.to("#s3b-s" + i, { opacity: 0, duration: 0.2 }, b);
+      });
+      const st = document.getElementById("s3b-st");
+      LC.drive(tl, T, (t) => {
+        HUD.text(st, "FACT " + (t < F[0] ? 0 : t < F[1] ? 1 : t < F[2] ? 2 : 3) + "/3");
+        bars.forEach(([r, w, i]) => r.setAttribute("width", (w * LC.smooth(LC.prog(t, F[0] + 0.5 + i * 0.25, 0.6))).toFixed(1)));
+        chunks.forEach((g, i) => g.setAttribute("opacity", LC.prog(t, F[2] + 0.6 + i * 0.45, 0.3).toFixed(2)));
+        // fact 2 hologram visible only on its page
+        const on = LC.prog(t, F[1], 0.5) * (1 - LC.prog(t, F[2] - 0.2, 0.3));
+        [isp, oca, homes, link].forEach((o) => HUD.alpha(o, on));
+        isp.rotation.y = oca.rotation.y = -0.25 + 0.1 * Math.sin(t * 0.4);
+        oca.rotation.y = t * 0.5; homes.rotation.y = -0.2;
+        S.render();
+        const place = (el, v, dx, dy) => { const p = HUD.px(S, v); el.style.left = (p.x + dx) + "px"; el.style.top = (p.y + dy) + "px"; el.style.opacity = on; };
+        place(tIsp, [-1.9, 0.95, 0.9], 0, -44); place(tOca, [-0.95, -0.62, 0], -125, 6); place(tHome, [1.0, -0.62, 0], -50, 6);
+      });
+      window.__timelines["s3b-others"] = tl;
+    })();
+  </script>
+</template>

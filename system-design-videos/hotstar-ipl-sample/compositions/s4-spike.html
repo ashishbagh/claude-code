@@ -7,6 +7,9 @@
       filter: drop-shadow(0 0 4px rgba(243, 184, 96, 0.8)); }
     #s4-graph text { font: 700 28px "HUD Sans", sans-serif; letter-spacing: 0.1em; }
     #s4-cnt { left: 636px; top: 318px; width: 368px; }
+    #s4-rec { left: 76px; top: 520px; width: 928px; opacity: 0; --c: #ffd23f; padding: 14px 26px 16px; }
+    #s4-rec .v { font-size: 84px; color: #ffd23f; }
+    #s4-rec .s { font-size: 32px; }
   </style>
   <div id="root" data-composition-id="s4-spike" data-width="1080" data-height="1920"
        data-composition-variables='[{"id":"T","type":"number","label":"Scene length (s)","default":11}]'>
@@ -24,6 +27,9 @@
       <text id="s4-pk" x="560" y="40" fill="#f3b860" opacity="0">DHONI WALKS IN</text>
     </svg>
     <div class="h-lock" id="s4-lock"><i></i><i></i><i></i><i></i><b>PEAK · ABSORBED</b></div>
+    <div class="h-card" id="s4-rec"><div class="r"><span><span class="ix">★</span><span class="lb">World record · 2019</span></span><span class="v">2.53<small>Cr</small></span></div>
+      <div class="s">IND vs NZ, World Cup semi-final · concurrent viewers on Hotstar · servers pre-warmed before the match</div></div>
+    <div class="h-sub" id="s4-s3"><span>2019 semi-final: <em>2.53 crore</em> ek saath</span></div>
     <div class="h-sub" id="s4-s0"><span>Autoscaling <em>slow</em> hai, spike seconds mein aata hai</span></div>
     <div class="h-sub" id="s4-s1"><span>Isliye toss se pehle hi <em>pre-scale</em></span></div>
     <div class="h-sub" id="s4-s2"><span>Spike aaya, servers <em>pehle se ready</em> ✓</span></div>
@@ -37,12 +43,13 @@
       for (let r = 0; r < 2; r++) for (let c = 0; c < 6; c++) {
         const n = HUD.node("rack"); n.position.set(-1.875 + c * 0.75, r ? -0.55 : 0.55, r * 0.4); n.scale.setScalar(0.85); HUD.tint(n, racks.length < 4 ? HUD.PAL.server : HUD.PAL.serverNew); S.scene.add(n); racks.push(n);
       }
-      const PRE0 = 4.9, PRE1 = 7.4, TOSS = 5.0, PEAK = 9.5;   // synced to the voice-over
+      const PRE0 = 4.9, PRE1 = 7.4, TOSS = 5.0, PEAK = 9.5, REC = 13.1;   // synced to the voice-over
       const xOf = (t) => t <= TOSS ? 0.27 * t / TOSS : t <= PEAK ? 0.27 + 0.41 * (t - TOSS) / (PEAK - TOSS) : Math.min(1, 0.68 + 0.32 * (t - PEAK) / (T - 0.8 - PEAK));
-      [["#s4-s0", 0.4, PRE0], ["#s4-s1", PRE0 + 0.2, PEAK - 0.3], ["#s4-s2", PEAK - 0.1, 99]].forEach(([s, a, b]) => {
+      [["#s4-s0", 0.4, PRE0], ["#s4-s1", PRE0 + 0.2, PEAK - 0.3], ["#s4-s2", PEAK - 0.1, REC - 0.1], ["#s4-s3", REC, 99]].forEach(([s, a, b]) => {
         tl.fromTo(s, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.3 }, a);
         if (b < 99) tl.to(s, { opacity: 0, duration: 0.2 }, b);
       });
+      tl.fromTo("#s4-rec", { opacity: 0, y: 30, scale: 0.96 }, { opacity: 1, y: 0, scale: 1, duration: 0.45 }, REC);
       tl.fromTo("#s4-cnt", { opacity: 0, x: 30 }, { opacity: 1, x: 0, duration: 0.35 }, 0.5);
       tl.fromTo("#s4-graph", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 0.6);
       tl.fromTo(["#s4-toss", "#s4-tt"], { opacity: 0 }, { opacity: 1, duration: 0.3 }, TOSS);
@@ -53,7 +60,7 @@
       const n = document.getElementById("s4-n"), cs = document.getElementById("s4-cs"), stt = document.getElementById("s4-st"), lock = document.getElementById("s4-lock");
       LC.drive(tl, T, (t) => {
         const ready = 4 + Math.round(8 * LC.prog(t, PRE0, PRE1 - PRE0));
-        racks.forEach((rk, i) => { HUD.reveal(rk, i < ready ? LC.prog(t, i < 4 ? 0.2 : PRE0 + (i - 4) * 0.28, 0.5) : 0, -0.6, 0.6); rk.rotation.y = 0.35 + 0.08 * Math.sin(t + i); });
+        racks.forEach((rk, i) => { HUD.reveal(rk, i < ready ? LC.prog(t, i < 4 ? 0.2 : PRE0 + (i - 4) * 0.28, 0.5) : 0, -0.6, 0.6); rk.rotation.y = 0.35 + 0.08 * Math.sin(t + i); if (t > REC) HUD.alpha(rk, 1 - 0.85 * LC.prog(t, REC, 0.4)); });
         S.render();
         HUD.text(n, String(ready)); HUD.text(stt, "SERVERS " + ready);
         HUD.text(cs, t < PRE0 ? "normal load" : t < PEAK - 0.3 ? "pre-scaling · before toss" : "spike absorbed");

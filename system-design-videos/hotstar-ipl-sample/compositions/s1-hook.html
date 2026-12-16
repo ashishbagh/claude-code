@@ -1,43 +1,70 @@
 <template>
   <style>
     #root { position: absolute; inset: 0; }
-    #s1-card { left: 76px; top: 1005px; width: 600px; }
+    #s1-round { position: absolute; left: 76px; right: 76px; top: 322px; color: var(--h-muted); font: 700 28px var(--hs); letter-spacing: 0.24em; }
+    #s1-round b { color: var(--h-cyan); }
+    .s1-bub { position: absolute; padding: 18px 26px 20px; border: 2px solid var(--c); background: color-mix(in srgb, var(--c) 10%, #03080b);
+      color: var(--h-ink); font: 600 40px/1.25 var(--hs); opacity: 0; }
+    .s1-bub .who { display: block; color: var(--c); font: 700 26px var(--hs); letter-spacing: 0.22em; margin-bottom: 8px; }
+    #s1-q { left: 76px; top: 378px; width: 780px; --c: #00d9ff; border-radius: 6px 28px 28px 28px; }
+    #s1-q .n { color: #ffd23f; font: 500 46px var(--hd); }
+    #s1-a { right: 76px; top: 640px; width: 600px; --c: #ffaa00; border-radius: 28px 6px 28px 28px; text-align: right; }
+    #s1-stamp { position: absolute; left: 300px; top: 650px; padding: 10px 26px; border: 6px solid #ff4d6d; color: #ff4d6d;
+      font: 800 64px var(--hs); letter-spacing: 0.08em; background: rgba(40, 4, 10, 0.85); transform: rotate(-8deg); opacity: 0;
+      text-shadow: 0 0 14px rgba(255, 77, 109, 0.7); box-shadow: 0 0 30px rgba(255, 77, 109, 0.35); }
+    #s1-vs { position: absolute; left: 76px; right: 76px; top: 800px; display: flex; gap: 18px; }
+    .s1-chip { flex: 1; padding: 14px 20px; border: 2px solid var(--c); background: color-mix(in srgb, var(--c) 12%, #03080b); opacity: 0; }
+    .s1-chip span { display: block; color: var(--c); font: 700 28px var(--hs); letter-spacing: 0.2em; }
+    .s1-chip b { display: block; color: var(--h-ink); font: 500 56px/1.1 var(--hd); }
   </style>
   <div id="root" data-composition-id="s1-hook" data-width="1080" data-height="1920"
-       data-composition-variables='[{"id":"T","type":"number","label":"Scene length (s)","default":9}]'>
+       data-composition-variables='[{"id":"T","type":"number","label":"Scene length (s)","default":19}]'>
     <canvas id="s1-canvas" class="h-canvas"></canvas>
     <div class="h-frame"><i></i><i></i><i></i><i></i></div>
-    <div class="h-meta top"><span>IPL // <b>LIVE SCAN</b></span><span id="s1-st">STREAM · ARMED</span></div>
-    <div class="h-title" id="s1-title"><h1>IPL LIVE</h1><hr><p>Hotstar · System Design</p><small>Crore log. Ek hi second.</small></div>
-    <div class="h-lock" id="s1-lock"><i></i><i></i><i></i><i></i><b>TGT 01 · STADIUM FEED</b></div>
-    <div class="h-card" id="s1-card"><div class="r"><span><span class="ix">01</span><span class="lb">Peak viewers</span></span><span class="v"><span id="s1-v">6.52</span><small>Cr</small></span></div>
-      <div class="s">ek saath · JioHotstar, T20 WC 2026 semi</div></div>
-    <div class="h-sub" id="s1-sub"><span>Ek ball. <em>6.5 crore</em> phones. Same second.</span></div>
-    <div class="h-meta bot"><span id="s1-m1">HOLO.0418 · Y 1.16 M</span><span id="s1-m2">35.5° · 9.7°</span></div>
+    <div class="h-meta top"><span>HOTSTAR // <b>SYSTEM DESIGN</b></span><span id="s1-st">● REC · INTERVIEW</span></div>
+    <div id="s1-round">SYSTEM DESIGN INTERVIEW · <b>ROUND 2</b></div>
+    <div class="s1-bub" id="s1-q"><span class="who">INTERVIEWER</span>Cricket match, <span class="n" id="s1-n">6.5 Cr</span> log ek saath live. Smooth streaming ke liye kya karoge?</div>
+    <div class="s1-bub" id="s1-a"><span class="who">CANDIDATE</span>Bas servers scale kar do!</div>
+    <div id="s1-stamp">✕ GALAT JAWAB</div>
+    <div id="s1-vs">
+      <div class="s1-chip" id="s1-c0" style="--c:#ff4d6d"><span>SPIKE AATA HAI</span><b>seconds</b></div>
+      <div class="s1-chip" id="s1-c1" style="--c:#ffaa00"><span>SCALING LETI HAI</span><b>minutes</b></div>
+    </div>
+    <div class="h-lock" id="s1-lock"><i></i><i></i><i></i><i></i><b id="s1-tag">TGT · STADIUM</b></div>
+    <div class="h-sub" id="s1-s0"><span>Toh <em>sahi jawab</em> kya hai?</span></div>
   </div>
   <script>
     (function () {
       const { T } = window.__hyperframes.getVariables();
       const tl = gsap.timeline({ paused: true });
-      const S = HUD.stage(document.getElementById("s1-canvas"), { cam: [0, 7.0, 23], look: [0, 0.5, 0], centerY: 820 });
+      // voice cues: question 0-8.4 (crore 2.56-4.1) · candidate 8.64 · "galat jawab" 12.05 · spike/seconds 13.2 · scaling/minutes 15.2 · "sahi jawab" 17.24
+      const S = HUD.stage(document.getElementById("s1-canvas"), { cam: [0, 7.0, 31], look: [0, 0.5, 0], centerY: 1110 });
       const plat = HUD.platform(3.5); S.scene.add(plat);
       const st = HUD.stadium(); S.scene.add(st);
-      tl.fromTo("#s1-title", { opacity: 1, y: 0 }, { opacity: 1, y: 0, duration: 0.1 }, 0);     // on screen from frame 0
-      tl.fromTo("#s1-card", { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.4 }, 3.2);
-      tl.fromTo("#s1-sub", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.35 }, 5.0);
-      const lock = document.getElementById("s1-lock"), v = document.getElementById("s1-v");
-      const m1 = document.getElementById("s1-m1"), m2 = document.getElementById("s1-m2"), stt = document.getElementById("s1-st");
+      tl.fromTo("#s1-round", { opacity: 0 }, { opacity: 1, duration: 0.2 }, 0);
+      tl.fromTo("#s1-q", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.3 }, 0.05);
+      tl.fromTo("#s1-a", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.3 }, 8.6);
+      tl.fromTo("#s1-stamp", { opacity: 0, scale: 2.4 }, { opacity: 1, scale: 1, duration: 0.22, ease: "power3.in" }, 12.0);
+      tl.to("#s1-a", { opacity: 0.45, duration: 0.2 }, 12.1);
+      tl.fromTo("#s1-c0", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.3 }, 13.2);
+      tl.fromTo("#s1-c1", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.3 }, 15.2);
+      tl.fromTo("#s1-s0", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.3 }, 17.2);
+      const n = document.getElementById("s1-n"), lock = document.getElementById("s1-lock"), tag = document.getElementById("s1-tag"), stt = document.getElementById("s1-st");
       LC.drive(tl, T, (t) => {
         plat.rotation.y = t * 0.08; st.rotation.y = -0.05 + t * 0.035;
-        HUD.alpha(plat, LC.prog(t, 0.1, 0.8));
-        HUD.reveal(st, LC.prog(t, 0.3, 2.6), -0.2, 1.7);
+        HUD.alpha(plat, LC.prog(t, 0.0, 0.6));
+        HUD.reveal(st, LC.prog(t, 0.2, 2.2), -0.2, 1.7);
         S.render();
+        // "6.5 crore" counts up while it is spoken
+        const k = 1 - Math.pow(1 - LC.prog(t, 0.2, 3.6), 3);
+        HUD.text(n, (6.52 * k).toFixed(2) + " Cr");
+        // spike vs scaling: the stadium lock goes red once the wrong answer is called out
+        const bad = t >= 12.0;
+        lock.style.setProperty("--c", bad ? "#ff4d6d" : "#00d9ff");
+        HUD.text(tag, t >= 17.2 ? "TGT · ARCHITECTURE ?" : bad ? "SPIKE · 6.5 Cr IN SECONDS" : "TGT · STADIUM");
         const c = HUD.px(S, [0, 0.3, 0]);
-        HUD.lock(lock, c.x, c.y, 300, 170, LC.prog(t, 2.8, 0.6));
-        HUD.text(v, HUD.scramble("6.52", LC.prog(t, 3.3, 1.3), t));
-        HUD.text(m1, "HOLO." + String(418 + Math.floor(t * 37)).padStart(4, "0") + " · Y 1.16 M");
-        HUD.text(m2, (35.5 + 0.4 * Math.sin(t)).toFixed(1) + "° · " + (9.7 + 0.3 * Math.cos(t * 0.7)).toFixed(1) + "°");
-        HUD.text(stt, t > 2.9 ? "SCAN COMPLETE · 1 VENUE" : "STREAM · ARMED");
+        HUD.lock(lock, c.x + (bad && t < 13 ? 6 * Math.sin(t * 40) : 0), c.y, 320, 170, LC.prog(t, 1.5, 0.5));
+        HUD.text(stt, Math.floor(t * 2) % 2 ? "● REC · INTERVIEW" : "○ REC · INTERVIEW");
       });
       window.__timelines["s1-hook"] = tl;
     })();
