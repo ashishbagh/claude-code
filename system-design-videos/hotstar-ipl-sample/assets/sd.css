@@ -19,7 +19,7 @@ html, body, [data-composition-id="main"], #bg {
 
 /* hologram canvas glow */
 .h-canvas { position: absolute; inset: 0; width: 1080px; height: 1920px;
-  filter: saturate(1.5) drop-shadow(0 0 2px rgba(255, 255, 255, 0.35)) drop-shadow(0 0 10px rgba(255, 255, 255, 0.12)); }  /* neutral glow keeps each part's own colour */
+  filter: saturate(1.6) brightness(1.25) drop-shadow(0 0 3px rgba(255, 255, 255, 0.5)) drop-shadow(0 0 16px rgba(255, 255, 255, 0.2)); }  /* neutral glow keeps each part's own colour */
 
 /* frame corners + metadata */
 .h-frame { position: absolute; left: 44px; right: 44px; top: 250px; bottom: 640px; pointer-events: none; }

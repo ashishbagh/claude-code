@@ -1,6 +1,6 @@
 {
   "hinglish": [
-    "Interviewer ने पूछा: cricket match में साढ़े छह करोड़ लोग एक साथ live देख रहे हैं. Smooth streaming के लिए क्या करोगे? Candidate बोला: बस servers scale कर दो. गलत जवाब! Spike seconds में आता है, और scaling में minutes लगते हैं. तो सही जवाब क्या है?",
+    "बस servers scale कर दो. गलत जवाब! cricket match में साढ़े छह करोड़ लोग एक साथ live देख रहे हैं. Spike seconds में आता है, और scaling में minutes लगते हैं. तो सही जवाब क्या है?",
     "Stadium का camera एक live feed भेजता है. Transcoder उसी feed को चार qualities में बनाता है. Packager video को चार second के छोटे chunks में काटता है. CDN ये chunks हर शहर के पास cache करता है. तो करोड़ों phones पास वाले server से video लेते हैं, origin पर load नहीं पड़ता.",
     "अब मान लो आप metro tunnel में हो, और network गिर गया. Player खुद अगला chunk 1080p की जगह 480p में मँगाता है. Picture थोड़ी soft होती है, पर buffering नहीं होती. इसे Adaptive Bitrate कहते हैं.",
     "यही trick Netflix और YouTube भी use करते हैं. Netflix हर movie के लिए अलग quality ladder बनाता है: cartoon को कम bits चाहिए, action film को ज़्यादा. Netflix के अपने servers, Open Connect, सीधे internet providers के network के अंदर लगे होते हैं. और YouTube DASH use करता है, Apple HLS: idea वही, छोटे chunks, और हर chunk अलग quality में.",

@@ -27,7 +27,7 @@
   };
 
   /** Wireframe of a geometry: bright edges + a very faint glass face. */
-  HUD.wire = function (geo, { color = CY, opacity = 1, face = 0.05, angle = 20 } = {}) {
+  HUD.wire = function (geo, { color = CY, opacity = 1, face = 0.1, angle = 20 } = {}) {
     const g = new THREE.Group();
     const lm = new THREE.LineBasicMaterial({ color, transparent: true, opacity, blending: THREE.AdditiveBlending, depthWrite: false });
     g.add(new THREE.LineSegments(new THREE.EdgesGeometry(geo, angle), lm));
@@ -108,7 +108,7 @@
       g.add(HUD.lines(sl, { opacity: 0.8 }));
     }
     if (HUD.PAL[kind] != null) HUD.tint(g, HUD.PAL[kind]);
-    g.traverse((o) => { if (o.isMesh) o.material.opacity = Math.min(0.35, o.material.opacity * 2.5 + 0.06); });   // tinted fill so the colour reads
+    g.traverse((o) => { if (o.isMesh) o.material.opacity = Math.min(0.5, o.material.opacity * 3 + 0.1); });   // tinted fill so the colour reads
     // app-screen mockups drawn onto the phone glass (flat UI inside the hologram)
     if (kind === "phoneL") {
       const scr = HUD.screen(2.12, 1.06, 1024, 512); scr.mesh.position.z = 0.075; g.add(scr.mesh); g.userData.screen = scr;
