@@ -1,0 +1,34 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+  </style>
+  <div id="root" data-composition-id="s5-walk3" data-width="1920" data-height="1080"
+       data-composition-variables='[{"id":"T","type":"number","label":"Scene length (s)","default":10},{"id":"S","type":"number","label":"Narration length (s)","default":9.4}]'>
+    <canvas id="s5-canvas" class="lc-fill"></canvas>
+    <div class="lc-header" id="s5-hdr"><span class="lc-badge">LeetCode 42</span><span class="lc-title">Trapping Rain Water</span><span class="lc-diff lc-hard">Hard</span></div>
+    <div class="mp-vals">
+      <div class="mp-box tr-lmax" id="s5-ba"><h4>LEFT MAX</h4><div class="lc-value" id="s5-va"></div></div>
+      <div class="mp-box tr-water" id="s5-bb"><h4>WATER</h4><div class="lc-value" id="s5-vb"></div></div>
+    </div>
+    <div class="mp-calc"><div class="lc-panel" id="s5-p">
+      <div class="mp-l" id="s5-l1">i=4: 4 − 2 = <b>+2</b></div>
+      <div class="mp-l" id="s5-l2">L meets R → stop</div>
+      <div class="mp-chip mp-win" id="s5-l3">water = 9 units 💧</div>
+    </div></div>
+  </div>
+  <script>
+    (function () {
+      const { T, S = T } = window.__hyperframes.getVariables();
+      const tl = gsap.timeline({ paused: true });
+      const fade = (sel, at, from = { y: 24 }) => tl.fromTo(sel, { opacity: 0, ...from }, { opacity: 1, x: 0, y: 0, scale: 1, duration: 0.45, ease: "power3.out" }, at);
+      const tw = Tw(document.getElementById("s5-canvas"));
+      ["#s5-ba", "#s5-bb"].forEach((s) => tl.set(s, { opacity: 1 }, 0));
+      fade("#s5-p", 0.02 * S); fade("#s5-l1", 0.04 * S); fade("#s5-l2", 0.51 * S); fade("#s5-l3", 0.75 * S, { scale: 0.85 });
+      Tw.vals(tl, "#s5-va", "4", []);
+      Tw.vals(tl, "#s5-vb", "7", [["9", 0.39 * S]]);
+      LC.drive(tl, T, (t) => tw.draw({ t, l: Tw.track(t, [[0, 3], [0.01, 4], [0.51 * S, 5]]), r: 5, lmax: t < 0.51 * S ? 4 : null,
+        fill: [0, 1, 1, 1, LC.prog(t, 0.06 * S, 1.0), 0], win: t > 0.75 * S ? 1 : 0, orbit: 0.07 * Math.sin((t / T) * Math.PI) }));
+      window.__timelines["s5-walk3"] = tl;
+    })();
+  </script>
+</template>

@@ -58,33 +58,43 @@ def _rms_db(path, ss=None, t=None):
     return float(m[-1]) if m and m[-1] != "-inf" else -120.0
 
 
-def cut_tail(path, speech_end=None):
-    """Gemini TTS often ends a clip with a short, very loud burst (~0.2 s, near 0 dBFS) after a silence gap.
-    Remove it: last silence gap -> short tail (<= 0.4 s) that is >= 8 dB louder than the speech overall."""
-    dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", path],
-                               capture_output=True, text=True).stdout)
-    log = subprocess.run(["ffmpeg", "-i", path, "-af", "silencedetect=n=-45dB:d=0.1", "-f", "null", "-"],
-                         capture_output=True, text=True).stderr
-    starts = [float(x) for x in re.findall(r"silence_start: ([\d.]+)", log)]
-    ends = [float(x) for x in re.findall(r"silence_end: ([\d.]+)", log)]
-    if not starts or not ends:
-        return
-    s, e = starts[-1], ends[-1] if len(ends) == len(starts) else dur
-    tail = dur - e
-    if not (0.03 < tail <= 0.5):
-        return
-    speech = _rms_db(path, t=s)
-    burst = _rms_db(path, ss=e, t=tail)
-    gap = e - s
-    loud = burst >= speech + 8                      # the typical near-0 dBFS burst
-    junk = gap >= 0.25 and burst <= speech - 10     # low hiss / blip after the final pause
-    if not (loud or junk or (tail <= 0.15 and gap >= 0.3)):
-        return            # a real last word – keep it
-    tmp = path + ".tmp.mp3"
-    cut = s + 0.08
+def _frames_db(path):
+    import math, struct, tempfile, wave
+    with tempfile.NamedTemporaryFile(suffix=".wav") as tmp:
+        subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", path, "-ac", "1", "-ar", "16000", tmp.name], check=True)
+        w = wave.open(tmp.name); n = w.getnframes(); d = struct.unpack("<%dh" % n, w.readframes(n)); w.close()
+    return [20 * math.log10(math.sqrt(sum(x * x for x in d[k:k + 320]) / 320) / 32768 + 1e-9) for k in range(0, n - 319, 320)]
+
+
+def cut_tail(path, script=None):
+    """Gemini TTS often ends a clip with a short burst (0.1-0.3 s, loud or static-like) right after the last word.
+    The last word decays to a quiet dip (<= -33 dB); a non-quiet blob after that dip in the final 0.4 s is the
+    burst. Cut at the dip, then (when `script` is given) re-check the transcription and undo the cut if a word was lost."""
+    db = _frames_db(path)
+    n = len(db)
+    if n < 40:
+        return False
+    lo = n - 20                                   # last 0.4 s
+    dip = None
+    for i in range(n - 1, lo - 1, -1):
+        if db[i] <= -33 and any(v > -30 for v in db[i + 1:]):
+            dip = i
+            break
+    if dip is None or (n - dip) * 0.02 > 0.32:
+        return False
+    cut = (dip + 1) * 0.02
+    bak, out = path + ".bak.mp3", path + ".tmp.mp3"
+    subprocess.run(["cp", path, bak], check=True)
     subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", path, "-t", f"{cut:.3f}", "-af",
-                    f"afade=t=out:st={max(0, cut - 0.06):.3f}:d=0.06", "-b:a", "160k", tmp], check=True)
-    os.replace(tmp, path)
+                    f"afade=t=out:st={max(0, cut - 0.04):.3f}:d=0.04", "-b:a", "160k", out], check=True)
+    os.replace(out, path)
+    if script:
+        c = check(path, script)
+        if not c.get("matches_script"):
+            os.replace(bak, path)                 # the cut ate a word – keep the original
+            return False
+    os.remove(bak)
+    return True
 
 
 def main():
@@ -120,7 +130,9 @@ def main():
         subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", raw] + trim +
                        ["-af", "silenceremove=start_periods=1:start_threshold=-50dB" + fade, "-ar", "44100", "-b:a", "160k", dst], check=True)
         os.remove(raw)
-        cut_tail(dst, float(c.get("speech_end_sec", 0)) - s0 if c.get("speech_end_sec") else None)
+        for _ in range(2):
+            if not cut_tail(dst, text):
+                break
         dur = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", dst],
                              capture_output=True, text=True).stdout.strip()
         print(f"s{i}: {dur}s ({a.voice}, {a.model})")

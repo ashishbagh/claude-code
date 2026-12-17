@@ -1,0 +1,20 @@
+{
+  "en": [
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+  ],
+  "hinglish": [
+    "Container के बाद अब boss level! चलो solve करते हैं LeetCode forty two, Trapping Rain Water. ये question Microsoft, Amazon, Google और Goldman Sachs के interviews में पूछा गया है. दीवारें हैं four, two, zero, three, two, five. बारिश के बाद कितना पानी रुकेगा?",
+    "हर index पर पानी है, left की सबसे ऊँची दीवार और right की सबसे ऊँची दीवार में से छोटी, माइनस अपनी height. Two pointers से: जिस side की दीवार छोटी है, उस side का पानी पक्का है, क्योंकि दूसरी side ज़्यादा ऊँची है.",
+    "Left पर four, right पर five. Four छोटा है, तो left side. Left max बना four. Index one पर height two, तो पानी four माइनस two, दो units. Total two.",
+    "Index two पर height zero, तो पानी चार units. Total six. Index three पर height three, पानी एक unit. Total seven. Right side पर five है, इसलिए left max पर भरोसा कर सकते हैं.",
+    "Index four पर height two, पानी दो units. Total nine. अब left और right मिल गए. Answer है nine units पानी.",
+    "Code देखते हैं. Left, right, left max, right max. जब तक left, right से छोटा है: अगर left की height छोटी है, तो left max update करो या पानी जोड़ो, फिर left आगे. वरना यही right side पर.",
+    "हर index एक बार, तो time O of n. सिर्फ चार variables, तो space O of one. देखने के लिए धन्यवाद! ऐसी और videos के लिए, YouTube और Instagram पर D S Algo A I को subscribe करो."
+  ]
+}

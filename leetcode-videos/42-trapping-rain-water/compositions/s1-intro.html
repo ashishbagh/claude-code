@@ -1,0 +1,33 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+  </style>
+  <div id="root" data-composition-id="s1-intro" data-width="1920" data-height="1080"
+       data-composition-variables='[{"id":"T","type":"number","label":"Scene length (s)","default":15.9},{"id":"S","type":"number","label":"Narration length (s)","default":15.3}]'>
+    <canvas id="s1-canvas" class="lc-fill"></canvas>
+    <div class="lc-header" id="s1-hdr"><span class="lc-badge">LeetCode 42</span><span class="lc-title">Trapping Rain Water</span><span class="lc-diff lc-hard">Hard</span></div>
+    <div class="lc-titlecard" data-hold>
+      <h1 id="s1-t-title">Trapping<br/>Rain Water</h1>
+      <p id="s1-t-sub">LeetCode 42 · Hard</p>
+      <div class="lc-asked" id="s1-t-asked">Asked at <b>Microsoft</b> · <b>Amazon</b> · <b>Google</b> · <b>Goldman Sachs</b></div>
+    </div>
+    <div class="mp-calc"><div class="lc-panel" id="s1-info">
+      <div class="mp-l" id="s1-l1">height = <b>[4, 2, 0, 3, 2, 5]</b></div>
+      <div class="mp-l" id="s1-l2">rain falls… how much <b>water</b> stays?</div>
+    </div></div>
+  </div>
+  <script>
+    (function () {
+      const { T, S = T } = window.__hyperframes.getVariables();
+      const tl = gsap.timeline({ paused: true });
+      const fade = (sel, at, from = { y: 24 }) => tl.fromTo(sel, { opacity: 0, ...from }, { opacity: 1, x: 0, y: 0, scale: 1, duration: 0.45, ease: "power3.out" }, at);
+      const tw = Tw(document.getElementById("s1-canvas"));
+      tl.set("#s1-hdr", { opacity: 0 }, 0);
+      LC.titleCard(tl, "s1", 0.36 * S, 0.68 * S);
+      tl.fromTo("#s1-hdr", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 0.69 * S);
+      fade("#s1-info", 0.7 * S); fade("#s1-l1", 0.71 * S); fade("#s1-l2", 0.88 * S);
+      LC.drive(tl, T, (t) => tw.draw({ t, appear: LC.prog(t, 0.7 * S, 0.2 * S), orbit: -0.1 + 0.1 * (t / T) }));
+      window.__timelines["s1-intro"] = tl;
+    })();
+  </script>
+</template>
