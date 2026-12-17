@@ -33,7 +33,7 @@
     scene.add(lvl);
     const lvlL = label("leftMax", "#38bdf8", 1.6, "800 100px Inter");
     const ptr = (txt, col) => { const c = new THREE.Mesh(new THREE.ConeGeometry(0.22, 0.4, 3), new THREE.MeshBasicMaterial({ color: col }));
-      c.rotation.x = -Math.PI / 2; scene.add(c); return { c, lbl: label(txt, "#" + col.toString(16).padStart(6, "0"), 0.9, "900 150px Inter") }; };
+      c.rotation.x = -Math.PI / 2; c.material.depthTest = false; c.renderOrder = 20; scene.add(c); return { c, lbl: label(txt, "#" + col.toString(16).padStart(6, "0"), 0.9, "900 120px Inter") }; };
     const PL = ptr("L", 0x38bdf8), PR = ptr("R", 0xf472b6);
 
     function draw(st) {
@@ -69,7 +69,7 @@
       [[PL, st.l], [PR, st.r]].forEach(([p, v]) => {
         p.c.visible = p.lbl.visible = v != null && appear > 0.5;
         if (v == null) return;
-        p.c.position.set(xOf(v), 0.05, 1.3); p.lbl.position.set(xOf(v), 0.5, 1.8); p.lbl.quaternion.copy(camera.quaternion);
+        p.c.position.set(xOf(v), 0.3, 1.95); p.lbl.position.set(xOf(v) + 0.42, 0.42, 1.95); p.lbl.quaternion.copy(camera.quaternion);
       });
       ctx.render();
     }
