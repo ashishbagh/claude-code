@@ -1,0 +1,424 @@
+{
+ "badge": "Watch Weekly First",
+ "title": "Thor ki qurbaaniyan",
+ "slug": "thor_sacrifices",
+ "width": 1080,
+ "height": 1920,
+ "styles": [
+  "assets/sw.css",
+  "assets/world.css",
+  "assets/wwf.css"
+ ],
+ "scripts": [
+  "assets/sw.js",
+  "assets/world.js"
+ ],
+ "captions": true,
+ "caption_top": 1150,
+ "caption_text": {
+  "hinglish": [
+   "15 saal, 9 films. Thor ne khoya: hathoda, aankh, maa, baap, bhai, ghar, aur pyaar. Lekin twist ye hai: inmein se kai cheezein usne khud chhodi. Chalo, pehli film se Doomsday tak.",
+   "2011. Ghamandi prince, to Odin ne powers chheen li. Bina powers ke Thor, Destroyer ke saamne khada ho gaya: meri jaan le lo, inhe chhod do. Usi pal hathoda laut aaya. Phir ek duniya bachane ke liye Bifrost tod diya, aur Jane tak ka raasta band.",
+   "2013. Maa Frigga chali gayi. Odin ne takht diya, Thor ne mana kar diya: main mahaan raja nahi, achha insaan banna chahta hoon.",
+   "2017. Odin gaye. Hela ne hathoda tod diya, aur ek aankh bhi gayi. Phir Hela ko rokne ke liye, Thor ne apna hi ghar, Asgard, jalne diya. Kyunki Asgard jagah nahi, log hain.",
+   "2018. Thanos ne Loki ko uski aankhon ke saamne maar diya. Phir naya hathiyar banane ke liye, Thor ne ek taare ki poori taaqat apne shareer par jheli.",
+   "Endgame mein raaj Valkyrie ko saunp diya. Love and Thunder mein Jane lauti, lekin uski baahon mein hi chali gayi. Jaate jaate Thor ne Gorr ki beti, Love, ko apna liya.",
+   "Aur ab Doomsday. Teaser mein Thor ghutno par, Odin se dua: ek baar aur ladne ki taaqat do, Love ke liye. Ab uske paas khone ko bas ek cheez bachi hai: khud.",
+   "Doomsday dekh li? Spoiler mat dena, bas comment karo: Thor ki sabse badi qurbaani kaunsi thi? Aur Watch Weekly First ko follow karo."
+  ]
+ },
+ "caption_highlight": [
+  "Thor",
+  "hathoda",
+  "aankh",
+  "maa",
+  "baap",
+  "bhai",
+  "ghar",
+  "pyaar",
+  "khud",
+  "Doomsday",
+  "2011",
+  "2013",
+  "2017",
+  "2018",
+  "Odin",
+  "Destroyer",
+  "Bifrost",
+  "Jane",
+  "Frigga",
+  "takht",
+  "Hela",
+  "Asgard",
+  "Thanos",
+  "Loki",
+  "taare",
+  "Endgame",
+  "Valkyrie",
+  "Love",
+  "Thunder",
+  "Gorr",
+  "comment",
+  "follow"
+ ],
+ "cover_at": 1.2,
+ "scenes": [
+  "s1-hook",
+  "s2-thor",
+  "s3-dark",
+  "s4-ragnarok",
+  "s5-iw",
+  "s6-jane",
+  "s7-doomsday",
+  "s8-share"
+ ],
+ "pad": 0.4,
+ "tracks": {
+  "hinglish": {
+   "audio": "assets/audio/hinglish",
+   "out": "out/thor_sacrifices_hinglish.mp4"
+  }
+ },
+ "voice": {
+  "hinglish": {
+   "engine": "gemini",
+   "voice": "Orus",
+   "model": "gemini-3.8-flash-tts"
+  }
+ },
+ "music": {
+  "file": "assets/music/thor_bed.mp3",
+  "volume": 0.1
+ },
+ "outro_hold": 0.8,
+ "theme": "story",
+ "chapters": {
+  "s1-hook": "# THOR KI QURBAANIYAN",
+  "s2-thor": "# FILM 1",
+  "s3-dark": "# FILM 3",
+  "s4-ragnarok": "# FILM 5",
+  "s5-iw": "# FILM 6",
+  "s6-jane": "# FILM 7 + 8",
+  "s7-doomsday": "# FILM 9",
+  "s8-share": "# COMMENT"
+ },
+ "headlines": {
+  "s1-hook": [
+   "*15 SAAL*, 9 FILMS",
+   "THOR NE *KHOYA*",
+   "*KHUD* CHHODA?"
+  ],
+  "s2-thor": [
+   "*2011*: THOR",
+   "*'MERI JAAN LE LO'*",
+   "*BIFROST* TODA"
+  ],
+  "s3-dark": [
+   "*2013*: DARK WORLD",
+   "*TAKHT*? NAHI"
+  ],
+  "s4-ragnarok": [
+   "*2017*: RAGNAROK",
+   "HATHODA + *AANKH*",
+   "*ASGARD* JALNE DIYA"
+  ],
+  "s5-iw": [
+   "*2018*: INFINITY WAR",
+   "*LOKI* GAYA",
+   "*TAARE* KI TAAQAT"
+  ],
+  "s6-jane": [
+   "*2019*: ENDGAME",
+   "*2022*: LOVE AND THUNDER",
+   "*LOVE* KO APNAYA"
+  ],
+  "s7-doomsday": [
+   "*2026*: DOOMSDAY",
+   "EK AAKHRI *DUA*",
+   "BACHA SIRF *KHUD*"
+  ],
+  "s8-share": [
+   "SABSE BADI *QURBAANI*?",
+   "FOLLOW *WATCH WEEKLY FIRST*"
+  ]
+ },
+ "sfx": [
+  {
+   "scene": "s1-hook",
+   "sec": 0.08,
+   "sound": "whoosh-short",
+   "volume": 0.161,
+   "align": "start"
+  },
+  {
+   "scene": "s2-thor",
+   "sec": 0.08,
+   "sound": "whoosh-short",
+   "volume": 0.161,
+   "align": "start"
+  },
+  {
+   "scene": "s3-dark",
+   "sec": 0.08,
+   "sound": "whoosh-short",
+   "volume": 0.161,
+   "align": "start"
+  },
+  {
+   "scene": "s4-ragnarok",
+   "sec": 0.08,
+   "sound": "whoosh-short",
+   "volume": 0.161,
+   "align": "start"
+  },
+  {
+   "scene": "s5-iw",
+   "sec": 0.08,
+   "sound": "whoosh-short",
+   "volume": 0.161,
+   "align": "start"
+  },
+  {
+   "scene": "s6-jane",
+   "sec": 0.08,
+   "sound": "whoosh-short",
+   "volume": 0.161,
+   "align": "start"
+  },
+  {
+   "scene": "s7-doomsday",
+   "sec": 0.08,
+   "sound": "whoosh-short",
+   "volume": 0.161,
+   "align": "start"
+  },
+  {
+   "scene": "s8-share",
+   "sec": 0.08,
+   "sound": "whoosh-short",
+   "volume": 0.161,
+   "align": "start"
+  },
+  {
+   "scene": "s1-hook",
+   "at": 0.15,
+   "sound": "pop",
+   "volume": 0.18
+  },
+  {
+   "scene": "s1-hook",
+   "at": 0.28,
+   "sound": "pop",
+   "volume": 0.18
+  },
+  {
+   "scene": "s1-hook",
+   "at": 0.31,
+   "sound": "pop",
+   "volume": 0.18
+  },
+  {
+   "scene": "s1-hook",
+   "at": 0.33,
+   "sound": "pop",
+   "volume": 0.18
+  },
+  {
+   "scene": "s1-hook",
+   "at": 0.37,
+   "sound": "pop",
+   "volume": 0.18
+  },
+  {
+   "scene": "s1-hook",
+   "at": 0.4,
+   "sound": "pop",
+   "volume": 0.18
+  },
+  {
+   "scene": "s1-hook",
+   "at": 0.6,
+   "sound": "impact-bass-1",
+   "volume": 0.22
+  },
+  {
+   "scene": "s2-thor",
+   "sec": 0.5,
+   "sound": "pop",
+   "volume": 0.2
+  },
+  {
+   "scene": "s3-dark",
+   "sec": 0.5,
+   "sound": "pop",
+   "volume": 0.2
+  },
+  {
+   "scene": "s4-ragnarok",
+   "sec": 0.5,
+   "sound": "pop",
+   "volume": 0.2
+  },
+  {
+   "scene": "s5-iw",
+   "sec": 0.5,
+   "sound": "pop",
+   "volume": 0.2
+  },
+  {
+   "scene": "s6-jane",
+   "sec": 0.5,
+   "sound": "pop",
+   "volume": 0.2
+  },
+  {
+   "scene": "s7-doomsday",
+   "sec": 0.5,
+   "sound": "pop",
+   "volume": 0.2
+  },
+  {
+   "scene": "s2-thor",
+   "at": 0.09,
+   "sound": "pop",
+   "volume": 0.2
+  },
+  {
+   "scene": "s2-thor",
+   "at": 0.44,
+   "sound": "pop",
+   "volume": 0.2
+  },
+  {
+   "scene": "s2-thor",
+   "at": 0.62,
+   "sound": "pop",
+   "volume": 0.2
+  },
+  {
+   "scene": "s2-thor",
+   "at": 0.91,
+   "sound": "error-buzz",
+   "volume": 0.08
+  },
+  {
+   "scene": "s3-dark",
+   "at": 0.16,
+   "sound": "error-buzz",
+   "volume": 0.08
+  },
+  {
+   "scene": "s3-dark",
+   "at": 0.34,
+   "sound": "error-buzz",
+   "volume": 0.08
+  },
+  {
+   "scene": "s3-dark",
+   "at": 0.51,
+   "sound": "ping",
+   "volume": 0.22
+  },
+  {
+   "scene": "s4-ragnarok",
+   "at": 0.06,
+   "sound": "error-buzz",
+   "volume": 0.08
+  },
+  {
+   "scene": "s4-ragnarok",
+   "at": 0.15,
+   "sound": "error-buzz",
+   "volume": 0.08
+  },
+  {
+   "scene": "s4-ragnarok",
+   "at": 0.22,
+   "sound": "error-buzz",
+   "volume": 0.08
+  },
+  {
+   "scene": "s4-ragnarok",
+   "at": 0.71,
+   "sound": "error-buzz",
+   "volume": 0.08
+  },
+  {
+   "scene": "s4-ragnarok",
+   "at": 0.84,
+   "sound": "ping",
+   "volume": 0.22
+  },
+  {
+   "scene": "s5-iw",
+   "at": 0.15,
+   "sound": "error-buzz",
+   "volume": 0.08
+  },
+  {
+   "scene": "s5-iw",
+   "at": 0.62,
+   "sound": "sparkle",
+   "volume": 0.2
+  },
+  {
+   "scene": "s6-jane",
+   "at": 0.1,
+   "sound": "error-buzz",
+   "volume": 0.08
+  },
+  {
+   "scene": "s6-jane",
+   "at": 0.46,
+   "sound": "error-buzz",
+   "volume": 0.08
+  },
+  {
+   "scene": "s6-jane",
+   "at": 0.84,
+   "sound": "ping",
+   "volume": 0.22
+  },
+  {
+   "scene": "s7-doomsday",
+   "at": 0.26,
+   "sound": "pop",
+   "volume": 0.2
+  },
+  {
+   "scene": "s7-doomsday",
+   "at": 0.57,
+   "sound": "ping",
+   "volume": 0.22
+  },
+  {
+   "scene": "s7-doomsday",
+   "at": 0.69,
+   "sound": "impact-bass-1",
+   "volume": 0.25
+  },
+  {
+   "scene": "s8-share",
+   "at": 0.27,
+   "sound": "pop",
+   "volume": 0.2
+  },
+  {
+   "scene": "s8-share",
+   "at": 0.72,
+   "sound": "pop",
+   "volume": 0.2
+  },
+  {
+   "scene": "s8-share",
+   "at": 0.93,
+   "sound": "ping",
+   "volume": 0.25
+  }
+ ],
+ "sources": [
+  "https://screenrant.com/avengers-doomsday-movie-spoilers/",
+  "https://www.thewrap.com/creative-content/movies/thor-avengers-doomsday-trailer/",
+  "https://au.variety.com/2025/film/global/thor-avengers-doomsday-teaser-chris-hemsworth-31499/"
+ ]
+}
