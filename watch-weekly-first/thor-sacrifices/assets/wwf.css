@@ -59,3 +59,8 @@
 .rc-h { font: 800 34px/1.2 var(--mono, monospace); color: #f5c542; letter-spacing: 1px; margin-bottom: 10px; }
 .rc-r { display: flex; align-items: center; gap: 18px; font: 800 38px/1.5 var(--sans); color: #fff; }
 .rc-r b { display: inline-flex; width: 50px; height: 50px; border-radius: 50%; background: #f5c542; color: #111; font-size: 32px; align-items: center; justify-content: center; }
+/* sad-story look */
+.hud-ctr { display: none; }
+.w-img.pg { filter: saturate(.72) brightness(.92) contrast(1.05); }
+.sw-scene::after { content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 5;
+  background: radial-gradient(ellipse at 50% 45%, transparent 45%, rgba(2,4,10,.65) 100%); }
