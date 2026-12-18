@@ -1,29 +1,30 @@
 <template>
-  <div id="root" data-composition-id="s7-doomsday" data-width="1080" data-height="1920"
-       data-composition-variables='[{"id":"T","type":"number","label":"Scene length (s)","default":16.44},{"id":"S","type":"number","label":"Narration length (s)","default":15.84}]'>
+  <div id="root" data-composition-id="s7-jane" data-width="1080" data-height="1920"
+       data-composition-variables='[{"id":"T","type":"number","label":"Scene length (s)","default":18.264},{"id":"S","type":"number","label":"Narration length (s)","default":17.664}]'>
    <div class="sw-scene">
     <div class="w-view"><div class="w-world" id="s7-world">
 <div class="w-img pg" style="left:0px;top:0;width:1080px;height:1920px;background-image:url(assets/img/storm.jpg)"></div>
 <div class="w-img pg" style="left:1080px;top:0;width:1080px;height:1920px;background-image:url(assets/img/destroyer.jpg)"></div>
 <div class="w-img pg" style="left:2160px;top:0;width:1080px;height:1920px;background-image:url(assets/img/throne.jpg)"></div>
 <div class="w-img pg" style="left:3240px;top:0;width:1080px;height:1920px;background-image:url(assets/img/burn.jpg)"></div>
-<div class="w-img pg" style="left:4320px;top:0;width:1080px;height:1920px;background-image:url(assets/img/star.jpg)"></div>
-<div class="w-img pg" style="left:5400px;top:0;width:1080px;height:1920px;background-image:url(assets/img/jane.jpg)"></div>
-<div class="w-img pg" style="left:6480px;top:0;width:1080px;height:1920px;background-image:url(assets/img/pray.jpg)"></div>
-<div class="w-img pg" style="left:7560px;top:0;width:1080px;height:1920px;background-image:url(assets/img/hall.jpg)"></div>
+<div class="w-img pg" style="left:4320px;top:0;width:1080px;height:1920px;background-image:url(assets/img/loki.jpg)"></div>
+<div class="w-img pg" style="left:5400px;top:0;width:1080px;height:1920px;background-image:url(assets/img/star.jpg)"></div>
+<div class="w-img pg" style="left:6480px;top:0;width:1080px;height:1920px;background-image:url(assets/img/jane.jpg)"></div>
+<div class="w-img pg" style="left:7560px;top:0;width:1080px;height:1920px;background-image:url(assets/img/pray.jpg)"></div>
+<div class="w-img pg" style="left:8640px;top:0;width:1080px;height:1920px;background-image:url(assets/img/hall.jpg)"></div>
 <div class="wi on tk" id="s7-t1" style="left:1145px;top:560px;"><div class="tn">1</div><div class="tb"><div class="tt">THOR</div><div class="ts">2011</div></div></div>
 <div class="wi on tk" id="s7-t2" style="left:2225px;top:560px;"><div class="tn">2</div><div class="tb"><div class="tt">THOR: THE DARK WORLD</div><div class="ts">2013</div></div></div>
 <div class="wi on tk" id="s7-t3" style="left:3305px;top:560px;"><div class="tn">3</div><div class="tb"><div class="tt">THOR: RAGNAROK</div><div class="ts">2017</div></div></div>
 <div class="wi on tk" id="s7-t4" style="left:4385px;top:560px;"><div class="tn">4</div><div class="tb"><div class="tt">AVENGERS: INFINITY WAR</div><div class="ts">2018</div></div></div>
-<div class="wi on tk" id="s7-t5" style="left:5465px;top:560px;"><div class="tn">5</div><div class="tb"><div class="tt">THOR: LOVE AND THUNDER</div><div class="ts">2022</div></div></div>
-<div class="wi tk" id="s7-t6" style="left:6545px;top:560px;"><div class="tn">6</div><div class="tb"><div class="tt">AVENGERS: DOOMSDAY</div><div class="ts">2026 · TEASER</div></div></div>
+<div class="wi tk" id="s7-t6" style="left:6545px;top:560px;"><div class="tn">5</div><div class="tb"><div class="tt">THOR: LOVE AND THUNDER</div><div class="ts">2022</div></div></div>
+<div class="wi tk" id="s7-t7" style="left:7625px;top:560px;"><div class="tn">6</div><div class="tb"><div class="tt">AVENGERS: DOOMSDAY</div><div class="ts">2026 · TEASER</div></div></div>
     </div></div>
     <div class="w-shade"></div>
 
-    <div class="hud-tag"># 2026</div>
+    <div class="hud-tag"># 2022</div>
     <div class="hud-ctr"><div class="l"></div><div class="v" id="s7-cv"></div></div>
-    <div class="sw-h" id="s7-h0">EK AAKHRI <i>DUA</i></div>
-    <div class="sw-h" id="s7-h1">AAKHRI <i>APNA</i></div>
+    <div class="sw-h" id="s7-h0"><i>ALVIDA</i>, JANE</div>
+    <div class="sw-h" id="s7-h1">BACHI SIRF <i>LOVE</i></div>
    </div>
   </div>
   <script>
@@ -31,12 +32,12 @@
       const { T, S = T } = window.__hyperframes.getVariables();
       const tl = gsap.timeline({ paused: true });
       const at = (f) => f * S;
-      SW.heads(tl, "s7", [0, at(0.78)], T);
+      SW.heads(tl, "s7", [0, at(0.7)], T);
 WD.cam(tl, "#s7-world", [[0, 5940, 790, 1.04], [0.0, 7020, 790, 1, 1.5], [1.6, 7020, 790, 1.07, T - 2.0]]);
 SW.pop(tl, "#s7-t6", 0.8, { y: 30 });
 
       tl.to({}, { duration: 0.01 }, T - 0.01);
-      window.__timelines["s7-doomsday"] = tl;
+      window.__timelines["s7-jane"] = tl;
     })();
   </script>
 </template>

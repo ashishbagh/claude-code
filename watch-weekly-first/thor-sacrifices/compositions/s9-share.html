@@ -1,0 +1,51 @@
+<template>
+  <div id="root" data-composition-id="s9-share" data-width="1080" data-height="1920"
+       data-composition-variables='[{"id":"T","type":"number","label":"Scene length (s)","default":9.032},{"id":"S","type":"number","label":"Narration length (s)","default":7.632}]'>
+   <div class="sw-scene">
+    <div class="w-view"><div class="w-world" id="s9-world">
+<div class="w-img pg" style="left:0px;top:0;width:1080px;height:1920px;background-image:url(assets/img/storm.jpg)"></div>
+<div class="w-img pg" style="left:1080px;top:0;width:1080px;height:1920px;background-image:url(assets/img/destroyer.jpg)"></div>
+<div class="w-img pg" style="left:2160px;top:0;width:1080px;height:1920px;background-image:url(assets/img/throne.jpg)"></div>
+<div class="w-img pg" style="left:3240px;top:0;width:1080px;height:1920px;background-image:url(assets/img/burn.jpg)"></div>
+<div class="w-img pg" style="left:4320px;top:0;width:1080px;height:1920px;background-image:url(assets/img/loki.jpg)"></div>
+<div class="w-img pg" style="left:5400px;top:0;width:1080px;height:1920px;background-image:url(assets/img/star.jpg)"></div>
+<div class="w-img pg" style="left:6480px;top:0;width:1080px;height:1920px;background-image:url(assets/img/jane.jpg)"></div>
+<div class="w-img pg" style="left:7560px;top:0;width:1080px;height:1920px;background-image:url(assets/img/pray.jpg)"></div>
+<div class="w-img pg" style="left:8640px;top:0;width:1080px;height:1920px;background-image:url(assets/img/hall.jpg)"></div>
+<div class="wi on tk" id="s9-t1" style="left:1145px;top:560px;"><div class="tn">1</div><div class="tb"><div class="tt">THOR</div><div class="ts">2011</div></div></div>
+<div class="wi on tk" id="s9-t2" style="left:2225px;top:560px;"><div class="tn">2</div><div class="tb"><div class="tt">THOR: THE DARK WORLD</div><div class="ts">2013</div></div></div>
+<div class="wi on tk" id="s9-t3" style="left:3305px;top:560px;"><div class="tn">3</div><div class="tb"><div class="tt">THOR: RAGNAROK</div><div class="ts">2017</div></div></div>
+<div class="wi on tk" id="s9-t4" style="left:4385px;top:560px;"><div class="tn">4</div><div class="tb"><div class="tt">AVENGERS: INFINITY WAR</div><div class="ts">2018</div></div></div>
+<div class="wi on tk" id="s9-t6" style="left:6545px;top:560px;"><div class="tn">5</div><div class="tb"><div class="tt">THOR: LOVE AND THUNDER</div><div class="ts">2022</div></div></div>
+<div class="wi on tk" id="s9-t7" style="left:7625px;top:560px;"><div class="tn">6</div><div class="tb"><div class="tt">AVENGERS: DOOMSDAY</div><div class="ts">2026 · TEASER</div></div></div>
+    </div></div>
+    <div class="w-shade"></div>
+<div class="sw-chip" id="s9-c1" style="left:65px;top:585px;font-size:34px">💬 Comment: Thor</div>
+<div class="sw-cta" id="s9-cta" style="top:870px"><div class="q">💔 Thor ke liye</div>
+  <div class="sub ig" id="s9-sub"><span id="s9-s1">+ FOLLOW</span><span id="s9-s2">✓ FOLLOWING</span></div>
+  <div class="h">WATCH WEEKLY FIRST</div></div>
+    <div class="hud-tag"># COMMENT</div>
+    <div class="hud-ctr"><div class="l"></div><div class="v" id="s9-cv"></div></div>
+    <div class="sw-h" id="s9-h0">COMMENT: <i>THOR</i></div>
+    <div class="sw-h" id="s9-h1">FOLLOW <i>WATCH WEEKLY FIRST</i></div>
+   </div>
+  </div>
+  <script>
+    (function () {
+      const { T, S = T } = window.__hyperframes.getVariables();
+      const tl = gsap.timeline({ paused: true });
+      const at = (f) => f * S;
+      SW.heads(tl, "s9", [0, at(0.6)], T);
+WD.cam(tl, "#s9-world", [[0, 8100, 790, 1.04], [0.0, 9180, 790, 1, 1.5], [1.6, 9180, 790, 1.07, T - 2.0]]);
+SW.pop(tl, "#s9-c1", at(0.15), { x: -30 });
+SW.pop(tl, "#s9-cta", at(0.6), { scale: 0.85 });
+SW.pop(tl, "#s9-sub", at(0.68), { scale: 0.6 });
+tl.to("#s9-sub", { scale: 0.92, duration: 0.1, yoyo: true, repeat: 1 }, at(0.9));
+tl.set("#s9-s1", { display: "none" }, at(0.91)); tl.set("#s9-s2", { display: "inline" }, at(0.91));
+tl.set("#s9-sub", { background: "#3a4466" }, at(0.91));
+
+      tl.to({}, { duration: 0.01 }, T - 0.01);
+      window.__timelines["s9-share"] = tl;
+    })();
+  </script>
+</template>

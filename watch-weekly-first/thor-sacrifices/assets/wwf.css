@@ -64,3 +64,4 @@
 .w-img.pg { filter: saturate(.72) brightness(.92) contrast(1.05); }
 .sw-scene::after { content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 5;
   background: radial-gradient(ellipse at 50% 45%, transparent 45%, rgba(2,4,10,.65) 100%); }
+.w-world { width: 9720px; }

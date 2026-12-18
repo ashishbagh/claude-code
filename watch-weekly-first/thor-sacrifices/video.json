@@ -21,7 +21,8 @@
    "Sabse pehle, usse uski taaqat chheeni gayi. Phir use pyaar hua, Jane se. Lekin ek duniya ko bachane ke liye, use wo raasta todna pada... jo use Jane tak le jaata tha.",
    "Phir maa gayi. Ek jung mein. Aur wo waqt par pahunch bhi nahi paaya.",
    "Phir pita ne aakhri baar use dekha, aur hawa mein bikhar gaye. Usi din uska hathoda toota, ek aankh gayi... aur usne apna ghar, apni aankhon ke saamne jalte dekha.",
-   "Bacha tha bas ek bhai. Loki. Aur Thanos ne use, usi ke saamne maar diya. Usne ek taare ki aag jheli... phir bhi haar gaya.",
+   "Bacha tha bas ek bhai. Loki. Aur Thanos ne use, usi ke saamne maar diya.",
+   "Usne ek taare ki aag jheli... phir bhi haar gaya.",
    "Saalon baad, Jane lauti. Lekin is baar, alvida kehne. Uski baahon mein, aakhri baar muskurayi... aur chali gayi. Uske paas bachi bas ek chhoti si bachchi. Love.",
    "Aur ab, Doomsday se pehle, wo ghutno par hai. Us pita se dua maang raha hai, jo ab nahi hain. Bas ek baar aur ladne ki taaqat do. Uske liye... jo uska aakhri apna hai.",
    "Agar tumhari aankhein bhi nam hui, to comment mein likho: Thor. Aur Watch Weekly First ko follow karo."
@@ -54,10 +55,11 @@
   "s2-thor",
   "s3-dark",
   "s4-ragnarok",
-  "s5-iw",
-  "s6-jane",
-  "s7-doomsday",
-  "s8-share"
+  "s5-loki",
+  "s6-star",
+  "s7-jane",
+  "s8-doomsday",
+  "s9-share"
  ],
  "pad": 0.6,
  "tracks": {
@@ -84,10 +86,11 @@
   "s2-thor": "# 2011",
   "s3-dark": "# 2013",
   "s4-ragnarok": "# 2017",
-  "s5-iw": "# 2018",
-  "s6-jane": "# 2022",
-  "s7-doomsday": "# 2026",
-  "s8-share": "# COMMENT"
+  "s5-loki": "# 2018",
+  "s6-star": "# 2018",
+  "s7-jane": "# 2022",
+  "s8-doomsday": "# 2026",
+  "s9-share": "# COMMENT"
  },
  "headlines": {
   "s1-hook": [
@@ -105,19 +108,23 @@
    "*PITA*",
    "HATHODA. AANKH. *GHAR*."
   ],
-  "s5-iw": [
+  "s5-loki": [
    "AAKHRI *BHAI*",
+   "*LOKI*"
+  ],
+  "s6-star": [
+   "TAARE KI *AAG*",
    "PHIR BHI *HAAR*"
   ],
-  "s6-jane": [
+  "s7-jane": [
    "*ALVIDA*, JANE",
    "BACHI SIRF *LOVE*"
   ],
-  "s7-doomsday": [
+  "s8-doomsday": [
    "EK AAKHRI *DUA*",
    "AAKHRI *APNA*"
   ],
-  "s8-share": [
+  "s9-share": [
    "COMMENT: *THOR*",
    "FOLLOW *WATCH WEEKLY FIRST*"
   ]
@@ -145,28 +152,28 @@
    "align": "start"
   },
   {
-   "scene": "s5-iw",
+   "scene": "s6-star",
    "sec": 0.08,
    "sound": "whoosh-short",
    "volume": 0.09,
    "align": "start"
   },
   {
-   "scene": "s6-jane",
+   "scene": "s7-jane",
    "sec": 0.08,
    "sound": "whoosh-short",
    "volume": 0.09,
    "align": "start"
   },
   {
-   "scene": "s7-doomsday",
+   "scene": "s8-doomsday",
    "sec": 0.08,
    "sound": "whoosh-short",
    "volume": 0.09,
    "align": "start"
   },
   {
-   "scene": "s8-share",
+   "scene": "s9-share",
    "sec": 0.08,
    "sound": "whoosh-short",
    "volume": 0.09,
@@ -179,29 +186,43 @@
    "volume": 0.18
   },
   {
-   "scene": "s5-iw",
-   "at": 0.92,
+   "scene": "s6-star",
+   "at": 0.8,
    "sound": "impact-bass-1",
    "volume": 0.15,
    "dur": 1.0
   },
   {
-   "scene": "s7-doomsday",
+   "scene": "s8-doomsday",
    "at": 0.79,
    "sound": "impact-bass-1",
    "volume": 0.16
   },
   {
-   "scene": "s8-share",
+   "scene": "s9-share",
    "at": 0.6,
    "sound": "pop",
    "volume": 0.18
   },
   {
-   "scene": "s8-share",
+   "scene": "s9-share",
    "at": 0.91,
    "sound": "ping",
    "volume": 0.2
+  },
+  {
+   "scene": "s5-loki",
+   "sec": 0.08,
+   "sound": "whoosh-short",
+   "volume": 0.09,
+   "align": "start"
+  },
+  {
+   "scene": "s5-loki",
+   "at": 0.66,
+   "sound": "impact-bass-1",
+   "volume": 0.15,
+   "dur": 1.2
   }
  ],
  "sources": [

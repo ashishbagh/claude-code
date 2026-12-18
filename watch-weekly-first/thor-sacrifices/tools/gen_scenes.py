@@ -36,7 +36,7 @@ def ticket(i, sc, x, y, n, title, sub):
 
 
 
-PAGES = ["storm", "destroyer", "throne", "burn", "star", "jane", "pray", "hall"]
+PAGES = ["storm", "destroyer", "throne", "burn", "loki", "star", "jane", "pray", "hall"]
 IMGS = [(i * 1080, k) for i, k in enumerate(PAGES)]
 
 def tag(i, sc, x, y, col, text, final="on"):
@@ -46,9 +46,9 @@ def tag(i, sc, x, y, col, text, final="on"):
 ticket("t1", "s2-thor", 1145, 560, "1", "THOR", "2011")
 ticket("t2", "s3-dark", 2225, 560, "2", "THOR: THE DARK WORLD", "2013")
 ticket("t3", "s4-ragnarok", 3305, 560, "3", "THOR: RAGNAROK", "2017")
-ticket("t4", "s5-iw", 4385, 560, "4", "AVENGERS: INFINITY WAR", "2018")
-ticket("t5", "s6-jane", 5465, 560, "5", "THOR: LOVE AND THUNDER", "2022")
-ticket("t6", "s7-doomsday", 6545, 560, "6", "AVENGERS: DOOMSDAY", "2026 · TEASER")
+ticket("t4", "s5-loki", 4385, 560, "4", "AVENGERS: INFINITY WAR", "2018")
+ticket("t6", "s7-jane", 6545, 560, "5", "THOR: LOVE AND THUNDER", "2022")
+ticket("t7", "s8-doomsday", 7625, 560, "6", "AVENGERS: DOOMSDAY", "2026 · TEASER")
 
 EXTRA = {}
 PATHS = []
@@ -91,10 +91,11 @@ WD.cam(tl, "#P-world", [[0, 540, 790, 1.14], [0.05, 540, 790, 1.0, T - 0.1]]);
 SCENES["s2-thor"] = dict(times="[0, at(0.43)]", ctr=("", ""), js=cam(1) + """\nSW.pop(tl, "#P-t1", 0.8, { y: 30 });\n""", body="")
 SCENES["s3-dark"] = dict(times="[0]", ctr=("", ""), js=cam(2) + """\nSW.pop(tl, "#P-t2", 0.8, { y: 30 });\n""", body="")
 SCENES["s4-ragnarok"] = dict(times="[0, at(0.39)]", ctr=("", ""), js=cam(3) + """\nSW.pop(tl, "#P-t3", 0.8, { y: 30 });\n""", body="")
-SCENES["s5-iw"] = dict(times="[0, at(0.88)]", ctr=("", ""), js=cam(4) + """\nSW.pop(tl, "#P-t4", 0.8, { y: 30 });\n""", body="")
-SCENES["s6-jane"] = dict(times="[0, at(0.7)]", ctr=("", ""), js=cam(5) + """\nSW.pop(tl, "#P-t5", 0.8, { y: 30 });\n""", body="")
-SCENES["s7-doomsday"] = dict(times="[0, at(0.78)]", ctr=("", ""), js=cam(6) + """\nSW.pop(tl, "#P-t6", 0.8, { y: 30 });\n""", body="")
-SCENES["s8-share"] = dict(times="[0, at(0.6)]", ctr=("", ""), js=cam(7) + """
+SCENES["s5-loki"] = dict(times="[0, at(0.41)]", ctr=("", ""), js=cam(4) + """\nSW.pop(tl, "#P-t4", 0.8, { y: 30 });\n""", body="")
+SCENES["s6-star"] = dict(times="[0, at(0.76)]", ctr=("", ""), js=cam(5) + """\n""", body="")
+SCENES["s7-jane"] = dict(times="[0, at(0.7)]", ctr=("", ""), js=cam(6) + """\nSW.pop(tl, "#P-t6", 0.8, { y: 30 });\n""", body="")
+SCENES["s8-doomsday"] = dict(times="[0, at(0.78)]", ctr=("", ""), js=cam(7) + """\nSW.pop(tl, "#P-t7", 0.8, { y: 30 });\n""", body="")
+SCENES["s9-share"] = dict(times="[0, at(0.6)]", ctr=("", ""), js=cam(8) + """
 SW.pop(tl, "#P-c1", at(0.15), { x: -30 });
 SW.pop(tl, "#P-cta", at(0.6), { scale: 0.85 });
 SW.pop(tl, "#P-sub", at(0.68), { scale: 0.6 });
