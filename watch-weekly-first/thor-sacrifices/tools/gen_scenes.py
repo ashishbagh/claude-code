@@ -85,7 +85,7 @@ def ctr(vals):
 
 
 SCENES = {}
-SCENES["s1-hook"] = dict(times="[0, at(0.63)]", ctr=("", ""), js="""
+SCENES["s1-hook"] = dict(times="[0, at(0.66)]", ctr=("", ""), js="""
 WD.cam(tl, "#P-world", [[0, 540, 790, 1.14], [0.05, 540, 790, 1.0, T - 0.1]]);
 """, body="")
 SCENES["s2-thor"] = dict(times="[0, at(0.43)]", ctr=("", ""), js=cam(1) + """\nSW.pop(tl, "#P-t1", 0.8, { y: 30 });\n""", body="")

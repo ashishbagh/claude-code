@@ -3,51 +3,51 @@
   {
    "id": "s1-hook",
    "start": 0,
-   "length": 14.16,
-   "speech": 13.56
+   "length": 18.456,
+   "speech": 17.856
   },
   {
    "id": "s2-thor",
-   "start": 14.16,
-   "length": 13.608,
-   "speech": 13.008
+   "start": 18.456,
+   "length": 16.488,
+   "speech": 15.888
   },
   {
    "id": "s3-dark",
-   "start": 27.768,
-   "length": 5.52,
-   "speech": 4.92
+   "start": 34.944,
+   "length": 6.624,
+   "speech": 6.024
   },
   {
    "id": "s4-ragnarok",
-   "start": 33.288,
-   "length": 12.24,
-   "speech": 11.64
+   "start": 41.568,
+   "length": 14.976,
+   "speech": 14.376
   },
   {
    "id": "s5-iw",
-   "start": 45.528,
-   "length": 12.144,
-   "speech": 11.544
+   "start": 56.544,
+   "length": 14.52,
+   "speech": 13.92
   },
   {
    "id": "s6-jane",
-   "start": 57.672,
-   "length": 14.28,
-   "speech": 13.68
+   "start": 71.064,
+   "length": 18.264,
+   "speech": 17.664
   },
   {
    "id": "s7-doomsday",
-   "start": 71.952,
-   "length": 13.56,
-   "speech": 12.96
+   "start": 89.328,
+   "length": 16.44,
+   "speech": 15.84
   },
   {
    "id": "s8-share",
-   "start": 85.512,
-   "length": 7.472,
-   "speech": 6.072
+   "start": 105.768,
+   "length": 9.032,
+   "speech": 7.632
   }
  ],
- "total": 92.984
+ "total": 114.8
 }
