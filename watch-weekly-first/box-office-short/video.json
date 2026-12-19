@@ -1,0 +1,166 @@
+{
+ "badge": "Watch Weekly First",
+ "title": "Box office 3 din (short)",
+ "slug": "box_office_short",
+ "width": 1080,
+ "height": 1920,
+ "styles": [
+  "assets/sw.css",
+  "assets/bo.css"
+ ],
+ "scripts": [
+  "assets/sw.js"
+ ],
+ "captions": true,
+ "caption_top": 1150,
+ "caption_highlight": [
+  "Doomsday",
+  "Dune",
+  "Ramayana",
+  "388",
+  "190",
+  "1,750",
+  "318",
+  "2,930",
+  "400",
+  "3,680",
+  "126",
+  "65",
+  "5.85",
+  "India",
+  "Comment",
+  "follow"
+ ],
+ "cover_at": 1.0,
+ "scenes": [
+  "s1-hook",
+  "s2-race",
+  "s3-india",
+  "s4-ask"
+ ],
+ "pad": 0.4,
+ "tracks": {
+  "hinglish": {
+   "audio": "assets/audio/hinglish",
+   "out": "out/box_office_short_hinglish.mp4"
+  }
+ },
+ "voice": {
+  "hinglish": {
+   "engine": "elevenlabs",
+   "voice": "Prashant",
+   "voice_id": "j7yQHuKNC1hdt1LBPAks",
+   "model": "eleven_v4"
+  }
+ },
+ "music": {
+  "file": "assets/music/bed.mp3",
+  "volume": 0.1
+ },
+ "outro_hold": 0.6,
+ "theme": "story",
+ "caption_text": {
+  "hinglish": [
+   "Teen badi films, pehle teen din. Sabse zyaada kisne kamaya?",
+   "Ramayana, duniya bhar mein 388 crore. Dune 3, kareeb 1,750 crore. Aur Doomsday? Andaaza hai, 3,600 crore se bhi zyaada. Ramayana se saadhe nau guna.",
+   "Par India mein pehle din: Doomsday 126 crore, Ramayana 65, aur Dune 3? Sirf 5.85.",
+   "Tum kaunsi dekh rahe ho? Comment karo."
+  ]
+ },
+ "sources": [
+  "https://www.koimoi.com/box-office/daily-breakdown/ramayana-day-wise-box-office-collection/",
+  "https://deadline.com/2026/12/box-office-international-avengers-doomsday-1237253293/",
+  "https://www.screendaily.com/news/record-us-box-office-previews-power-avengers-doomsday-to-318-4m-global-after-two-days/5223567.article",
+  "https://uk.news.yahoo.com/avengers-doomsday-could-shatter-box-180309217.html",
+  "https://www.sacnilk.com/quicknews/Avengers_Doomsday_2026_Box_Office_Collection_Day_2",
+  "https://www.sacnilk.com/quicknews/Dune_Part_Three_2026_Box_Office_Collection_Day_1",
+  "https://www.sacnilk.com/big-release/ramayana_part_1_2026"
+ ],
+ "chapters": {
+  "s1-hook": "# BOX OFFICE",
+  "s2-race": "# WORLDWIDE · 3 DIN",
+  "s3-india": "# INDIA · DAY 1",
+  "s4-ask": "# COMMENT"
+ },
+ "headlines": {
+  "s1-hook": [
+   "3 FILMS · *3 DIN*",
+   "KISNE *SABSE ZYAADA?*"
+  ],
+  "s2-race": [
+   "RAMAYANA *₹388 CR*",
+   "DUNE 3 *~₹1,750 CR*",
+   "DOOMSDAY *₹3,600+ CR?*",
+   "*9.5×* RAMAYANA SE"
+  ],
+  "s3-india": [
+   "INDIA MEIN *ULTA*",
+   "DUNE 3: *SIRF ₹5.85*"
+  ],
+  "s4-ask": [
+   "TUM KAUNSI *DEKHOGE?*"
+  ]
+ },
+ "sfx": [
+  {
+   "scene": "s1-hook",
+   "at": 0.05,
+   "sound": "pop",
+   "volume": 0.3
+  },
+  {
+   "scene": "s1-hook",
+   "at": 0.15,
+   "sound": "pop",
+   "volume": 0.3
+  },
+  {
+   "scene": "s1-hook",
+   "at": 0.25,
+   "sound": "pop",
+   "volume": 0.3
+  },
+  {
+   "scene": "s2-race",
+   "sec": 0.3,
+   "sound": "whoosh",
+   "volume": 0.25
+  },
+  {
+   "scene": "s2-race",
+   "at": 0.29,
+   "sound": "ping",
+   "volume": 0.25
+  },
+  {
+   "scene": "s2-race",
+   "at": 0.47,
+   "sound": "ping",
+   "volume": 0.25
+  },
+  {
+   "scene": "s2-race",
+   "at": 0.8,
+   "sound": "impact-bass-1",
+   "volume": 0.35
+  },
+  {
+   "scene": "s3-india",
+   "sec": 0.3,
+   "sound": "whoosh",
+   "volume": 0.25
+  },
+  {
+   "scene": "s3-india",
+   "at": 0.86,
+   "sound": "error-buzz",
+   "volume": 0.25
+  },
+  {
+   "scene": "s4-ask",
+   "at": 0.05,
+   "sound": "pop",
+   "volume": 0.3
+  }
+ ]
+}

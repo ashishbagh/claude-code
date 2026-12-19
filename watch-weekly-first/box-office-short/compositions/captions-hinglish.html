@@ -1,0 +1,130 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; pointer-events: none; }
+    #root .v-cap { position: absolute; left: 72px; right: 72px; top: 1150px; display: flex; justify-content: center; opacity: 0; z-index: 50; }
+    #root .v-cap span { display: inline-block; padding: 12px 26px; border-radius: 20px; background: rgba(8, 11, 24, 0.72);
+      font: 800 54px/1.15 Inter, "Noto Sans Devanagari", sans-serif; color: #fff; text-align: center; text-shadow: 0 3px 10px rgba(0,0,0,.6); }
+    #root .v-cap i { font-style: normal; opacity: 0.38; }
+    #root .v-cap i.hl, #root .v-cap b { color: #FFC83D; }
+  </style>
+  <div id="root" data-composition-id="captions-hinglish" data-width="1080" data-height="1920">
+    <div class="v-cap" id="cap-0" data-layout-allow-overlap><span><i class="w" id="cap-0-0">Teen</i> <i class="w" id="cap-0-1">badi</i> <i class="w" id="cap-0-2">films,</i></span></div>
+    <div class="v-cap" id="cap-1" data-layout-allow-overlap><span><i class="w" id="cap-1-0">pehle</i> <i class="w" id="cap-1-1">teen</i> <i class="w" id="cap-1-2">din.</i></span></div>
+    <div class="v-cap" id="cap-2" data-layout-allow-overlap><span><i class="w" id="cap-2-0">Sabse</i> <i class="w" id="cap-2-1">zyaada</i> <i class="w" id="cap-2-2">kisne</i> <i class="w" id="cap-2-3">kamaya?</i></span></div>
+    <div class="v-cap" id="cap-3" data-layout-allow-overlap><span><i class="w hl" id="cap-3-0">Ramayana,</i> <i class="w" id="cap-3-1">duniya</i></span></div>
+    <div class="v-cap" id="cap-4" data-layout-allow-overlap><span><i class="w" id="cap-4-0">bhar</i> <i class="w" id="cap-4-1">mein</i> <i class="w hl" id="cap-4-2">388</i> <i class="w" id="cap-4-3">crore.</i></span></div>
+    <div class="v-cap" id="cap-5" data-layout-allow-overlap><span><i class="w hl" id="cap-5-0">Dune</i> <i class="w" id="cap-5-1">3,</i> <i class="w" id="cap-5-2">kareeb</i> <i class="w hl" id="cap-5-3">1,750</i> <i class="w" id="cap-5-4">crore.</i></span></div>
+    <div class="v-cap" id="cap-6" data-layout-allow-overlap><span><i class="w" id="cap-6-0">Aur</i> <i class="w hl" id="cap-6-1">Doomsday?</i></span></div>
+    <div class="v-cap" id="cap-7" data-layout-allow-overlap><span><i class="w" id="cap-7-0">Andaaza</i> <i class="w" id="cap-7-1">hai,</i> <i class="w" id="cap-7-2">3,600</i></span></div>
+    <div class="v-cap" id="cap-8" data-layout-allow-overlap><span><i class="w" id="cap-8-0">crore</i> <i class="w" id="cap-8-1">se</i> <i class="w" id="cap-8-2">bhi</i> <i class="w" id="cap-8-3">zyaada.</i></span></div>
+    <div class="v-cap" id="cap-9" data-layout-allow-overlap><span><i class="w hl" id="cap-9-0">Ramayana</i> <i class="w" id="cap-9-1">se</i> <i class="w" id="cap-9-2">saadhe</i></span></div>
+    <div class="v-cap" id="cap-10" data-layout-allow-overlap><span><i class="w" id="cap-10-0">nau</i> <i class="w" id="cap-10-1">guna.</i></span></div>
+    <div class="v-cap" id="cap-11" data-layout-allow-overlap><span><i class="w" id="cap-11-0">Par</i> <i class="w hl" id="cap-11-1">India</i> <i class="w" id="cap-11-2">mein</i> <i class="w" id="cap-11-3">pehle</i></span></div>
+    <div class="v-cap" id="cap-12" data-layout-allow-overlap><span><i class="w" id="cap-12-0">din:</i> <i class="w hl" id="cap-12-1">Doomsday</i> <i class="w hl" id="cap-12-2">126</i></span></div>
+    <div class="v-cap" id="cap-13" data-layout-allow-overlap><span><i class="w" id="cap-13-0">crore,</i> <i class="w hl" id="cap-13-1">Ramayana</i> <i class="w hl" id="cap-13-2">65,</i></span></div>
+    <div class="v-cap" id="cap-14" data-layout-allow-overlap><span><i class="w" id="cap-14-0">aur</i> <i class="w hl" id="cap-14-1">Dune</i> <i class="w" id="cap-14-2">3?</i></span></div>
+    <div class="v-cap" id="cap-15" data-layout-allow-overlap><span><i class="w" id="cap-15-0">Sirf</i> <i class="w hl" id="cap-15-1">5.85.</i></span></div>
+    <div class="v-cap" id="cap-16" data-layout-allow-overlap><span><i class="w" id="cap-16-0">Tum</i> <i class="w" id="cap-16-1">kaunsi</i> <i class="w" id="cap-16-2">dekh</i> <i class="w" id="cap-16-3">rahe</i> <i class="w" id="cap-16-4">ho?</i></span></div>
+    <div class="v-cap" id="cap-17" data-layout-allow-overlap><span><i class="w hl" id="cap-17-0">Comment</i> <i class="w" id="cap-17-1">karo.</i></span></div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#cap-0", { opacity: 0, scale: 0.86, y: 18 }, { opacity: 1, scale: 1, y: 0, duration: 0.16, ease: "back.out(2.5)" }, 0.0);
+      tl.set("#cap-0-0", { opacity: 1 }, 0.000);
+      tl.set("#cap-0-1", { opacity: 1 }, 0.461);
+      tl.set("#cap-0-2", { opacity: 1 }, 0.923);
+      tl.set("#cap-0", { opacity: 0 }, 1.559);
+      tl.fromTo("#cap-1", { opacity: 0, scale: 0.86, y: 18 }, { opacity: 1, scale: 1, y: 0, duration: 0.16, ease: "back.out(2.5)" }, 1.569);
+      tl.set("#cap-1-0", { opacity: 1 }, 1.569);
+      tl.set("#cap-1-1", { opacity: 1 }, 2.079);
+      tl.set("#cap-1-2", { opacity: 1 }, 2.503);
+      tl.set("#cap-1", { opacity: 0 }, 2.918);
+      tl.fromTo("#cap-2", { opacity: 0, scale: 0.86, y: 18 }, { opacity: 1, scale: 1, y: 0, duration: 0.16, ease: "back.out(2.5)" }, 2.928);
+      tl.set("#cap-2-0", { opacity: 1 }, 2.928);
+      tl.set("#cap-2-1", { opacity: 1 }, 3.334);
+      tl.set("#cap-2-2", { opacity: 1 }, 3.807);
+      tl.set("#cap-2-3", { opacity: 1 }, 4.213);
+      tl.set("#cap-2", { opacity: 0 }, 5.144);
+      tl.fromTo("#cap-3", { opacity: 0, scale: 0.86, y: 18 }, { opacity: 1, scale: 1, y: 0, duration: 0.16, ease: "back.out(2.5)" }, 5.154);
+      tl.set("#cap-3-0", { opacity: 1 }, 5.154);
+      tl.set("#cap-3-1", { opacity: 1 }, 6.322);
+      tl.set("#cap-3", { opacity: 0 }, 7.093);
+      tl.fromTo("#cap-4", { opacity: 0, scale: 0.86, y: 18 }, { opacity: 1, scale: 1, y: 0, duration: 0.16, ease: "back.out(2.5)" }, 7.103);
+      tl.set("#cap-4-0", { opacity: 1 }, 7.103);
+      tl.set("#cap-4-1", { opacity: 1 }, 7.661);
+      tl.set("#cap-4-2", { opacity: 1 }, 8.219);
+      tl.set("#cap-4-3", { opacity: 1 }, 8.665);
+      tl.set("#cap-4", { opacity: 0 }, 9.436);
+      tl.fromTo("#cap-5", { opacity: 0, scale: 0.86, y: 18 }, { opacity: 1, scale: 1, y: 0, duration: 0.16, ease: "back.out(2.5)" }, 9.446);
+      tl.set("#cap-5-0", { opacity: 1 }, 9.446);
+      tl.set("#cap-5-1", { opacity: 1 }, 9.446);
+      tl.set("#cap-5-2", { opacity: 1 }, 9.446);
+      tl.set("#cap-5-3", { opacity: 1 }, 9.852);
+      tl.set("#cap-5-4", { opacity: 1 }, 10.200);
+      tl.set("#cap-5", { opacity: 0 }, 10.596);
+      tl.fromTo("#cap-6", { opacity: 0, scale: 0.86, y: 18 }, { opacity: 1, scale: 1, y: 0, duration: 0.16, ease: "back.out(2.5)" }, 10.606);
+      tl.set("#cap-6-0", { opacity: 1 }, 10.606);
+      tl.set("#cap-6-1", { opacity: 1 }, 11.293);
+      tl.set("#cap-6", { opacity: 0 }, 12.999);
+      tl.fromTo("#cap-7", { opacity: 0, scale: 0.86, y: 18 }, { opacity: 1, scale: 1, y: 0, duration: 0.16, ease: "back.out(2.5)" }, 13.009);
+      tl.set("#cap-7-0", { opacity: 1 }, 13.009);
+      tl.set("#cap-7-1", { opacity: 1 }, 13.843);
+      tl.set("#cap-7-2", { opacity: 1 }, 14.365);
+      tl.set("#cap-7", { opacity: 0 }, 15.089);
+      tl.fromTo("#cap-8", { opacity: 0, scale: 0.86, y: 18 }, { opacity: 1, scale: 1, y: 0, duration: 0.16, ease: "back.out(2.5)" }, 15.099);
+      tl.set("#cap-8-0", { opacity: 1 }, 15.099);
+      tl.set("#cap-8-1", { opacity: 1 }, 15.833);
+      tl.set("#cap-8-2", { opacity: 1 }, 16.201);
+      tl.set("#cap-8-3", { opacity: 1 }, 16.690);
+      tl.set("#cap-8", { opacity: 0 }, 17.659);
+      tl.fromTo("#cap-9", { opacity: 0, scale: 0.86, y: 18 }, { opacity: 1, scale: 1, y: 0, duration: 0.16, ease: "back.out(2.5)" }, 17.669);
+      tl.set("#cap-9-0", { opacity: 1 }, 17.669);
+      tl.set("#cap-9-1", { opacity: 1 }, 18.365);
+      tl.set("#cap-9-2", { opacity: 1 }, 18.598);
+      tl.set("#cap-9", { opacity: 0 }, 19.129);
+      tl.fromTo("#cap-10", { opacity: 0, scale: 0.86, y: 18 }, { opacity: 1, scale: 1, y: 0, duration: 0.16, ease: "back.out(2.5)" }, 19.139);
+      tl.set("#cap-10-0", { opacity: 1 }, 19.139);
+      tl.set("#cap-10-1", { opacity: 1 }, 19.449);
+      tl.set("#cap-10", { opacity: 0 }, 20.303);
+      tl.fromTo("#cap-11", { opacity: 0, scale: 0.86, y: 18 }, { opacity: 1, scale: 1, y: 0, duration: 0.16, ease: "back.out(2.5)" }, 20.313);
+      tl.set("#cap-11-0", { opacity: 1 }, 20.313);
+      tl.set("#cap-11-1", { opacity: 1 }, 20.782);
+      tl.set("#cap-11-2", { opacity: 1 }, 21.485);
+      tl.set("#cap-11-3", { opacity: 1 }, 22.071);
+      tl.set("#cap-11", { opacity: 0 }, 22.765);
+      tl.fromTo("#cap-12", { opacity: 0, scale: 0.86, y: 18 }, { opacity: 1, scale: 1, y: 0, duration: 0.16, ease: "back.out(2.5)" }, 22.775);
+      tl.set("#cap-12-0", { opacity: 1 }, 22.775);
+      tl.set("#cap-12-1", { opacity: 1 }, 23.361);
+      tl.set("#cap-12-2", { opacity: 1 }, 24.534);
+      tl.set("#cap-12", { opacity: 0 }, 25.046);
+      tl.fromTo("#cap-13", { opacity: 0, scale: 0.86, y: 18 }, { opacity: 1, scale: 1, y: 0, duration: 0.16, ease: "back.out(2.5)" }, 25.056);
+      tl.set("#cap-13-0", { opacity: 1 }, 25.056);
+      tl.set("#cap-13-1", { opacity: 1 }, 25.968);
+      tl.set("#cap-13-2", { opacity: 1 }, 26.547);
+      tl.set("#cap-13", { opacity: 0 }, 26.795);
+      tl.fromTo("#cap-14", { opacity: 0, scale: 0.86, y: 18 }, { opacity: 1, scale: 1, y: 0, duration: 0.16, ease: "back.out(2.5)" }, 26.805);
+      tl.set("#cap-14-0", { opacity: 1 }, 26.805);
+      tl.set("#cap-14-1", { opacity: 1 }, 27.395);
+      tl.set("#cap-14-2", { opacity: 1 }, 28.133);
+      tl.set("#cap-14", { opacity: 0 }, 28.566);
+      tl.fromTo("#cap-15", { opacity: 0, scale: 0.86, y: 18 }, { opacity: 1, scale: 1, y: 0, duration: 0.16, ease: "back.out(2.5)" }, 28.576);
+      tl.set("#cap-15-0", { opacity: 1 }, 28.576);
+      tl.set("#cap-15-1", { opacity: 1 }, 29.308);
+      tl.set("#cap-15", { opacity: 0 }, 30.577);
+      tl.fromTo("#cap-16", { opacity: 0, scale: 0.86, y: 18 }, { opacity: 1, scale: 1, y: 0, duration: 0.16, ease: "back.out(2.5)" }, 30.587);
+      tl.set("#cap-16-0", { opacity: 1 }, 30.587);
+      tl.set("#cap-16-1", { opacity: 1 }, 30.883);
+      tl.set("#cap-16-2", { opacity: 1 }, 31.401);
+      tl.set("#cap-16-3", { opacity: 1 }, 31.770);
+      tl.set("#cap-16-4", { opacity: 1 }, 32.140);
+      tl.set("#cap-16", { opacity: 0 }, 32.426);
+      tl.fromTo("#cap-17", { opacity: 0, scale: 0.86, y: 18 }, { opacity: 1, scale: 1, y: 0, duration: 0.16, ease: "back.out(2.5)" }, 32.436);
+      tl.set("#cap-17-0", { opacity: 1 }, 32.436);
+      tl.set("#cap-17-1", { opacity: 1 }, 32.857);
+      tl.set("#cap-17", { opacity: 0 }, 33.463);
+      tl.set({}, {}, 34.173);
+      window.__timelines["captions-hinglish"] = tl;
+    })();
+  </script>
+</template>

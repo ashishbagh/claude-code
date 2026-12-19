@@ -1,0 +1,48 @@
+<template>
+  <div id="root" data-composition-id="s4-ask" data-width="1080" data-height="1920"
+       data-composition-variables='[{"id":"T","type":"number","label":"Scene length (s)","default":3.586},{"id":"S","type":"number","label":"Narration length (s)","default":2.586}]'>
+   <div class="sw-scene">
+    <div class="bo-bg" id="s4-bg" style="background-image:url(assets/img/hall.jpg)"></div><div class="bo-shade"></div>
+
+
+<div class="sw-chip" id="s4-c1" style="left:65px;top:560px;font-size:36px">💬 Comment: Doomsday / Dune / Ramayana</div>
+<div class="sw-cta" id="s4-cta" style="top:760px"><div class="q">🍿 Tum kaunsi dekh rahe ho?</div>
+  <div class="sub ig" id="s4-sub"><span id="s4-s1">+ FOLLOW</span><span id="s4-s2">✓ FOLLOWING</span></div>
+  <div class="h">WATCH WEEKLY FIRST</div></div>
+    <div class="hud-tag"># COMMENT</div>
+    <div class="sw-h" id="s4-h0">TUM KAUNSI <i>DEKHOGE?</i></div>
+   </div>
+  </div>
+  <script>
+    (function () {
+      const { T, S = T } = window.__hyperframes.getVariables();
+      const tl = gsap.timeline({ paused: true });
+      const at = (f) => f * S;
+
+function chip(tl, k, txt, x, est, t) {
+  const c = document.querySelector("#s4-c" + k); c.textContent = txt; c.classList.toggle("est", est); c.style.left = x + "px";
+  if (t > 0) SW.pop(tl, "#s4-c" + k, t, { x: -20 }); else tl.set("#s4-c" + k, { opacity: 1 }, 0);
+}
+function grow(tl, sel, w, t, d) { tl.fromTo(sel, { width: 0 }, { width: w, duration: d, ease: "power2.out" }, t); }
+gsap.set("[id^=s4-c]", { opacity: 0 });
+SW.count = function (tl, sel, a, b, at, d, fmt) {
+  const o = { v: a };
+  tl.fromTo(o, { v: a }, { v: b, duration: d, ease: "none", immediateRender: false,
+    onUpdate: () => { const e = document.querySelector(sel); if (e) e.textContent = fmt(Math.round(o.v)); } }, at);
+};
+
+      SW.heads(tl, "s4", [0], T);
+      tl.fromTo("#s4-bg", {scale: 1.06}, {scale: 1.0, duration: T, ease: "none"}, 0);
+
+SW.pop(tl, "#s4-c1", at(0.05), {x: -30});
+SW.pop(tl, "#s4-cta", at(0.3), {scale: 0.85});
+SW.pop(tl, "#s4-sub", at(0.4), {scale: 0.6});
+tl.to("#s4-sub", {scale: 0.92, duration: 0.1, yoyo: true, repeat: 1}, at(0.8));
+tl.set("#s4-s1", {display: "none"}, at(0.82)); tl.set("#s4-s2", {display: "inline"}, at(0.82));
+tl.set("#s4-sub", {background: "#3a4466"}, at(0.82));
+
+      tl.to({}, { duration: 0.01 }, T - 0.01);
+      window.__timelines["s4-ask"] = tl;
+    })();
+  </script>
+</template>

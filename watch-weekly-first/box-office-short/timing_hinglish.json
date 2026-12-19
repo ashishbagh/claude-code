@@ -1,0 +1,29 @@
+{
+ "scenes": [
+  {
+   "id": "s1-hook",
+   "start": 0,
+   "length": 5.154,
+   "speech": 4.754
+  },
+  {
+   "id": "s2-race",
+   "start": 5.154,
+   "length": 15.159,
+   "speech": 14.759
+  },
+  {
+   "id": "s3-india",
+   "start": 20.313,
+   "length": 10.274,
+   "speech": 9.874
+  },
+  {
+   "id": "s4-ask",
+   "start": 30.587,
+   "length": 3.586,
+   "speech": 2.586
+  }
+ ],
+ "total": 34.173
+}

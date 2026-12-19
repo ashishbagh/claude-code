@@ -1,0 +1,54 @@
+<template>
+  <div id="root" data-composition-id="s2-race" data-width="1080" data-height="1920"
+       data-composition-variables='[{"id":"T","type":"number","label":"Scene length (s)","default":15.159},{"id":"S","type":"number","label":"Narration length (s)","default":14.759}]'>
+   <div class="sw-scene">
+    <div class="bo-bg" id="s2-bg" style="background-image:url(assets/img/hall.jpg)"></div><div class="bo-bg lay" id="s2-Lram" style="background-image:url(assets/img/ram.jpg);opacity:0"></div><div class="bo-bg lay" id="s2-Ldune" style="background-image:url(assets/img/dune.jpg);opacity:0"></div><div class="bo-bg lay" id="s2-Ldoom" style="background-image:url(assets/img/doom.jpg);opacity:0"></div><div class="bo-shade"></div>
+<div class="bo-panel" id="s2-panel"></div><div class="bo-ttl" id="s2-ttl">WORLDWIDE GROSS · PEHLE 3 DIN · ₹ CRORE</div><div class="bo-row" id="s2-rram" style="top:640px"><div class="nm">Ramayana<small>Diwali</small></div><div class="val" id="s2-vram">?</div><div class="track"></div><div class="bar" id="s2-bram" style="background-color:var(--ram)"></div><div class="bar est" id="s2-eram" style="background-color:var(--ram)"></div><div class="chip" id="s2-cram"></div></div><div class="bo-row" id="s2-rdune" style="top:790px"><div class="nm">Dune: Part Three<small>18 Dec</small></div><div class="val" id="s2-vdune">?</div><div class="track"></div><div class="bar" id="s2-bdune" style="background-color:var(--dune)"></div><div class="bar est" id="s2-edune" style="background-color:var(--dune)"></div><div class="chip" id="s2-cdune"></div></div><div class="bo-row" id="s2-rdoom" style="top:940px"><div class="nm">Avengers: Doomsday<small>17 Dec</small></div><div class="val" id="s2-vdoom">?</div><div class="track"></div><div class="bar" id="s2-bdoom" style="background-color:var(--doom)"></div><div class="bar est" id="s2-edoom" style="background-color:var(--doom)"></div><div class="chip" id="s2-cdoom"></div></div><div class="bo-foot" id="s2-foot">Solid = reported · <span style="text-decoration:underline">Stripes = ESTIMATE</span> · $1 = ₹92</div>
+<div class="bo-x" id="s2-x" style="left:610px;top:425px">9.5× 💥</div>
+    <div class="hud-tag"># WORLDWIDE · 3 DIN</div>
+    <div class="sw-h" id="s2-h0">RAMAYANA <i>₹388 CR</i></div>
+    <div class="sw-h" id="s2-h1">DUNE 3 <i>~₹1,750 CR</i></div>
+    <div class="sw-h" id="s2-h2">DOOMSDAY <i>₹3,600+ CR?</i></div>
+    <div class="sw-h" id="s2-h3"><i>9.5×</i> RAMAYANA SE</div>
+   </div>
+  </div>
+  <script>
+    (function () {
+      const { T, S = T } = window.__hyperframes.getVariables();
+      const tl = gsap.timeline({ paused: true });
+      const at = (f) => f * S;
+
+function chip(tl, k, txt, x, est, t) {
+  const c = document.querySelector("#s2-c" + k); c.textContent = txt; c.classList.toggle("est", est); c.style.left = x + "px";
+  if (t > 0) SW.pop(tl, "#s2-c" + k, t, { x: -20 }); else tl.set("#s2-c" + k, { opacity: 1 }, 0);
+}
+function grow(tl, sel, w, t, d) { tl.fromTo(sel, { width: 0 }, { width: w, duration: d, ease: "power2.out" }, t); }
+gsap.set("[id^=s2-c]", { opacity: 0 });
+SW.count = function (tl, sel, a, b, at, d, fmt) {
+  const o = { v: a };
+  tl.fromTo(o, { v: a }, { v: b, duration: d, ease: "none", immediateRender: false,
+    onUpdate: () => { const e = document.querySelector(sel); if (e) e.textContent = fmt(Math.round(o.v)); } }, at);
+};
+
+      SW.heads(tl, "s2", [0, at(0.30), at(0.56), at(0.90)], T);
+      tl.fromTo("#s2-bg", {scale: 1.06}, {scale: 1.0, duration: T, ease: "none"}, 0);
+
+tl.set("#s2-Lram", {opacity: 1}, 0);
+tl.to("#s2-Ldune", {opacity: 1, duration: 0.5}, at(0.29)); tl.to("#s2-Ldoom", {opacity: 1, duration: 0.5}, at(0.55));
+SW.pop(tl, "#s2-panel", 0.05, {scale: 0.97}); SW.pop(tl, "#s2-ttl", 0.1); SW.pop(tl, "#s2-rram", 0.15); SW.pop(tl, "#s2-rdune", 0.2); SW.pop(tl, "#s2-rdoom", 0.25); SW.pop(tl, "#s2-foot", 0.3);
+grow(tl, "#s2-bram", 94, at(0.15), 0.9); SW.count(tl, "#s2-vram", 0, 388, at(0.15), 0.9, v => "₹" + v.toLocaleString("en-IN"));
+chip(tl, "ram", "ACTUAL", 108, false, at(0.24));
+grow(tl, "#s2-edune", 424, at(0.37), 1.0); SW.count(tl, "#s2-vdune", 0, 1750, at(0.37), 1.0, v => "₹" + v.toLocaleString("en-IN"));
+chip(tl, "dune", "ESTIMATE", 438, true, at(0.47));
+tl.set("#s2-edoom", {left: 709}, 0);
+grow(tl, "#s2-bdoom", 709, at(0.56), 0.9); SW.count(tl, "#s2-vdoom", 0, 2930, at(0.56), 0.9, v => "₹" + v.toLocaleString("en-IN"));
+grow(tl, "#s2-edoom", 182, at(0.70), 0.8); SW.count(tl, "#s2-vdoom", 2930, 3680, at(0.70), 0.8, v => "₹" + v.toLocaleString("en-IN") + "+");
+tl.to("#s2-bdoom", {borderRadius: 0, duration: 0.01}, at(0.70));
+SW.pop(tl, "#s2-x", at(0.90), {scale: 0.5});
+tl.to("#s2-rdoom", {scale: 1.03, duration: 0.25, yoyo: true, repeat: 1}, at(0.90));
+
+      tl.to({}, { duration: 0.01 }, T - 0.01);
+      window.__timelines["s2-race"] = tl;
+    })();
+  </script>
+</template>
