@@ -1,6 +1,7 @@
 /* Box office bar race (Watch Weekly First). Series colours: dataviz default dark slots 1-3. */
 :root { --doom: #338ced; --dune: #e76624; --ram: #00a888; --ink: #f4f6fb; --ink2: #aab4cc; }
 .bo-bg { position: absolute; inset: 0; background: url(../assets/img/hall.jpg) center/cover; filter: brightness(.38) saturate(.7); }
+.bo-bg[style*=ram], .bo-bg[style*=dune], .bo-bg[style*=doom] { filter: brightness(.62) saturate(.95); }
 .bo-bg.k { transform-origin: 50% 40%; }
 .bo-shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(8,12,24,.55) 0%, rgba(8,12,24,.2) 30%, rgba(8,12,24,.75) 100%); }
 .hud-tag { position: absolute; left: 65px; top: 270px; font: 700 30px/1 var(--mono); color: var(--yellow); letter-spacing: .04em; }
@@ -21,6 +22,7 @@
 .bo-foot { position: absolute; left: 80px; width: 920px; top: 1074px; font: 500 28px/1.2 var(--mono); color: var(--ink2); }
 .bo-film { position: absolute; left: 65px; width: 950px; height: 128px; border-radius: 22px; display: flex; align-items: center; gap: 26px;
   padding: 0 30px; background: rgba(10,16,32,.88); border: 2px solid rgba(255,255,255,.14); box-sizing: border-box; }
+.bo-film .th { width: 96px; height: 96px; border-radius: 14px; background: center 30%/cover; border: 4px solid; flex: none; }
 .bo-film .sw { width: 18px; height: 78px; border-radius: 4px; }
 .bo-film .t { font: 800 50px/1 var(--sans); color: var(--ink); }
 .bo-film .d { font: 600 30px/1.2 var(--mono); color: var(--ink2); margin-top: 8px; }

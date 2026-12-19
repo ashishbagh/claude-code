@@ -47,10 +47,11 @@ gsap.set("[id^=P-c]", { opacity: 0 });
 """
 
 SCENES = {}
+BG = {"s2-ramayana": "ram", "s3-dune": "dune", "s4-doomsday": "doom"}
 SCENES["s1-hook"] = dict(times="[0, at(0.66), at(0.88)]", body="""
-<div class="bo-film" id="P-f1" style="top:560px"><div class="sw" style="background:var(--doom)"></div><div><div class="t">Avengers: Doomsday</div><div class="d">17 DEC · MARVEL</div></div><div class="q">₹?</div></div>
-<div class="bo-film" id="P-f2" style="top:710px"><div class="sw" style="background:var(--dune)"></div><div><div class="t">Dune: Part Three</div><div class="d">18 DEC · HOLLYWOOD</div></div><div class="q">₹?</div></div>
-<div class="bo-film" id="P-f3" style="top:860px"><div class="sw" style="background:var(--ram)"></div><div><div class="t">Ramayana</div><div class="d">DIWALI · INDIA</div></div><div class="q">₹?</div></div>
+<div class="bo-film" id="P-f1" style="top:560px"><div class="th" style="background-image:url(assets/img/doom.jpg);border-color:var(--doom)"></div><div><div class="t">Avengers: Doomsday</div><div class="d">17 DEC · MARVEL</div></div><div class="q">₹?</div></div>
+<div class="bo-film" id="P-f2" style="top:710px"><div class="th" style="background-image:url(assets/img/dune.jpg);border-color:var(--dune)"></div><div><div class="t">Dune: Part Three</div><div class="d">18 DEC · HOLLYWOOD</div></div><div class="q">₹?</div></div>
+<div class="bo-film" id="P-f3" style="top:860px"><div class="th" style="background-image:url(assets/img/ram.jpg);border-color:var(--ram)"></div><div><div class="t">Ramayana</div><div class="d">DIWALI · INDIA</div></div><div class="q">₹?</div></div>
 """, js="""
 tl.fromTo(".bo-bg", {scale: 1.12}, {scale: 1.0, duration: T, ease: "none"}, 0);
 SW.pop(tl, "#P-f1", at(0.27), {x: -40}); SW.pop(tl, "#P-f2", at(0.40), {x: -40}); SW.pop(tl, "#P-f3", at(0.52), {x: -40});
@@ -114,7 +115,7 @@ TPL = """<template>
   <div id="root" data-composition-id="{sid}" data-width="1080" data-height="1920"
        data-composition-variables='[{{"id":"T","type":"number","label":"Scene length (s)","default":{T}}},{{"id":"S","type":"number","label":"Narration length (s)","default":{S}}}]'>
    <div class="sw-scene">
-    <div class="bo-bg" id="{p}-bg"></div><div class="bo-shade"></div>
+    <div class="bo-bg" id="{p}-bg" style="background-image:url(assets/img/{bg}.jpg)"></div><div class="bo-shade"></div>
 {chart}
 {body}
     <div class="hud-tag">{chapter}</div>
@@ -143,6 +144,6 @@ for sid in ORDER:
     chart = world_chart() if sc.get("chart", True) else ""
     js = sc["js"].replace(".bo-bg", f"#{p}-bg")
     page = TPL.format(sid=sid, T=T, S=S, chart=chart, body=sc.get("body", ""), chapter=CH[sid], heads=heads, p=p,
-                      times=sc["times"], help=HELP, js=js).replace("P-", p + "-")
+                      times=sc["times"], bg=BG.get(sid, "hall"), help=HELP, js=js).replace("P-", p + "-")
     open(f"compositions/{sid}.html", "w").write(page)
     print("wrote", sid)
