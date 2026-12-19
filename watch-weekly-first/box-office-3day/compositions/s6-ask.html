@@ -1,0 +1,44 @@
+<template>
+  <div id="root" data-composition-id="s6-ask" data-width="1080" data-height="1920"
+       data-composition-variables='[{"id":"T","type":"number","label":"Scene length (s)","default":6.551},{"id":"S","type":"number","label":"Narration length (s)","default":5.251}]'>
+   <div class="sw-scene">
+    <div class="bo-bg" id="s6-bg"></div><div class="bo-shade"></div>
+
+
+<div class="sw-chip" id="s6-c1" style="left:65px;top:560px;font-size:36px">💬 Comment: Doomsday / Dune / Ramayana</div>
+<div class="sw-cta" id="s6-cta" style="top:760px"><div class="q">🍿 Tum kaunsi dekh rahe ho?</div>
+  <div class="sub ig" id="s6-sub"><span id="s6-s1">+ FOLLOW</span><span id="s6-s2">✓ FOLLOWING</span></div>
+  <div class="h">WATCH WEEKLY FIRST</div></div>
+    <div class="hud-tag"># COMMENT</div>
+    <div class="sw-h" id="s6-h0">TUM KAUNSI <i>DEKHOGE?</i></div>
+    <div class="sw-h" id="s6-h1">FOLLOW <i>WWF</i></div>
+   </div>
+  </div>
+  <script>
+    (function () {
+      const { T, S = T } = window.__hyperframes.getVariables();
+      const tl = gsap.timeline({ paused: true });
+      const at = (f) => f * S;
+
+function chip(tl, k, txt, x, est, t) {
+  const c = document.querySelector("#s6-c" + k); c.textContent = txt; c.classList.toggle("est", est); c.style.left = x + "px";
+  if (t > 0) SW.pop(tl, "#s6-c" + k, t, { x: -20 }); else tl.set("#s6-c" + k, { opacity: 1 }, 0);
+}
+function grow(tl, sel, w, t, d) { tl.fromTo(sel, { width: 0 }, { width: w, duration: d, ease: "power2.out" }, t); }
+gsap.set("[id^=s6-c]", { opacity: 0 });
+
+      SW.heads(tl, "s6", [0, at(0.51)], T);
+      tl.fromTo("#s6-bg", {scale: 1.06}, {scale: 1.0, duration: T, ease: "none"}, 0);
+
+SW.pop(tl, "#s6-c1", at(0.30), {x: -30});
+SW.pop(tl, "#s6-cta", at(0.5), {scale: 0.85});
+SW.pop(tl, "#s6-sub", at(0.6), {scale: 0.6});
+tl.to("#s6-sub", {scale: 0.92, duration: 0.1, yoyo: true, repeat: 1}, at(0.86));
+tl.set("#s6-s1", {display: "none"}, at(0.87)); tl.set("#s6-s2", {display: "inline"}, at(0.87));
+tl.set("#s6-sub", {background: "#3a4466"}, at(0.87));
+
+      tl.to({}, { duration: 0.01 }, T - 0.01);
+      window.__timelines["s6-ask"] = tl;
+    })();
+  </script>
+</template>

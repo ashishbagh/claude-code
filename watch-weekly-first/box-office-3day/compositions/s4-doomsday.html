@@ -1,0 +1,47 @@
+<template>
+  <div id="root" data-composition-id="s4-doomsday" data-width="1080" data-height="1920"
+       data-composition-variables='[{"id":"T","type":"number","label":"Scene length (s)","default":15.573},{"id":"S","type":"number","label":"Narration length (s)","default":15.073}]'>
+   <div class="sw-scene">
+    <div class="bo-bg" id="s4-bg"></div><div class="bo-shade"></div>
+<div class="bo-panel" id="s4-panel"></div><div class="bo-ttl" id="s4-ttl">WORLDWIDE GROSS · PEHLE 3 DIN · ₹ CRORE</div><div class="bo-row" id="s4-rram" style="top:640px"><div class="nm">Ramayana<small>Diwali</small></div><div class="val" id="s4-vram">?</div><div class="track"></div><div class="bar" id="s4-bram" style="background-color:var(--ram)"></div><div class="bar est" id="s4-eram" style="background-color:var(--ram)"></div><div class="chip" id="s4-cram"></div></div><div class="bo-row" id="s4-rdune" style="top:790px"><div class="nm">Dune: Part Three<small>18 Dec</small></div><div class="val" id="s4-vdune">?</div><div class="track"></div><div class="bar" id="s4-bdune" style="background-color:var(--dune)"></div><div class="bar est" id="s4-edune" style="background-color:var(--dune)"></div><div class="chip" id="s4-cdune"></div></div><div class="bo-row" id="s4-rdoom" style="top:940px"><div class="nm">Avengers: Doomsday<small>17 Dec</small></div><div class="val" id="s4-vdoom">?</div><div class="track"></div><div class="bar" id="s4-bdoom" style="background-color:var(--doom)"></div><div class="bar est" id="s4-edoom" style="background-color:var(--doom)"></div><div class="chip" id="s4-cdoom"></div></div><div class="bo-foot" id="s4-foot">Solid = reported · <span style="text-decoration:underline">Stripes = ESTIMATE</span> · $1 = ₹92</div>
+<div class="bo-x" id="s4-x" style="left:610px;top:425px">9.5× 💥</div>
+    <div class="hud-tag"># 3 · DOOMSDAY</div>
+    <div class="sw-h" id="s4-h0">AUR <i>DOOMSDAY</i></div>
+    <div class="sw-h" id="s4-h1">2 DIN: <i>₹2,930 CR</i></div>
+    <div class="sw-h" id="s4-h2">WEEKEND: <i>₹3,680+?</i></div>
+    <div class="sw-h" id="s4-h3">SABSE AAGE <i>9.5×</i></div>
+   </div>
+  </div>
+  <script>
+    (function () {
+      const { T, S = T } = window.__hyperframes.getVariables();
+      const tl = gsap.timeline({ paused: true });
+      const at = (f) => f * S;
+
+function chip(tl, k, txt, x, est, t) {
+  const c = document.querySelector("#s4-c" + k); c.textContent = txt; c.classList.toggle("est", est); c.style.left = x + "px";
+  if (t > 0) SW.pop(tl, "#s4-c" + k, t, { x: -20 }); else tl.set("#s4-c" + k, { opacity: 1 }, 0);
+}
+function grow(tl, sel, w, t, d) { tl.fromTo(sel, { width: 0 }, { width: w, duration: d, ease: "power2.out" }, t); }
+gsap.set("[id^=s4-c]", { opacity: 0 });
+
+      SW.heads(tl, "s4", [0, at(0.12), at(0.53), at(0.77)], T);
+      tl.fromTo("#s4-bg", {scale: 1.06}, {scale: 1.0, duration: T, ease: "none"}, 0);
+tl.set("#s4-bram", {width: 94}, 0); tl.set("#s4-vram", {textContent: "₹388"}, 0); chip(tl, "ram", "ACTUAL", 108, false, 0);
+tl.set("#s4-edune", {width: 424}, 0); tl.set("#s4-vdune", {textContent: "₹1,750"}, 0); chip(tl, "dune", "ESTIMATE", 438, true, 0);
+
+grow(tl, "#s4-bdoom", 709, at(0.12), 1.8); SW.count(tl, "#s4-vdoom", 0, 2930, at(0.12), 1.8, v => "₹" + v.toLocaleString("en-IN"));
+chip(tl, "doom", "2 DIN · ACTUAL", 380, false, at(0.37));
+tl.set("#s4-edoom", {left: 709, borderRadius: "0 4px 4px 0"}, 0);
+tl.to("#s4-bdoom", {borderRadius: 0, duration: 0.01}, at(0.53));
+grow(tl, "#s4-edoom", 182, at(0.53), 1.4); SW.count(tl, "#s4-vdoom", 2930, 3680, at(0.53), 1.4, v => "₹" + v.toLocaleString("en-IN") + "+");
+tl.to("#s4-cdoom", {opacity: 0, duration: 0.2}, at(0.70));
+tl.call(() => {}, null, at(0.71));
+SW.pop(tl, "#s4-x", at(0.80), {scale: 0.5});
+tl.to("#s4-rdoom", {scale: 1.03, duration: 0.25, yoyo: true, repeat: 1}, at(0.80));
+
+      tl.to({}, { duration: 0.01 }, T - 0.01);
+      window.__timelines["s4-doomsday"] = tl;
+    })();
+  </script>
+</template>

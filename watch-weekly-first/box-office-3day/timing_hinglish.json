@@ -1,0 +1,41 @@
+{
+ "scenes": [
+  {
+   "id": "s1-hook",
+   "start": 0,
+   "length": 12.307,
+   "speech": 11.807
+  },
+  {
+   "id": "s2-ramayana",
+   "start": 12.307,
+   "length": 9.591,
+   "speech": 9.091
+  },
+  {
+   "id": "s3-dune",
+   "start": 21.898,
+   "length": 13.169,
+   "speech": 12.669
+  },
+  {
+   "id": "s4-doomsday",
+   "start": 35.067,
+   "length": 15.573,
+   "speech": 15.073
+  },
+  {
+   "id": "s5-india",
+   "start": 50.64,
+   "length": 13.013,
+   "speech": 12.513
+  },
+  {
+   "id": "s6-ask",
+   "start": 63.653,
+   "length": 6.551,
+   "speech": 5.251
+  }
+ ],
+ "total": 70.204
+}

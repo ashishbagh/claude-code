@@ -1,0 +1,208 @@
+{
+ "badge": "Watch Weekly First",
+ "title": "Box office: pehle 3 din",
+ "slug": "box_office_3day",
+ "width": 1080,
+ "height": 1920,
+ "styles": [
+  "assets/sw.css",
+  "assets/bo.css"
+ ],
+ "scripts": [
+  "assets/sw.js"
+ ],
+ "captions": true,
+ "caption_top": 1150,
+ "caption_highlight": [
+  "Doomsday",
+  "Dune",
+  "Ramayana",
+  "388",
+  "190",
+  "1,750",
+  "318",
+  "2,930",
+  "400",
+  "3,680",
+  "126",
+  "65",
+  "5.85",
+  "India",
+  "Comment",
+  "follow"
+ ],
+ "cover_at": 1.5,
+ "scenes": [
+  "s1-hook",
+  "s2-ramayana",
+  "s3-dune",
+  "s4-doomsday",
+  "s5-india",
+  "s6-ask"
+ ],
+ "pad": 0.5,
+ "tracks": {
+  "hinglish": {
+   "audio": "assets/audio/hinglish",
+   "out": "out/box_office_3day_hinglish.mp4"
+  }
+ },
+ "voice": {
+  "hinglish": {
+   "engine": "elevenlabs",
+   "voice": "Prashant",
+   "voice_id": "j7yQHuKNC1hdt1LBPAks",
+   "model": "eleven_v4"
+  }
+ },
+ "music": {
+  "file": "assets/music/bed.mp3",
+  "volume": 0.1
+ },
+ "outro_hold": 0.8,
+ "theme": "story",
+ "caption_text": {
+  "hinglish": [
+   "Ek mahine mein teen sabse badi films: Avengers Doomsday, Dune Part Three, aur Ramayana. Pehle teen din, poori duniya mein, kisne kitna kamaya?",
+   "Pehle Ramayana. Diwali par aayi, aur teen din mein duniya bhar se 388 crore. Ye pakka number hai.",
+   "Ab Dune Part Three. Trade ka andaaza hai: pehle weekend mein 190 million dollar, yaani kareeb 1,750 crore. Ramayana se saadhe chaar guna.",
+   "Aur Doomsday. Sirf do din mein 318 million dollar, kareeb 2,930 crore. Aur andaaza hai, weekend tak 400 million dollar paar. Yaani 3,680 crore se bhi zyaada.",
+   "Lekin India mein kahani alag hai. Pehle din: Doomsday 126 crore, Ramayana 65 crore, aur Dune 3 sirf 5.85 crore.",
+   "Tum kaunsi dekhne ja rahe ho? Comment karo, aur Watch Weekly First ko follow karo."
+  ]
+ },
+ "sources": [
+  "https://www.koimoi.com/box-office/daily-breakdown/ramayana-day-wise-box-office-collection/",
+  "https://deadline.com/2026/12/box-office-international-avengers-doomsday-1237253293/",
+  "https://www.screendaily.com/news/record-us-box-office-previews-power-avengers-doomsday-to-318-4m-global-after-two-days/5223567.article",
+  "https://uk.news.yahoo.com/avengers-doomsday-could-shatter-box-180309217.html",
+  "https://www.sacnilk.com/quicknews/Avengers_Doomsday_2026_Box_Office_Collection_Day_2",
+  "https://www.sacnilk.com/quicknews/Dune_Part_Three_2026_Box_Office_Collection_Day_1",
+  "https://www.sacnilk.com/big-release/ramayana_part_1_2026"
+ ],
+ "chapters": {
+  "s1-hook": "# BOX OFFICE",
+  "s2-ramayana": "# 1 · RAMAYANA",
+  "s3-dune": "# 2 · DUNE 3",
+  "s4-doomsday": "# 3 · DOOMSDAY",
+  "s5-india": "# INDIA",
+  "s6-ask": "# COMMENT"
+ },
+ "headlines": {
+  "s1-hook": [
+   "3 FILMS · *1 MAHINA*",
+   "PEHLE *3 DIN*",
+   "KISNE KITNA *KAMAYA?*"
+  ],
+  "s2-ramayana": [
+   "PEHLE *RAMAYANA*",
+   "*₹388 CR* · 3 DIN",
+   "PAKKA NUMBER ✓"
+  ],
+  "s3-dune": [
+   "AB *DUNE 3*",
+   "*~₹1,750 CR* (ANDAAZA)",
+   "RAMAYANA SE *4.5×*"
+  ],
+  "s4-doomsday": [
+   "AUR *DOOMSDAY*",
+   "2 DIN: *₹2,930 CR*",
+   "WEEKEND: *₹3,680+?*",
+   "SABSE AAGE *9.5×*"
+  ],
+  "s5-india": [
+   "INDIA MEIN *ALAG KAHANI*",
+   "DAY 1: *DOOMSDAY ₹126*"
+  ],
+  "s6-ask": [
+   "TUM KAUNSI *DEKHOGE?*",
+   "FOLLOW *WWF*"
+  ]
+ },
+ "sfx": [
+  {
+   "scene": "s1-hook",
+   "at": 0.27,
+   "sound": "pop",
+   "volume": 0.3
+  },
+  {
+   "scene": "s1-hook",
+   "at": 0.4,
+   "sound": "pop",
+   "volume": 0.3
+  },
+  {
+   "scene": "s1-hook",
+   "at": 0.52,
+   "sound": "pop",
+   "volume": 0.3
+  },
+  {
+   "scene": "s2-ramayana",
+   "sec": 0.3,
+   "sound": "whoosh",
+   "volume": 0.3
+  },
+  {
+   "scene": "s2-ramayana",
+   "at": 0.83,
+   "sound": "ping",
+   "volume": 0.3
+  },
+  {
+   "scene": "s3-dune",
+   "sec": 0.3,
+   "sound": "whoosh",
+   "volume": 0.25
+  },
+  {
+   "scene": "s3-dune",
+   "at": 0.82,
+   "sound": "ping",
+   "volume": 0.3
+  },
+  {
+   "scene": "s4-doomsday",
+   "sec": 0.3,
+   "sound": "whoosh",
+   "volume": 0.25
+  },
+  {
+   "scene": "s4-doomsday",
+   "at": 0.37,
+   "sound": "pop",
+   "volume": 0.3
+  },
+  {
+   "scene": "s4-doomsday",
+   "at": 0.8,
+   "sound": "impact-bass-1",
+   "volume": 0.35
+  },
+  {
+   "scene": "s5-india",
+   "sec": 0.3,
+   "sound": "whoosh",
+   "volume": 0.3
+  },
+  {
+   "scene": "s5-india",
+   "at": 0.86,
+   "sound": "error-buzz",
+   "volume": 0.25
+  },
+  {
+   "scene": "s6-ask",
+   "at": 0.5,
+   "sound": "pop",
+   "volume": 0.3
+  },
+  {
+   "scene": "s6-ask",
+   "at": 0.87,
+   "sound": "tick",
+   "volume": 0.4
+  }
+ ]
+}

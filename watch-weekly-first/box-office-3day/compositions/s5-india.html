@@ -1,0 +1,43 @@
+<template>
+  <div id="root" data-composition-id="s5-india" data-width="1080" data-height="1920"
+       data-composition-variables='[{"id":"T","type":"number","label":"Scene length (s)","default":13.013},{"id":"S","type":"number","label":"Narration length (s)","default":12.513}]'>
+   <div class="sw-scene">
+    <div class="bo-bg" id="s5-bg"></div><div class="bo-shade"></div>
+
+<div class="bo-panel" id="s5-panel"></div><div class="bo-ttl" id="s5-ttl">INDIA · DAY 1 · NET · ₹ CRORE (SACNILK)</div><div class="bo-row" id="s5-idoom" style="top:640px"><div class="nm">Avengers: Doomsday</div><div class="val" id="s5-ivdoom">₹0</div><div class="track"></div><div class="bar" id="s5-ibdoom" style="background-color:var(--doom)"></div></div><div class="bo-row" id="s5-iram" style="top:790px"><div class="nm">Ramayana</div><div class="val" id="s5-ivram">₹0</div><div class="track"></div><div class="bar" id="s5-ibram" style="background-color:var(--ram)"></div></div><div class="bo-row" id="s5-idune" style="top:940px"><div class="nm">Dune: Part Three</div><div class="val" id="s5-ivdune">₹0</div><div class="track"></div><div class="bar" id="s5-ibdune" style="background-color:var(--dune)"></div></div><div class="bo-foot">Sab reported numbers · no estimate</div>
+    <div class="hud-tag"># INDIA</div>
+    <div class="sw-h" id="s5-h0">INDIA MEIN <i>ALAG KAHANI</i></div>
+    <div class="sw-h" id="s5-h1">DAY 1: <i>DOOMSDAY ₹126</i></div>
+   </div>
+  </div>
+  <script>
+    (function () {
+      const { T, S = T } = window.__hyperframes.getVariables();
+      const tl = gsap.timeline({ paused: true });
+      const at = (f) => f * S;
+
+function chip(tl, k, txt, x, est, t) {
+  const c = document.querySelector("#s5-c" + k); c.textContent = txt; c.classList.toggle("est", est); c.style.left = x + "px";
+  if (t > 0) SW.pop(tl, "#s5-c" + k, t, { x: -20 }); else tl.set("#s5-c" + k, { opacity: 1 }, 0);
+}
+function grow(tl, sel, w, t, d) { tl.fromTo(sel, { width: 0 }, { width: w, duration: d, ease: "power2.out" }, t); }
+gsap.set("[id^=s5-c]", { opacity: 0 });
+
+      SW.heads(tl, "s5", [0, at(0.32)], T);
+      tl.fromTo("#s5-bg", {scale: 1.06}, {scale: 1.0, duration: T, ease: "none"}, 0);
+
+SW.pop(tl, "#s5-panel", 0.05, {scale: 0.97}); SW.pop(tl, "#s5-ttl", 0.15);
+SW.pop(tl, "#s5-idoom", 0.25);
+SW.pop(tl, "#s5-iram", 0.35);
+SW.pop(tl, "#s5-idune", 0.45);
+
+grow(tl, "#s5-ibdoom", 828, at(0.40), 0.9); SW.count(tl, "#s5-ivdoom", 0, 126, at(0.40), 0.9, v => "₹" + v);
+grow(tl, "#s5-ibram", 427, at(0.54), 0.9); SW.count(tl, "#s5-ivram", 0, 65, at(0.54), 0.9, v => "₹" + v);
+grow(tl, "#s5-ibdune", 38, at(0.80), 0.5); tl.set("#s5-ivdune", {textContent: "₹5.85"}, at(0.80));
+tl.to("#s5-idune", {x: 10, duration: 0.06, yoyo: true, repeat: 5}, at(0.86));
+
+      tl.to({}, { duration: 0.01 }, T - 0.01);
+      window.__timelines["s5-india"] = tl;
+    })();
+  </script>
+</template>

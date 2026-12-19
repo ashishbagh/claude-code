@@ -1,0 +1,28 @@
+/* Box office bar race (Watch Weekly First). Series colours: dataviz default dark slots 1-3. */
+:root { --doom: #338ced; --dune: #e76624; --ram: #00a888; --ink: #f4f6fb; --ink2: #aab4cc; }
+.bo-bg { position: absolute; inset: 0; background: url(../assets/img/hall.jpg) center/cover; filter: brightness(.38) saturate(.7); }
+.bo-bg.k { transform-origin: 50% 40%; }
+.bo-shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(8,12,24,.55) 0%, rgba(8,12,24,.2) 30%, rgba(8,12,24,.75) 100%); }
+.hud-tag { position: absolute; left: 65px; top: 270px; font: 700 30px/1 var(--mono); color: var(--yellow); letter-spacing: .04em; }
+.bo-panel { position: absolute; left: 50px; top: 520px; width: 980px; height: 610px; border-radius: 28px;
+  background: rgba(10,16,32,.86); border: 2px solid rgba(255,255,255,.12); }
+.bo-ttl { position: absolute; left: 80px; top: 548px; font: 700 30px/1 var(--mono); color: var(--ink2); letter-spacing: .03em; }
+.bo-row { position: absolute; left: 80px; width: 920px; }
+.bo-row .nm { position: absolute; left: 0; top: 0; font: 800 40px/1 var(--sans); color: var(--ink); white-space: nowrap; }
+.bo-row .nm small { font: 600 28px/1 var(--mono); color: var(--ink2); margin-left: 12px; }
+.bo-row .val { position: absolute; right: 0; top: -2px; font: 800 44px/1 var(--mono); color: var(--ink); text-align: right; white-space: nowrap; }
+.bo-row .val small { font: 600 28px/1 var(--mono); color: var(--ink2); margin-left: 6px; }
+.bo-row .track { position: absolute; left: 0; top: 58px; width: 920px; height: 56px; border-radius: 4px; background: rgba(255,255,255,.06); }
+.bo-row .bar { position: absolute; left: 0; top: 58px; height: 56px; width: 0; border-radius: 0 4px 4px 0; transform-origin: 0 50%; }
+.bo-row .bar.est { background-image: repeating-linear-gradient(45deg, rgba(255,255,255,.0) 0 10px, rgba(10,16,32,.55) 10px 18px); }
+.bo-row .chip { position: absolute; top: 72px; font: 800 28px/1 var(--mono); padding: 6px 12px; border-radius: 8px;
+  background: rgba(10,16,32,.9); color: var(--ink); border: 2px solid rgba(255,255,255,.5); white-space: nowrap; }
+.bo-row .chip.est { border-style: dashed; color: #ffd9b8; }
+.bo-foot { position: absolute; left: 80px; width: 920px; top: 1074px; font: 500 28px/1.2 var(--mono); color: var(--ink2); }
+.bo-film { position: absolute; left: 65px; width: 950px; height: 128px; border-radius: 22px; display: flex; align-items: center; gap: 26px;
+  padding: 0 30px; background: rgba(10,16,32,.88); border: 2px solid rgba(255,255,255,.14); box-sizing: border-box; }
+.bo-film .sw { width: 18px; height: 78px; border-radius: 4px; }
+.bo-film .t { font: 800 50px/1 var(--sans); color: var(--ink); }
+.bo-film .d { font: 600 30px/1.2 var(--mono); color: var(--ink2); margin-top: 8px; }
+.bo-film .q { margin-left: auto; font: 800 56px/1 var(--mono); color: var(--yellow); }
+.bo-x { position: absolute; font: 800 72px/1 var(--sans); color: var(--yellow); text-shadow: 0 4px 24px rgba(0,0,0,.6); }
