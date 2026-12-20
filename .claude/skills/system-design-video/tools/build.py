@@ -151,6 +151,60 @@ def write_captions(project, cfg, track, texts, clips, starts, speech, total, W, 
     return cid
 
 
+def write_karaoke(project, cfg, track, words_by_scene, starts, total, W, H):
+    """Word-by-word karaoke captions from exact word timestamps (words_<track>.json: {"s1": [{text,start,end}, …]}).
+    One line at a time (<= ~26 chars); spoken words turn white, upcoming ones stay dim; "caption_highlight"
+    words turn the accent colour. Styled by .ct-kara (ct.css)."""
+    import html as _html
+    import re as _re
+    cid = f"captions-{track}"
+    hl = [h.lower() for h in cfg.get("caption_highlight", [])]
+    maxc = cfg.get("karaoke_chars", 26)
+    lines = []
+    for i, st in enumerate(starts):
+        ws = [w for w in words_by_scene.get(f"s{i + 1}", []) if not w["text"].startswith("[")]
+        cur = []
+        for k, w in enumerate(ws):
+            cur.append(w)
+            text = " ".join(x["text"] for x in cur)
+            nxt = ws[k + 1]["text"] if k + 1 < len(ws) else ""
+            end_sent = w["text"][-1:] in ".!?।" and len(text) >= 8
+            if not nxt or end_sent or len(text) + 1 + len(nxt) > maxc:
+                lines.append([(st + x["start"], st + x["end"], x["text"]) for x in cur])
+                cur = []
+    divs, tw = [], []
+    for n, ln in enumerate(lines):
+        a, b = ln[0][0], ln[-1][1]
+        nxt = lines[n + 1][0][0] if n + 1 < len(lines) else total
+        off = nxt - 0.05 if nxt - b < 0.7 else b + 0.35     # next line appears at its start - 0.05
+        spans = []
+        for m, (w0, w1, w) in enumerate(ln):
+            core = _re.sub(r"[^\w\u0900-\u097F'-]", "", w).lower()
+            cls = "hl" if core and core in hl else ""
+            spans.append(f'<span id="k{n}-{m}" class="{cls}">{_html.escape(w)}</span>')
+            tw.append(f'      tl.set("#k{n}-{m}", {{ attr: {{ class: "{("on " + cls).strip()}" }} }}, {round(w0, 3)});')
+        divs.append(f'    <div class="ct-kara" id="k{n}" data-layout-allow-overlap>{" ".join(spans)}</div>')
+        tw.append(f'      tl.set("#k{n}", {{ opacity: 1 }}, {round(max(0, a - 0.05), 3)}); tl.set("#k{n}", {{ opacity: 0 }}, {round(off - 0.01, 3)});')
+    page = f"""<template>
+  <style>#root {{ position: absolute; inset: 0; pointer-events: none; }}</style>
+  <div id="root" data-composition-id="{cid}" data-width="{W}" data-height="{H}">
+{chr(10).join(divs)}
+  </div>
+  <script>
+    (function () {{
+      const tl = gsap.timeline({{ paused: true }});
+{chr(10).join(tw)}
+      tl.set({{}}, {{}}, {total});
+      window.__timelines["{cid}"] = tl;
+    }})();
+  </script>
+</template>
+"""
+    with open(os.path.join(project, "compositions", f"{cid}.html"), "w") as f:
+        f.write(page)
+    return cid
+
+
 def build_track(project, cfg, track):
     t = cfg["tracks"][track]
     pad = cfg.get("pad", 0.6)
@@ -210,7 +264,13 @@ def build_track(project, cfg, track):
                     f' data-start="{start}" data-duration="{round(dur, 3)}" data-track-index="{2 + lane}"'
                     f' data-volume="{cue.get("volume", 0.35)}"></audio>\n')
 
-    if cfg.get("captions"):
+    wfile = os.path.join(project, f"words_{track}.json")
+    if cfg.get("captions") == "karaoke" and os.path.exists(wfile):
+        cap_id = write_karaoke(project, cfg, track, json.load(open(wfile)), starts, total, W, H)
+        html.append(f'  <div id="{cap_id}" data-composition-id="{cap_id}" data-composition-src="compositions/{cap_id}.html"'
+                    f' data-start="0" data-duration="{total}" data-track-index="20" data-track-kind="graphics"'
+                    f' data-width="{W}" data-height="{H}" style="z-index:50"></div>\n')
+    elif cfg.get("captions"):
         cap_id = write_captions(project, cfg, track, texts_for(project, track), clips, starts, speech, total, W, H)
         html.append(f'  <div id="{cap_id}" data-composition-id="{cap_id}" data-composition-src="compositions/{cap_id}.html"'
                     f' data-start="0" data-duration="{total}" data-track-index="20" data-track-kind="graphics"'

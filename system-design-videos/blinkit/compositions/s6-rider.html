@@ -1,0 +1,106 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #s6-h { top: 410px; font-size: 58px; z-index: 6; }
+    #s6-ws { position: absolute; left: 72px; top: 968px; z-index: 6; opacity: 0; }
+    #s6-card { position: absolute; left: 72px; right: 72px; top: 1060px; height: 176px; border-radius: 22px; z-index: 6;
+      background: rgba(8, 13, 32, 0.92); border: 3px solid #4da3ff; padding: 22px 28px; opacity: 0; box-shadow: 0 0 30px rgba(77, 163, 255, 0.3); }
+    #s6-card .l1 { display: flex; justify-content: space-between; align-items: baseline; color: var(--ink); font: 800 38px var(--font); }
+    #s6-card .l1 b { color: #2fbf8a; font: 900 54px var(--font); }
+    #s6-card .pb { margin-top: 20px; height: 22px; border-radius: 11px; background: #22305c; overflow: hidden; }
+    #s6-card .pb i { display: block; height: 100%; width: 0; background: #2fbf8a; box-shadow: 0 0 14px #2fbf8a; }
+  </style>
+  <div id="root" data-composition-id="s6-rider" data-width="1080" data-height="1920"
+       data-composition-variables='[{"id":"T","type":"number","label":"Scene length (s)","default":16.09},{"id":"S","type":"number","label":"Narration length (s)","default":15.49}]'>
+    <canvas class="ct-city" id="s6-c"></canvas>
+    <div class="ct-dim"></div>
+    <div id="s6-ov"></div>
+    <div class="v-top"><span class="lc-badge">System Design</span><span class="v-name">Blinkit</span></div>
+    <div class="bk-tag">Rider assign</div>
+    <div class="ct-count"><small id="s6-cl">Riders nearby</small><b id="s6-cv">0</b></div>
+    <div class="bk-h" id="s6-h">Rider <em>assign</em> + live tracking</div>
+    <div class="bk-chip" id="s6-ws" style="--c:#22d3ee">⚡ <b>WebSocket</b> · har 3 sec</div>
+    <div id="s6-card"><div class="l1"><span>🛵 Ravi on the way</span><b id="s6-eta">ETA 7 min</b></div><div class="pb"><i id="s6-pb"></i></div></div>
+  </div>
+  <script>
+    (function () {
+      const { T } = window.__hyperframes.getVariables();
+      const tl = gsap.timeline({ paused: true });
+      // cues: rider assign 1.28 · store ke paas free 3.28–4.48 · laut raha 5.92 · rider app 7.28 · har kuch second 8.32 · location 9.68 · WebSocket 11.0 · Priya screen 12.08 · ETA 13.36 · live 14.08
+      tl.fromTo("#s6-ws", { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.15 }, 10.95);
+      tl.fromTo("#s6-card", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.3, ease: "back.out(1.6)" }, 8.1);
+      tl.fromTo("#s6-card", { borderColor: "#4da3ff" }, { borderColor: "#ffc83d", duration: 0.2, yoyo: true, repeat: 3 }, 12.05);
+
+      const C = City3D(document.getElementById("s6-c"), { seed: 11, n: 9 });
+      const ov = document.getElementById("s6-ov");
+      const X = (i) => C.cross(i, 0)[0], Z = (j) => C.cross(0, j)[1];       // road intersections
+      const ST = [X(3), Z(5)], HOME = [X(7), Z(2)];
+      const route = C.route([ST, [X(3), Z(4)], [X(5), Z(4)], [X(5), Z(2)], HOME], "#2fbf8a", 0.34);
+      const stRing = C.ring(ST[0], ST[1], "#22d3ee", 1.1), stBeam = C.beam(ST[0], ST[1], "#22d3ee", 0.3);
+      const radar = [0, 1, 2].map(() => C.ring(ST[0], ST[1], "#22d3ee", 1));
+      const hRing = C.ring(HOME[0], HOME[1], "#4da3ff", 1.0), hBeam = C.beam(HOME[0], HOME[1], "#4da3ff", 0.3);
+      const stTag = BK.div("ct-tag3d", "🏬 STORE", ov, { "--c": "#22d3ee" });
+      const hTag = BK.div("ct-tag3d", "🏠 <b>PRIYA</b>", ov, { "--c": "#4da3ff" });
+      const R = [
+        { p: [X(4), Z(6)], lbl: "FREE · 400 m", c: "#2fbf8a", at: 3.28 },
+        { p: [X(6), Z(6)], lbl: "BUSY", c: "#f2594b", at: 3.5 },
+        { p: [X(1), Z(3)], lbl: "RETURNING", c: "#f59a3c", at: 5.92 },
+      ].map((r) => ({ ...r, ring: C.ring(r.p[0], r.p[1], r.c, 0.8), ico: BK.div("ct-emo", "🛵", ov, { fontSize: "60px" }),
+        tag: BK.div("ct-tag3d", r.lbl, ov, { "--c": r.c, opacity: 0 }) }));
+      const ret = C.route([[X(1), Z(3)], [X(3), Z(3)], [X(3), Z(4.6)]], "#f59a3c", 0.18);
+      const assign = BK.div("ct-tag3d", "<b>ASSIGNED ✓</b>", ov, { "--c": "#2fbf8a", opacity: 0 });
+      const pings = []; for (let i = 0; i < 9; i++) pings.push({ at: 8.32 + i * 0.75, d: C.dot("#22d3ee", 0.25) });
+      const eta = document.getElementById("s6-eta"), pb = document.getElementById("s6-pb");
+      const cv = document.getElementById("s6-cv"), cl = document.getElementById("s6-cl");
+      const R0 = 7.3, R1 = 15.2;
+      const cam = CamPath([
+        [0, [X(3) + 4, 34, Z(5) + 16], [X(3) + 2, 0, Z(4)]],
+        [6.8, [X(3) + 3, 32, Z(5) + 15], [X(3) + 2, 0, Z(4)]],
+        [9.5, [X(5), 50, Z(3.5) + 25], [X(5), 0, Z(3.5) + 3.2]],
+        [16.5, [X(5.2), 48, Z(3.5) + 24], [X(5.2), 0, Z(3.5) + 3.2]],
+      ]);
+
+      LC.drive(tl, T, (t) => {
+        const c = cam(t); C.cam(c.pos, c.look);
+        stRing.set({ op: 1, r: 1.1 }); stBeam.set({ op: 0.9, h: 9 });
+        hRing.set({ op: 1 }); hBeam.set({ op: 0.9, h: 10 });
+        radar.forEach((rg, i) => { const k = Math.max(0, ((t - 1.2 - i * 0.5) % 1.5) / 1.5); rg.set({ op: t > 1.2 + i * 0.5 && t < 6.6 ? (1 - k) * 0.85 : 0, r: 1 + 9 * k }); });
+        let near = 0;
+        R.forEach((r, i) => {
+          const k = LC.prog(t, r.at, 0.25); if (t >= r.at) near++;
+          r.ring.set({ op: t < 7.0 ? k : 0 }); r.tag.style.opacity = t < 7.0 ? k : 0;
+          r.ico.style.opacity = i === 0 ? 1 : t > 7.0 ? 0.35 : 1;
+        });
+        // returning rider drives back towards the store
+        const rk = LC.prog(t, 5.9, 1.0), rp = ret.at(rk * 0.75);
+        ret.set({ f: 1, op: t > 5.9 && t < 7.0 ? 0.8 : 0 });
+        C.pin(R[2].ico, rp.x, 0.2, rp.z); R[2].ring.set({ op: t > 5.92 && t < 7 ? 1 : 0, x: rp.x, z: rp.z }); C.pin(R[2].tag, rp.x, 0.2, rp.z, 44);
+        C.pin(R[1].ico, R[1].p[0], 0.2, R[1].p[1]); C.pin(R[1].tag, R[1].p[0], 0.2, R[1].p[1], 44);
+        // chosen rider: to the store, then along the route
+        const r0 = R[0], k = LC.clamp((t - R0) / (R1 - R0));
+        let x = r0.p[0], z = r0.p[1];
+        if (t > 6.6 && t < R0) { const a = LC.prog(t, 6.6, 0.6); x += (ST[0] - x) * a; z += (ST[1] - z) * a; }
+        else if (t >= R0) { const p = route.at(k); x = p.x; z = p.z; }
+        C.pin(r0.ico, x, 0.2, z); C.pin(r0.tag, x, 0.2, z, 44); C.pin(assign, x, 0.2, z, 44);
+        r0.ring.set({ op: t < 7.0 ? LC.prog(t, r0.at, 0.25) : 1, x, z });
+        assign.style.opacity = t > 6.4 && t < 7.4 ? 1 : 0;
+        route.set({ f: k, op: t >= R0 ? 1 : 0 });
+        // GPS pings rise from the rider
+        pings.forEach((pg) => {
+          const a = LC.clamp((t - pg.at) / 0.9);
+          if (t < pg.at || a >= 1) { pg.d.set({ op: 0 }); return; }
+          const p = route.at(LC.clamp((pg.at - R0) / (R1 - R0)));
+          pg.d.set({ op: 1 - a * 0.6, x: p.x, y: 0.5 + a * 9, z: p.z, s: 1 - a * 0.4 });
+        });
+        C.pin(stTag, ST[0], 0.2, ST[1], 46); C.pin(hTag, HOME[0], 0.2, HOME[1], -62);
+        C.render();
+        if (t < 7) { BK.set(cl, "Riders nearby"); BK.set(cv, String(near)); }
+        else { BK.set(cl, "GPS pings"); BK.set(cv, String(pings.filter((p) => t >= p.at).length)); }
+        const mins = Math.ceil(7 * (1 - LC.clamp((t - 13.3) / 2.2) * 0.6 - k * 0.2));
+        BK.set(eta, k >= 0.99 ? "Arriving 🎉" : `ETA ${Math.max(1, Math.min(7, mins))} min`);
+        pb.style.width = k * 100 + "%";
+      });
+      window.__timelines["s6-rider"] = tl;
+    })();
+  </script>
+</template>

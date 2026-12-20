@@ -1,0 +1,421 @@
+{
+  "badge": "System Design",
+  "title": "Design Blinkit",
+  "level": "Intermediate",
+  "slug": "design_blinkit",
+  "asked_at": [],
+  "asked_at_sources": [],
+  "width": 1080,
+  "height": 1920,
+  "styles": [
+    "assets/sdv.css",
+    "assets/bk.css",
+    "assets/ct.css"
+  ],
+  "captions": "karaoke",
+  "caption_highlight": [
+    "10",
+    "minute",
+    "dark",
+    "geohash",
+    "atomic",
+    "websocket",
+    "75",
+    "lakh",
+    "2",
+    "km"
+  ],
+  "cover_at": 2.4,
+  "scenes": [
+    "s1-hook",
+    "s2-budget",
+    "s3-darkstore",
+    "s4-inventory",
+    "s5-pick",
+    "s6-rider",
+    "s7-nye",
+    "s8-recap"
+  ],
+  "pad": 0.6,
+  "tracks": {
+    "hinglish": {
+      "audio": "assets/audio/hinglish",
+      "out": "out/design_blinkit_hinglish.mp4"
+    }
+  },
+  "voice": {
+    "hinglish": {
+      "engine": "elevenlabs",
+      "voice": "Prashant",
+      "voice_id": "j7yQHuKNC1hdt1LBPAks",
+      "model": "eleven_v4"
+    }
+  },
+  "sfx_queries": {
+    "whoosh": "whoosh transition",
+    "pop": "pop ui",
+    "click-soft": "soft click ui",
+    "ping": "bright ping notification",
+    "impact-bass-1": "cinematic impact",
+    "chime": "soft chime",
+    "riser": "short riser",
+    "key-press": "keyboard key press",
+    "whoosh-cinematic": "cinematic whoosh",
+    "sparkle": "magic sparkle chime",
+    "whoosh-short": "short swoosh"
+  },
+  "sfx": [
+    {
+      "scene": "s1-hook",
+      "sec": 0.05,
+      "sound": "whoosh-short",
+      "volume": 0.25
+    },
+    {
+      "scene": "s1-hook",
+      "sec": 2.05,
+      "sound": "impact-bass-1",
+      "volume": 0.45
+    },
+    {
+      "scene": "s1-hook",
+      "sec": 3.2,
+      "sound": "whoosh",
+      "volume": 0.25
+    },
+    {
+      "scene": "s1-hook",
+      "sec": 5.75,
+      "sound": "ping",
+      "volume": 0.3
+    },
+    {
+      "scene": "s1-hook",
+      "sec": 7.85,
+      "sound": "sparkle",
+      "volume": 0.3
+    },
+    {
+      "scene": "s1-hook",
+      "sec": 10.84,
+      "sound": "pop",
+      "volume": 0.3
+    },
+    {
+      "scene": "s1-hook",
+      "sec": 11.52,
+      "sound": "pop",
+      "volume": 0.3
+    },
+    {
+      "scene": "s1-hook",
+      "sec": 12.32,
+      "sound": "pop",
+      "volume": 0.3
+    },
+    {
+      "scene": "s1-hook",
+      "sec": 12.95,
+      "sound": "click-soft",
+      "volume": 0.4
+    },
+    {
+      "scene": "s1-hook",
+      "sec": 13.6,
+      "sound": "whoosh-cinematic",
+      "volume": 0.3
+    },
+    {
+      "scene": "s2-budget",
+      "sec": 2.44,
+      "sound": "pop",
+      "volume": 0.3
+    },
+    {
+      "scene": "s2-budget",
+      "sec": 5.49,
+      "sound": "pop",
+      "volume": 0.3
+    },
+    {
+      "scene": "s2-budget",
+      "sec": 7.92,
+      "sound": "pop",
+      "volume": 0.3
+    },
+    {
+      "scene": "s2-budget",
+      "sec": 10.08,
+      "sound": "pop",
+      "volume": 0.3
+    },
+    {
+      "scene": "s2-budget",
+      "sec": 12.3,
+      "sound": "whoosh-short",
+      "volume": 0.25
+    },
+    {
+      "scene": "s2-budget",
+      "sec": 16.44,
+      "sound": "riser",
+      "volume": 0.18
+    },
+    {
+      "scene": "s2-budget",
+      "sec": 17.88,
+      "sound": "ping",
+      "volume": 0.3
+    },
+    {
+      "scene": "s2-budget",
+      "sec": 19.9,
+      "sound": "chime",
+      "volume": 0.3
+    },
+    {
+      "scene": "s3-darkstore",
+      "sec": 1.1,
+      "sound": "pop",
+      "volume": 0.25
+    },
+    {
+      "scene": "s3-darkstore",
+      "sec": 3.1,
+      "sound": "whoosh-short",
+      "volume": 0.25
+    },
+    {
+      "scene": "s3-darkstore",
+      "sec": 8.6,
+      "sound": "whoosh",
+      "volume": 0.22
+    },
+    {
+      "scene": "s3-darkstore",
+      "sec": 10.7,
+      "sound": "click-soft",
+      "volume": 0.4
+    },
+    {
+      "scene": "s3-darkstore",
+      "sec": 12.3,
+      "sound": "ping",
+      "volume": 0.25
+    },
+    {
+      "scene": "s3-darkstore",
+      "sec": 17.05,
+      "sound": "chime",
+      "volume": 0.3
+    },
+    {
+      "scene": "s4-inventory",
+      "sec": 1.0,
+      "sound": "click-soft",
+      "volume": 0.3
+    },
+    {
+      "scene": "s4-inventory",
+      "sec": 5.84,
+      "sound": "ping",
+      "volume": 0.25
+    },
+    {
+      "scene": "s4-inventory",
+      "sec": 9.95,
+      "sound": "click-soft",
+      "volume": 0.4
+    },
+    {
+      "scene": "s4-inventory",
+      "sec": 11.95,
+      "sound": "chime",
+      "volume": 0.3
+    },
+    {
+      "scene": "s4-inventory",
+      "sec": 14.8,
+      "sound": "impact-bass-1",
+      "volume": 0.35
+    },
+    {
+      "scene": "s4-inventory",
+      "sec": 19.2,
+      "sound": "pop",
+      "volume": 0.3
+    },
+    {
+      "scene": "s5-pick",
+      "sec": 1.84,
+      "sound": "ping",
+      "volume": 0.3
+    },
+    {
+      "scene": "s5-pick",
+      "sec": 3.9,
+      "sound": "whoosh-short",
+      "volume": 0.2
+    },
+    {
+      "scene": "s5-pick",
+      "sec": 9.44,
+      "sound": "whoosh",
+      "volume": 0.2
+    },
+    {
+      "scene": "s5-pick",
+      "sec": 11.1,
+      "sound": "key-press",
+      "volume": 0.35
+    },
+    {
+      "scene": "s5-pick",
+      "sec": 12.3,
+      "sound": "key-press",
+      "volume": 0.35
+    },
+    {
+      "scene": "s5-pick",
+      "sec": 13.2,
+      "sound": "key-press",
+      "volume": 0.35
+    },
+    {
+      "scene": "s5-pick",
+      "sec": 16.35,
+      "sound": "impact-bass-1",
+      "volume": 0.35
+    },
+    {
+      "scene": "s6-rider",
+      "sec": 1.2,
+      "sound": "riser",
+      "volume": 0.15
+    },
+    {
+      "scene": "s6-rider",
+      "sec": 3.28,
+      "sound": "ping",
+      "volume": 0.3
+    },
+    {
+      "scene": "s6-rider",
+      "sec": 6.4,
+      "sound": "chime",
+      "volume": 0.3
+    },
+    {
+      "scene": "s6-rider",
+      "sec": 7.3,
+      "sound": "whoosh",
+      "volume": 0.25
+    },
+    {
+      "scene": "s6-rider",
+      "sec": 11.0,
+      "sound": "ping",
+      "volume": 0.25
+    },
+    {
+      "scene": "s7-nye",
+      "sec": 0.2,
+      "sound": "sparkle",
+      "volume": 0.3
+    },
+    {
+      "scene": "s7-nye",
+      "sec": 5.4,
+      "sound": "riser",
+      "volume": 0.2
+    },
+    {
+      "scene": "s7-nye",
+      "sec": 7.3,
+      "sound": "impact-bass-1",
+      "volume": 0.35
+    },
+    {
+      "scene": "s7-nye",
+      "sec": 11.3,
+      "sound": "pop",
+      "volume": 0.3
+    },
+    {
+      "scene": "s7-nye",
+      "sec": 14.85,
+      "sound": "pop",
+      "volume": 0.3
+    },
+    {
+      "scene": "s7-nye",
+      "sec": 16.85,
+      "sound": "pop",
+      "volume": 0.3
+    },
+    {
+      "scene": "s7-nye",
+      "sec": 17.85,
+      "sound": "chime",
+      "volume": 0.35
+    },
+    {
+      "scene": "s8-recap",
+      "sec": 0.1,
+      "sound": "whoosh-short",
+      "volume": 0.25
+    },
+    {
+      "scene": "s8-recap",
+      "sec": 1.7,
+      "sound": "pop",
+      "volume": 0.25
+    },
+    {
+      "scene": "s8-recap",
+      "sec": 2.85,
+      "sound": "pop",
+      "volume": 0.25
+    },
+    {
+      "scene": "s8-recap",
+      "sec": 5.0,
+      "sound": "pop",
+      "volume": 0.25
+    },
+    {
+      "scene": "s8-recap",
+      "sec": 6.05,
+      "sound": "pop",
+      "volume": 0.25
+    },
+    {
+      "scene": "s8-recap",
+      "sec": 7.65,
+      "sound": "pop",
+      "volume": 0.25
+    },
+    {
+      "scene": "s8-recap",
+      "sec": 9.0,
+      "sound": "sparkle",
+      "volume": 0.35
+    },
+    {
+      "scene": "s6-rider",
+      "sec": 8.1,
+      "sound": "pop",
+      "volume": 0.3
+    }
+  ],
+  "music": null,
+  "outro_hold": 3.0,
+  "scripts": [
+    "assets/bk.js",
+    "assets/city3d.js"
+  ],
+  "facts_sources": [
+    "https://www.businesstoday.in/latest/corporate/story/zomato-blinkit-hit-all-time-high-deliveries-on-dec-31-says-deepinder-goyal-amid-gig-worker-protests-509045-2026-01-01",
+    "https://indianstartupnews.com/news/zomato-blinkit-deliver-record-75-lakh-orders-on-new-years-eve-despite-strike-calls-deepinder-goyal-10965340"
+  ]
+}

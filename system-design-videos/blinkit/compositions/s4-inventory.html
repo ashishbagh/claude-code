@@ -1,0 +1,107 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #s4-h, #s4-h2 { top: 420px; font-size: 56px; }
+    #s4-h2 { opacity: 0; }
+    #s4-stock { left: 72px; right: 72px; top: 510px; padding: 10px 30px; z-index: 4; }
+    #s4-stock h4 { color: var(--muted); font: 800 28px var(--font); letter-spacing: 0.08em; padding: 8px 6px 2px; }
+    #s4-ice b { transition: none; }
+    .s4-ph { width: 290px; height: 360px; top: 860px; opacity: 0; }
+    #s4-p1 { left: 72px; } #s4-p2 { left: 718px; }
+    .s4-ph .bar { height: 60px; font-size: 28px; }
+    .s4-ph .body { padding: 14px; gap: 10px; }
+    .s4-ph .row { color: var(--ink); font: 800 30px var(--font); padding: 6px 4px; }
+    .s4-ph .bk-btn { font-size: 30px; padding: 14px; }
+    .s4-res { margin-top: 4px; padding: 12px; border-radius: 16px; text-align: center; font: 900 30px var(--font); opacity: 0; }
+    #s4-ok { background: rgba(34, 197, 94, 0.2); color: #4ade80; }
+    #s4-no { background: rgba(239, 68, 68, 0.2); color: #f87171; }
+    #s4-redis { position: absolute; left: 392px; width: 296px; top: 900px; height: 230px; border-radius: 26px; z-index: 5;
+      background: #2a1216; border: 4px solid #ef4444; text-align: center; opacity: 0; }
+    #s4-redis span { display: block; margin-top: 16px; color: #fca5a5; font: 800 28px var(--mono); }
+    #s4-redis b { display: block; color: #fff; font: 900 96px var(--mono); line-height: 1.1; }
+    #s4-redis small { display: block; color: var(--yellow); font: 800 28px var(--mono); }
+    #s4-arrows { position: absolute; left: 0; top: 0; width: 1080px; height: 1300px; z-index: 6; pointer-events: none; }
+    #s4-ttl { position: absolute; left: 392px; width: 296px; top: 1140px; text-align: center; color: var(--yellow); font: 900 40px var(--mono); opacity: 0; z-index: 6; }
+    #s4-what { position: absolute; left: 392px; width: 296px; top: 840px; text-align: center; opacity: 0; z-index: 6; }
+  </style>
+  <div id="root" data-composition-id="s4-inventory" data-width="1080" data-height="1920"
+       data-composition-variables='[{"id":"T","type":"number","label":"Scene length (s)","default":20.48},{"id":"S","type":"number","label":"Narration length (s)","default":19.88}]'>
+    <canvas class="ct-city" id="s4-c"></canvas>
+    <div class="ct-dim heavy"></div>
+    <div class="v-top"><span class="lc-badge">System Design</span><span class="v-name">Design Blinkit</span></div>
+    <div class="ct-count"><small>stock:ice</small><b id="s4-cv">–</b></div>
+    <div class="bk-tag">STEP 3 · STOCK</div>
+    <div class="bk-h" id="s4-h">Checkout: <em>stock check</em></div>
+    <div class="bk-h" id="s4-h2">Ice ka <em>aakhri packet!</em></div>
+    <div class="bk-box" id="s4-stock">
+      <h4>DARK STORE #42 · STOCK</h4>
+      <div class="bk-row" id="s4-r1"><i>🍟</i><span>Chips</span><b>24</b><em id="s4-c1">✓</em></div>
+      <div class="bk-row" id="s4-r2"><i>🥤</i><span>Coke</span><b>40</b><em id="s4-c2">✓</em></div>
+      <div class="bk-row" id="s4-ice"><i>🧊</i><span>Ice</span><b id="s4-icev">1</b><em id="s4-c3">✓</em></div>
+    </div>
+    <div class="bk-phone s4-ph" id="s4-p1"><div class="bar">Priya</div><div class="body">
+      <div class="row">🧊 Ice × 1</div><div class="bk-btn" id="s4-pay1">Pay<div class="bk-ripple" id="s4-rp1"></div></div>
+      <div class="s4-res" id="s4-ok">✓ Reserved</div></div></div>
+    <div class="bk-phone s4-ph" id="s4-p2"><div class="bar">Rahul</div><div class="body">
+      <div class="row">🧊 Ice × 1</div><div class="bk-btn" id="s4-pay2">Pay<div class="bk-ripple" id="s4-rp2"></div></div>
+      <div class="s4-res" id="s4-no">✕ Out of stock</div></div></div>
+    <div id="s4-redis"><span>stock:ice</span><b id="s4-val">1</b><small id="s4-op">DECR if &gt; 0</small></div>
+    <div class="bk-chip" id="s4-what" style="--c:#facc15;padding:8px 14px;font-size:28px">WHAT IF <b>pay fail?</b></div>
+    <div id="s4-ttl">TTL <span id="s4-tt">2:00</span></div>
+    <svg id="s4-arrows" viewBox="0 0 1080 1300"></svg>
+  </div>
+  <script>
+    (function () {
+      const { T } = window.__hyperframes.getVariables();
+      const tl = gsap.timeline({ paused: true });
+      // cues: stock check 2.4 · मुश्किल 4.72 · बर्फ़ आख़िरी 5.84 · Priya 7.76 · Rahul 8.32 · pay 9.6–10.36 · atomic decrement 11.28
+      // एक को मिलेगा 12.88 · out of stock 14.8 · payment fail 16.08 · reservation 17.4 · दो minute छूट 18.16
+      tl.fromTo("#s4-stock", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 0.1);
+      [["#s4-c1", 1.0], ["#s4-c2", 1.7], ["#s4-c3", 2.5]].forEach(([s, a]) => tl.fromTo(s, { opacity: 0, scale: 2 }, { opacity: 1, scale: 1, duration: 0.25, ease: "back.out(3)" }, a));
+      tl.to("#s4-h", { opacity: 0, y: -20, duration: 0.25 }, 4.6);
+      tl.fromTo("#s4-h2", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.35, ease: "back.out(1.8)" }, 4.75);
+      tl.to(["#s4-r1", "#s4-r2"], { opacity: 0.3, duration: 0.3 }, 5.8);
+      tl.fromTo("#s4-ice", { backgroundColor: "rgba(239,68,68,0)" }, { backgroundColor: "rgba(239,68,68,0.25)", duration: 0.2, yoyo: true, repeat: 5 }, 5.84);
+      tl.fromTo("#s4-p1", { opacity: 0, y: 80 }, { opacity: 1, y: 0, duration: 0.35, ease: "back.out(1.6)" }, 7.7);
+      tl.fromTo("#s4-p2", { opacity: 0, y: 80 }, { opacity: 1, y: 0, duration: 0.35, ease: "back.out(1.6)" }, 8.3);
+      tl.fromTo("#s4-redis", { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2)" }, 9.0);
+      [["#s4-pay1", "#s4-rp1"], ["#s4-pay2", "#s4-rp2"]].forEach(([b, r]) => {
+        tl.fromTo(b, { scale: 1 }, { scale: 0.9, duration: 0.1, yoyo: true, repeat: 1 }, 9.95);
+        tl.fromTo(r, { opacity: 0.8, scale: 1 }, { opacity: 0, scale: 14, duration: 0.45 }, 9.95);
+      });
+      tl.fromTo("#s4-op", { scale: 1 }, { scale: 1.25, duration: 0.15, yoyo: true, repeat: 3 }, 11.28);
+      tl.fromTo("#s4-ok", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.5)" }, 12.9);
+      tl.fromTo("#s4-no", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.5)" }, 14.8);
+      tl.fromTo("#s4-p2", { x: 0 }, { x: 14, duration: 0.05, yoyo: true, repeat: 7 }, 14.8);
+      tl.fromTo("#s4-what", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.3, ease: "back.out(2)" }, 16.0);
+      tl.fromTo("#s4-ttl", { opacity: 0 }, { opacity: 1, duration: 0.25 }, 17.35);
+
+      const sv = document.getElementById("s4-arrows");
+      const mk = (d, c) => BK.el("path", { d, fill: "none", stroke: c, "stroke-width": 10, "stroke-linecap": "round", opacity: 0 }, sv);
+      const a1 = mk("M 217 860 C 260 760 360 860 392 960", "#22c55e");
+      const a2 = mk("M 863 860 C 820 760 720 860 688 960", "#ef4444");
+      const dot1 = BK.el("circle", { r: 16, fill: "#22c55e", opacity: 0 }, sv), dot2 = BK.el("circle", { r: 16, fill: "#ef4444", opacity: 0 }, sv);
+      const val = document.getElementById("s4-val"), icev = document.getElementById("s4-icev"), op = document.getElementById("s4-op"), tt = document.getElementById("s4-tt");
+      const redis = document.getElementById("s4-redis");
+      const BG = City3D.bg(document.getElementById("s4-c"), 4);
+      LC.drive(tl, T, (t) => {
+        BG(t); BK.set(document.getElementById("s4-cv"), t < 11.95 ? "1" : t < 18.9 ? "0" : "1");
+        // two requests race; Priya's lands first (12.0), Rahul's bounces (12.35)
+        [[a1, dot1, 10.05, 1.9], [a2, dot2, 10.1, 2.2]].forEach(([p, d, a, dur]) => {
+          const k = LC.clamp((t - a) / dur);
+          BK.reveal(p, k); p.setAttribute("opacity", t > a && t < 16 ? 0.85 : 0);
+          const back = d === dot2 && t > a + dur ? LC.clamp((t - a - dur) / 0.6) : 0;
+          const pt = BK.ptAt(p, k - back * 0.5);
+          d.setAttribute("cx", pt.x); d.setAttribute("cy", pt.y);
+          d.setAttribute("opacity", t > a && t < a + dur + (d === dot2 ? 0.6 : 0.05) ? 1 : 0);
+        });
+        const taken = t >= 11.95 && !(t >= 19.2);
+        BK.set(val, taken ? "0" : "1"); BK.set(icev, taken ? "0" : "1");
+        BK.set(op, t >= 18.9 ? "INCR · released" : t >= 12.3 && t < 13.4 ? "0 → reject" : t >= 11.95 && t < 12.3 ? "1 → 0 ✓" : "DECR if > 0");
+        redis.style.borderColor = t >= 11.95 && t < 12.3 ? "#22c55e" : "#ef4444";
+        BK.set(tt, BK.mmss(120 * (1 - LC.clamp((t - 17.4) / 1.5))));
+      });
+      window.__timelines["s4-inventory"] = tl;
+    })();
+  </script>
+</template>

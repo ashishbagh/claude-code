@@ -1,0 +1,41 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #s8-card { top: 420px; padding: 10px 36px; }
+    #s8-card .v-row { font-size: 40px; padding: 8px 0; }
+  </style>
+  <div id="root" data-composition-id="s8-recap" data-width="1080" data-height="1920"
+       data-composition-variables='[{"id":"T","type":"number","label":"Scene length (s)","default":20.1},{"id":"S","type":"number","label":"Narration length (s)","default":16.5}]'>
+    <canvas class="ct-city" id="s8-c"></canvas>
+    <div class="ct-dim heavy"></div>
+    <div class="v-top"><span class="lc-badge">Recap</span><span class="v-name">Design Blinkit</span></div>
+    <div class="v-card" id="s8-card" data-hold>
+      <div class="v-row" id="s8-r1"><i>🏬</i>Dark store · 2 km ke andar</div>
+      <div class="v-row" id="s8-r2"><i>📍</i>Geohash · nearest store</div>
+      <div class="v-row" id="s8-r3"><i>🔒</i>Atomic stock · no oversell</div>
+      <div class="v-row" id="s8-r4"><i>🧭</i>Smart picking · &lt; 2 min</div>
+      <div class="v-row" id="s8-r5"><i>🛵</i>Live tracking · WebSocket</div>
+    </div>
+    <div class="v-outro" data-hold>
+      <div class="lc-thanks" id="s8-thanks">Thanks for watching!</div>
+      <div class="lc-sub" id="s8-sub">Subscribe to <b>@dsalgo_ai</b> for more such videos</div>
+      <div class="lc-social" id="s8-social"><span class="lc-yt"><i></i>YouTube</span><span class="lc-ig"><i></i>Instagram</span></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const { T } = window.__hyperframes.getVariables();
+      const tl = gsap.timeline({ paused: true });
+      // cues: dark store 1.76 · geohash 2.88 · atomic 5.04 · picking 6.08 · tracking 7.68 · धन्यवाद 9.04
+      tl.fromTo("#s8-card", { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 0.1);
+      [["#s8-r1", 1.7], ["#s8-r2", 2.85], ["#s8-r3", 5.0], ["#s8-r4", 6.05], ["#s8-r5", 7.65]].forEach(([s, a]) =>
+        tl.fromTo(s, { opacity: 0, x: -50 }, { opacity: 1, x: 0, duration: 0.35, ease: "back.out(1.8)" }, a));
+      LC.outro(tl, "s8", 9.0);
+      const BG = City3D.bg(document.getElementById("s8-c"), 9);
+      LC.drive(tl, T, (t) => {
+        BG(t);
+      });
+      window.__timelines["s8-recap"] = tl;
+    })();
+  </script>
+</template>

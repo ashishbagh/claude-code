@@ -1,0 +1,94 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #s2-h { top: 420px; }
+    #s2-h2 { top: 420px; opacity: 0; }
+    #s2-total { position: absolute; right: 72px; top: 504px; display: flex; align-items: baseline; gap: 14px; z-index: 5; }
+    #s2-total span { color: var(--muted); font: 800 30px var(--font); }
+    #s2-total b { color: var(--yellow); font: 900 64px var(--mono); }
+    #s2-rows { position: absolute; left: 72px; right: 72px; top: 610px; display: flex; flex-direction: column; gap: 14px; z-index: 4; }
+    .s2-r { display: flex; align-items: center; gap: 16px; height: 70px; opacity: 0; }
+    .s2-r i { font-style: normal; font-size: 46px; width: 56px; }
+    .s2-r span { width: 330px; color: var(--ink); font: 800 36px var(--font); }
+    .s2-r .bar { height: 40px; width: 0; border-radius: 12px; background: var(--c); }
+    .s2-r b { margin-left: auto; color: var(--c); font: 900 42px var(--mono); opacity: 0; }
+    #s2-road { top: 960px; height: 270px; opacity: 0; }
+    #s2-speed { position: absolute; left: 72px; top: 902px; opacity: 0; z-index: 5; }
+    #s2-t7 { position: absolute; right: 72px; top: 902px; opacity: 0; z-index: 5; }
+  </style>
+  <div id="root" data-composition-id="s2-budget" data-width="1080" data-height="1920"
+       data-composition-variables='[{"id":"T","type":"number","label":"Scene length (s)","default":22.96},{"id":"S","type":"number","label":"Narration length (s)","default":22.36}]'>
+    <canvas class="ct-city" id="s2-c"></canvas>
+    <div class="ct-dim heavy"></div>
+    <div class="v-top"><span class="lc-badge">System Design</span><span class="v-name">Design Blinkit</span></div>
+    <div class="ct-count"><small>Budget</small><b id="s2-cv">–</b></div>
+    <div class="bk-tag">STEP 1 · BUDGET</div>
+    <div class="bk-h" id="s2-h">10 minute ka <em>budget</em></div>
+    <div class="bk-h g" id="s2-h2">Store <em>ghar ke paas</em> chahiye!</div>
+    <div id="s2-total"><span>TOTAL</span><b id="s2-tot">0:00</b></div>
+    <div id="s2-rows">
+      <div class="s2-r" id="s2-r1" style="--c:#38bdf8"><i>📲</i><span>Order + assign</span><div class="bar" id="s2-b1"></div><b id="s2-v1">0:30</b></div>
+      <div class="s2-r" id="s2-r2" style="--c:#facc15"><i>🧺</i><span>Pick + pack</span><div class="bar" id="s2-b2"></div><b id="s2-v2">2:00</b></div>
+      <div class="s2-r" id="s2-r3" style="--c:#22c55e"><i>🛵</i><span>Ride</span><div class="bar" id="s2-b3"></div><b id="s2-v3">7:00</b></div>
+      <div class="s2-r" id="s2-r4" style="--c:#a78bfa"><i>🤝</i><span>Handover</span><div class="bar" id="s2-b4"></div><b id="s2-v4">0:30</b></div>
+    </div>
+    <div class="bk-chip" id="s2-speed" style="--c:#38bdf8">🛵 <b>20 km/h</b> city speed</div>
+    <div class="bk-chip" id="s2-t7" style="--c:#22c55e">⏱ <b id="s2-tm">0:00</b></div>
+    <div class="bk-stage" id="s2-road"></div>
+  </div>
+  <script>
+    (function () {
+      const { T } = window.__hyperframes.getVariables();
+      const tl = gsap.timeline({ paused: true });
+      // cues: order+assign 2.44 · तीस second 4.32 · pick+pack 5.49 · दो minute 6.84 · ride 7.92 · सात minute 8.72 · handover 10.08 · आधा 11.04
+      // city bike 12.32 · बीस km/h 13.84 · सात minute 16.44 · दो-ढाई km 17.88 · store घर पास 19.92
+      const PX = 40;   // px per minute of bar
+      const R = [[2.44, 4.32, 0.5], [5.49, 6.84, 2], [7.92, 8.72, 7], [10.08, 11.04, 0.5]];
+      R.forEach(([a, b, min], i) => {
+        tl.fromTo(`#s2-r${i + 1}`, { opacity: 0, x: -60 }, { opacity: 1, x: 0, duration: 0.3, ease: "back.out(1.8)" }, a);
+        tl.fromTo(`#s2-b${i + 1}`, { width: 0 }, { width: Math.max(26, min * PX), duration: 0.5, ease: "power2.out" }, b - 0.2);
+        tl.fromTo(`#s2-v${i + 1}`, { opacity: 0, scale: 1.6 }, { opacity: 1, scale: 1, duration: 0.25, ease: "back.out(2.5)" }, b);
+      });
+      tl.to("#s2-rows", { scale: 0.86, y: -16, transformOrigin: "left top", duration: 0.4 }, 12.1);
+      tl.fromTo("#s2-road", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.4 }, 12.3);
+      tl.fromTo("#s2-speed", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.3, ease: "back.out(2)" }, 13.8);
+      tl.fromTo("#s2-t7", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.3, ease: "back.out(2)" }, 16.3);
+      tl.to("#s2-h", { opacity: 0, y: -20, duration: 0.25 }, 19.7);
+      tl.fromTo("#s2-h2", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.35, ease: "back.out(1.8)" }, 19.9);
+
+      // road: 0..3 km mapped to x 70..870
+      const road = document.getElementById("s2-road");
+      const s = BK.svg(road, 940, 270);
+      BK.el("rect", { x: 0, y: 0, width: 940, height: 270, rx: 30, fill: "#1b2340" }, s);
+      BK.el("rect", { x: 40, y: 150, width: 860, height: 56, rx: 28, fill: "#2c3658" }, s);
+      BK.el("line", { x1: 60, y1: 178, x2: 880, y2: 178, stroke: "#8c98be", "stroke-width": 5, "stroke-dasharray": "26 22" }, s);
+      const X = (km) => 70 + km * (800 / 3);
+      const prog = BK.el("rect", { x: X(0), y: 150, width: 0, height: 56, rx: 28, fill: "rgba(34,197,94,0.45)" }, s);
+      [0, 1, 2, 3].forEach((k) => {
+        BK.el("line", { x1: X(k), y1: 214, x2: X(k), y2: 236, stroke: "#8c98be", "stroke-width": 4 }, s);
+        BK.div("bk-lbl", k + " km", road, { left: X(k) + "px", top: "248px", fontSize: "28px", background: "transparent", color: "#8c98be" });
+      });
+      BK.div("bk-ico", "🏬", road, { left: X(0) + "px", top: "90px" });
+      const scoot = BK.div("bk-ico", "🛵", road, { left: X(0) + "px", top: "140px", fontSize: "80px" });
+      const home = BK.div("bk-ico", "🏠", road, { left: X(2.33) + "px", top: "84px", opacity: 0 });
+      const kmL = BK.div("bk-lbl", "≈ 2.3 km", road, { left: X(2.33) + "px", top: "40px", color: "#22c55e", fontSize: "40px", opacity: 0 });
+      const tot = document.getElementById("s2-tot"), tm = document.getElementById("s2-tm");
+      const BG = City3D.bg(document.getElementById("s2-c"), 2);
+      LC.drive(tl, T, (t) => {
+        BG(t); BK.set(document.getElementById("s2-cv"), "10:00");
+        let sum = 0; R.forEach(([, b, min]) => { sum += min * 60 * LC.prog(t, b - 0.2, 0.5); });
+        BK.set(tot, BK.mmss(sum));
+        const k = LC.clamp((t - 16.44) / 1.6);
+        const km = 2.333 * k;
+        scoot.style.left = X(km) + "px";
+        scoot.style.transform = `translate(-50%,-50%) scaleX(-1) translateY(${k > 0 && k < 1 ? Math.sin(t * 30) * 3 : 0}px)`;
+        prog.setAttribute("width", X(km) - X(0));
+        BK.set(tm, BK.mmss(420 * k));
+        kmL.style.opacity = LC.prog(t, 17.85, 0.25);
+        home.style.opacity = LC.prog(t, 19.9, 0.3);
+        home.style.transform = `translate(-50%,-50%) scale(${1 + 0.35 * Math.max(0, 1 - Math.abs(t - 20.2) * 2.5)})`;
+      });
+      window.__timelines["s2-budget"] = tl;
+    })();
+  </script>
+</template>

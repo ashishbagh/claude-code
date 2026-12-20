@@ -1,0 +1,12 @@
+{
+  "hinglish": [
+    "दस minute delivery, तेज़ bike से नहीं होती! असली trick: आपका सामान पहले से दो km दूर रखा है. 31 दिसंबर की रात, Priya ने order किया: chips, Coke और बर्फ़. चलो design करते हैं Blinkit.",
+    "पहले दस minute का budget बाँटो. Order और rider assign: तीस second. Pick और pack: दो minute. Ride: सात minute. और handover: आधा minute. City में bike लगभग बीस km per hour चलती है, तो सात minute में सिर्फ़ दो-ढाई km. मतलब store घर के बहुत पास चाहिए.",
+    "इसलिए Blinkit dark stores बनाता है: छोटे warehouses, जहाँ customer नहीं आते, सिर्फ़ orders pack होते हैं. City को geohash के grid में बाँटो. Priya की location से उसका cell निकालो, और उसी cell या पड़ोसी cells में सबसे पास वाला store चुनो.",
+    "Checkout पर हर item उसी store के stock से check होता है. अब मुश्किल: बर्फ़ का आख़िरी packet, और Priya और Rahul दोनों ने एक साथ pay दबाया. Atomic decrement से सिर्फ़ एक को मिलेगा, दूसरे को out of stock. और payment fail हुआ, तो reservation दो minute में छूट जाता है.",
+    "Order queue से store के picker app पर आता है. Store zones में बँटा है: chips aisle में, Coke fridge में, बर्फ़ freezer में. App picker को सबसे छोटा रास्ता दिखाता है. हर item scan, bag pack, और दो minute के अंदर order ready.",
+    "Packing के दौरान ही rider assign हो जाता है: store के पास जो rider free है, या जो अभी लौट रहा है. Rider का app हर कुछ second में location भेजता है, WebSocket पर, और Priya की screen पर ETA live बदलता रहता है.",
+    "अब 31 दिसंबर. पिछले साल इसी रात Zomato और Blinkit ने मिलकर पचहत्तर लाख से ज़्यादा orders deliver किए. इसलिए demand पहले से predict करो: बर्फ़ और chips हफ़्ता पहले हर store में stock, extra riders, और orders की queue, ताकि peak पर system न गिरे.",
+    "Recap: पास में dark store, geohash से store चुनो, atomic stock, smart picking, और live tracking. देखने के लिए धन्यवाद! ऐसी और videos के लिए, YouTube और Instagram पर D S Algo A I को subscribe करो."
+  ]
+}

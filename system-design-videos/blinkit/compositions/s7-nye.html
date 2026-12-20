@@ -1,0 +1,91 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #s7-h { top: 420px; font-size: 56px; }
+    #s7-num { position: absolute; left: 72px; right: 72px; top: 500px; z-index: 5; opacity: 0; }
+    #s7-num b { color: var(--yellow); font: 900 150px/1 var(--font); letter-spacing: -0.02em; text-shadow: 0 0 30px rgba(250, 204, 21, 0.4); }
+    #s7-num p { margin-top: 8px; color: var(--ink); font: 800 38px var(--font); }
+    #s7-num small { display: block; margin-top: 6px; color: var(--muted); font: 700 28px var(--font); }
+    #s7-chart { top: 770px; height: 250px; opacity: 0; }
+    #s7-row { position: absolute; left: 72px; right: 72px; top: 1040px; display: flex; gap: 16px; z-index: 5; }
+    .s7-c { flex: 1; height: 196px; border-radius: 24px; background: #182040; border: 3px solid var(--c); padding: 14px 16px; opacity: 0; position: relative; }
+    .s7-c h5 { color: var(--c); font: 900 32px var(--font); white-space: nowrap; }
+    .s7-c .viz { position: absolute; left: 16px; right: 16px; bottom: 16px; height: 96px; }
+    #s7-ok { left: 560px; top: 760px; font-size: 64px; padding: 6px 22px; }
+  </style>
+  <div id="root" data-composition-id="s7-nye" data-width="1080" data-height="1920"
+       data-composition-variables='[{"id":"T","type":"number","label":"Scene length (s)","default":20.01},{"id":"S","type":"number","label":"Narration length (s)","default":19.41}]'>
+    <canvas class="ct-city" id="s7-c"></canvas>
+    <div class="ct-dim heavy"></div>
+    <div id="s7-fx"></div>
+    <div class="v-top"><span class="lc-badge">System Design</span><span class="v-name">Design Blinkit</span></div>
+    <div class="ct-count"><small>Orders · 31 Dec</small><b id="s7-cv">–</b></div>
+    <div class="bk-tag">STEP 6 · 31 DEC PEAK</div>
+    <div class="bk-h" id="s7-h">🎆 <em>31 Dec</em> = sabse bada peak</div>
+    <div id="s7-num"><b id="s7-n">0 lakh+</b><p>orders · Zomato + Blinkit · 31 Dec 2025</p><small>Source: Deepinder Goyal on X, 1 Jan 2026</small></div>
+    <div class="bk-stage" id="s7-chart"></div>
+    <div class="bk-stamp ok" id="s7-ok">✓ Peak handled</div>
+    <div id="s7-row">
+      <div class="s7-c" id="s7-c1" style="--c:#facc15"><h5>📦 Pre-stock</h5><div class="viz" id="s7-v1"></div></div>
+      <div class="s7-c" id="s7-c2" style="--c:#22c55e"><h5>🛵 Extra riders</h5><div class="viz" id="s7-v2"></div></div>
+      <div class="s7-c" id="s7-c3" style="--c:#38bdf8"><h5>📨 Queue</h5><div class="viz" id="s7-v3"></div></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const { T } = window.__hyperframes.getVariables();
+      const tl = gsap.timeline({ paused: true });
+      // cues: 31 दिसंबर 0.32 · पिछले साल 1.92 · Zomato 3.44 · पचहत्तर लाख 5.44 · orders deliver 7.2 · demand predict 9.2–10.27
+      // बर्फ़ chips 11.36 · हफ़्ता पहले 12.56 · store stock 13.68 · extra riders 14.88 · queue 16.88 · peak 17.84 · न गिरे 18.8
+      tl.fromTo("#s7-num", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.35 }, 3.3);
+      tl.fromTo("#s7-chart", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.4 }, 8.7);
+      [["#s7-c1", 11.3], ["#s7-c2", 14.85], ["#s7-c3", 16.85]].forEach(([s, a]) => tl.fromTo(s, { opacity: 0, y: 40, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.35, ease: "back.out(1.8)" }, a));
+      tl.fromTo("#s7-ok", { opacity: 0, scale: 2.2 }, { opacity: 1, scale: 1, duration: 0.22, ease: "power3.in" }, 17.85);
+
+      const fx = document.getElementById("s7-fx");
+      const bursts = [[220, 700, "#facc15", 0.2], [860, 640, "#ec4899", 0.7], [540, 900, "#a78bfa", 1.3], [180, 1000, "#22c55e", 2.0], [900, 980, "#38bdf8", 2.6]]
+        .map(([x, y, c, at]) => [BK.burst(fx, x, y, c), at]);
+      const n = document.getElementById("s7-n");
+
+      // chart: hours 6 PM .. midnight (illustrative shape)
+      const ch = document.getElementById("s7-chart");
+      const s = BK.svg(ch, 940, 250);
+      BK.el("rect", { x: 0, y: 0, width: 940, height: 250, rx: 24, fill: "#1b2340" }, s);
+      const X = (i) => 60 + i * 140, Y = (v) => 210 - v * 1.7;
+      const act = [14, 18, 24, 34, 50, 78, 100], fc = [16, 21, 27, 38, 55, 82, 96];
+      const line = (vals) => "M " + vals.map((v, i) => `${X(i)} ${Y(v)}`).join(" L ");
+      ["6PM", "8PM", "10PM", "12AM"].forEach((h, i) => BK.div("bk-lbl", h, ch, { left: X(i * 2) + "px", top: "232px", fontSize: "28px", background: "transparent", color: "#8c98be" }));
+      const pf = BK.el("path", { d: line(fc), fill: "none", stroke: "#a78bfa", "stroke-width": 7, "stroke-dasharray": "16 12", "stroke-linecap": "round" }, s);
+      const pa = BK.el("path", { d: line(act), fill: "none", stroke: "#facc15", "stroke-width": 9, "stroke-linecap": "round", "stroke-linejoin": "round" }, s);
+      const lf = BK.div("bk-lbl", "forecast", ch, { left: "300px", top: "60px", color: "#a78bfa", opacity: 0 });
+      const la = BK.div("bk-lbl", "orders/min (illustrative)", ch, { left: "300px", top: "120px", color: "#facc15", fontSize: "28px" });
+      // mini visuals
+      const v1 = document.getElementById("s7-v1");
+      const bars = ["🧊", "🍟", "🥤"].map((e, i) => { const b = BK.div(null, null, v1, { position: "absolute", left: 10 + i * 88 + "px", bottom: "0px", width: "60px", height: "0px", borderRadius: "10px", background: "#facc15" }); BK.div(null, e, v1, { position: "absolute", left: 18 + i * 88 + "px", top: "-6px", fontSize: "36px" }); return b; });
+      const v2 = document.getElementById("s7-v2");
+      const riders = [0, 1, 2, 3, 4, 5].map((i) => BK.div(null, "🛵", v2, { position: "absolute", left: (i % 3) * 86 + "px", top: Math.floor(i / 3) * 48 + "px", fontSize: "42px", opacity: 0 }));
+      const v3 = document.getElementById("s7-v3");
+      BK.div(null, null, v3, { position: "absolute", left: 0, right: 0, top: "38px", height: "26px", borderRadius: "13px", background: "#2c3658" });
+      const dots = [0, 1, 2, 3, 4, 5, 6].map(() => BK.div(null, null, v3, { position: "absolute", top: "40px", width: "22px", height: "22px", borderRadius: "50%", background: "#38bdf8", opacity: 0 }));
+
+      const BG = City3D.bg(document.getElementById("s7-c"), 8);
+      LC.drive(tl, T, (t) => {
+        BG(t); BK.set(document.getElementById("s7-cv"), t < 5.3 ? "—" : Math.round(75 * LC.prog(t, 5.3, 2.0)) + " L+");
+        bursts.forEach(([b, at]) => b((t - at) / 1.3));
+        BK.set(n, Math.round(75 * LC.clamp((t - 5.3) / 2.0) ** 0.6) + " lakh+");
+        BK.reveal(pa, LC.prog(t, 8.8, 1.2));
+        BK.reveal(pf, LC.prog(t, 9.2, 1.1));
+        lf.style.opacity = LC.prog(t, 10.0, 0.3);
+        la.style.opacity = LC.prog(t, 9.0, 0.3);
+        bars.forEach((b, i) => { b.style.height = 10 + 50 * LC.prog(t, 12.5 + i * 0.35, 0.6) + "px"; });
+        riders.forEach((r, i) => { r.style.opacity = i < 2 ? LC.prog(t, 14.9, 0.2) : LC.prog(t, 15.2 + (i - 2) * 0.25, 0.2); });
+        dots.forEach((d, i) => {
+          const k = ((t - 16.9 - i * 0.28) % 2.0) / 2.0;
+          d.style.left = 10 + 230 * Math.max(0, k) + "px";
+          d.style.opacity = t > 16.9 + i * 0.28 ? (k < 0.9 ? 1 : 0) : 0;
+        });
+      });
+      window.__timelines["s7-nye"] = tl;
+    })();
+  </script>
+</template>
