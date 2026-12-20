@@ -70,16 +70,16 @@
           r.ring.set({ op: t < 7.0 ? k : 0, r: 0.9 }); r.tag.style.opacity = t < 7.0 ? k : 0; });
         // busy rider rides away; returning rider drives back towards the store
         const bp = [R[1].p[0], R[1].p[1] - Math.max(0, t - 3.5) * 0.6];
-        R[1].sc.set({ x: bp[0], z: bp[1], ry: Math.PI }); R[1].ring.set({ op: t < 7 ? LC.prog(t, 3.5, 0.25) : 0, x: bp[0], z: bp[1], r: 0.9 }); C.pin(R[1].tag, bp[0], 0.2, bp[1], 50);
+        R[1].sc.set({ x: bp[0], z: bp[1], ry: Math.PI, spin: -Math.max(0, t - 3.5) * 0.6 / 0.107, speed: t > 3.5 ? 0.6 : 0 }); R[1].ring.set({ op: t < 7 ? LC.prog(t, 3.5, 0.25) : 0, x: bp[0], z: bp[1], r: 0.9 }); C.pin(R[1].tag, bp[0], 0.2, bp[1], 50);
         const rk = LC.prog(t, 5.9, 1.4), rp = ret.at(rk * 0.8);
         ret.set({ f: 1, op: t > 5.9 && t < 7.0 ? 0.7 : 0 });
-        R[2].sc.set({ x: rp.x, z: rp.z, ry: ret.dirAt(rk * 0.8) }); R[2].ring.set({ op: t > 5.92 && t < 7 ? 1 : 0, x: rp.x, z: rp.z, r: 0.9 }); C.pin(R[2].tag, rp.x, 0.2, rp.z, 50);
+        R[2].sc.set({ x: rp.x, z: rp.z, ry: ret.dirAt(rk * 0.8), spin: -rk * ret.L * 0.8 / 0.107, speed: rk > 0 && rk < 1 ? 0.8 : 0 }); R[2].ring.set({ op: t > 5.92 && t < 7 ? 1 : 0, x: rp.x, z: rp.z, r: 0.9 }); C.pin(R[2].tag, rp.x, 0.2, rp.z, 50);
         // chosen rider: to the store, then along the route
         const r0 = R[0], k = LC.clamp((t - R0) / (R1 - R0));
         let x = r0.p[0], z = r0.p[1], ry = 0;
         if (t > 6.6 && t < R0) { const a = LC.prog(t, 6.6, 0.6); x += (ST[0] - x) * a; z += (ST[1] - z) * a; ry = Math.atan2(ST[0] - r0.p[0], ST[1] - r0.p[1]); }
         else if (t >= R0) { const p = route.at(k); x = p.x; z = p.z; ry = route.dirAt(k); }
-        r0.sc.set({ x, z, ry, lean: t >= R0 ? Math.sin(t * 8) * 0.03 : 0 });
+        r0.sc.set({ x, z, ry, lean: t >= R0 ? Math.sin(t * 8) * 0.03 : 0, spin: -(t >= R0 ? k * route.L + 3 : LC.prog(t, 6.6, 0.6) * 3) / 0.107, speed: (t > 6.6 && k < 1) ? 1 : 0, bob: t >= R0 && k < 1 ? Math.abs(Math.sin(t * 20)) * 0.01 : 0 });
         C.pin(r0.tag, x, 0.2, z, 50); C.pin(assign, x, 0.2, z, 50);
         r0.ring.set({ op: t < 7.0 ? LC.prog(t, r0.at, 0.25) : 1, x, z, r: 0.9 });
         assign.style.opacity = t > 6.4 && t < 7.4 ? 1 : 0;

@@ -1,16 +1,20 @@
 <template>
   <style>
     #root { position: absolute; inset: 0; }
-    #s1-k { position: absolute; left: 72px; top: 300px; color: var(--acc); font: 900 62px var(--font); letter-spacing: 0.02em; z-index: 5; text-shadow: 0 4px 20px #000; }
-    #s1-q { position: absolute; left: 72px; right: 60px; top: 382px; color: #fff; font: 900 150px/1 var(--font); letter-spacing: -0.02em; z-index: 5;
+    #s1-k { position: absolute; left: 0; right: 0; top: 300px; text-align: center; color: var(--acc); font: 900 60px var(--font); letter-spacing: 0.04em; z-index: 5; text-shadow: 0 4px 20px #000; }
+    #s1-clock { position: absolute; left: 0; right: 0; top: 372px; text-align: center; z-index: 5; }
+    #s1-clock b { display: inline-block; color: #fff; font: 900 250px/1 var(--mono); letter-spacing: -0.04em;
+      text-shadow: 0 0 40px rgba(255, 200, 61, 0.9), 0 8px 40px #000; }
+    #s1-clock b.red { color: #ff6b5e; text-shadow: 0 0 40px rgba(242, 89, 75, 0.95), 0 8px 40px #000; }
+    #s1-sub { position: absolute; left: 0; right: 0; top: 640px; text-align: center; color: #fff; font: 900 104px/1 var(--font); z-index: 5; text-shadow: 0 6px 30px #000; }
+    #s1-q { position: absolute; left: 0; right: 0; top: 640px; text-align: center; color: #fff; font: 900 112px/1 var(--font); letter-spacing: -0.02em; z-index: 5; opacity: 0;
       text-shadow: 0 6px 30px rgba(0, 0, 0, 0.9); }
-    #s1-strike { position: absolute; left: 66px; top: 452px; height: 18px; width: 0; background: var(--bad); border-radius: 9px;
+    #s1-strike { position: absolute; left: 150px; top: 690px; height: 18px; width: 0; background: var(--bad); border-radius: 9px;
       transform: rotate(-3deg); transform-origin: left center; box-shadow: 0 0 24px rgba(242, 89, 75, 0.8); z-index: 6; }
-    #s1-stamp { left: 330px; top: 580px; }
-    #s1-clock { position: absolute; right: 72px; top: 560px; display: flex; flex-direction: column; align-items: flex-end; z-index: 5;
-      padding: 10px 22px 14px; border: 2px solid rgba(255,255,255,0.85); border-radius: 12px; background: rgba(8, 13, 32, 0.8); }
-    #s1-clock small { color: #9fb0d8; font: 700 24px var(--mono); letter-spacing: 0.2em; }
-    #s1-clock b { color: var(--acc); font: 800 96px/1 var(--mono); }
+    #s1-stamp { left: 330px; top: 790px; }
+    #s1-speed { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+    #s1-speed i { position: absolute; left: 540px; top: 1040px; height: 5px; border-radius: 3px; transform-origin: 0 50%;
+      background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,0.85)); }
     #s1-trick { position: absolute; left: 72px; right: 72px; top: 380px; color: #fff; font: 900 92px/1.06 var(--font); opacity: 0; z-index: 5; text-shadow: 0 6px 30px #000; }
     #s1-trick em { font-style: normal; color: var(--good); }
     #s1-date { position: absolute; left: 72px; right: 72px; top: 300px; opacity: 0; z-index: 6; color: #fff; font: 900 84px/1.05 var(--font); text-shadow: 0 6px 30px #000; }
@@ -27,11 +31,13 @@
     <canvas class="ct-city" id="s1-c"></canvas>
     <div class="ct-dim" id="s1-dim"></div>
     <div id="s1-ov"></div>
-    <div id="s1-k">10 MINUTE DELIVERY</div>
+    <div id="s1-speed"></div>
+    <div id="s1-k">⚡ 10 MINUTE DELIVERY ⚡</div>
+    <div id="s1-clock"><b id="s1-cl">10:00</b></div>
+    <div id="s1-sub">Kaise? 🤔</div>
     <div id="s1-q">Tez bike se?</div>
     <div id="s1-strike"></div>
     <div class="bk-stamp" id="s1-stamp">✕ NAHI!</div>
-    <div id="s1-clock"><small>ETA</small><b id="s1-cl">10:00</b></div>
     <div id="s1-trick">Asli trick: saamaan <em>pehle se 2 km</em> door hai</div>
     <div id="s1-date">🎆 <em>31 Dec</em>, raat 11:40</div>
     <div class="bk-phone" id="s1-phone">
@@ -51,8 +57,12 @@
       const { T } = window.__hyperframes.getVariables();
       const tl = gsap.timeline({ paused: true });
       // cues: नहीं होती 2.16 · असली trick 3.16 · सामान 4.64 · दो km 5.8 · 31 दिसंबर 7.8 · Priya 9.39 · chips 10.84 · Coke 11.52 · बर्फ़ 12.32 · design 13.68
-      tl.to("#s1-strike", { width: 800, duration: 0.16, ease: "power2.out" }, 2.05);
+      tl.fromTo("#s1-clock", { scale: 1 }, { scale: 1.06, duration: 0.12, yoyo: true, repeat: 5, ease: "sine.inOut" }, 0.0);
+      tl.to("#s1-sub", { opacity: 0, y: -20, duration: 0.15 }, 1.3);
+      tl.fromTo("#s1-q", { opacity: 0, scale: 1.4 }, { opacity: 1, scale: 1, duration: 0.2, ease: "back.out(2)" }, 1.4);
+      tl.to("#s1-strike", { width: 780, duration: 0.16, ease: "power2.out" }, 2.05);
       tl.fromTo("#s1-stamp", { opacity: 0, scale: 2.6 }, { opacity: 1, scale: 1, duration: 0.2, ease: "power3.in" }, 2.15);
+      tl.fromTo("#s1-clock", { x: 0 }, { x: 16, duration: 0.04, yoyo: true, repeat: 7 }, 2.15);
       tl.to("#s1-q", { opacity: 0.45, duration: 0.2 }, 2.25);
       tl.to(["#s1-k", "#s1-q", "#s1-strike", "#s1-stamp", "#s1-clock"], { opacity: 0, y: -50, duration: 0.3, ease: "power2.in" }, 3.0);
       tl.fromTo("#s1-trick", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.35, ease: "back.out(1.6)" }, 3.2);
@@ -82,9 +92,17 @@
       // scooter speeds down road x=5 (towards -z) during the hook
       const roadX = X(5) + 0.35, z0 = Z(5) + 2;
       const pf = home.front;
-      const cam = CamPath([
-        [0, [roadX - 0.3, 1.6, z0 + 3.6], [roadX, 0.4, z0 - 3], 46],
-        [2.9, [roadX - 0.25, 1.6, z0 - 5.5 + 3.6], [roadX, 0.4, z0 - 5.5 - 3], 46],
+      // the rider races head-on at the camera (5 u/s), then brakes hard on "nahi hoti" (2.1 → 2.7)
+      const V = 5, TB = 2.1, BR = 0.6;
+      const dist = (t) => t < TB ? V * t : V * TB + V * (Math.min(t - TB, BR) - Math.min(t - TB, BR) ** 2 / (2 * BR));
+      const zs = (t) => z0 - dist(t);
+      const gap = (t) => 3.2 - 1.2 * LC.clamp(t / 2.6);
+      const flat = C.flat(pf[0] + 0.55, pf[1] - 0.62, { label: "204 · Priya" });
+      const sp = document.getElementById("s1-speed"), LN = [];
+      for (let i = 0; i < 22; i++) { const l = document.createElement("i"); sp.appendChild(l); LN.push([l, (i / 22) * Math.PI * 2 + (i % 3) * 0.13, 0.35 + ((i * 37) % 10) / 14, (i * 0.137) % 1]); }
+      const HOOK = (t) => { const zc = zs(Math.min(t, 3.0)) - gap(Math.min(t, 3.0)), ss = zs(Math.min(t, 3.0));
+        return [[roadX - 0.08, 0.62, zc], [roadX, 0.66, ss + 0.4], 50]; };
+      const cam0 = CamPath([
         [4.4, [X(5), 24, Z(4) + 15], [X(5), 0, Z(4) + 0.5], 45],
         [7.3, [X(5) + 1, 23, Z(4) + 14], [X(5), 0, Z(4) + 0.5], 45],
         [8.6, [pf[0] + 0.7, 0.95, pf[1] + 1.8], [pf[0] + 0.5, 0.5, pf[1] - 1.0], 42],
@@ -93,11 +111,20 @@
         [16, [-2, 31, 23], [0, 0, 0], 45],
       ]);
       const cl = document.getElementById("s1-cl");
+      const cam = (t) => { if (t < 3.0) { const h = HOOK(t); return { pos: h[0], look: h[1], fov: h[2] }; }
+        const h = HOOK(3.0), a = cam0(4.4), k = LC.smooth(LC.clamp((t - 3.0) / 1.4));
+        if (t >= 4.4) return cam0(t);
+        return { pos: h[0].map((v, i) => v + (a.pos[i] - v) * k), look: h[1].map((v, i) => v + (a.look[i] - v) * k), fov: h[2] + (a.fov - h[2]) * k }; };
 
       LC.drive(tl, T, (t) => {
         const c = cam(t); C.cam(c.pos, c.look, c.fov);
-        const sp = Math.min(t, 3.2);
-        scoot.set({ x: roadX, z: z0 - 1.9 * sp, ry: Math.PI, lean: Math.sin(t * 9) * 0.03, vis: t < 4.4 });
+        const vNow = t < TB ? 1 : Math.max(0, 1 - (t - TB) / BR);
+        scoot.set({ x: roadX, z: zs(Math.min(t, 3.0)), ry: Math.PI, lean: Math.sin(t * 9) * 0.04 * vNow, vis: t < 4.4,
+          spin: -dist(t) / 0.107, speed: vNow, bob: Math.abs(Math.sin(t * 23)) * 0.012 * vNow });
+        LN.forEach(([l, a, len, ph]) => { const k = ((t * 2.6 + ph) % 1), r = 120 + k * 760;
+          l.style.width = (len * 420 * (0.4 + k)) + "px"; l.style.opacity = t < 3.0 ? vNow * (1 - k) * 0.9 : 0;
+          l.style.transform = `rotate(${a}rad) translateX(${r}px)`; });
+        flat.twinkle(t);
         const on = t > 4.3 && t < 7.6 ? 1 : 0;
         sB.set({ op: LC.prog(t, 4.4, 0.3) * on, h: 10 }); sR.set({ op: LC.prog(t, 4.4, 0.3) * on, r: 1.3 });
         hB.set({ op: LC.prog(t, 4.6, 0.3) * on, h: 10 }); hR.set({ op: LC.prog(t, 4.6, 0.3) * on, r: 1.3 });
@@ -111,7 +138,7 @@
         fws.forEach(([f, at]) => f((t - at) / 1.6));
         C.traffic(t + 5);
         C.render();
-        BK.set(cl, BK.mmss(600 - t * 9));
+        BK.set(cl, BK.mmss(600 - Math.min(t, 2.15) * 9)); cl.className = t >= 2.15 ? "red" : "";
       });
       window.__timelines["s1-hook"] = tl;
     })();

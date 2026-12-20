@@ -5,12 +5,12 @@
     #s4-h2 { opacity: 0; }
     #s4-stock { left: 72px; right: 72px; top: 510px; padding: 10px 30px; z-index: 6; }
     #s4-stock h4 { color: var(--muted); font: 800 28px var(--font); letter-spacing: 0.08em; padding: 8px 6px 2px; }
-    #s4-redis { position: absolute; left: 110px; right: 110px; top: 500px; height: 78px; border-radius: 18px; z-index: 6;
+    #s4-redis { position: absolute; left: 110px; right: 110px; top: 488px; height: 70px; border-radius: 18px; z-index: 6;
       background: rgba(42, 18, 22, 0.94); border: 3px solid #ef4444; display: flex; align-items: center; justify-content: center; gap: 18px; opacity: 0; }
     #s4-redis span { color: #fca5a5; font: 800 28px var(--mono); }
     #s4-redis b { color: #fff; font: 900 52px var(--mono); }
     #s4-redis small { color: var(--yellow); font: 800 30px var(--mono); }
-    #s4-what { position: absolute; left: 290px; width: 500px; top: 596px; text-align: center; opacity: 0; z-index: 6; }
+    #s4-what { position: absolute; left: 290px; width: 500px; top: 500px; text-align: center; opacity: 0; z-index: 6; }
     .s4-big { font: 800 30px var(--mono) !important; padding: 8px 18px !important; }
   </style>
   <div id="root" data-composition-id="s4-inventory" data-width="1080" data-height="1920"
@@ -29,7 +29,7 @@
       <div class="bk-row" id="s4-r2"><i>🥤</i><span>Coke</span><b>40</b><em id="s4-c2">✓</em></div>
       <div class="bk-row" id="s4-ice"><i>🧊</i><span>Ice</span><b id="s4-icev">1</b><em id="s4-c3">✓</em></div>
     </div>
-    <div id="s4-redis"><span>REDIS · stock:ice</span><b id="s4-val">1</b><small id="s4-op">DECR if &gt; 0</small></div>
+    <div id="s4-redis" style="display:none"><span>REDIS · stock:ice</span><b id="s4-val">1</b><small id="s4-op">DECR if &gt; 0</small></div>
     <div class="bk-chip" id="s4-what" style="--c:#facc15;padding:8px 14px;font-size:30px">WHAT IF <b>pay fail?</b></div>
   </div>
   <script>
@@ -45,8 +45,6 @@
       tl.to(["#s4-r1", "#s4-r2"], { opacity: 0.3, duration: 0.3 }, 5.8);
       tl.fromTo("#s4-ice", { backgroundColor: "rgba(239,68,68,0)" }, { backgroundColor: "rgba(239,68,68,0.25)", duration: 0.2, yoyo: true, repeat: 3 }, 5.84);
       tl.to("#s4-stock", { opacity: 0, y: -30, duration: 0.3 }, 7.3);
-      tl.fromTo("#s4-redis", { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, 10.75);
-      tl.fromTo("#s4-op", { scale: 1 }, { scale: 1.2, duration: 0.15, yoyo: true, repeat: 3 }, 11.28);
       tl.fromTo("#s4-what", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.3, ease: "back.out(2)" }, 16.0);
 
       // ---- phone screens (drawn on canvases, mapped onto the 3D phones) ----
@@ -93,21 +91,22 @@
       const tagR = BK.div("ct-tag3d s4-big", "RAHUL", ov, { "--c": "#4d7fff", opacity: 0 });
       const tagOK = BK.div("ct-tag3d s4-big", "<b>✓ RESERVED</b>", ov, { "--c": "#22c55e", opacity: 0 });
       const tagNO = BK.div("ct-tag3d s4-big", "<b>✕ OUT OF STOCK</b>", ov, { "--c": "#ef4444", opacity: 0 });
+      const tagOp = BK.div("ct-tag3d s4-big", "", ov, { "--c": "#facc15", opacity: 0 });
       const tagTTL = BK.div("ct-tag3d s4-big", "TTL <b>2:00</b>", ov, { "--c": "#facc15", opacity: 0 });
 
       // camera: store → both arrive → Priya taps (close) → Rahul taps (close) → the race → payment fail on Priya
-      const WIDE = [[F[0], 1.05, F[1] + 5.2], [F[0], 0.47, F[1] + 0.3], 34];
-      const UP = [[F[0] + 0.15, 1.1, F[1] + 5.3], [F[0], 0.47, F[1] + 0.3], 34];
+      const WIDE = [[F[0], 1.8, F[1] + 5.2], [F[0], 0.5, F[1] + 0.3], 38];
+      const UP = [[F[0] + 0.12, 1.85, F[1] + 5.3], [F[0], 0.5, F[1] + 0.3], 38];
       const cP = [[PX + 0.05, 0.78, PZ + 1.3], [PX + 0.12, 0.47, PZ], 40], cR = [[RX - 0.05, 0.78, PZ + 1.3], [RX + 0.05, 0.47, PZ], 40];
       const sh = (p, d) => p.map((v, i) => v + d[i]);
       const cam = CamPath([
-        [0, [F[0] + 0.5, 1.45, F[1] + 5.8], [F[0], 0.5, F[1] + 0.3], 34],
-        [7.4, ...WIDE], [8.95, sh(WIDE[0], [0, -0.03, -0.25]), WIDE[1], 34],
+        [0, [F[0] + 0.5, 2.0, F[1] + 5.8], [F[0], 0.5, F[1] + 0.3], 38],
+        [7.4, ...WIDE], [8.95, sh(WIDE[0], [0, -0.03, -0.25]), WIDE[1], 38],
         [9.0, ...cP], [9.8, sh(cP[0], [0, 0, -0.08]), cP[1], 40],
         [9.85, ...cR], [10.6, sh(cR[0], [0, 0, -0.08]), cR[1], 40],
-        [10.65, ...UP], [15.8, sh(UP[0], [-0.15, 0, -0.35]), UP[1], 34],
-        [16.6, [PX + 0.3, 0.95, PZ + 3.2], [PX + 0.25, 0.55, PZ], 34],
-        [20.5, [PX + 0.35, 0.98, PZ + 3.0], [PX + 0.25, 0.55, PZ], 34],
+        [10.65, ...UP], [15.8, sh(UP[0], [-0.15, 0, -0.35]), UP[1], 38],
+        [16.6, [PX + 0.3, 2.3, PZ + 2.7], [PX + 0.25, 0.3, PZ - 0.1], 36],
+        [20.5, [PX + 0.35, 2.25, PZ + 2.55], [PX + 0.25, 0.3, PZ - 0.1], 36],
       ]);
       const arc = (a, b, k, hgt) => [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k + Math.sin(k * Math.PI) * hgt, a[2] + (b[2] - a[2]) * k];
       const handP = [PX + 0.12, 0.62, PZ + 0.12], handR = [RX + 0.12, 0.62, PZ + 0.12], overP = [PX + 0.3, 0.42, PZ + 0.2];
@@ -148,12 +147,17 @@
         rRing.set({ op: t > 14.8 && t < 17 ? 1 : 0, r: 0.55 });
         // labels pinned to 3D points
         C.pin(tagIce, ip[0], ip[1] + 0.3, ip[2]);
-        tagIce.style.opacity = iceIn * ((t > 7.4 && t < 9.0) || (t > 10.65 && t < 12.0) || t > 19.7 ? 1 : 0);
+        tagIce.style.opacity = iceIn * ((t > 7.4 && t < 9.0) || (t > 10.65 && t < 11.2) || t > 19.7 ? 1 : 0);
         tagIce.innerHTML = `stock:ice = <b>${t >= 11.95 && t < 19.2 ? 0 : 1}</b>`;
         C.pin(tagP, PX, 0.98, PZ); C.pin(tagR, RX, 0.98, PZ);
         tagP.style.opacity = pin * (t < 9.0 || (t > 10.65 && t < 12.85) ? 1 : 0); tagR.style.opacity = rin * (t < 9.0 || (t > 10.65 && t < 14.75) ? 1 : 0);
         C.pin(tagOK, PX, 0.98, PZ); tagOK.style.opacity = t > 12.9 && t < 16.5 ? 1 : 0;
         C.pin(tagNO, RX, 0.98, PZ); tagNO.style.opacity = t > 14.8 && t < 16.6 ? 1 : 0;
+        C.pin(tagOp, ICE[0], ICE[1] + 0.3, ICE[2]);
+        const opTxt = t >= 18.9 ? "INCR · <b>released</b>" : t >= 12.3 && t < 14.2 ? "stock 0 → <b>reject</b>" : t >= 12.0 && t < 12.3 ? "DECR · <b>1 → 0 ✓</b>" : "DECR <b>if &gt; 0</b>";
+        if (tagOp.innerHTML !== opTxt) tagOp.innerHTML = opTxt;
+        tagOp.style.opacity = t > 11.2 && t < 14.2 ? 1 : 0;
+        tagOp.style.setProperty("--c", t >= 12.3 && t < 14.2 ? "#ef4444" : t >= 12.0 && t < 12.3 ? "#22c55e" : "#facc15");
         C.pin(tagTTL, ip[0], ip[1] + 0.3, ip[2]); tagTTL.style.opacity = t > 17.35 && t < 19.0 ? 1 : 0;
         tagTTL.innerHTML = `TTL <b>${BK.mmss(120 * (1 - LC.clamp((t - 17.4) / 1.5)))}</b>`;
         C.render();

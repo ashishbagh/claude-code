@@ -227,9 +227,12 @@ window.City3D = function (canvas, opts = {}) {
     const Sm = (c, e) => new THREE.MeshStandardMaterial({ color: c, emissive: e || 0x000000, flatShading: true, roughness: 0.6, metalness: 0.1 });
     const body = Sm(o.color || 0xffc83d, 0x2a1d00), dark = Sm(0x1a1d2e), tyre = Sm(0x0d0f18), chrome = Sm(0xc9d2e8);
     const m = (geo, mat, x, y, z) => { const k = new THREE.Mesh(geo, mat); k.position.set(x, y, z); g.add(k); return k; };
-    [-0.23, 0.23].forEach((zz) => {
-      const w = m(new THREE.TorusGeometry(0.075, 0.032, 6, 12), tyre, 0, 0.105, zz); w.rotation.y = Math.PI / 2;
-      const hub = m(new THREE.CylinderGeometry(0.04, 0.04, 0.05, 8), chrome, 0, 0.105, zz); hub.rotation.z = Math.PI / 2;
+    const wheels = [-0.23, 0.23].map((zz) => {
+      const wg = new THREE.Group(); wg.position.set(0, 0.105, zz); g.add(wg);
+      const w = new THREE.Mesh(new THREE.TorusGeometry(0.075, 0.032, 6, 12), tyre); w.rotation.y = Math.PI / 2; wg.add(w);
+      const hub = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 0.05, 8), chrome); hub.rotation.z = Math.PI / 2; wg.add(hub);
+      [0, 1, 2].forEach((k) => { const sp = new THREE.Mesh(new THREE.BoxGeometry(0.056, 0.13, 0.018), Sm(0xffc83d)); sp.rotation.x = k * Math.PI / 3; wg.add(sp); });
+      return wg;
     });
     m(new THREE.BoxGeometry(0.13, 0.05, 0.32), dark, 0, 0.17, 0.0);                                   // floorboard
     const rear = m(new THREE.IcosahedronGeometry(0.15, 1), body, 0, 0.27, -0.17); rear.scale.set(0.75, 0.75, 1.15);   // rounded rear cowl
@@ -251,8 +254,13 @@ window.City3D = function (canvas, opts = {}) {
     const stripe = new THREE.Mesh(new THREE.BoxGeometry(0.285, 0.05, 0.255), Sm(0x2fbf8a, 0x0a3a24)); box.add(stripe);
     const rider = person({ shirt: o.shirt || 0x2fbf8a, shirt2: o.shirt2 || 0x23a576, pants: 0x22264a, hair: "short", helmet: o.helmet || 0xffc83d, phone: false });
     rider.g.parent.remove(rider.g); g.add(rider.g); rider.set({ x: 0, y: 0.2, z: -0.08, s: 0.95, sit: 1, reach: 1 });
-    const api = { g, box, set: ({ x = 0, z = 0, ry = 0, lean = 0, vis = true, y = 0 } = {}) => {
-      g.visible = vis; g.position.set(x, y + 0.06, z); g.rotation.set(0, ry, lean);
+    // exhaust puffs behind the scooter while moving
+    const puffs = [0, 1, 2, 3].map(() => { const p = halo("#c8d0ff", 0.18, 0.5); g.add(p); return p; });
+    const api = { g, box, rider, set: ({ x = 0, z = 0, ry = 0, lean = 0, vis = true, y = 0, spin = 0, speed = 0, bob = 0 } = {}) => {
+      g.visible = vis; g.position.set(x, y + 0.06 + bob, z); g.rotation.set(0, ry, lean);
+      wheels.forEach((w) => { w.rotation.x = spin; });
+      puffs.forEach((p, i) => { const k = ((spin * 0.15 + i / 4) % 1 + 1) % 1; p.visible = speed > 0.05;
+        p.position.set(0.04 * Math.sin(i * 2.1), 0.14 + k * 0.12, -0.36 - k * 0.5 * Math.min(1, speed)); p.material.opacity = 0.45 * (1 - k) * Math.min(1, speed); p.scale.setScalar(0.12 + k * 0.3); });
     } };
     return api;
   };
@@ -278,8 +286,53 @@ window.City3D = function (canvas, opts = {}) {
     const sign = new THREE.Mesh(new THREE.PlaneGeometry(w * 0.86, 0.26), new THREE.MeshBasicMaterial({ map: signTex(o.label || "DARK STORE", "#ffc83d", "#13183a") }));
     sign.position.set(0, h + 0.2, d / 2 + 0.02); g.add(sign);
     const sh2 = halo("#ffc83d", 1.6, 0.35); sh2.position.set(0, h + 0.2, d / 2 + 0.25); g.add(sh2);
-    for (let k = 0; k < 2; k++) { const s2 = scooter({ shirt: 0x2fbf8a }); g.remove(s2.g); g.add(s2.g); s2.set({ x: -w * 0.35 + k * 0.4, z: d / 2 + 0.45, ry: 0.3 }); s2.g.children.slice(-1)[0].visible = false; }
+    for (let k = 0; k < 2; k++) { const s2 = scooter({ shirt: 0x2fbf8a }); g.remove(s2.g); g.add(s2.g); s2.set({ x: -w * 0.35 + k * 0.4, z: d / 2 + 0.45, ry: 0.3 }); s2.rider.g.visible = false; }
     return { g, w, d, h };
+  };
+  /** Apartment entrance (flat door) facing +z, centred at (cx, cz): wall, wooden door with lit frame and number plate,
+      window with warm curtains, wall lamp, potted plants, doormat, NYE string lights, balcony rail above. */
+  const flat = (cx, cz, o = {}) => {
+    const g = new THREE.Group(); g.position.set(cx, 0.06, cz); add(g);
+    const Sm = (c, e) => new THREE.MeshStandardMaterial({ color: c, emissive: e || 0x000000, flatShading: true, roughness: 0.8 });
+    const b = (w, h, d, mat, x, y, z) => { const k = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat); k.position.set(x, y, z); g.add(k); return k; };
+    const W = o.w || 2.6, H = o.h || 1.7;
+    b(W, H, 0.12, Sm(0xc98a6a, 0x2a140c), 0, H / 2, -0.06);                         // terracotta wall
+    b(W + 0.06, 0.08, 0.2, Sm(0xe8d8c0), 0, 0.04, 0.02);                             // step
+    for (let k = 0; k < 6; k++) b(0.02, H, 0.13, Sm(0xb37658), -W / 2 + 0.2 + k * (W - 0.4) / 5, H / 2, -0.05);   // brick-ish lines
+    // door
+    b(0.5, 0.92, 0.05, Sm(0xf3e0b5, 0x6a4a10), -0.25, 0.5, 0.0);                     // lit frame
+    b(0.42, 0.86, 0.06, Sm(0x7a4a2a, 0x1a0c04), -0.25, 0.48, 0.02);                  // wooden door
+    [0.25, 0.58].forEach((y) => b(0.32, 0.22, 0.015, Sm(0x93603a), -0.25, y, 0.055)); // panels
+    b(0.03, 0.08, 0.03, Sm(0xffd27a, 0x6a5000), -0.08, 0.5, 0.06);                   // handle
+    const plate = new THREE.Mesh(new THREE.PlaneGeometry(0.22, 0.09), new THREE.MeshBasicMaterial({ map: canvasTex(176, 72, (q, w, h) => {
+      q.fillStyle = "#f6efe2"; q.fillRect(0, 0, w, h); q.strokeStyle = "#7a4a2a"; q.lineWidth = 6; q.strokeRect(3, 3, w - 6, h - 6);
+      q.fillStyle = "#3a2414"; q.font = "800 34px Inter, sans-serif"; q.textAlign = "center"; q.textBaseline = "middle"; q.fillText(o.label || "204 · Priya", w / 2, h / 2 + 2); }) }));
+    plate.position.set(-0.25, 1.05, 0.03); g.add(plate);
+    const torana = new THREE.Mesh(new THREE.TorusGeometry(0.26, 0.022, 4, 14, Math.PI), Sm(0xffa31a, 0x553000)); torana.position.set(-0.25, 0.92, 0.04); g.add(torana);
+    // window with warm curtains
+    b(0.62, 0.5, 0.04, Sm(0xe8d8c0), 0.65, 0.78, 0.0);
+    const win = new THREE.Mesh(new THREE.PlaneGeometry(0.54, 0.42), new THREE.MeshBasicMaterial({ color: 0xffd98a })); win.position.set(0.65, 0.78, 0.025); g.add(win);
+    [-0.2, 0.2].forEach((dx) => b(0.14, 0.42, 0.02, Sm(0xd94a6a, 0x3a0a14), 0.65 + dx, 0.78, 0.035));
+    b(0.62, 0.04, 0.12, Sm(0xe8d8c0), 0.65, 0.52, 0.05);
+    // wall lamp + glow
+    b(0.06, 0.1, 0.06, Sm(0x222222), 0.12, 1.0, 0.04);
+    const lamp = halo("#ffd27a", 0.7, 0.9); lamp.position.set(0.12, 0.98, 0.12); g.add(lamp);
+    // plants
+    [[-0.75, 0.14], [0.2, 0.12], [1.1, 0.16]].forEach(([x, s2]) => {
+      const pot = new THREE.Mesh(new THREE.CylinderGeometry(s2 * 0.6, s2 * 0.45, s2, 7), Sm(0xb5552e)); pot.position.set(x, s2 / 2 + 0.02, 0.18); g.add(pot);
+      const leaf = new THREE.Mesh(new THREE.IcosahedronGeometry(s2 * 0.9, 0), Sm(0x2f8a4f)); leaf.position.set(x, s2 + s2 * 0.6, 0.18); g.add(leaf); });
+    // doormat
+    const mat = new THREE.Mesh(new THREE.PlaneGeometry(0.42, 0.22), Sm(0x8a2f3a)); mat.rotation.x = -Math.PI / 2; mat.position.set(-0.25, 0.085, 0.28); g.add(mat);
+    // balcony rail above
+    b(W * 0.7, 0.05, 0.3, Sm(0xe8d8c0), 0.2, H - 0.25, 0.12);
+    for (let k = 0; k < 9; k++) b(0.02, 0.22, 0.02, Sm(0x3a3a4a), 0.2 - W * 0.35 + 0.05 + k * (W * 0.7 - 0.1) / 8, H - 0.1, 0.26);
+    b(W * 0.7, 0.03, 0.03, Sm(0x3a3a4a), 0.2, H + 0.01, 0.26);
+    // NYE string lights: a sagging line of coloured bulbs across the facade
+    const cols = ["#ffc83d", "#e64d8a", "#22d3ee", "#2fbf8a", "#a78bfa"], bulbs = [];
+    for (let k = 0; k < 16; k++) { const u = k / 15, x = -W / 2 + 0.12 + u * (W - 0.24), y = 1.28 - Math.sin(u * Math.PI) * 0.1 - Math.abs(Math.sin(u * Math.PI * 3)) * 0.05;
+      const bb = new THREE.Mesh(new THREE.SphereGeometry(0.022, 6, 4), new THREE.MeshBasicMaterial({ color: new THREE.Color(cols[k % 5]) })); bb.position.set(x, y, 0.06); g.add(bb);
+      const hh = halo(cols[k % 5], 0.16, 0.8); hh.position.set(x, y, 0.08); g.add(hh); bulbs.push(hh); }
+    return { g, twinkle: (t) => bulbs.forEach((hh, k) => { hh.material.opacity = 0.45 + 0.45 * (0.5 + 0.5 * Math.sin(t * 5 + k * 1.7)); }) };
   };
   /** House / apartment with a lit balcony. */
   const house = (cx, cz, o = {}) => {
@@ -396,7 +449,7 @@ window.City3D = function (canvas, opts = {}) {
   const cross = (i, j) => [-half + i * STEP, -half + j * STEP];
 
   return { renderer, scene, camera, cam, render: () => renderer.render(scene, camera), project, pin, ring, beam, route, cell, dot, firework,
-    person, scooter, car, store, house, traffic, rise, blockAt, cross, STEP, BL, RD, half, N, halo, add };
+    person, scooter, car, store, house, flat, traffic, rise, blockAt, cross, STEP, BL, RD, half, N, halo, add };
 };
 
 /** Smooth camera path: keys [[t, pos, look, fov?], …] → { pos, look, fov } (eased between keys). */
