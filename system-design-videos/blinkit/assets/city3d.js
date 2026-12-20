@@ -101,6 +101,13 @@ window.City3D = function (canvas, opts = {}) {
       }
       continue;
     }
+    if ((opts.plaza || []).some(([pc, pr]) => pc === c && pr === r)) {   // open paved plaza (low props only, keeps camera lines clear)
+      boxM(BL, 0.06, BL, new THREE.MeshLambertMaterial({ color: 0x2b3266 }), cx, 0.04, cz);
+      for (let k = 0; k < 4; k++) { const tx = cx + (k % 2 ? 1 : -1) * (BL / 2 - 0.35), tz = cz + BL / 2 - 0.35 - (k < 2 ? 0 : 0.6);
+        boxM(0.4, 0.16, 0.4, ledgeMat, tx, 0.13, tz);
+        const f = new THREE.Mesh(new THREE.IcosahedronGeometry(0.22, 0), treeMat); f.position.set(tx, 0.4, tz); scene.add(f); }
+      continue;
+    }
     if (reserved(c, r)) continue;
     const centre = 1 - Math.min(1, Math.hypot(cx, cz) / (half * 1.15));
     for (let q = 0; q < 4; q++) {
@@ -128,9 +135,11 @@ window.City3D = function (canvas, opts = {}) {
   }
   // street lights along every road (instanced poles + warm halos)
   const lampHeads = [];
+  const clearPts = (opts.clearFronts || []).map(([c, r]) => [-half + RD / 2 + c * STEP + BL / 2, -half + RD / 2 + r * STEP + BL + 0.75]);
   for (let i = 0; i <= N; i++) for (let j = 0; j < N; j++) {
     const p = -half + i * STEP, q = -half + RD / 2 + j * STEP + BL / 2;
     for (const [x, z] of [[p + RD / 2 + 0.05, q], [q, p + RD / 2 + 0.05]]) {
+      if (clearPts.some(([a, b]) => Math.hypot(a - x, b - z) < 1.6)) continue;
       boxM(0.04, 0.7, 0.04, poleMat, x, 0.4, z);
       const hd = halo("#ffd27a", 0.6, 0.9); hd.position.set(x, 0.78, z); scene.add(hd);
       const pool = new THREE.Mesh(new THREE.CircleGeometry(0.55, 16), glow("#ffb347", 0.12)); pool.rotation.x = -Math.PI / 2; pool.position.set(x, 0.07, z); scene.add(pool);
@@ -190,21 +199,25 @@ window.City3D = function (canvas, opts = {}) {
       if (o.hair === "bun") { mesh(new THREE.IcosahedronGeometry(0.07, 0), hairM, 0.02, 0.17, -0.04, head);
         [-1, 1].forEach((sd) => { const lp = mesh(new THREE.TorusGeometry(0.03, 0.009, 4, 8), hairM, sd * 0.05, 0.2, -0.03, head); lp.rotation.y = sd * 0.8; }); }
     }
-    let phone = null;
+    let phone = null, screenTex = null;
     if (o.phone !== false) {
-      phone = new THREE.Group(); phone.position.set(0.01, -0.2, 0.04); armR.add(phone);
-      mesh(new THREE.BoxGeometry(0.06, 0.11, 0.01), S(0x111111), 0, 0, 0, phone);
-      mesh(new THREE.PlaneGeometry(0.05, 0.095), new THREE.MeshBasicMaterial({ color: 0x9fd8ff }), 0, 0, 0.006, phone);
+      const ps = o.phoneScale || 1;
+      phone = new THREE.Group(); phone.position.set(0.01, -0.2, 0.04); phone.scale.setScalar(ps); armR.add(phone);
+      mesh(new THREE.BoxGeometry(0.066, 0.122, 0.012), S(0x111111), 0, 0, 0, phone);
+      if (o.screenCanvas) { screenTex = new THREE.CanvasTexture(o.screenCanvas); screenTex.colorSpace = THREE.SRGBColorSpace; }
+      mesh(new THREE.PlaneGeometry(0.058, 0.108), new THREE.MeshBasicMaterial(screenTex ? { map: screenTex } : { color: 0x9fd8ff }), 0, 0, 0.0065, phone);
     }
     const eyes = []; head.traverse((m) => { if (m.userData.eye) eyes.push(m); });
-    const api = { g, head, set: ({ x = 0, y = 0, z = 0, ry = 0, s = 1, walk = 0, armUp = 0, sit = 0, reach = 0, vis = true, blink = 0, talk = 0, tilt = 0 } = {}) => {
+    const api = { g, head, phone, screenTex, set: ({ x = 0, y = 0, z = 0, ry = 0, s = 1, walk = 0, armUp = 0, sit = 0, reach = 0, vis = true, blink = 0, talk = 0, tilt = 0, tap = 0, shake = 0 } = {}) => {
       g.visible = vis; g.position.set(x, y + 0.06, z); g.rotation.y = ry; g.scale.setScalar(s);
       const sw = Math.sin(walk * Math.PI * 2) * 0.5;
       legL.rotation.x = sw - 1.45 * sit; legR.rotation.x = -sw - 1.45 * sit; armL.rotation.x = -sw * 0.8 - 1.0 * reach;
       armR.rotation.x = armUp ? -1.35 * armUp : sw * 0.8 - 1.0 * reach; armR.rotation.z = armUp ? 0.35 * armUp : 0;
       if (phone) { phone.visible = armUp > 0.3; phone.rotation.x = 1.35 * armUp - 0.2; }
+      if (tap) { armL.rotation.x = -1.45 * tap; armL.rotation.z = 0.75 * tap; armL.rotation.y = 0; armR.rotation.z = (armUp ? 0.35 * armUp : 0) - 0.75 * tap; armR.rotation.x = -1.35 * Math.max(armUp, tap); } else { armL.rotation.z = 0; armL.rotation.y = 0; }
+      if (phone && armUp > 0.3) phone.rotation.y = -0.35 * armUp;
       eyes.forEach((e) => { e.scale.y = blink ? 0.15 : 1; });
-      smile.scale.set(1, 1 + talk * 0.8, 1); head.rotation.z = tilt; head.rotation.x = -0.05;
+      smile.scale.set(1, 1 + talk * 0.8, 1); head.rotation.z = tilt; head.rotation.x = -0.05; head.rotation.y = shake;
     } };
     api.set(); return api;
   };

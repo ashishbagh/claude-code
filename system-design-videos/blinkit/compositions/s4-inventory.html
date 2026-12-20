@@ -1,33 +1,23 @@
 <template>
   <style>
     #root { position: absolute; inset: 0; }
-    #s4-h, #s4-h2 { top: 420px; font-size: 56px; }
+    #s4-h, #s4-h2 { top: 420px; font-size: 56px; z-index: 6; }
     #s4-h2 { opacity: 0; }
-    #s4-stock { left: 72px; right: 72px; top: 510px; padding: 10px 30px; z-index: 4; }
+    #s4-stock { left: 72px; right: 72px; top: 510px; padding: 10px 30px; z-index: 6; }
     #s4-stock h4 { color: var(--muted); font: 800 28px var(--font); letter-spacing: 0.08em; padding: 8px 6px 2px; }
-    #s4-ice b { transition: none; }
-    .s4-ph { width: 290px; height: 360px; top: 860px; opacity: 0; }
-    #s4-p1 { left: 72px; } #s4-p2 { left: 718px; }
-    .s4-ph .bar { height: 60px; font-size: 28px; }
-    .s4-ph .body { padding: 14px; gap: 10px; }
-    .s4-ph .row { color: var(--ink); font: 800 30px var(--font); padding: 6px 4px; }
-    .s4-ph .bk-btn { font-size: 30px; padding: 14px; }
-    .s4-res { margin-top: 4px; padding: 12px; border-radius: 16px; text-align: center; font: 900 30px var(--font); opacity: 0; }
-    #s4-ok { background: rgba(34, 197, 94, 0.2); color: #4ade80; }
-    #s4-no { background: rgba(239, 68, 68, 0.2); color: #f87171; }
-    #s4-redis { position: absolute; left: 392px; width: 296px; top: 900px; height: 230px; border-radius: 26px; z-index: 5;
-      background: #2a1216; border: 4px solid #ef4444; text-align: center; opacity: 0; }
-    #s4-redis span { display: block; margin-top: 16px; color: #fca5a5; font: 800 28px var(--mono); }
-    #s4-redis b { display: block; color: #fff; font: 900 96px var(--mono); line-height: 1.1; }
-    #s4-redis small { display: block; color: var(--yellow); font: 800 28px var(--mono); }
-    #s4-arrows { position: absolute; left: 0; top: 0; width: 1080px; height: 1300px; z-index: 6; pointer-events: none; }
-    #s4-ttl { position: absolute; left: 392px; width: 296px; top: 1140px; text-align: center; color: var(--yellow); font: 900 40px var(--mono); opacity: 0; z-index: 6; }
-    #s4-what { position: absolute; left: 392px; width: 296px; top: 840px; text-align: center; opacity: 0; z-index: 6; }
+    #s4-redis { position: absolute; left: 110px; right: 110px; top: 500px; height: 78px; border-radius: 18px; z-index: 6;
+      background: rgba(42, 18, 22, 0.94); border: 3px solid #ef4444; display: flex; align-items: center; justify-content: center; gap: 18px; opacity: 0; }
+    #s4-redis span { color: #fca5a5; font: 800 28px var(--mono); }
+    #s4-redis b { color: #fff; font: 900 52px var(--mono); }
+    #s4-redis small { color: var(--yellow); font: 800 30px var(--mono); }
+    #s4-what { position: absolute; left: 290px; width: 500px; top: 596px; text-align: center; opacity: 0; z-index: 6; }
+    .s4-big { font: 800 30px var(--mono) !important; padding: 8px 18px !important; }
   </style>
   <div id="root" data-composition-id="s4-inventory" data-width="1080" data-height="1920"
        data-composition-variables='[{"id":"T","type":"number","label":"Scene length (s)","default":20.48},{"id":"S","type":"number","label":"Narration length (s)","default":19.88}]'>
     <canvas class="ct-city" id="s4-c"></canvas>
-    <div class="ct-dim heavy"></div>
+    <div class="ct-dim"></div>
+    <div id="s4-ov"></div>
     <div class="v-top"><span class="lc-badge">System Design</span><span class="v-name">Design Blinkit</span></div>
     <div class="ct-count"><small>stock:ice</small><b id="s4-cv">–</b></div>
     <div class="bk-tag">STEP 3 · STOCK</div>
@@ -39,67 +29,139 @@
       <div class="bk-row" id="s4-r2"><i>🥤</i><span>Coke</span><b>40</b><em id="s4-c2">✓</em></div>
       <div class="bk-row" id="s4-ice"><i>🧊</i><span>Ice</span><b id="s4-icev">1</b><em id="s4-c3">✓</em></div>
     </div>
-    <div class="bk-phone s4-ph" id="s4-p1"><div class="bar">Priya</div><div class="body">
-      <div class="row">🧊 Ice × 1</div><div class="bk-btn" id="s4-pay1">Pay<div class="bk-ripple" id="s4-rp1"></div></div>
-      <div class="s4-res" id="s4-ok">✓ Reserved</div></div></div>
-    <div class="bk-phone s4-ph" id="s4-p2"><div class="bar">Rahul</div><div class="body">
-      <div class="row">🧊 Ice × 1</div><div class="bk-btn" id="s4-pay2">Pay<div class="bk-ripple" id="s4-rp2"></div></div>
-      <div class="s4-res" id="s4-no">✕ Out of stock</div></div></div>
-    <div id="s4-redis"><span>stock:ice</span><b id="s4-val">1</b><small id="s4-op">DECR if &gt; 0</small></div>
-    <div class="bk-chip" id="s4-what" style="--c:#facc15;padding:8px 14px;font-size:28px">WHAT IF <b>pay fail?</b></div>
-    <div id="s4-ttl">TTL <span id="s4-tt">2:00</span></div>
-    <svg id="s4-arrows" viewBox="0 0 1080 1300"></svg>
+    <div id="s4-redis"><span>REDIS · stock:ice</span><b id="s4-val">1</b><small id="s4-op">DECR if &gt; 0</small></div>
+    <div class="bk-chip" id="s4-what" style="--c:#facc15;padding:8px 14px;font-size:30px">WHAT IF <b>pay fail?</b></div>
   </div>
   <script>
     (function () {
       const { T } = window.__hyperframes.getVariables();
       const tl = gsap.timeline({ paused: true });
-      // cues: stock check 2.4 · मुश्किल 4.72 · बर्फ़ आख़िरी 5.84 · Priya 7.76 · Rahul 8.32 · pay 9.6–10.36 · atomic decrement 11.28
-      // एक को मिलेगा 12.88 · out of stock 14.8 · payment fail 16.08 · reservation 17.4 · दो minute छूट 18.16
+      // cues: stock check 2.4 · mushkil 4.72 · barf aakhri 5.84 · Priya 7.76 · Rahul 8.32 · ek saath pay 9.6–10.4 · atomic decrement 11.28
+      // ek ko milega 12.88 · out of stock 14.8 · payment fail 16.08 · reservation 17.4 · 2 minute chhoot 18.16–18.9
       tl.fromTo("#s4-stock", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 0.1);
       [["#s4-c1", 1.0], ["#s4-c2", 1.7], ["#s4-c3", 2.5]].forEach(([s, a]) => tl.fromTo(s, { opacity: 0, scale: 2 }, { opacity: 1, scale: 1, duration: 0.25, ease: "back.out(3)" }, a));
       tl.to("#s4-h", { opacity: 0, y: -20, duration: 0.25 }, 4.6);
       tl.fromTo("#s4-h2", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.35, ease: "back.out(1.8)" }, 4.75);
       tl.to(["#s4-r1", "#s4-r2"], { opacity: 0.3, duration: 0.3 }, 5.8);
-      tl.fromTo("#s4-ice", { backgroundColor: "rgba(239,68,68,0)" }, { backgroundColor: "rgba(239,68,68,0.25)", duration: 0.2, yoyo: true, repeat: 5 }, 5.84);
-      tl.fromTo("#s4-p1", { opacity: 0, y: 80 }, { opacity: 1, y: 0, duration: 0.35, ease: "back.out(1.6)" }, 7.7);
-      tl.fromTo("#s4-p2", { opacity: 0, y: 80 }, { opacity: 1, y: 0, duration: 0.35, ease: "back.out(1.6)" }, 8.3);
-      tl.fromTo("#s4-redis", { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2)" }, 9.0);
-      [["#s4-pay1", "#s4-rp1"], ["#s4-pay2", "#s4-rp2"]].forEach(([b, r]) => {
-        tl.fromTo(b, { scale: 1 }, { scale: 0.9, duration: 0.1, yoyo: true, repeat: 1 }, 9.95);
-        tl.fromTo(r, { opacity: 0.8, scale: 1 }, { opacity: 0, scale: 14, duration: 0.45 }, 9.95);
-      });
-      tl.fromTo("#s4-op", { scale: 1 }, { scale: 1.25, duration: 0.15, yoyo: true, repeat: 3 }, 11.28);
-      tl.fromTo("#s4-ok", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.5)" }, 12.9);
-      tl.fromTo("#s4-no", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.5)" }, 14.8);
-      tl.fromTo("#s4-p2", { x: 0 }, { x: 14, duration: 0.05, yoyo: true, repeat: 7 }, 14.8);
+      tl.fromTo("#s4-ice", { backgroundColor: "rgba(239,68,68,0)" }, { backgroundColor: "rgba(239,68,68,0.25)", duration: 0.2, yoyo: true, repeat: 3 }, 5.84);
+      tl.to("#s4-stock", { opacity: 0, y: -30, duration: 0.3 }, 7.3);
+      tl.fromTo("#s4-redis", { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, 10.75);
+      tl.fromTo("#s4-op", { scale: 1 }, { scale: 1.2, duration: 0.15, yoyo: true, repeat: 3 }, 11.28);
       tl.fromTo("#s4-what", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.3, ease: "back.out(2)" }, 16.0);
-      tl.fromTo("#s4-ttl", { opacity: 0 }, { opacity: 1, duration: 0.25 }, 17.35);
 
-      const sv = document.getElementById("s4-arrows");
-      const mk = (d, c) => BK.el("path", { d, fill: "none", stroke: c, "stroke-width": 10, "stroke-linecap": "round", opacity: 0 }, sv);
-      const a1 = mk("M 217 860 C 260 760 360 860 392 960", "#22c55e");
-      const a2 = mk("M 863 860 C 820 760 720 860 688 960", "#ef4444");
-      const dot1 = BK.el("circle", { r: 16, fill: "#22c55e", opacity: 0 }, sv), dot2 = BK.el("circle", { r: 16, fill: "#ef4444", opacity: 0 }, sv);
-      const val = document.getElementById("s4-val"), icev = document.getElementById("s4-icev"), op = document.getElementById("s4-op"), tt = document.getElementById("s4-tt");
-      const redis = document.getElementById("s4-redis");
-      const BG = City3D.bg(document.getElementById("s4-c"), 4);
+      // ---- phone screens (drawn on canvases, mapped onto the 3D phones) ----
+      const mkScr = () => { const c = document.createElement("canvas"); c.width = 232; c.height = 432; return c; };
+      const paint = (c, name, col, st, press) => {
+        const g = c.getContext("2d"); g.textAlign = "left";
+        g.fillStyle = "#fff"; g.fillRect(0, 0, 232, 432);
+        g.fillStyle = col; g.fillRect(0, 0, 232, 64); g.fillStyle = "#fff"; g.font = "800 30px Inter, sans-serif"; g.fillText(name, 14, 44);
+        g.fillStyle = "#13183a"; g.font = "800 30px Inter, sans-serif"; g.fillText("🧊 Ice × 1", 18, 140);
+        g.font = "600 24px Inter, sans-serif"; g.fillStyle = "#5b6383"; g.fillText("₹ 40 · Store #42", 18, 182);
+        const btn = (bg, txt, fg = "#fff", sz = 36) => { g.fillStyle = bg; g.beginPath(); g.roundRect(18, 300, 196, 96, 22); g.fill();
+          g.fillStyle = fg; g.font = `900 ${sz}px Inter, sans-serif`; g.textAlign = "center"; g.fillText(txt, 116, 360); g.textAlign = "left"; };
+        if (st === "pay") {
+          btn(press ? "#15803d" : "#22c55e", "PAY");
+          if (press) { g.strokeStyle = "#ffffff"; g.lineWidth = 6; g.globalAlpha = 1 - press; g.beginPath(); g.arc(116, 348, 30 + press * 70, 0, Math.PI * 2); g.stroke(); g.globalAlpha = 1; }
+        } else if (st === "wait") btn("#e5e7eb", "• • •", "#13183a");
+        else if (st === "ok") btn("#dcfce7", "✓ Reserved", "#15803d", 30);
+        else if (st === "no") btn("#fee2e2", "✕ Out of stock", "#b91c1c", 24);
+        else if (st === "fail") btn("#fee2e2", "Payment failed", "#b91c1c", 24);
+      };
+      const sP = mkScr(), sR = mkScr();
+
+      const Wd = BKWorld(document.getElementById("s4-c"), { cars: 0 });
+      const { C, main } = Wd;
+      const F = main.front, ov = document.getElementById("s4-ov");
+      const PX = F[0] - 0.5, RX = F[0] + 0.5, PZ = F[1] + 0.45;
+      const P = C.person({ shirt: 0xe64d8a, shirt2: 0xc93c74, collar: 0xf3e6cc, hair: "long", bindi: true, phoneScale: 1.8, screenCanvas: sP });
+      const R = C.person({ shirt: 0x4d7fff, shirt2: 0x2f5fd0, pants: 0x2b2b3a, hair: "short", glasses: true, skin: 0xd99a6c, phoneScale: 1.8, screenCanvas: sR });
+
+      // the last packet of ice: a glowing low-poly ice block hovering on a hologram ring above the store
+      const ICE = [F[0], 0.62, F[1] + 0.15];
+      const ice = new THREE.Group(); C.add(ice);
+      const iceM = new THREE.MeshStandardMaterial({ color: 0xbfefff, emissive: 0x2a7aa0, flatShading: true, roughness: 0.2, metalness: 0.1, transparent: true, opacity: 0.92 });
+      const cube = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.3, 0.3), iceM); ice.add(cube);
+      [[-0.2, 0.17, 0.08], [0.21, 0.15, -0.05], [0.05, 0.22, 0.12]].forEach(([x, y, z], i) => {
+        const k = new THREE.Mesh(new THREE.IcosahedronGeometry(0.075, 0), iceM); k.position.set(x, y, z); k.rotation.set(i, i * 2, i); ice.add(k); });
+      ice.add(new THREE.Mesh(new THREE.BoxGeometry(0.345, 0.08, 0.305), new THREE.MeshStandardMaterial({ color: 0x2563eb, emissive: 0x0b2a6a, flatShading: true })));
+      ice.add(C.halo("#7fdcff", 1.3, 0.55));
+      const ped = C.ring(ICE[0], ICE[2], "#22d3ee", 0.4), pedB = C.beam(ICE[0], ICE[2], "#22d3ee", 0.12);
+      const pRing = C.ring(PX, PZ, "#22c55e", 0.55), rRing = C.ring(RX, PZ, "#ef4444", 0.55);
+      const dP = C.dot("#4da3ff", 0.06), dR = C.dot("#4da3ff", 0.06);
+      const tagIce = BK.div("ct-tag3d s4-big", "stock:ice = <b>1</b>", ov, { "--c": "#22d3ee", opacity: 0 });
+      const tagP = BK.div("ct-tag3d s4-big", "PRIYA", ov, { "--c": "#e64d8a", opacity: 0 });
+      const tagR = BK.div("ct-tag3d s4-big", "RAHUL", ov, { "--c": "#4d7fff", opacity: 0 });
+      const tagOK = BK.div("ct-tag3d s4-big", "<b>✓ RESERVED</b>", ov, { "--c": "#22c55e", opacity: 0 });
+      const tagNO = BK.div("ct-tag3d s4-big", "<b>✕ OUT OF STOCK</b>", ov, { "--c": "#ef4444", opacity: 0 });
+      const tagTTL = BK.div("ct-tag3d s4-big", "TTL <b>2:00</b>", ov, { "--c": "#facc15", opacity: 0 });
+
+      // camera: store → both arrive → Priya taps (close) → Rahul taps (close) → the race → payment fail on Priya
+      const WIDE = [[F[0], 1.05, F[1] + 5.2], [F[0], 0.47, F[1] + 0.3], 34];
+      const UP = [[F[0] + 0.15, 1.1, F[1] + 5.3], [F[0], 0.47, F[1] + 0.3], 34];
+      const cP = [[PX + 0.05, 0.78, PZ + 1.3], [PX + 0.12, 0.47, PZ], 40], cR = [[RX - 0.05, 0.78, PZ + 1.3], [RX + 0.05, 0.47, PZ], 40];
+      const sh = (p, d) => p.map((v, i) => v + d[i]);
+      const cam = CamPath([
+        [0, [F[0] + 0.5, 1.45, F[1] + 5.8], [F[0], 0.5, F[1] + 0.3], 34],
+        [7.4, ...WIDE], [8.95, sh(WIDE[0], [0, -0.03, -0.25]), WIDE[1], 34],
+        [9.0, ...cP], [9.8, sh(cP[0], [0, 0, -0.08]), cP[1], 40],
+        [9.85, ...cR], [10.6, sh(cR[0], [0, 0, -0.08]), cR[1], 40],
+        [10.65, ...UP], [15.8, sh(UP[0], [-0.15, 0, -0.35]), UP[1], 34],
+        [16.6, [PX + 0.3, 0.95, PZ + 3.2], [PX + 0.25, 0.55, PZ], 34],
+        [20.5, [PX + 0.35, 0.98, PZ + 3.0], [PX + 0.25, 0.55, PZ], 34],
+      ]);
+      const arc = (a, b, k, hgt) => [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k + Math.sin(k * Math.PI) * hgt, a[2] + (b[2] - a[2]) * k];
+      const handP = [PX + 0.12, 0.62, PZ + 0.12], handR = [RX + 0.12, 0.62, PZ + 0.12], overP = [PX + 0.3, 0.42, PZ + 0.2];
+      const val = document.getElementById("s4-val"), icev = document.getElementById("s4-icev"), op = document.getElementById("s4-op"), redis = document.getElementById("s4-redis");
+      let keyP = "", keyR = "";
       LC.drive(tl, T, (t) => {
-        BG(t); BK.set(document.getElementById("s4-cv"), t < 11.95 ? "1" : t < 18.9 ? "0" : "1");
-        // two requests race; Priya's lands first (12.0), Rahul's bounces (12.35)
-        [[a1, dot1, 10.05, 1.9], [a2, dot2, 10.1, 2.2]].forEach(([p, d, a, dur]) => {
-          const k = LC.clamp((t - a) / dur);
-          BK.reveal(p, k); p.setAttribute("opacity", t > a && t < 16 ? 0.85 : 0);
-          const back = d === dot2 && t > a + dur ? LC.clamp((t - a - dur) / 0.6) : 0;
-          const pt = BK.ptAt(p, k - back * 0.5);
-          d.setAttribute("cx", pt.x); d.setAttribute("cy", pt.y);
-          d.setAttribute("opacity", t > a && t < a + dur + (d === dot2 ? 0.6 : 0.05) ? 1 : 0);
-        });
+        const c = cam(t); C.cam(c.pos, c.look, c.fov);
+        // characters pop in and hold their phones up; each taps PAY
+        const pin = LC.prog(t, 7.7, 0.35), rin = LC.prog(t, 8.25, 0.35);
+        const tapP = t > 9.35 && t < 9.9 ? Math.sin(LC.clamp((t - 9.35) / 0.55) * Math.PI) : 0;
+        const tapR = t > 10.0 && t < 10.55 ? Math.sin(LC.clamp((t - 10.0) / 0.55) * Math.PI) : 0;
+        const noShake = t > 14.8 && t < 15.8 ? Math.sin((t - 14.8) * 22) * 0.35 * (1 - (t - 14.8)) : 0;
+        P.set({ x: PX, z: PZ, ry: 0.3, s: Math.max(0.001, pin), vis: pin > 0.01, armUp: Math.max(0.31, pin), tap: tapP, blink: Math.abs(t - 8.6) < 0.08 || Math.abs(t - 13.6) < 0.08, talk: t > 12.9 && t < 14 ? 0.6 : 0.2, tilt: t > 16.6 && t < 19 ? -0.15 : 0 });
+        R.set({ x: RX, z: PZ, ry: -0.3, s: Math.max(0.001, rin), vis: rin > 0.01, armUp: Math.max(0.31, rin), tap: tapR, shake: noShake, blink: Math.abs(t - 9.1) < 0.08 });
+        // screens (repainted only when their state changes)
+        const stP = t < 9.35 ? "pay" : t < 9.9 ? "press" : t < 12.9 ? "wait" : t < 16.5 ? "ok" : "fail";
+        const prP = stP === "press" ? Math.round(LC.clamp((t - 9.35) / 0.55) * 8) / 8 : 0;
+        if (stP + prP !== keyP) { keyP = stP + prP; paint(sP, "Priya", "#e64d8a", stP === "press" ? "pay" : stP, prP); P.screenTex.needsUpdate = true; }
+        const stR = t < 10.0 ? "pay" : t < 10.55 ? "press" : t < 14.8 ? "wait" : "no";
+        const prR = stR === "press" ? Math.round(LC.clamp((t - 10.0) / 0.55) * 8) / 8 : 0;
+        if (stR + prR !== keyR) { keyR = stR + prR; paint(sR, "Rahul", "#4d7fff", stR === "press" ? "pay" : stR, prR); R.screenTex.needsUpdate = true; }
+        // ice: appears (5.8), flies to Priya (12.0), TTL runs out, flies back to the store (18.9)
+        const iceIn = LC.prog(t, 5.8, 0.35), fly = LC.prog(t, 12.0, 0.8), back = LC.prog(t, 18.9, 0.8);
+        let ip = ICE;
+        if (t >= 12.0 && t < 18.9) ip = arc(ICE, overP, fly, 0.25);
+        else if (t >= 18.9) ip = arc(overP, ICE, back, 0.25);
+        ice.position.set(ip[0], ip[1] + Math.sin(t * 2.4) * 0.03, ip[2]); ice.rotation.y = t * 0.6; ice.scale.setScalar(Math.max(0.001, iceIn) * 0.8);
+        cube.scale.setScalar(t > 5.8 && t < 7.4 ? 1 + 0.12 * Math.sin((t - 5.8) * 12) : 1);
+        const pk = iceIn * (t >= 12.0 && t < 19.4 ? 0.25 : 1); ped.set({ op: pk, r: 0.4 }); pedB.set({ op: pk * 0.8, h: 0.5, x: ICE[0], z: ICE[2] });
+        // the two requests race to the ice: Priya's lands first, Rahul's bounces back red
+        const kP = LC.clamp((t - 9.75) / 2.2), kR = LC.clamp((t - 10.4) / 1.9);
+        const pp = arc(handP, ICE, kP, 0.4); dP.set({ op: t > 9.75 && t < 11.95 ? 1 : 0, x: pp[0], y: pp[1], z: pp[2] });
+        let rp = arc(handR, ICE, kR, 0.4);
+        if (t > 12.3) rp = arc(ICE, handR, LC.clamp((t - 12.3) / 0.9), 0.25);
+        dR.set({ op: t > 10.4 && t < 13.2 ? 1 : 0, x: rp[0], y: rp[1], z: rp[2] });
+        dR.m.material.color.set(t > 12.3 ? "#ef4444" : "#4da3ff");
+        pRing.set({ op: t > 12.6 && t < 16.5 ? 1 : 0, r: 0.55 + 0.05 * Math.sin(t * 6) });
+        rRing.set({ op: t > 14.8 && t < 17 ? 1 : 0, r: 0.55 });
+        // labels pinned to 3D points
+        C.pin(tagIce, ip[0], ip[1] + 0.3, ip[2]);
+        tagIce.style.opacity = iceIn * ((t > 7.4 && t < 9.0) || (t > 10.65 && t < 12.0) || t > 19.7 ? 1 : 0);
+        tagIce.innerHTML = `stock:ice = <b>${t >= 11.95 && t < 19.2 ? 0 : 1}</b>`;
+        C.pin(tagP, PX, 0.98, PZ); C.pin(tagR, RX, 0.98, PZ);
+        tagP.style.opacity = pin * (t < 9.0 || (t > 10.65 && t < 12.85) ? 1 : 0); tagR.style.opacity = rin * (t < 9.0 || (t > 10.65 && t < 14.75) ? 1 : 0);
+        C.pin(tagOK, PX, 0.98, PZ); tagOK.style.opacity = t > 12.9 && t < 16.5 ? 1 : 0;
+        C.pin(tagNO, RX, 0.98, PZ); tagNO.style.opacity = t > 14.8 && t < 16.6 ? 1 : 0;
+        C.pin(tagTTL, ip[0], ip[1] + 0.3, ip[2]); tagTTL.style.opacity = t > 17.35 && t < 19.0 ? 1 : 0;
+        tagTTL.innerHTML = `TTL <b>${BK.mmss(120 * (1 - LC.clamp((t - 17.4) / 1.5)))}</b>`;
+        C.render();
         const taken = t >= 11.95 && !(t >= 19.2);
-        BK.set(val, taken ? "0" : "1"); BK.set(icev, taken ? "0" : "1");
+        BK.set(document.getElementById("s4-cv"), taken ? "0" : "1");
+        BK.set(val, taken ? "0" : "1"); BK.set(icev, "1");
         BK.set(op, t >= 18.9 ? "INCR · released" : t >= 12.3 && t < 13.4 ? "0 → reject" : t >= 11.95 && t < 12.3 ? "1 → 0 ✓" : "DECR if > 0");
         redis.style.borderColor = t >= 11.95 && t < 12.3 ? "#22c55e" : "#ef4444";
-        BK.set(tt, BK.mmss(120 * (1 - LC.clamp((t - 17.4) / 1.5))));
       });
       window.__timelines["s4-inventory"] = tl;
     })();

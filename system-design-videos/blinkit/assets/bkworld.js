@@ -4,7 +4,7 @@
 window.BKWorld = function (canvas, o = {}) {
   const STORES = [[1, 1], [8, 1], [4, 4], [8, 7], [1, 7], [7, 4]];       // index 2 = main store (nearest)
   const HOME = [5, 2];
-  const C = City3D(canvas, Object.assign({ seed: 3, reserve: STORES.concat([HOME]), cars: 16 }, o));
+  const C = City3D(canvas, Object.assign({ seed: 3, reserve: STORES.concat([HOME]), plaza: [[4, 5]], clearFronts: [[4, 4]], cars: 16 }, o));
   const X = (i) => C.cross(i, 0)[0], Z = (j) => C.cross(0, j)[1];
   const bx = (c) => C.blockAt(c, 0)[0], bz = (r) => C.blockAt(0, r)[1];
   const stores = STORES.map(([c, r], i) => {
