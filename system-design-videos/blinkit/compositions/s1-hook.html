@@ -1,46 +1,41 @@
 <template>
   <style>
     #root { position: absolute; inset: 0; }
-    #s1-k { position: absolute; left: 72px; top: 300px; color: var(--yellow); font: 900 62px var(--font); letter-spacing: 0.02em; z-index: 5; }
+    #s1-k { position: absolute; left: 72px; top: 300px; color: var(--acc); font: 900 62px var(--font); letter-spacing: 0.02em; z-index: 5; text-shadow: 0 4px 20px #000; }
     #s1-q { position: absolute; left: 72px; right: 60px; top: 382px; color: #fff; font: 900 150px/1 var(--font); letter-spacing: -0.02em; z-index: 5;
-      text-shadow: 0 6px 30px rgba(0, 0, 0, 0.8); }
-    #s1-strike { position: absolute; left: 66px; top: 452px; height: 18px; width: 0; background: var(--red); border-radius: 9px;
-      transform: rotate(-3deg); transform-origin: left center; box-shadow: 0 0 24px rgba(239, 68, 68, 0.8); z-index: 6; }
+      text-shadow: 0 6px 30px rgba(0, 0, 0, 0.9); }
+    #s1-strike { position: absolute; left: 66px; top: 452px; height: 18px; width: 0; background: var(--bad); border-radius: 9px;
+      transform: rotate(-3deg); transform-origin: left center; box-shadow: 0 0 24px rgba(242, 89, 75, 0.8); z-index: 6; }
     #s1-stamp { left: 330px; top: 580px; }
-    #s1-road { position: absolute; left: 70px; width: 940px; top: 640px; height: 220px; z-index: 3; }
-    #s1-scoot { position: absolute; top: 40px; font-size: 150px; line-height: 1; transform: scaleX(-1); }
-    #s1-roadline { position: absolute; left: 0; right: 0; top: 200px; height: 10px; border-radius: 5px; background: repeating-linear-gradient(90deg, #8c98be 0 50px, transparent 50px 90px); opacity: 0.6; }
-    #s1-clock { position: absolute; left: 72px; right: 72px; top: 900px; display: flex; align-items: baseline; gap: 26px; z-index: 5; }
-    #s1-clock b { color: var(--yellow); font: 900 150px var(--mono); }
-    #s1-clock span { color: var(--muted); font: 800 44px var(--font); }
-    #s1-lines i { position: absolute; height: 8px; border-radius: 4px; background: rgba(250, 204, 21, 0.75); }
-    #s1-trick { position: absolute; left: 72px; right: 72px; top: 380px; color: #fff; font: 900 96px/1.06 var(--font); opacity: 0; z-index: 5; }
-    #s1-trick em { font-style: normal; color: var(--green); }
-    #s1-fx { position: absolute; inset: 0; z-index: 2; }
-    #s1-date { position: absolute; left: 72px; right: 72px; top: 290px; opacity: 0; z-index: 6; color: #fff; font: 900 84px/1.05 var(--font); }
-    #s1-date em { font-style: normal; color: var(--violet); }
-    #s1-phone { left: 250px; top: 420px; width: 580px; height: 560px; opacity: 0; }
+    #s1-clock { position: absolute; right: 72px; top: 560px; display: flex; flex-direction: column; align-items: flex-end; z-index: 5;
+      padding: 10px 22px 14px; border: 2px solid rgba(255,255,255,0.85); border-radius: 12px; background: rgba(8, 13, 32, 0.8); }
+    #s1-clock small { color: #9fb0d8; font: 700 24px var(--mono); letter-spacing: 0.2em; }
+    #s1-clock b { color: var(--acc); font: 800 96px/1 var(--mono); }
+    #s1-trick { position: absolute; left: 72px; right: 72px; top: 380px; color: #fff; font: 900 92px/1.06 var(--font); opacity: 0; z-index: 5; text-shadow: 0 6px 30px #000; }
+    #s1-trick em { font-style: normal; color: var(--good); }
+    #s1-date { position: absolute; left: 72px; right: 72px; top: 300px; opacity: 0; z-index: 6; color: #fff; font: 900 84px/1.05 var(--font); text-shadow: 0 6px 30px #000; }
+    #s1-date em { font-style: normal; color: var(--acc); }
+    #s1-phone { left: 560px; top: 470px; width: 450px; height: 470px; opacity: 0; }
+    #s1-phone .bk-item { font-size: 30px; padding: 10px 14px; }
     #s1-title { position: absolute; left: 0; right: 0; top: 520px; text-align: center; opacity: 0; z-index: 7; }
-    #s1-title h1 { color: #fff; font: 900 140px/1 var(--font); letter-spacing: -0.03em; }
-    #s1-title p { margin-top: 26px; color: var(--yellow); font: 800 48px var(--font); }
-    #s1-veil { position: absolute; inset: 0; background: rgba(9, 14, 34, 0.72); opacity: 0; z-index: 6; }
+    #s1-title h1 { color: #fff; font: 900 140px/1 var(--font); letter-spacing: -0.03em; text-shadow: 0 8px 40px #000; }
+    #s1-title p { margin-top: 26px; color: var(--acc); font: 800 48px var(--font); }
+    #s1-veil { position: absolute; inset: 0; background: rgba(9, 14, 34, 0.55); opacity: 0; z-index: 6; }
   </style>
   <div id="root" data-composition-id="s1-hook" data-width="1080" data-height="1920"
        data-composition-variables='[{"id":"T","type":"number","label":"Scene length (s)","default":15.9},{"id":"S","type":"number","label":"Narration length (s)","default":15.3}]'>
     <canvas class="ct-city" id="s1-c"></canvas>
     <div class="ct-dim" id="s1-dim"></div>
     <div id="s1-ov"></div>
-    <div id="s1-fx"></div>
     <div id="s1-k">10 MINUTE DELIVERY</div>
     <div id="s1-q">Tez bike se?</div>
     <div id="s1-strike"></div>
     <div class="bk-stamp" id="s1-stamp">✕ NAHI!</div>
-    <div id="s1-road"><div id="s1-roadline"></div><div id="s1-lines"></div><div id="s1-scoot">🛵</div></div>
-    <div id="s1-clock"><b id="s1-cl">10:00</b><span>⏱ timer chalu</span></div>
+    <div id="s1-clock"><small>ETA</small><b id="s1-cl">10:00</b></div>
     <div id="s1-trick">Asli trick: saamaan <em>pehle se 2 km</em> door hai</div>
     <div id="s1-date">🎆 <em>31 Dec</em>, raat 11:40</div>
     <div class="bk-phone" id="s1-phone">
-      <div class="bar">Cart · Priya <small>Indiranagar</small></div>
+      <div class="bar">Cart · Priya</div>
       <div class="body">
         <div class="bk-item" id="s1-i1"><i>🍟</i><span>Chips</span><b>✓</b></div>
         <div class="bk-item" id="s1-i2"><i>🥤</i><span>Coke</span><b>✓</b></div>
@@ -59,11 +54,11 @@
       tl.to("#s1-strike", { width: 800, duration: 0.16, ease: "power2.out" }, 2.05);
       tl.fromTo("#s1-stamp", { opacity: 0, scale: 2.6 }, { opacity: 1, scale: 1, duration: 0.2, ease: "power3.in" }, 2.15);
       tl.to("#s1-q", { opacity: 0.45, duration: 0.2 }, 2.25);
-      tl.to(["#s1-k", "#s1-q", "#s1-strike", "#s1-stamp", "#s1-road", "#s1-clock"], { opacity: 0, y: -50, duration: 0.3, ease: "power2.in" }, 3.0);
+      tl.to(["#s1-k", "#s1-q", "#s1-strike", "#s1-stamp", "#s1-clock"], { opacity: 0, y: -50, duration: 0.3, ease: "power2.in" }, 3.0);
       tl.fromTo("#s1-trick", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.35, ease: "back.out(1.6)" }, 3.2);
       tl.to("#s1-trick", { opacity: 0, y: -40, duration: 0.3 }, 7.45);
       tl.fromTo("#s1-date", { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.35, ease: "back.out(2)" }, 7.75);
-      tl.fromTo("#s1-phone", { opacity: 0, y: 120, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.5, ease: "back.out(1.4)" }, 9.2);
+      tl.fromTo("#s1-phone", { opacity: 0, y: 80, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.4, ease: "back.out(1.4)" }, 9.6);
       [["#s1-i1", 10.84], ["#s1-i2", 11.52], ["#s1-i3", 12.32]].forEach(([s, a]) =>
         tl.fromTo(s, { opacity: 0, x: 80, scale: 0.8 }, { opacity: 1, x: 0, scale: 1, duration: 0.3, ease: "back.out(2.2)" }, a));
       tl.fromTo("#s1-btn", { scale: 1 }, { scale: 0.93, duration: 0.1, yoyo: true, repeat: 1 }, 12.95);
@@ -72,47 +67,51 @@
       tl.fromTo("#s1-veil", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 13.5);
       tl.fromTo("#s1-title", { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 0.45, ease: "back.out(1.7)" }, 13.6);
 
-      // speed lines + scooter (moving from frame 0)
-      const scoot = document.getElementById("s1-scoot"), lines = document.getElementById("s1-lines");
-      const cl = document.getElementById("s1-cl");
-      const L = [0, 1, 2, 3, 4].map((i) => BK.div(null, null, lines, { top: 70 + i * 26 + "px", width: 90 + 40 * BK.rnd(i) + "px" }));
-      // 3D city: dark store → Priya's home, 2 km
-      const C = City3D(document.getElementById("s1-c"), { seed: 3, n: 9 });
+      const Wd = BKWorld(document.getElementById("s1-c"));
+      const { C, X, Z, main, home, priya } = Wd;
       const ov = document.getElementById("s1-ov");
-      const X = (i) => C.cross(i, 0)[0], Z = (j) => C.cross(0, j)[1];
-      const ST = [X(4), Z(7)], HOME = [X(5), Z(3)];
-      const route = C.route([ST, [X(4), Z(5)], [X(5), Z(5)], HOME], "#2fbf8a", 0.36);
-      const sB = C.beam(ST[0], ST[1], "#22d3ee", 0.32), sR = C.ring(ST[0], ST[1], "#22d3ee", 1.2);
-      const hB = C.beam(HOME[0], HOME[1], "#4da3ff", 0.32), hR = C.ring(HOME[0], HOME[1], "#4da3ff", 1.2);
+      const scoot = C.scooter();
+      const route = C.route(Wd.routePts, "#2fbf8a", 0.36);
+      const sB = C.beam(main.x, main.z, "#22d3ee", 0.4), sR = C.ring(main.front[0], main.front[1] + 0.2, "#22d3ee", 1.3);
+      const hB = C.beam(home.x, home.z, "#4da3ff", 0.4), hR = C.ring(home.front[0], home.front[1] + 0.2, "#4da3ff", 1.3);
       const sl = BK.div("ct-tag3d", "🏬 DARK STORE", ov, { "--c": "#22d3ee", opacity: 0 });
       const hl = BK.div("ct-tag3d", "🏠 <b>PRIYA</b>", ov, { "--c": "#4da3ff", opacity: 0 });
       const km = BK.div("ct-tag3d", "<b>2 km</b> · 7 min", ov, { "--c": "#2fbf8a", opacity: 0, fontSize: "40px" });
+      const fws = [[-3, 9, -7, "#ffc83d", 7.85], [3, 11, -9, "#e64d8a", 8.3], [0, 8, -6, "#22d3ee", 8.8], [-4, 12, -10, "#2fbf8a", 9.6], [4, 9, -7, "#a78bfa", 10.6], [-1, 10, -8, "#f59a3c", 11.7], [2, 12, -11, "#ffc83d", 12.6]]
+        .map(([dx, y, dz, c, at]) => [C.firework(home.x + dx, y, home.z + dz, c), at]);
+      // scooter speeds down road x=5 (towards -z) during the hook
+      const roadX = X(5) + 0.35, z0 = Z(5) + 2;
+      const pf = home.front;
       const cam = CamPath([
-        [0, [6, 30, 40], [0, 0, 2]], [3.0, [3, 34, 34], [0, 0, 2]],
-        [5.0, [X(4.5), 40, Z(5) + 17], [X(4.5), 0, Z(4.6)]], [7.4, [X(4.5) + 1, 38, Z(5) + 16], [X(4.5), 0, Z(4.6)]],
-        [9.0, [0, 44, 30], [0, 0, 0]], [16, [-6, 46, 28], [0, 0, 0]],
+        [0, [roadX - 0.3, 1.6, z0 + 3.6], [roadX, 0.4, z0 - 3], 46],
+        [2.9, [roadX - 0.25, 1.6, z0 - 5.5 + 3.6], [roadX, 0.4, z0 - 5.5 - 3], 46],
+        [4.4, [X(5), 24, Z(4) + 15], [X(5), 0, Z(4) + 0.5], 45],
+        [7.3, [X(5) + 1, 23, Z(4) + 14], [X(5), 0, Z(4) + 0.5], 45],
+        [8.6, [pf[0] + 0.7, 0.95, pf[1] + 1.8], [pf[0] + 0.5, 0.5, pf[1] - 1.0], 42],
+        [13.3, [pf[0] + 0.72, 0.92, pf[1] + 1.6], [pf[0] + 0.5, 0.5, pf[1] - 1.0], 42],
+        [14.4, [0, 30, 24], [0, 0, 0], 45],
+        [16, [-2, 31, 23], [0, 0, 0], 45],
       ]);
-      // fireworks
-      const fx = document.getElementById("s1-fx");
-      const bursts = [[280, 640, "#facc15", 7.85], [800, 760, "#ec4899", 8.25], [540, 980, "#38bdf8", 8.65], [170, 1080, "#22c55e", 9.4], [910, 1100, "#a78bfa", 10.2], [560, 620, "#fb923c", 11.3]]
-        .map(([x, y, c, at]) => [BK.burst(fx, x, y, c), at]);
+      const cl = document.getElementById("s1-cl");
 
       LC.drive(tl, T, (t) => {
-        const x = 260 + Math.min(t, 2.15) / 2.2 * 420;
-        scoot.style.left = Math.min(x, 700) + "px";
-        L.forEach((l, i) => { l.style.left = Math.min(x, 700) - 150 - ((t * 900 + i * 70) % 160) + "px"; l.style.opacity = t < 2.15 ? 0.9 : 0; });
-        BK.set(cl, BK.mmss(600 - t * 9));
-        const c = cam(t); C.cam(c.pos, c.look);
+        const c = cam(t); C.cam(c.pos, c.look, c.fov);
+        const sp = Math.min(t, 3.2);
+        scoot.set({ x: roadX, z: z0 - 1.9 * sp, ry: Math.PI, lean: Math.sin(t * 9) * 0.03, vis: t < 4.4 });
         const on = t > 4.3 && t < 7.6 ? 1 : 0;
-        sB.set({ op: LC.prog(t, 4.4, 0.3) * on, h: 9 }); sR.set({ op: LC.prog(t, 4.4, 0.3) * on });
-        hB.set({ op: LC.prog(t, 4.6, 0.3) * on, h: 9 }); hR.set({ op: LC.prog(t, 4.6, 0.3) * on });
+        sB.set({ op: LC.prog(t, 4.4, 0.3) * on, h: 10 }); sR.set({ op: LC.prog(t, 4.4, 0.3) * on, r: 1.3 });
+        hB.set({ op: LC.prog(t, 4.6, 0.3) * on, h: 10 }); hR.set({ op: LC.prog(t, 4.6, 0.3) * on, r: 1.3 });
         route.set({ f: LC.prog(t, 4.6, 1.3), op: on });
-        C.pin(sl, ST[0], 0.2, ST[1], 50); C.pin(hl, HOME[0], 0.2, HOME[1], -64); const mp = route.at(0.42); C.pin(km, mp.x + 3.2, 0.3, mp.z, 0);
+        C.pin(sl, main.front[0], 0.2, main.front[1], 56); C.pin(hl, home.front[0], 0.2, home.front[1], -70);
+        const mp = route.at(0.45); C.pin(km, mp.x, 0.3, mp.z, 0);
         sl.style.opacity = LC.prog(t, 4.4, 0.3) * on; hl.style.opacity = LC.prog(t, 4.6, 0.3) * on;
         km.style.opacity = LC.prog(t, 5.75, 0.25) * on;
         km.style.transform = `translate(-50%,-50%) scale(${1 + 0.3 * Math.max(0, 1 - Math.abs(t - 6.0) * 3)})`;
+        priya.set({ x: pf[0] + 0.3, z: pf[1] - 0.25, ry: 0.15, blink: Math.abs(t - 10.3) < 0.08 || Math.abs(t - 12.6) < 0.08, talk: 0.3 + 0.3 * Math.sin(t * 9), armUp: LC.prog(t, 9.2, 0.4), vis: t > 7.3 && t < 14 });
+        fws.forEach(([f, at]) => f((t - at) / 1.6));
+        C.traffic(t + 5);
         C.render();
-        bursts.forEach(([b, at]) => b((t - at) / 1.3));
+        BK.set(cl, BK.mmss(600 - t * 9));
       });
       window.__timelines["s1-hook"] = tl;
     })();

@@ -412,7 +412,8 @@
   "outro_hold": 3.0,
   "scripts": [
     "assets/bk.js",
-    "assets/city3d.js"
+    "assets/city3d.js",
+    "assets/bkworld.js"
   ],
   "facts_sources": [
     "https://www.businesstoday.in/latest/corporate/story/zomato-blinkit-hit-all-time-high-deliveries-on-dec-31-says-deepinder-goyal-amid-gig-worker-protests-509045-2026-01-01",

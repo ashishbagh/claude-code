@@ -2,7 +2,7 @@
   <style>
     #root { position: absolute; inset: 0; }
     #s3-h { top: 410px; font-size: 58px; z-index: 6; }
-    #s3-card { top: 600px; }
+    #s3-card { top: 860px; }
     #s3-gh { position: absolute; left: 72px; top: 1150px; opacity: 0; z-index: 6; }
   </style>
   <div id="root" data-composition-id="s3-darkstore" data-width="1080" data-height="1920"
@@ -28,71 +28,74 @@
       tl.fromTo("#s3-gh", { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.15 }, 12.3);
       tl.to("#s3-h", { opacity: 0, duration: 0.2 }, 8.5);
 
-      const C = City3D(document.getElementById("s3-c"), { seed: 7, n: 9 });
+      const Wd = BKWorld(document.getElementById("s3-c"));
+      const { C, X, Z, bx, bz, home } = Wd;
       const ov = document.getElementById("s3-ov");
-      // geohash cells: 2×2 blocks each, between road centre lines
+      // geohash cells: 2×2 blocks each, bounded by road centre lines
       const cells = [];
       for (let j = 0; j < 4; j++) for (let i = 0; i < 4; i++) {
-        const [x0, z0] = C.cross(i * 2 + 0.5, j * 2 + 0.5), [x1, z1] = C.cross(i * 2 + 2.5, j * 2 + 2.5);
-        cells.push({ i, j, c: C.cell(x0, z0, x1, z1, "#ffc83d") });
+        const [x0, z0] = C.cross(i * 2, j * 2), [x1, z1] = C.cross(i * 2 + 2, j * 2 + 2);
+        cells.push({ i, j, c: C.cell(x0 + 0.1, z0 + 0.1, x1 - 0.1, z1 - 0.1, "#ffc83d") });
       }
       const PI = 2, PJ = 1;                       // Priya's cell (blocks 4–5, rows 2–3)
-      const cellOf = (bc, br) => [Math.floor((bc - 0.5) / 2 + 0.25), Math.floor((br - 0.5) / 2 + 0.25)];
-      const [px, pz] = C.blockAt(5, 3);           // Priya's home
-      const P = { x: px + 0.9, z: pz - 0.9 };
-      const stores = [[1, 1], [6, 0], [4, 2, "1.0 km", true], [7, 7], [1, 7], [7, 4, "1.8 km"]].map(([bc, br, d, best], i) => {
-        const [x, z] = C.blockAt(bc, br), [ci, cj] = cellOf(bc, br);
-        const s = { i, x, z, d, best, inN: !!d || (Math.abs(ci - PI) <= 1 && Math.abs(cj - PJ) <= 1),
-          ring: C.ring(x, z, "#22d3ee", 1.2), pulse: C.ring(x, z, "#22d3ee", 1.2), beam: C.beam(x, z, "#22d3ee", 0.28),
-          ico: BK.div("ct-emo", "🏬", ov, { opacity: 0 }) };
+      const P = { x: home.front[0], z: home.front[1] };
+      const D = { 2: ["1.0 km", true, Wd.routePts.slice().reverse()], 5: ["1.8 km", false, [[home.x, Z(3)], [X(7), Z(3)], [X(7), Z(5)], [bx(7), Z(5)]]] };
+      const stores = Wd.stores.map((w) => {
+        const ci = Math.floor(w.c / 2), cj = Math.floor(w.r / 2);
+        const [d, best, pts] = D[w.i] || [];
+        const st = { i: w.i, x: w.front[0], z: w.front[1] - 0.6, d, best, inN: Math.abs(ci - PI) <= 1 && Math.abs(cj - PJ) <= 1,
+          ring: C.ring(w.front[0], w.front[1], "#22d3ee", 1.4), pulse: C.ring(w.front[0], w.front[1], "#22d3ee", 1.4), beam: C.beam(w.x, w.z, "#22d3ee", 0.45),
+          tag: BK.div("ct-tag3d", "🏬 STORE " + (w.i + 1), ov, { "--c": "#22d3ee", opacity: 0, fontSize: "24px" }) };
         if (d) {
-          const pts = best ? [[P.x, P.z], [P.x, z + 2.1], [x, z + 2.1], [x, z]] : [[P.x, P.z], [x + 1.9, P.z], [x + 1.9, z], [x, z]];
-          s.rt = C.route(pts, best ? "#2fbf8a" : "#f59a3c", 0.3);
-          s.lbl = BK.div("ct-tag3d", d + (best ? " ✓" : ""), ov, { "--c": best ? "#2fbf8a" : "#f59a3c", opacity: 0 });
-          s.mid = pts[1];
+          st.rt = C.route(pts, best ? "#2fbf8a" : "#f59a3c", 0.4);
+          st.lbl = BK.div("ct-tag3d", d + (best ? " ✓" : ""), ov, { "--c": best ? "#2fbf8a" : "#f59a3c", opacity: 0, fontSize: "34px" });
         }
-        return s;
+        return st;
       });
-      const pBeam = C.beam(P.x, P.z, "#4da3ff", 0.32), pRing = C.ring(P.x, P.z, "#4da3ff", 1.0);
+      const pBeam = C.beam(home.x, home.z, "#4da3ff", 0.5), pRing = C.ring(P.x, P.z, "#4da3ff", 1.3);
       const pin = BK.div("ct-tag3d", "📍 <b>PRIYA</b>", ov, { "--c": "#4da3ff", opacity: 0 });
+      const m = Wd.main;
       const cam = CamPath([
-        [0, [2, 44, 36], [0, 0, 4]],
-        [2.4, [0, 50, 33], [0, 0, 4]],
-        [8.4, [-1, 52, 30], [0, 0, 4]],
-        [11.5, [px * 0.6, 34, pz + 22], [px * 0.6, 0, pz + 3]],
-        [15.2, [px * 0.5, 36, pz + 23], [px * 0.5, 0, pz + 3]],
-        [18.5, [px * 0.45, 33, pz + 21], [px * 0.45, 0, pz + 3]],
+        [0, [3, 46, 30], [0, 0, 1], 45],
+        [2.7, [0, 50, 28], [0, 0, 1], 45],
+        [3.6, [m.x + 3.4, 3.2, Z(5) + 1.6], [m.x, 0.5, m.z + 0.7], 44],
+        [7.8, [m.x + 2.6, 2.8, Z(5) + 1.5], [m.x, 0.5, m.z + 0.7], 44],
+        [9.0, [0, 52, 28], [0, 0, 1], 45],
+        [11.5, [X(5.5), 36, Z(3) + 22], [X(5.5), 0, Z(3) + 2], 45],
+        [18.5, [X(5.8), 33, Z(3) + 20], [X(5.8), 0, Z(3) + 2], 45],
       ]);
       const cv = document.getElementById("s3-cv"), cl = document.getElementById("s3-cl");
 
       LC.drive(tl, T, (t) => {
-        const c = cam(t); C.cam(c.pos, c.look);
+        const c = cam(t); C.cam(c.pos, c.look, c.fov);
         C.rise(LC.prog(t, 0, 1.2) * 1.6);
+        const close = t > 3.4 && t < 8.2;
         let shown = 0;
         stores.forEach((st) => {
           const a = 1.1 + st.i * 0.22, k = LC.prog(t, a, 0.25);
           if (t >= a) shown++;
           const dim = t > 15.4 && !st.inN ? 0.25 : 1, win = st.best && t > 17.0;
-          st.beam.set({ op: k * 0.9 * dim, h: (win ? 14 : 9) * k });
-          st.ring.set({ op: k * dim, r: win ? 1.8 : 1.2 });
+          st.beam.set({ op: k * 0.9 * dim * (close ? 0.4 : 1), h: (win ? 18 : 12) * k });
+          st.ring.set({ op: k * dim, r: win ? 2.0 : 1.4 });
           const pk = Math.max(0, ((t - a) % 1.6) / 1.6);
-          st.pulse.set({ op: t > a && t < 8.4 ? (1 - pk) * 0.8 : 0, r: 1.2 + 2.6 * pk });
-          C.pin(st.ico, st.x, 0.2, st.z, 0); st.ico.style.opacity = k * dim;
+          st.pulse.set({ op: t > a && t < 8.4 && !close ? (1 - pk) * 0.8 : 0, r: 1.4 + 3 * pk });
+          C.pin(st.tag, st.x, 0.2, st.z + 0.6, 40); st.tag.style.opacity = close || t > 8.6 && t < 15.4 ? 0 : k * dim;
           if (st.rt) {
             st.rt.set({ f: LC.prog(t, 15.6, 0.7), op: t > 15.6 ? (st.best || t < 17.0 ? 1 : 0.35) : 0 });
-            const m = st.mid; C.pin(st.lbl, (m[0] + st.x) / 2, 0.3, (m[1] + st.z) / 2 + (st.best ? 0 : 0.4));
+            const mp = st.rt.at(0.5); C.pin(st.lbl, mp.x, 0.3, mp.z, 0);
             st.lbl.style.opacity = LC.prog(t, 16.1, 0.2) * (st.best || t < 17.0 ? 1 : 0.45);
           }
         });
         cells.forEach((g) => {
           const sw = LC.prog(t, 8.6 + (g.i + g.j) * 0.08, 0.3);
           const isP = g.i === PI && g.j === PJ, isN = !isP && Math.abs(g.i - PI) <= 1 && Math.abs(g.j - PJ) <= 1;
-          g.c.set({ op: (isP && t > 12.3 ? 1 : 0.55) * sw, w: isP && t > 12.3 ? 1.8 : 1,
-            fill: isP ? 0.28 * LC.prog(t, 12.3, 0.3) : isN ? 0.1 * LC.prog(t, 14.5 + (g.i + g.j) * 0.05, 0.3) : 0 });
+          g.c.set({ op: (isP && t > 12.3 ? 1 : 0.6) * sw, w: isP && t > 12.3 ? 1.8 : 1,
+            fill: isP ? 0.3 * LC.prog(t, 12.3, 0.3) : isN ? 0.12 * LC.prog(t, 14.5 + (g.i + g.j) * 0.05, 0.3) : 0 });
         });
         const pk = LC.prog(t, 10.7, 0.35);
-        pBeam.set({ op: pk, h: 12 * pk }); pRing.set({ op: pk });
-        C.pin(pin, P.x, 0.2, P.z, -70); pin.style.opacity = LC.prog(t, 10.9, 0.2);
+        pBeam.set({ op: pk, h: 16 * pk }); pRing.set({ op: pk, r: 1.3 });
+        C.pin(pin, P.x, 0.2, P.z, -60); pin.style.opacity = LC.prog(t, 10.9, 0.2);
+        C.traffic(t + 20);
         C.render();
         if (t < 12.3) { BK.set(cl, "Dark stores"); BK.set(cv, String(shown)); }
         else if (t < 16.1) { BK.set(cl, "Search cells"); BK.set(cv, t > 14.5 ? "9" : "1"); }
