@@ -1,0 +1,53 @@
+{
+ "scenes": [
+  {
+   "id": "s1-hook",
+   "start": 0,
+   "length": 15.908,
+   "speech": 15.308
+  },
+  {
+   "id": "s2-budget",
+   "start": 15.908,
+   "length": 22.961,
+   "speech": 22.361
+  },
+  {
+   "id": "s3-darkstore",
+   "start": 38.869,
+   "length": 18.233,
+   "speech": 17.633
+  },
+  {
+   "id": "s4-inventory",
+   "start": 57.102,
+   "length": 20.479,
+   "speech": 19.879
+  },
+  {
+   "id": "s5-pick",
+   "start": 77.581,
+   "length": 17.841,
+   "speech": 17.241
+  },
+  {
+   "id": "s6-rider",
+   "start": 95.422,
+   "length": 16.091,
+   "speech": 15.491
+  },
+  {
+   "id": "s7-nye",
+   "start": 111.513,
+   "length": 20.009,
+   "speech": 19.409
+  },
+  {
+   "id": "s8-recap",
+   "start": 131.522,
+   "length": 20.109,
+   "speech": 16.509
+  }
+ ],
+ "total": 151.631
+}
