@@ -1,0 +1,42 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+  </style>
+  <div id="root" data-composition-id="s4-walk2" data-width="1920" data-height="1080"
+       data-composition-variables='[{"id":"T","type":"number","label":"Scene length (s)","default":12},{"id":"S","type":"number","label":"Narration length (s)","default":11.4}]'>
+    <canvas id="s4-canvas" class="lc-fill"></canvas>
+    <div class="lc-header" id="s4-hdr"><span class="lc-badge">LeetCode 20</span><span class="lc-title">Valid Parentheses</span><span class="lc-diff lc-easy">Easy</span></div>
+    <div class="mp-vals">
+      <div class="mp-box vp-stack" id="s4-ba"><h4>STACK</h4><div class="lc-value vp-txt" id="s4-va"></div></div>
+      <div class="mp-box vp-res" id="s4-bb"><h4>RESULT</h4><div class="lc-value vp-txt" id="s4-vb"></div></div>
+    </div>
+    <div class="mp-calc"><div class="lc-panel" id="s4-p">
+      <div class="mp-l" id="s4-l1">) vs top ( → match, <b>pop</b></div>
+      <div class="mp-l" id="s4-l2">] ✓ pop · } ✓ pop</div>
+      <div class="mp-chip mp-win" id="s4-l3">stack empty → true ✅</div>
+    </div></div>
+  </div>
+  <script>
+    (function () {
+      const { T, S = T } = window.__hyperframes.getVariables();
+      const tl = gsap.timeline({ paused: true });
+      const fade = (sel, at, from = { y: 24 }) => tl.fromTo(sel, { opacity: 0, ...from }, { opacity: 1, x: 0, y: 0, scale: 1, duration: 0.45, ease: "power3.out" }, at);
+      const vals = (sel, prev, items) => {
+        const box = document.querySelector(sel);
+        const mk = (txt, op) => { const s = document.createElement("span"); s.textContent = txt; s.style.opacity = op; box.appendChild(s); return s; };
+        const first = mk(prev, 1), spans = items.map(([txt]) => mk(txt, 0));
+        if (items.length) tl.to(first, { opacity: 0, duration: 0.12 }, items[0][1]);
+        LC.values(tl, spans.map((s, k) => [s, items[k][1]]));
+      };
+      const vp = Vp(document.getElementById("s4-canvas"), "{[()]}");
+      ["#s4-ba", "#s4-bb"].forEach((s) => tl.set(s, { opacity: 1 }, 0));
+      fade("#s4-p", 0.02 * S); fade("#s4-l1", 0.04 * S); fade("#s4-l2", 0.32 * S); fade("#s4-l3", 0.74 * S, { scale: 0.85 });
+      const Q = [0.02, 0.32, 0.54].map((f) => f * S);
+      vals("#s4-va", "{[(", [["{[", Q[0] + 1.4], ["{", Q[1] + 1.4], ["empty", Q[2] + 1.4]]);
+      vals("#s4-vb", "?", [["true", 0.92 * S]]);
+      LC.drive(tl, T, (t) => vp.draw({ t, events: [[-9, "push", 0], [-9, "push", 1], [-9, "push", 2], [Q[0], "pop", 3], [Q[1], "pop", 4], [Q[2], "pop", 5]],
+        cur: Vp.track(t, [[0, 3], [Q[1] - 0.2, 4], [Q[2] - 0.2, 5]]), done: LC.prog(t, 0.74 * S, 0.8), orbit: 0.07 * Math.sin((t / T) * Math.PI) }));
+      window.__timelines["s4-walk2"] = tl;
+    })();
+  </script>
+</template>

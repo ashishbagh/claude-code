@@ -1,0 +1,35 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+  </style>
+  <div id="root" data-composition-id="s2-idea" data-width="1920" data-height="1080"
+       data-composition-variables='[{"id":"T","type":"number","label":"Scene length (s)","default":13},{"id":"S","type":"number","label":"Narration length (s)","default":12.4}]'>
+    <canvas id="s2-canvas" class="lc-fill"></canvas>
+    <div class="lc-header" id="s2-hdr"><span class="lc-badge">LeetCode 20</span><span class="lc-title">Valid Parentheses</span><span class="lc-diff lc-easy">Easy</span></div>
+    <div class="lc-steps vp-steps" data-hold>
+      <div class="lc-step" id="s2-step1"><b>1</b><span>Opening → push on the stack</span></div>
+      <div class="lc-step" id="s2-step2"><b>2</b><span>Closing → look at the top</span></div>
+      <div class="lc-step" id="s2-step3"><b>3</b><span>Same type → pop, else invalid</span></div>
+      <div class="lc-step" id="s2-step4"><b>4</b><span>End: stack must be empty</span></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const { T, S = T } = window.__hyperframes.getVariables();
+      const tl = gsap.timeline({ paused: true });
+      const fade = (sel, at, from = { y: 24 }) => tl.fromTo(sel, { opacity: 0, ...from }, { opacity: 1, x: 0, y: 0, scale: 1, duration: 0.45, ease: "power3.out" }, at);
+      const vals = (sel, prev, items) => {
+        const box = document.querySelector(sel);
+        const mk = (txt, op) => { const s = document.createElement("span"); s.textContent = txt; s.style.opacity = op; box.appendChild(s); return s; };
+        const first = mk(prev, 1), spans = items.map(([txt]) => mk(txt, 0));
+        if (items.length) tl.to(first, { opacity: 0, duration: 0.12 }, items[0][1]);
+        LC.values(tl, spans.map((s, k) => [s, items[k][1]]));
+      };
+      const vp = Vp(document.getElementById("s2-canvas"), "{[()]}");
+      [["#s2-step1", 0.08], ["#s2-step2", 0.3], ["#s2-step3", 0.52], ["#s2-step4", 0.84]].forEach(([sel, f]) =>
+        tl.fromTo(sel, { opacity: 0, x: 80 }, { opacity: 1, x: 0, duration: 0.5, ease: "power3.out" }, f * S));
+      LC.drive(tl, T, (t) => vp.draw({ t, orbit: 0.07 * Math.sin((t / T) * Math.PI) }));
+      window.__timelines["s2-idea"] = tl;
+    })();
+  </script>
+</template>

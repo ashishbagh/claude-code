@@ -1,0 +1,20 @@
+{
+  "en": [
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+  ],
+  "hinglish": [
+    "चलो solve करते हैं LeetCode twenty, Valid Parentheses. ये question Amazon, Meta और Bloomberg के interviews में पूछा गया है. String में सिर्फ brackets हैं. Check करो कि हर opening bracket, सही closing bracket से, सही order में बंद हो.",
+    "Trick है stack. Opening bracket आए, तो stack पर push करो. Closing bracket आए, तो stack का top देखो. Top उसी type का opening हो, तो pop करो. वरना string invalid. आखिर में stack खाली होना चाहिए.",
+    "String है curly, square, round, फिर round close, square close, curly close. पहले तीनों opening हैं: curly push, square push, round push. अब stack में तीन brackets हैं, और top पर round है.",
+    "Round close आया, top पर round है, match, pop. Square close, top square, pop. Curly close, top curly, pop. String खत्म, stack खाली. Answer true.",
+    "अब देखो round, square, round close, square close. Round push, square push. Round close आया, पर top पर square है. Type match नहीं हुआ, तो तुरंत false.",
+    "Code देखते हैं. एक map, closing से opening तक. हर character पर: opening हो तो push. Closing हो, तो stack खाली हो या top match ना करे, तो false. वरना pop. आखिर में stack खाली है या नहीं, वही answer.",
+    "हर character एक बार, तो time O of n. Stack में ज़्यादा से ज़्यादा n brackets, तो space O of n. देखने के लिए धन्यवाद! ऐसी और videos के लिए, YouTube और Instagram पर D S Algo A I को subscribe करो."
+  ]
+}

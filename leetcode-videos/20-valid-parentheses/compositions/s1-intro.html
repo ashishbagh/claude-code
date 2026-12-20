@@ -1,0 +1,41 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+  </style>
+  <div id="root" data-composition-id="s1-intro" data-width="1920" data-height="1080"
+       data-composition-variables='[{"id":"T","type":"number","label":"Scene length (s)","default":13.9},{"id":"S","type":"number","label":"Narration length (s)","default":13.3}]'>
+    <canvas id="s1-canvas" class="lc-fill"></canvas>
+    <div class="lc-header" id="s1-hdr"><span class="lc-badge">LeetCode 20</span><span class="lc-title">Valid Parentheses</span><span class="lc-diff lc-easy">Easy</span></div>
+    <div class="lc-titlecard" data-hold>
+      <h1 id="s1-t-title">Valid<br/>Parentheses</h1>
+      <p id="s1-t-sub">LeetCode 20 · Easy</p>
+      <div class="lc-asked" id="s1-t-asked">Asked at <b>Amazon</b> · <b>Meta</b> · <b>Bloomberg</b></div>
+    </div>
+    <div class="mp-calc"><div class="lc-panel" id="s1-info">
+      <div class="mp-l" id="s1-l1">s = <b>"{[()]}"</b></div>
+      <div class="mp-l" id="s1-l2">every bracket closes</div>
+      <div class="mp-l" id="s1-l3">in the <b>right order</b>?</div>
+    </div></div>
+  </div>
+  <script>
+    (function () {
+      const { T, S = T } = window.__hyperframes.getVariables();
+      const tl = gsap.timeline({ paused: true });
+      const fade = (sel, at, from = { y: 24 }) => tl.fromTo(sel, { opacity: 0, ...from }, { opacity: 1, x: 0, y: 0, scale: 1, duration: 0.45, ease: "power3.out" }, at);
+      const vals = (sel, prev, items) => {
+        const box = document.querySelector(sel);
+        const mk = (txt, op) => { const s = document.createElement("span"); s.textContent = txt; s.style.opacity = op; box.appendChild(s); return s; };
+        const first = mk(prev, 1), spans = items.map(([txt]) => mk(txt, 0));
+        if (items.length) tl.to(first, { opacity: 0, duration: 0.12 }, items[0][1]);
+        LC.values(tl, spans.map((s, k) => [s, items[k][1]]));
+      };
+      const vp = Vp(document.getElementById("s1-canvas"), "{[()]}");
+      tl.set("#s1-hdr", { opacity: 0 }, 0);
+      LC.titleCard(tl, "s1", 0.24 * S, 0.5 * S);
+      tl.fromTo("#s1-hdr", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 0.52 * S);
+      fade("#s1-info", 0.53 * S); fade("#s1-l1", 0.54 * S); fade("#s1-l2", 0.67 * S); fade("#s1-l3", 0.8 * S);
+      LC.drive(tl, T, (t) => vp.draw({ t, appear: LC.prog(t, 0.53 * S, 0.2 * S), orbit: -0.1 + 0.1 * (t / T) }));
+      window.__timelines["s1-intro"] = tl;
+    })();
+  </script>
+</template>

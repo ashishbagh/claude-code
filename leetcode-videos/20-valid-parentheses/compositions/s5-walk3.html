@@ -1,0 +1,42 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+  </style>
+  <div id="root" data-composition-id="s5-walk3" data-width="1920" data-height="1080"
+       data-composition-variables='[{"id":"T","type":"number","label":"Scene length (s)","default":11.4},{"id":"S","type":"number","label":"Narration length (s)","default":10.8}]'>
+    <canvas id="s5-canvas" class="lc-fill"></canvas>
+    <div class="lc-header" id="s5-hdr"><span class="lc-badge">LeetCode 20</span><span class="lc-title">Valid Parentheses</span><span class="lc-diff lc-easy">Easy</span></div>
+    <div class="mp-vals">
+      <div class="mp-box vp-stack" id="s5-ba"><h4>STACK</h4><div class="lc-value vp-txt" id="s5-va"></div></div>
+      <div class="mp-box vp-res" id="s5-bb"><h4>RESULT</h4><div class="lc-value vp-txt" id="s5-vb"></div></div>
+    </div>
+    <div class="mp-calc"><div class="lc-panel" id="s5-p">
+      <div class="mp-l" id="s5-l1">s = <b>"([)]"</b>: push ( , push [</div>
+      <div class="mp-l" id="s5-l2">) vs top [ → <span class="r">different type</span></div>
+      <div class="mp-chip mp-win" id="s5-l3" style="color:#fecaca;background:#7f1d1d;border-color:#f87171">→ false ❌</div>
+    </div></div>
+  </div>
+  <script>
+    (function () {
+      const { T, S = T } = window.__hyperframes.getVariables();
+      const tl = gsap.timeline({ paused: true });
+      const fade = (sel, at, from = { y: 24 }) => tl.fromTo(sel, { opacity: 0, ...from }, { opacity: 1, x: 0, y: 0, scale: 1, duration: 0.45, ease: "power3.out" }, at);
+      const vals = (sel, prev, items) => {
+        const box = document.querySelector(sel);
+        const mk = (txt, op) => { const s = document.createElement("span"); s.textContent = txt; s.style.opacity = op; box.appendChild(s); return s; };
+        const first = mk(prev, 1), spans = items.map(([txt]) => mk(txt, 0));
+        if (items.length) tl.to(first, { opacity: 0, duration: 0.12 }, items[0][1]);
+        LC.values(tl, spans.map((s, k) => [s, items[k][1]]));
+      };
+      const vp = Vp(document.getElementById("s5-canvas"), "([)]");
+      ["#s5-ba", "#s5-bb"].forEach((s) => tl.set(s, { opacity: 1 }, 0));
+      fade("#s5-p", 0.02 * S); fade("#s5-l1", 0.34 * S); fade("#s5-l2", 0.62 * S); fade("#s5-l3", 0.76 * S, { scale: 0.85 });
+      const R = [0.34, 0.42, 0.5].map((f) => f * S);
+      vals("#s5-va", "–", [["(", R[0] + 0.6], ["([", R[1] + 0.6]]);
+      vals("#s5-vb", "?", [["false", 0.76 * S]]);
+      LC.drive(tl, T, (t) => vp.draw({ t, appear: LC.prog(t, 0.02 * S, 0.8), events: [[R[0], "push", 0], [R[1], "push", 1], [R[2], "fail", 2]],
+        cur: t < 0.3 * S ? null : Vp.track(t, [[0, 0], [R[1] - 0.2, 1], [R[2] - 0.2, 2]]), done: LC.prog(t, 0.76 * S, 0.8), fail: true, orbit: 0.07 * Math.sin((t / T) * Math.PI) }));
+      window.__timelines["s5-walk3"] = tl;
+    })();
+  </script>
+</template>

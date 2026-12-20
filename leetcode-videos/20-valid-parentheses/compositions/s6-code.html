@@ -1,0 +1,40 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+  </style>
+  <div id="root" data-composition-id="s6-code" data-width="1920" data-height="1080"
+       data-composition-variables='[{"id":"T","type":"number","label":"Scene length (s)","default":14},{"id":"S","type":"number","label":"Narration length (s)","default":13.4}]'>
+    
+    <div class="lc-header" id="s6-hdr"><span class="lc-badge">LeetCode 20</span><span class="lc-title">Valid Parentheses</span><span class="lc-diff lc-easy">Easy</span></div>
+    <div class="lc-code" id="s6-panel" data-hold><pre><div class="lc-hl" id="s6-hl"></div><span class="k">def</span> <span class="f">isValid</span>(s):
+    pairs = {<span class="s">")"</span>: <span class="s">"("</span>, <span class="s">"]"</span>: <span class="s">"["</span>, <span class="s">"}"</span>: <span class="s">"{"</span>}
+    stack = []
+    <span class="k">for</span> ch <span class="k">in</span> s:
+        <span class="k">if</span> ch <span class="k">not in</span> pairs:
+            stack.append(ch)
+        <span class="k">elif not</span> stack <span class="k">or</span> stack[-<span class="n">1</span>] != pairs[ch]:
+            <span class="k">return</span> <span class="k">False</span>
+        <span class="k">else</span>:
+            stack.pop()
+    <span class="k">return not</span> stack</pre></div>
+  </div>
+  <script>
+    (function () {
+      const { T, S = T } = window.__hyperframes.getVariables();
+      const tl = gsap.timeline({ paused: true });
+      const fade = (sel, at, from = { y: 24 }) => tl.fromTo(sel, { opacity: 0, ...from }, { opacity: 1, x: 0, y: 0, scale: 1, duration: 0.45, ease: "power3.out" }, at);
+      const vals = (sel, prev, items) => {
+        const box = document.querySelector(sel);
+        const mk = (txt, op) => { const s = document.createElement("span"); s.textContent = txt; s.style.opacity = op; box.appendChild(s); return s; };
+        const first = mk(prev, 1), spans = items.map(([txt]) => mk(txt, 0));
+        if (items.length) tl.to(first, { opacity: 0, duration: 0.12 }, items[0][1]);
+        LC.values(tl, spans.map((s, k) => [s, items[k][1]]));
+      };
+      
+      tl.fromTo("#s6-panel", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 0.1);
+      const f = S / T;
+      LC.codeHighlight(tl, T, "#s6-hl", [[1, 2, 0.08 * f, 0.24 * f], [3, 5, 0.24 * f, 0.43 * f], [6, 7, 0.43 * f, 0.73 * f], [8, 9, 0.73 * f, 0.78 * f], [10, 10, 0.78 * f, 1]], 46);
+      window.__timelines["s6-code"] = tl;
+    })();
+  </script>
+</template>
