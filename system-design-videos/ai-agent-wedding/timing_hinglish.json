@@ -1,0 +1,53 @@
+{
+ "scenes": [
+  {
+   "id": "s1-hook",
+   "start": 0,
+   "length": 15.516,
+   "speech": 14.916
+  },
+  {
+   "id": "s2-setup",
+   "start": 15.516,
+   "length": 19.931,
+   "speech": 19.331
+  },
+  {
+   "id": "s3-drift",
+   "start": 35.447,
+   "length": 19.278,
+   "speech": 18.678
+  },
+  {
+   "id": "s4-wedding",
+   "start": 54.725,
+   "length": 19.669,
+   "speech": 19.069
+  },
+  {
+   "id": "s5-beti",
+   "start": 74.394,
+   "length": 16.953,
+   "speech": 16.353
+  },
+  {
+   "id": "s6-monitor",
+   "start": 91.347,
+   "length": 17.527,
+   "speech": 16.927
+  },
+  {
+   "id": "s7-fix",
+   "start": 108.874,
+   "length": 25.756,
+   "speech": 25.156
+  },
+  {
+   "id": "s8-recap",
+   "start": 134.63,
+   "length": 23.401,
+   "speech": 19.801
+  }
+ ],
+ "total": 158.031
+}

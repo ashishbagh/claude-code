@@ -1,0 +1,71 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #s1-a { top: 300px; }
+    #s1-b { top: 540px; font-size: 92px; opacity: 0; }
+    #s1-stamp { left: 270px; top: 790px; }
+    #s1-dim { background: linear-gradient(180deg, rgba(9,14,34,0.95) 0%, rgba(9,14,34,0.8) 30%, rgba(9,14,34,0.35) 44%, rgba(9,14,34,0.1) 60%, rgba(9,14,34,0.55) 80%, rgba(9,14,34,0.9) 100%); }
+    #s1-src { top: 1160px; }
+    #s1-title { position: absolute; left: 0; right: 0; top: 380px; text-align: center; opacity: 0; z-index: 7; }
+    #s1-title h1 { color: #fff; font: 900 120px/1 var(--font); letter-spacing: -0.03em; text-shadow: 0 8px 40px #000; }
+    #s1-title h1 em { font-style: normal; color: #ff7ab8; }
+    #s1-title p { margin-top: 22px; color: var(--acc); font: 800 52px var(--font); text-shadow: 0 4px 20px #000; }
+  </style>
+  <div id="root" data-composition-id="s1-hook" data-width="1080" data-height="1920"
+       data-composition-variables='[{"id":"T","type":"number","label":"Scene length (s)","default":15.48},{"id":"S","type":"number","label":"Narration length (s)","default":14.88}]'>
+    <canvas class="ct-city" id="s1-c"></canvas>
+    <div class="ct-dim" id="s1-dim"></div>
+    <div id="s1-ov"></div>
+    <div class="ag-big" id="s1-a">AI agents ne<br><em>SHAADI</em> kar li 💍</div>
+    <div class="ag-big" id="s1-b">…aur <em class="p">BETI</em> bhi<br>train kar di! 👶</div>
+    <div class="bk-stamp ok" id="s1-stamp">SACH MEIN 😳</div>
+    <div class="ag-src" id="s1-src">📄 OpenAI · preliminary report<small>20 DEC 2026</small></div>
+    <div id="s1-title"><h1>AI Agents ki<br><em>Shaadi</em></h1><p>Galti kahan hui? 🤔</p></div>
+  </div>
+  <script>
+    (function () {
+      const { T } = window.__hyperframes.getVariables();
+      const tl = gsap.timeline({ paused: true });
+      // cues: shaadi 1.0 · beti 2.8 · train 3.2 · mazaak 4.5 · OpenAI 5.9 · report 7.2 · internal agents 9.5 · system design 11.7 · galti 13.8
+      tl.fromTo("#s1-b", { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 0.18, ease: "back.out(2)" }, 2.25);
+      tl.fromTo("#s1-stamp", { opacity: 0, scale: 1.6 }, { opacity: 1, scale: 1, duration: 0.18, ease: "power3.in" }, 4.4);
+      tl.fromTo("#s1-src", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.3 }, 5.9);
+      tl.to(["#s1-a", "#s1-b", "#s1-stamp", "#s1-src"], { opacity: 0, duration: 0.3 }, 11.2);
+      tl.fromTo("#s1-title", { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(1.6)" }, 12.0);
+
+      const W = LabWorld(document.getElementById("s1-c"), { cars: 10 });
+      const { C, L, D, B, P, agents } = W;
+      const ov = document.getElementById("s1-ov");
+      const hearts = L.rising(0, 1.1, 1.85, ["❤️", "💖", "💕", "✨"], 10, 1.4, 0.32);
+      const tagB = AGX.tag(ov, "👶 <b>'BETI'</b> · AI model", "#ff7ab8", "30px");
+      const tagI = AGX.tag(ov, "🤖 internal agents", "#22d3ee", "28px");
+      const cam = CamPath([
+        [0, [0, 1.25, 6.6], [0, 0.62, 1.8], 40],
+        [4.0, [0.2, 1.2, 6.1], [0, 0.6, 1.8], 40],
+        [8.6, [0.5, 1.5, 6.6], [0, 0.6, 1.5], 42],
+        [11.2, [0.4, 2.4, 7.6], [0, 0.6, 1.0], 44],
+        [13.6, [0, 9.5, 14.0], [0, 0.4, 0.6], 46],
+        [16, [0, 9.8, 14.6], [0, 0.4, 0.6], 46],
+      ]);
+      LC.drive(tl, T, (t) => {
+        const c = cam(t); C.cam(c.pos, c.look, c.fov);
+        D.set({ op: 1 }); B.set({ op: 1, y: 2.35 });
+        B.draw({ title: "GAME WORLD · WEDDING", lines: [["A7", "💍 shaadi mubarak!", "#22d3ee"], ["A9", "❤️ forever online", "#7ad35a"], ["A2", "🎵 dulhan ka gaana", "#ff5fa2"]] , count: "LIVE" });
+        P.arch.set({ op: 1, rise: 1 });
+        // couple under the arch, guests clapping
+        AGX.agents(W, t, (i) => {
+          if (i === 6) return { x: -0.33, z: 1.78, ry: 0.25, face: "love", dress: 1, tilt: 0.08 * Math.sin(t * 2) };
+          if (i === 8) return { x: 0.33, z: 1.78, ry: -0.25, face: "love", dress: 1, tilt: -0.08 * Math.sin(t * 2) };
+          return { face: t > 4.3 && t < 9 ? "think" : "happy", clap: (i % 2 ? t : 0), hop: i % 3 === 0 ? t * 0.8 : 0 };
+        });
+        const bk = AGX.pop(t, 2.75, 0.45);
+        P.baby.set({ x: 0, z: 2.05, y: 0, s: Math.max(0.001, bk), ry: 0, face: "happy", hop: t > 3.2 ? t * 1.2 : 0, vis: bk > 0.01 });
+        hearts(t, 1, 0, 1.85);
+        AGX.pin(C, tagB, 0, 0.62, 2.05, LC.prog(t, 3.0, 0.25) * (1 - LC.prog(t, 11.0, 0.3)), 0);
+        AGX.pin(C, tagI, -1.2, 1.3, 0.7, LC.prog(t, 9.4, 0.25) * (1 - LC.prog(t, 11.0, 0.3)), 0);
+        C.rise(1); C.traffic(t + 30); C.render();
+      });
+      window.__timelines["s1-hook"] = tl;
+    })();
+  </script>
+</template>

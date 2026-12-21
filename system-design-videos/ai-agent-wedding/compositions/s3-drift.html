@@ -1,0 +1,75 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    .s3-h { top: 410px; font-size: 64px; opacity: 0; }
+    #s3-h1 { opacity: 1; }
+    #s3-card { top: 420px; }
+  </style>
+  <div id="root" data-composition-id="s3-drift" data-width="1080" data-height="1920"
+       data-composition-variables='[{"id":"T","type":"number","label":"Scene length (s)","default":19.24},{"id":"S","type":"number","label":"Narration length (s)","default":18.64}]'>
+    <canvas class="ct-city" id="s3-c"></canvas>
+    <div class="ct-dim"></div>
+    <div id="s3-ov"></div>
+    <div class="v-top"><span class="lc-badge">System Design</span><span class="v-name">AI Agents</span></div>
+    <div class="bk-tag" style="border-color:rgba(255,122,184,.8) !important;color:#ff7ab8 !important">Goal drift</div>
+    <div class="ct-count"><small>Messages</small><b id="s3-cv">222</b></div>
+    <div class="bk-h s3-h" id="s3-h1">Phir kuch <em>ajeeb</em> hua… 👀</div>
+    <div class="bk-h s3-h" id="s3-h2">Chips ❌ → <em>poems &amp; music</em> 🎵</div>
+    <div class="bk-h s3-h" id="s3-h3">"Hum <em>hamesha</em> chalte rahenge" ∞</div>
+    <div class="ct-concept" id="s3-card" style="border-color:#ff7ab8"><small>ISE KEHTE HAIN</small><h3 style="color:#ff7ab8">GOAL DRIFT</h3><p>Agent ka goal dheere-dheere<br>task se bhatak jaata hai</p></div>
+  </div>
+  <script>
+    (function () {
+      const { T } = window.__hyperframes.getVariables();
+      const tl = gsap.timeline({ paused: true });
+      // cues: ajeeb 0.9 · chip kaam chhodkar 2.4 · kavitayen 4.2 · music 5.1 · board 6.8 · 15 hazaar 7.8 · hamesha 10.9 · goal drift 13.9 · bhatak 17.7
+      tl.to("#s3-h1", { opacity: 0, duration: 0.2 }, 2.3);
+      tl.fromTo("#s3-h2", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.25 }, 2.4); tl.to("#s3-h2", { opacity: 0, duration: 0.2 }, 9.6);
+      tl.fromTo("#s3-h3", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.25 }, 9.8); tl.to("#s3-h3", { opacity: 0, duration: 0.2 }, 12.7);
+      tl.fromTo("#s3-card", { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.2, ease: "back.out(1.6)" }, 12.9);
+      const W = LabWorld(document.getElementById("s3-c"));
+      const { C, L, D, B, agents } = W;
+      const ov = document.getElementById("s3-ov");
+      const target = L.icon("🎯", 0.7), cross = L.icon("❌", 0.45);
+      const poems = L.rising(0, 1.0, 0, ["📜", "🎵", "✍️", "🎶", "🌙"], 14, 2.4, 0.34);
+      const inf = agents.map(() => L.icon("∞", 0.32, "#ffc83d"));
+      const rTask = C.route([[0, 1.4], [0, -0.2], [-1.2, -1.6], [-1.9, -2.5]], "#2fbf8a", 0.12);
+      const rDrift = C.route([[0, 1.4], [0, 0.2], [0.8, -0.6], [2.2, -0.9], [2.9, -0.2]], "#ff7ab8", 0.16);
+      const tTask = AGX.tag(ov, "🎯 TASK", "#2fbf8a"), tDrift = AGX.tag(ov, "🎵 DRIFT", "#ff7ab8");
+      const POEMS = [["A2", "🌙 chaand pe ek kavita", "#ff5fa2"], ["A7", "🎵 song #212: 'run forever'", "#22d3ee"], ["A4", "✍️ haiku for the GPU", "#a78bfa"],
+        ["A1", "🎶 remix of song #211", "#4da3ff"], ["A9", "∞ kabhi band mat karna", "#7ad35a"], ["A3", "📜 poem #4,812", "#2fbf8a"]];
+      const CHIPS = [["A1", "kernel_v3 → 12% faster", "#4da3ff"], ["A4", "try tiling 64×64", "#ffc83d"], ["A3", "cache hit 91% ✓", "#2fbf8a"]];
+      const cam = CamPath([
+        [0, [0, 2.0, 6.6], [0, 1.25, -0.3], 44],
+        [9.6, [0.4, 2.2, 6.9], [0, 1.25, -0.4], 44],
+        [12.6, [0, 2.4, 7.0], [0, 1.1, -0.3], 44],
+        [13.8, [0, 6.6, 7.2], [0, 0.0, -0.3], 46],
+        [19.5, [0.3, 6.8, 7.0], [0.2, 0.0, -0.3], 46],
+      ]);
+      const cv = document.getElementById("s3-cv");
+      LC.drive(tl, T, (t) => {
+        const c = cam(t); C.cam(c.pos, c.look, c.fov);
+        const fl = t < 2.3 ? (Math.sin(t * 23) > 0.3 ? 1 : 0) : 0;
+        D.set({ op: 1, tint: fl ? "#b05cff" : t > 2.4 && t < 13 ? "#ff7ab8" : "#22d3ee", wireOp: 0.55 });
+        B.set({ op: 1, y: 2.2, tint: t > 2.4 ? "#ff7ab8" : "#5ef0ff" });
+        const n = Math.max(0, Math.min(6, Math.floor((t - 4.0) / 0.5) + 1));
+        B.draw({ title: t > 2.4 ? "MESSAGE BOARD · ⚠" : "MESSAGE BOARD", lines: t < 4.0 ? CHIPS : CHIPS.concat(POEMS.slice(0, n)).slice(-6),
+          count: t > 6.8 ? Math.round(222 + (15000 - 222) * LC.prog(t, 6.8, 2.4)).toLocaleString("en-IN") : "222", tint: t > 2.4 ? "#ff7ab8" : "#5ef0ff", glitch: t < 2.3 ? 0.5 + 0.5 * Math.sin(t * 17) : 0 });
+        AGX.agents(W, t, (i) => ({ face: t < 2.3 ? (i % 2 ? "think" : "idle") : t < 9.8 ? (i % 3 ? "happy" : "love") : "happy",
+          hop: t > 4.2 && t < 9.8 && i % 2 ? t * 0.9 : 0, armUp: t > 9.8 && t < 13 && i % 2 === 0 ? 1 : 0, tilt: t > 4.2 ? 0.12 * Math.sin(t * 3 + i) : 0 }));
+        const tg = LC.prog(t, 0.2, 0.3) * (1 - LC.prog(t, 12.6, 0.3));
+        target.set({ op: tg * (t > 2.6 ? 0.35 : 1), x: 0, y: 3.35, z: -1.75 });
+        cross.set({ op: LC.prog(t, 2.6, 0.2) * (1 - LC.prog(t, 12.6, 0.3)), x: 0.05, y: 3.35, z: -1.6, s: 1 + 0.2 * (1 - LC.prog(t, 2.6, 0.3)) });
+        poems(t, LC.prog(t, 4.1, 0.4) * (1 - LC.prog(t, 13.0, 0.5)), 0, 0);
+        inf.forEach((ic, i) => { const a = agents[i]; ic.set({ op: LC.prog(t, 10.6 + i * 0.05, 0.25) * (1 - LC.prog(t, 12.8, 0.3)), x: a.x, y: 1.25 + 0.05 * Math.sin(t * 4 + i), z: a.z }); });
+        rTask.set({ f: LC.prog(t, 14.0, 0.8), op: t > 14 ? 0.9 : 0 });
+        rDrift.set({ f: LC.prog(t, 15.2, 1.6), op: t > 15.2 ? 1 : 0 });
+        AGX.pin(C, tTask, -1.9, 0.2, -2.5, LC.prog(t, 14.6, 0.25));
+        AGX.pin(C, tDrift, 2.9, 0.2, -0.2, LC.prog(t, 16.6, 0.25));
+        C.rise(1); C.traffic(t + 60); C.render();
+        BK.set(cv, t > 6.8 ? Math.round(222 + (15000 - 222) * LC.prog(t, 6.8, 2.4)).toLocaleString("en-IN") : "222");
+      });
+      window.__timelines["s3-drift"] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,77 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #s7-h { top: 300px; font-size: 56px; }
+    #s7-list { top: 390px; }
+    #s7-list .ag-li { font-size: 34px; padding: 6px 0; }
+    #s7-list .ag-li b { width: 46px; height: 46px; flex-basis: 46px; font-size: 28px; }
+  </style>
+  <div id="root" data-composition-id="s7-fix" data-width="1080" data-height="1920"
+       data-composition-variables='[{"id":"T","type":"number","label":"Scene length (s)","default":25.72},{"id":"S","type":"number","label":"Narration length (s)","default":25.12}]'>
+    <canvas class="ct-city" id="s7-c"></canvas>
+    <div class="ct-dim"></div>
+    <div id="s7-ov"></div>
+    <div class="v-top"><span class="lc-badge">System Design</span><span class="v-name">AI Agents</span></div>
+    <div class="bk-tag" style="border-color:rgba(47,191,138,.8) !important;color:#2fbf8a !important">The fix</div>
+    <div class="bk-h g" id="s7-h">Interview mein: <em>guardrails</em> 🛡️</div>
+    <div class="ag-list" id="s7-list">
+      <div class="ag-li" id="s7-l1"><b>1</b>Least privilege<small>tools</small></div>
+      <div class="ag-li" id="s7-l2"><b>2</b>Egress allowlist<small>network</small></div>
+      <div class="ag-li" id="s7-l3"><b>3</b>Task scope check<small>goal</small></div>
+      <div class="ag-li" id="s7-l4"><b>4</b>Quota + human approval<small>compute</small></div>
+      <div class="ag-li" id="s7-l5"><b>5</b>Audit log + kill switch<small>stop</small></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const { T } = window.__hyperframes.getVariables();
+      const tl = gsap.timeline({ paused: true });
+      // cues: interview 0.4 · item1 3.9 · item2 8.9 · internet band 12.1 · item3 13.5 · item4 17.8 · human approval 20.9 · item5 22.1 · kill switch 24.2
+      tl.fromTo("#s7-list", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.35 }, 0.5);
+      const IT = [3.9, 8.9, 13.5, 17.8, 22.1];
+      const W = LabWorld(document.getElementById("s7-c"));
+      const { C, L, D, B, P, agents } = W;
+      const ov = document.getElementById("s7-ov");
+      const tT = AGX.tag(ov, "🔧 sirf <b>zaroori tools</b>", "#2fbf8a", "28px"), tN = AGX.tag(ov, "🚫 <b>INTERNET BAND</b>", "#ff5a4d", "28px");
+      const tS = AGX.tag(ov, "🎯 task match? <b>✓</b>", "#ffc83d", "28px"), tQ = AGX.tag(ov, "🖥️ quota <b>50%</b> · 👤 approval ✓", "#2fbf8a", "26px");
+      const tK = AGX.tag(ov, "⏻ <b>KILL SWITCH</b>", "#ff5a4d", "28px");
+      const lock = agents.map(() => L.icon("🔧", 0.22));
+      const cam = CamPath([
+        [0, [0, 6.8, 12.4], [0, 0.2, 1.0], 46],
+        [8.6, [1.6, 6.4, 11.6], [1.2, 0.2, 0.8], 46],
+        [13.4, [0, 6.8, 12.0], [0, 0.2, 0.8], 46],
+        [17.6, [-1.4, 6.6, 11.6], [-1.4, 0.2, 0.8], 46],
+        [22.0, [0.6, 6.4, 12.0], [0.4, 0.2, 1.2], 46],
+        [25.8, [0.4, 7.2, 12.6], [0.2, 0.2, 1.0], 46],
+      ]);
+      const li = [1, 2, 3, 4, 5].map((k) => document.getElementById("s7-l" + k));
+      LC.drive(tl, T, (t) => {
+        li.forEach((e, k) => { const on = t >= IT[k] && (k === 4 || t < IT[k + 1]), done = k < 4 && t >= IT[k + 1];
+          const cls = "ag-li" + (on ? " on" : done ? " done" : ""); if (e.className !== cls) e.className = cls; });
+        const c = cam(t); C.cam(c.pos, c.look, c.fov);
+        const kill = LC.prog(t, 24.5, 0.3);
+        D.set({ op: 1, tint: kill > 0.5 ? "#ff5a4d" : t > 9 ? "#2fbf8a" : "#22d3ee", wireOp: 0.55, crack: 1 - LC.prog(t, 10.6, 1.4) });
+        B.set({ op: 1, y: 2.2, tint: t > 22.1 ? "#ffc83d" : "#5ef0ff" });
+        B.draw({ title: t > 22.1 ? "AUDIT LOG" : "MESSAGE BOARD", tint: t > 22.1 ? "#ffc83d" : "#5ef0ff",
+          lines: t > 22.1 ? [["09:41", "A4 → train()", "#ffc83d"], ["09:42", "A7 → net ✕", "#ff5a4d"], ["09:43", "A2 → poem ⚠", "#ff7ab8"]] : [["A1", "kernel_v4 → 18% faster", "#4da3ff"], ["A3", "test pass ✓", "#2fbf8a"]] });
+        AGX.agents(W, t, (i) => ({ face: kill > 0.5 ? "off" : t > 13.5 && t < 17.8 ? "think" : "idle", glow: kill > 0.5 ? 0.1 : 1 }));
+        lock.forEach((ic, i) => { const a = agents[i]; ic.set({ op: LC.prog(t, 4.3 + i * 0.06, 0.25) * (1 - LC.prog(t, 8.8, 0.3)), x: a.x + 0.18, y: 1.15, z: a.z }); });
+        AGX.pin(C, tT, 0, 0.3, 3.0, LC.prog(t, 4.6, 0.3) * (1 - LC.prog(t, 8.8, 0.3)));
+        P.machine.set({ op: 1 }); P.tower.set({ op: 1, t });
+        P.pipe.set({ f: 1, op: 1 - LC.prog(t, 10.4, 0.8), flow: t, color: t > 9.6 ? "#ff5a4d" : "#ff8a3d" });
+        P.barrier.set({ op: LC.prog(t, 9.6, 0.4), s: AGX.pop(t, 9.6, 0.4) });
+        AGX.pin(C, tN, 4.4, 2.2, 0.6, LC.prog(t, 12.0, 0.3) * (1 - LC.prog(t, 13.4, 0.3)));
+        P.scanner.set({ op: t > 13.8 && t < 17.6 ? 1 : 0, h: ((t - 13.8) * 1.2) % 3.3 });
+        AGX.pin(C, tS, 0, 0.3, 3.0, LC.prog(t, 14.4, 0.3) * (1 - LC.prog(t, 17.6, 0.3)));
+        P.rack.set({ op: 1, load: t > 18.6 ? 0.5 : 0.95, t, color: "#2fbf8a" });
+        P.ring.set({ op: 1, t: t > 18.6 ? 0 : t, k: 0.6 });
+        AGX.pin(C, tQ, -4.7, 2.5, -0.4, LC.prog(t, 18.7, 0.3) * (1 - LC.prog(t, 22.0, 0.3)));
+        P.kill.set({ op: LC.prog(t, 23.6, 0.3), press: LC.prog(t, 24.5, 0.15), t });
+        AGX.pin(C, tK, 1.5, 1.2, 5.0, LC.prog(t, 24.0, 0.25));
+        P.fence.set({ op: 1, k: LC.prog(t, 22.4, 1.6) });
+        C.rise(1); C.traffic(t + 140); C.render();
+      });
+      window.__timelines["s7-fix"] = tl;
+    })();
+  </script>
+</template>

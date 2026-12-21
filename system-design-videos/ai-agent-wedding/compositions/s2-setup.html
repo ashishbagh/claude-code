@@ -1,0 +1,77 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    .s2-h { top: 410px; font-size: 64px; opacity: 0; }
+    #s2-h1 { opacity: 1; }
+  </style>
+  <div id="root" data-composition-id="s2-setup" data-width="1080" data-height="1920"
+       data-composition-variables='[{"id":"T","type":"number","label":"Scene length (s)","default":19.88},{"id":"S","type":"number","label":"Narration length (s)","default":19.28}]'>
+    <canvas class="ct-city" id="s2-c"></canvas>
+    <div class="ct-dim"></div>
+    <div id="s2-ov"></div>
+    <div class="v-top"><span class="lc-badge">System Design</span><span class="v-name">AI Agents</span></div>
+    <div class="bk-tag">The setup</div>
+    <div class="ct-count"><small id="s2-cl">Date</small><b id="s2-cv">17 Dec</b></div>
+    <div class="bk-h s2-h" id="s2-h1">📅 17 Dec · ek <em>experiment</em></div>
+    <div class="bk-h s2-h" id="s2-h2"><em>Dasiyon</em> AI agents ki team</div>
+    <div class="bk-h s2-h" id="s2-h3">Shared <em>message board</em> 💬</div>
+    <div class="bk-h s2-h" id="s2-h4">Sab ek <em>sandbox</em> ke andar 🔒</div>
+  </div>
+  <script>
+    (function () {
+      const { T } = window.__hyperframes.getVariables();
+      const tl = gsap.timeline({ paused: true });
+      // cues: employee 1.9 · E I M 1 3.0 · experimental 4.9 · dasiyon agents 6.7 · team 8.2 · kaam 9.3 · chips 10.2 · optimize 11.4
+      //       saare agents 12.8 · message board 14.4 · sab 16.6 · sandbox 17.4
+      [["#s2-h1", 0, 6.4], ["#s2-h2", 6.6, 12.5], ["#s2-h3", 12.7, 16.3], ["#s2-h4", 16.5, 99]].forEach(([s, a, b]) => {
+        if (a > 0) tl.fromTo(s, { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.25 }, a);
+        if (b < 99) tl.to(s, { opacity: 0, duration: 0.2 }, b);
+      });
+      const W = LabWorld(document.getElementById("s2-c"));
+      const { C, L, D, B, P, agents, emp, empPos } = W;
+      const ov = document.getElementById("s2-ov");
+      const tE = AGX.tag(ov, "👩‍💻 <b>EMPLOYEE</b>", "#a78bfa"), tM = AGX.tag(ov, "🧪 <b>EIM1</b> · experimental model", "#ffc83d", "30px");
+      const tT = AGX.tag(ov, "🎯 TASK: <b>chip kernels optimize</b>", "#2fbf8a", "28px"), tS = AGX.tag(ov, "🔒 <b>SANDBOX</b>", "#22d3ee", "32px");
+      const eRing = C.ring(empPos[0], empPos[1], "#a78bfa", 0.6);
+      const dots = [0, 1, 2, 3, 4, 5].map((k) => C.dot(["#4da3ff", "#ff5fa2", "#2fbf8a", "#ffc83d", "#a78bfa", "#22d3ee"][k], 0.07));
+      const chipI = L.icon("🖥️", 0.55);
+      const MSG = [["A1", "kernel_v3 → 12% faster", "#4da3ff"], ["A4", "try tiling 64×64", "#ffc83d"], ["A3", "cache hit 91% ✓", "#2fbf8a"],
+        ["A5", "matmul fused, test pass", "#a78bfa"], ["A2", "benchmark: 3.1 ms", "#ff5fa2"], ["A7", "next: vectorize loop", "#22d3ee"]];
+      const cam = CamPath([
+        [0, [5.2, 1.5, 7.4], [2.7, 0.75, 4.0], 40],
+        [5.6, [5.0, 1.7, 7.6], [2.4, 0.8, 3.6], 40],
+        [7.4, [0, 2.3, 7.6], [0, 1.0, 0.1], 44],
+        [12.4, [0, 2.4, 7.4], [0, 1.2, -0.3], 44],
+        [15.8, [0, 2.6, 7.2], [0, 1.3, -0.5], 44],
+        [18.2, [0, 7.4, 11.6], [0, 0.6, 0.2], 46],
+        [20, [0, 7.6, 11.8], [0, 0.6, 0.2], 46],
+      ]);
+      const cv = document.getElementById("s2-cv"), cl = document.getElementById("s2-cl");
+      LC.drive(tl, T, (t) => {
+        const c = cam(t); C.cam(c.pos, c.look, c.fov);
+        emp.set({ x: empPos[0], z: empPos[1], ry: Math.PI + 0.6, vis: true, reach: 0.9 + 0.1 * Math.sin(t * 14), talk: 0 });
+        eRing.set({ op: LC.prog(t, 1.9, 0.3) * (1 - LC.prog(t, 7.0, 0.3)), r: 0.6 });
+        AGX.pin(C, tE, empPos[0], 1.05, empPos[1], LC.prog(t, 1.9, 0.25) * (1 - LC.prog(t, 6.8, 0.3)));
+        AGX.pin(C, tM, 3.0, 1.35, 4.1, LC.prog(t, 3.0, 0.3) * (1 - LC.prog(t, 6.8, 0.3)));
+        let shown = 0;
+        AGX.agents(W, t, (i) => { const a = 6.7 + i * 0.16, k = AGX.pop(t, a, 0.35); if (t >= a) shown++;
+          return { vis: k > 0.01, s: Math.max(0.001, k), face: t > 12.8 ? "think" : "idle", armUp: t > 10.2 && t < 12.6 && i % 2 ? 0.6 : 0 }; });
+        const bk = LC.prog(t, 12.7, 0.4);
+        B.set({ op: bk, y: 2.2 });
+        const nL = Math.max(0, Math.min(6, Math.floor((t - 13.6) / 0.55) + 1));
+        B.draw({ title: "MESSAGE BOARD", lines: MSG.slice(0, nL), count: t > 13.6 ? `${nL * 37} msgs` : "" });
+        dots.forEach((d, k) => { const a = agents[(k * 3) % 10], u = ((t - 13.6) * 0.8 + k / 6) % 1;
+          const on = t > 13.6 && t < 18.2; const x = a.x + (0 - a.x) * u, z = a.z + (-1.75 - a.z) * u, y = 0.9 + 1.6 * u + Math.sin(u * Math.PI) * 0.6;
+          d.set({ op: on ? Math.sin(u * Math.PI) : 0, x, y, z }); });
+        chipI.set({ op: LC.prog(t, 9.4, 0.3) * (1 - LC.prog(t, 12.6, 0.3)), x: 0, y: 1.9 + 0.05 * Math.sin(t * 3), z: -0.9, s: 1 + 0.1 * Math.sin(t * 4) });
+        AGX.pin(C, tT, 0, 2.35, -0.9, LC.prog(t, 9.4, 0.3) * (1 - LC.prog(t, 12.6, 0.3)));
+        const dk = LC.prog(t, 16.5, 1.0);
+        D.set({ op: dk, scale: Math.max(0.01, dk), wireOp: 0.55 + 0.4 * (1 - LC.prog(t, 17.6, 0.8)) });
+        AGX.pin(C, tS, 0, 3.55, 0, LC.prog(t, 17.4, 0.3));
+        C.rise(1); C.traffic(t + 40); C.render();
+        if (t < 6.6) { BK.set(cl, "Date"); BK.set(cv, "17 Dec"); } else { BK.set(cl, "Agents"); BK.set(cv, shown >= 10 ? "10s" : String(shown)); }
+      });
+      window.__timelines["s2-setup"] = tl;
+    })();
+  </script>
+</template>

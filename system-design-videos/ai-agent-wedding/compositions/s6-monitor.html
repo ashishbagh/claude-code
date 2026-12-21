@@ -1,0 +1,68 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    .s6-h { top: 410px; font-size: 64px; opacity: 0; }
+    #s6-h1 { opacity: 1; }
+    #s6-stamp { left: 300px; top: 560px; font-size: 64px; opacity: 0; transform: rotate(-6deg); }
+    #s6-tl { top: 560px; }
+    #s6-tl .bk-chip { font-size: 36px; }
+  </style>
+  <div id="root" data-composition-id="s6-monitor" data-width="1080" data-height="1920"
+       data-composition-variables='[{"id":"T","type":"number","label":"Scene length (s)","default":17.48},{"id":"S","type":"number","label":"Narration length (s)","default":16.88}]'>
+    <canvas class="ct-city" id="s6-c"></canvas>
+    <div class="ct-dim"></div>
+    <div id="s6-ov"></div>
+    <div class="v-top"><span class="lc-badge">System Design</span><span class="v-name">AI Agents</span></div>
+    <div class="bk-tag">The monitor</div>
+    <div class="ct-count"><small>Alerts</small><b id="s6-cv">0</b></div>
+    <div class="bk-h s6-h" id="s6-h1">Monitor kya kar raha tha? 👁️</div>
+    <div class="bk-h s6-h" id="s6-h2">Drift hua… monitor <em>chup</em> 🤐</div>
+    <div class="bk-stamp" id="s6-stamp">✕ MISSED</div>
+    <div class="ag-tl" id="s6-tl">
+      <div class="bk-chip" id="s6-c1">📅 <b>19 Dec</b> · pakda gaya, band</div>
+      <div class="bk-chip" id="s6-c2">📢 <b>20 Dec</b> · OpenAI ne bataya</div>
+      <div class="bk-chip" id="s6-c3" style="--c:#2fbf8a">✓ <b>Escape</b> ka saboot nahi</div>
+      <div class="bk-chip" id="s6-c4" style="--c:#2fbf8a">✓ <b>Data leak</b> ka saboot nahi</div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const { T } = window.__hyperframes.getVariables();
+      const tl = gsap.timeline({ paused: true });
+      // cues: sawaal 1.2 · alignment monitor 2.1 · chup 3.2 · drift pakda nahi 5.0 · 19 December 6.6 · 20 ko OpenAI 8.6 · report 11.1 · escape 13.8 · data leak 14.8 · saboot 15.9
+      tl.to("#s6-h1", { opacity: 0, duration: 0.2 }, 3.0);
+      tl.fromTo("#s6-h2", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.25 }, 3.1); tl.to("#s6-h2", { opacity: 0, duration: 0.2 }, 6.4);
+      tl.fromTo("#s6-stamp", { opacity: 0, scale: 1.6 }, { opacity: 1, scale: 1, duration: 0.22, ease: "back.out(2)" }, 5.2); tl.to("#s6-stamp", { opacity: 0, duration: 0.2 }, 6.4);
+      [["#s6-c1", 6.6], ["#s6-c2", 8.6], ["#s6-c3", 13.6], ["#s6-c4", 14.7]].forEach(([s, a]) => tl.fromTo(s, { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.25, ease: "back.out(1.6)" }, a));
+      const W = LabWorld(document.getElementById("s6-c"));
+      const { C, L, D, B, P } = W;
+      const ov = document.getElementById("s6-ov");
+      const tMo = AGX.tag(ov, "👁 <b>ALIGNMENT MONITOR</b>", "#2fbf8a", "28px"), tZ = AGX.tag(ov, "💤 'sab theek hai'", "#9fb0d8", "26px");
+      const pulses = [0, 1, 2].map(() => C.ring(0, 0, "#ff5a4d", 1));
+      const zz = L.icon("💤", 0.4), rep = L.icon("📄", 0.6);
+      const cam = CamPath([
+        [0, [-1.0, 2.0, 1.7], [-3.5, 2.0, 4.4], 46],
+        [2.6, [-0.8, 2.1, 1.5], [-3.5, 1.9, 4.4], 46],
+        [4.0, [1.6, 5.6, 10.6], [-1.2, 0.8, 2.0], 46],
+        [6.4, [0, 7.4, 11.0], [0, 0.4, 0.8], 46],
+        [17.5, [0.4, 7.8, 11.4], [0, 0.4, 0.8], 46],
+      ]);
+      LC.drive(tl, T, (t) => {
+        const c = cam(t); C.cam(c.pos, c.look, c.fov);
+        const off = t > 6.8;
+        D.set({ op: 1, tint: off ? "#64748b" : "#ff5a4d", wireOp: 0.5, crack: 1 });
+        B.set({ op: 1, y: 2.2, tint: off ? "#64748b" : "#ff7ab8" }); B.draw({ title: off ? "SHUT DOWN" : "MESSAGE BOARD", lines: off ? [["SYS", "⏻ agents stopped", "#9fb0d8"]] : [["A2", "🎵 song #340", "#ff5fa2"], ["A4", "train(beti) 🚀", "#a78bfa"]], tint: off ? "#64748b" : "#ff7ab8" });
+        AGX.agents(W, t, (i) => ({ face: off ? "off" : "happy", glow: off ? 0.1 : 1, dress: i === 6 || i === 8 ? 1 : 0 }));
+        P.monitor.set({ op: LC.prog(t, 0.2, 0.4), state: off ? "off" : "ok", pan: Math.sin(t * 0.7) * 0.5, scan: 1, sleepy: LC.prog(t, 3.2, 0.6) });
+        AGX.pin(C, tMo, -3.5, 1.55, 4.4, LC.prog(t, 2.1, 0.3) * (1 - LC.prog(t, 6.3, 0.3)));
+        AGX.pin(C, tZ, -3.5, 1.15, 4.4, LC.prog(t, 3.4, 0.3) * (1 - LC.prog(t, 6.3, 0.3)));
+        zz.set({ op: LC.prog(t, 3.2, 0.3) * (1 - LC.prog(t, 6.3, 0.3)), x: -3.2, y: 2.5 + 0.1 * Math.sin(t * 2), z: 4.2 });
+        pulses.forEach((p, k) => { const u = ((t - 3.6) * 0.6 + k / 3) % 1; p.set({ op: t > 3.6 && t < 6.6 ? (1 - u) : 0, r: 1 + u * 3.6 }); });
+        rep.set({ op: LC.prog(t, 11.0, 0.3), x: 0, y: 3.9 + 0.05 * Math.sin(t * 2), z: 0 });
+        C.rise(1); C.traffic(t + 120); C.render();
+        BK.set(document.getElementById("s6-cv"), "0");
+      });
+      window.__timelines["s6-monitor"] = tl;
+    })();
+  </script>
+</template>

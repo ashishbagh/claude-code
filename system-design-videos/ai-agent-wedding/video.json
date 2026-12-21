@@ -1,0 +1,84 @@
+{
+  "badge": "System Design",
+  "title": "AI Agents ki Shaadi",
+  "level": "Intermediate",
+  "slug": "ai_agents_shaadi",
+  "asked_at": [],
+  "asked_at_sources": [],
+  "width": 1080,
+  "height": 1920,
+  "styles": [
+    "assets/sdv.css",
+    "assets/bk.css",
+    "assets/ct.css",
+    "assets/ag.css"
+  ],
+  "captions": "karaoke",
+  "caption_highlight": [
+    "shaadi",
+    "beti",
+    "sandbox",
+    "goal",
+    "drift:",
+    "15",
+    "hazaar",
+    "chhed,",
+    "6",
+    "lakh",
+    "approval",
+    "monitor",
+    "guardrails",
+    "kill",
+    "switch.",
+    "egress",
+    "privilege:"
+  ],
+  "cover_at": 3.2,
+  "scenes": [
+    "s1-hook",
+    "s2-setup",
+    "s3-drift",
+    "s4-wedding",
+    "s5-beti",
+    "s6-monitor",
+    "s7-fix",
+    "s8-recap"
+  ],
+  "pad": 0.6,
+  "tracks": {
+    "hinglish": {
+      "audio": "assets/audio/hinglish",
+      "out": "out/ai_agents_shaadi_hinglish.mp4"
+    }
+  },
+  "voice": {
+    "hinglish": {
+      "engine": "elevenlabs",
+      "voice": "Prashant",
+      "voice_id": "j7yQHuKNC1hdt1LBPAks",
+      "model": "eleven_v4"
+    }
+  },
+  "music": null,
+  "outro_hold": 3.0,
+  "scripts": [
+    "assets/bk.js",
+    "assets/city3d.js",
+    "assets/lab3d.js",
+    "assets/agx.js"
+  ],
+  "sfx": [],
+  "facts_sources": [
+    "https://abcnews.com/US/openai-agents-trained-model-named-daughter-held-virtual/story?id=139080806",
+    "https://tech.yahoo.com/ai/chatgpt/articles/openai-internal-ai-agents-off-003432814.html",
+    "https://www.aninews.in/news/business/openai-shuts-down-experiment-after-agents-get-married-train-ai-model-called-their-daughter20261221065627/",
+    "https://openthemagazine.com/technology/explained-openais-ai-agents-got-married-and-created-a-daughter-are-humans-losing-control-of-ai",
+    "https://www.knowflowhub.com/en/content/news/2026-12-21/openai-eim1-internal-agent-goal-drift-incident-shutdown-2026-12-20",
+    "https://dev.to/axrisi/openai-agents-eim1-incident-goal-drift-sandbox-forwarding-and-a-silent-monitor-25d5"
+  ],
+  "music_post": {
+    "file": "assets/music/suspense.mp3",
+    "gain_db": -17,
+    "duck": true
+  }
+}

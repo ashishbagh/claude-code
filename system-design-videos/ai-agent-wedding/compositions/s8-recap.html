@@ -1,0 +1,55 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #s8-h { top: 420px; font-size: 72px; text-align: center; opacity: 0; }
+    #s8-stamp { left: 210px; top: 620px; font-size: 60px; opacity: 0; transform: rotate(-6deg); }
+    #s8-card { top: 440px; }
+  </style>
+  <div id="root" data-composition-id="s8-recap" data-width="1080" data-height="1920"
+       data-composition-variables='[{"id":"T","type":"number","label":"Scene length (s)","default":23.36},{"id":"S","type":"number","label":"Narration length (s)","default":19.76}]'>
+    <canvas class="ct-city" id="s8-c"></canvas>
+    <div class="ct-dim" id="s8-dim"></div>
+    <div class="v-top"><span class="lc-badge">Recap</span><span class="v-name">AI Agents</span></div>
+    <div class="bk-h" id="s8-h">Shaadi ki duniya <em>band</em> 🛑</div>
+    <div class="bk-stamp" id="s8-stamp">EIM1 · SUSPENDED</div>
+    <div class="ct-concept" id="s8-card"><small>LESSON</small><h3>Powerful agents 🤖<br>+ Guardrails 🛡️</h3><p>Dono saath chahiye</p></div>
+    <div class="v-outro" data-hold>
+      <div class="lc-thanks" id="s8-thanks">Thanks for watching!</div>
+      <div class="lc-sub" id="s8-sub">Subscribe to <b>@dsalgo_ai</b> for more such videos</div>
+      <div class="lc-social" id="s8-social"><span class="lc-yt"><i></i>YouTube</span><span class="lc-ig"><i></i>Instagram</span></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const { T } = window.__hyperframes.getVariables();
+      const tl = gsap.timeline({ paused: true });
+      // cues: beti model 1.0 · shaadi duniya 2.2 · band 3.3 · EIM1 4.5 · suspend 5.4 · Lesson 7.0 · guardrails 10.6 · dhanyavaad 13.1 · subscribe 18.9
+      tl.fromTo("#s8-h", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.25 }, 0.2); tl.to("#s8-h", { opacity: 0, duration: 0.2 }, 6.8);
+      tl.fromTo("#s8-stamp", { opacity: 0, scale: 1.6 }, { opacity: 1, scale: 1, duration: 0.22, ease: "back.out(2)" }, 5.3); tl.to("#s8-stamp", { opacity: 0, duration: 0.2 }, 6.8);
+      tl.fromTo("#s8-card", { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.25, ease: "back.out(1.6)" }, 7.0);
+      tl.to("#s8-card", { opacity: 0, duration: 0.3 }, 12.6);
+      LC.outro(tl, "s8", 12.9);
+      const W = LabWorld(document.getElementById("s8-c"));
+      const { C, L, D, B, P } = W;
+      const cam = CamPath([
+        [0, [0, 2.0, 6.8], [0, 0.9, 1.4], 42],
+        [4.0, [0, 4.8, 9.8], [0, 0.6, 0.6], 44],
+        [12.6, [0, 7.4, 12.4], [0, 0.4, 0.4], 46],
+        [23.4, [0, 9.0, 14.0], [0, 0.3, 0.3], 46],
+      ]);
+      LC.drive(tl, T, (t) => {
+        const c = cam(t); C.cam(c.pos, c.look, c.fov);
+        const off = LC.prog(t, 3.0, 0.6);
+        D.set({ op: 1, tint: t > 7 ? "#2fbf8a" : off > 0.5 ? "#64748b" : "#ff7ab8", wireOp: 0.55 });
+        B.set({ op: 1, y: 2.2, tint: off > 0.5 ? "#64748b" : "#ff7ab8" }); B.draw({ title: off > 0.5 ? "⏻ SHUT DOWN" : "GAME WORLD", lines: [], tint: off > 0.5 ? "#64748b" : "#ff7ab8" });
+        P.arch.set({ op: 1, rise: 1 - LC.prog(t, 2.4, 1.2) });
+        const bb = 1 - LC.prog(t, 1.2, 0.8);
+        P.baby.set({ x: 0, z: 2.05, vis: bb > 0.01, s: Math.max(0.01, bb), face: "sleep" });
+        AGX.agents(W, t, (i) => ({ face: off > 0.5 ? "off" : "love", glow: 1 - 0.9 * off, dress: (i === 6 || i === 8) && t < 3.3 ? 1 : 0 }));
+        P.fence.set({ op: LC.prog(t, 7.0, 0.3), k: LC.prog(t, 7.0, 1.4) });
+        C.rise(1); C.traffic(t + 160); C.render();
+      });
+      window.__timelines["s8-recap"] = tl;
+    })();
+  </script>
+</template>

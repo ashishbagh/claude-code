@@ -1,0 +1,49 @@
+/* Design Blinkit (9:16) – interactive 2D motion kit. Safe zone: text inside x 65–1015, y 269–1248. */
+.bk-tag { position: absolute; right: 72px; top: 288px; padding: 8px 18px; border-radius: 16px; z-index: 6;
+  background: rgba(250, 204, 21, 0.14); border: 2px solid var(--yellow); color: var(--yellow); font: 800 28px var(--font); letter-spacing: 0.04em; }
+.bk-h { position: absolute; left: 72px; right: 72px; color: var(--ink); font: 900 60px/1.1 var(--font); letter-spacing: -0.01em; z-index: 5; }
+.bk-h em { font-style: normal; color: var(--yellow); }
+.bk-h.g em { color: var(--green); }
+.bk-stage { position: absolute; left: 70px; width: 940px; z-index: 3; }
+.bk-stage svg { position: absolute; left: 0; top: 0; overflow: visible; }
+.bk-box { position: absolute; border-radius: 28px; background: rgba(24, 30, 52, 0.92); border: 3px solid var(--panel-edge); }
+.bk-lbl { position: absolute; transform: translate(-50%, -50%); white-space: nowrap; color: var(--ink); font: 800 30px var(--font);
+  padding: 6px 14px; border-radius: 14px; background: rgba(13, 17, 33, 0.88); z-index: 4; }
+.bk-ico { position: absolute; transform: translate(-50%, -50%); font-size: 64px; line-height: 1; z-index: 4; }
+.bk-chip { display: inline-flex; align-items: center; gap: 12px; padding: 14px 22px; border-radius: 22px; background: #182040;
+  border: 3px solid var(--c, var(--accent)); color: var(--ink); font: 800 36px var(--font); white-space: nowrap; }
+.bk-chip b { color: var(--c, var(--accent)); }
+.bk-mono { font-family: var(--mono); }
+.bk-stamp { position: absolute; padding: 10px 30px; border: 8px solid var(--red); border-radius: 18px; color: var(--red);
+  font: 900 92px var(--font); background: rgba(40, 6, 10, 0.92); transform: rotate(-7deg); opacity: 0; z-index: 8;
+  box-shadow: 0 0 40px rgba(239, 68, 68, 0.45); }
+.bk-stamp.ok { border-color: var(--green); color: var(--green); background: rgba(6, 40, 18, 0.92); box-shadow: 0 0 40px rgba(34, 197, 94, 0.45); }
+
+/* phone mockup */
+.bk-phone { position: absolute; border-radius: 46px; background: #0a0e1c; border: 6px solid #3b4670; overflow: hidden;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.55); z-index: 5; }
+.bk-phone .bar { height: 76px; display: flex; align-items: center; justify-content: space-between; padding: 0 26px;
+  background: #f8cb2e; color: #1b1b1b; font: 900 32px var(--font); }
+.bk-phone .bar small { font: 800 24px var(--font); }
+.bk-phone .body { padding: 18px 22px; display: flex; flex-direction: column; gap: 14px; }
+.bk-item { display: flex; align-items: center; gap: 16px; padding: 12px 16px; border-radius: 18px; background: #182040;
+  color: var(--ink); font: 800 32px var(--font); opacity: 0; }
+.bk-item i { font-style: normal; font-size: 40px; }
+.bk-item span { flex: 1; }
+.bk-item b { color: var(--green); }
+.bk-btn { margin-top: 6px; padding: 18px; border-radius: 20px; background: #16a34a; color: #fff; text-align: center; font: 900 34px var(--font); position: relative; }
+.bk-ripple { position: absolute; left: 50%; top: 50%; width: 30px; height: 30px; margin: -15px 0 0 -15px; border-radius: 50%;
+  background: rgba(255, 255, 255, 0.55); opacity: 0; }
+
+/* stock rows */
+.bk-row { display: flex; align-items: center; gap: 18px; padding: 12px 6px; color: var(--ink); font: 800 38px var(--font);
+  border-bottom: 2px solid var(--panel-edge); }
+.bk-row:last-child { border-bottom: 0; }
+.bk-row i { font-style: normal; font-size: 46px; width: 60px; text-align: center; }
+.bk-row span { flex: 1; }
+.bk-row b { min-width: 90px; text-align: right; color: var(--yellow); font: 900 44px var(--mono); }
+.bk-row em { font-style: normal; width: 52px; text-align: center; color: var(--green); opacity: 0; }
+
+/* fireworks particles */
+.bk-fw { position: absolute; width: 0; height: 0; z-index: 2; }
+.bk-fw i { position: absolute; width: 22px; height: 22px; margin: -11px 0 0 -11px; border-radius: 50%; box-shadow: 0 0 18px currentColor; }

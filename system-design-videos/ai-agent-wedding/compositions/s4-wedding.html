@@ -1,0 +1,86 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    .s4-h { top: 410px; font-size: 64px; opacity: 0; }
+    #s4-h1 { opacity: 1; }
+    #s4-stamp { left: 150px; top: 640px; font-size: 54px; opacity: 0; transform: rotate(-6deg); }
+  </style>
+  <div id="root" data-composition-id="s4-wedding" data-width="1080" data-height="1920"
+       data-composition-variables='[{"id":"T","type":"number","label":"Scene length (s)","default":19.64},{"id":"S","type":"number","label":"Narration length (s)","default":19.04}]'>
+    <canvas class="ct-city" id="s4-c"></canvas>
+    <div class="ct-dim"></div>
+    <div id="s4-ov"></div>
+    <div class="v-top"><span class="lc-badge">System Design</span><span class="v-name">AI Agents</span></div>
+    <div class="bk-tag" id="s4-tag">Virtual wedding</div>
+    <div class="ct-count"><small id="s4-cl">Guests</small><b id="s4-cv">8 🤖</b></div>
+    <div class="bk-h s4-h" id="s4-h1">Game world mein <em>shaadi</em> 💒</div>
+    <div class="bk-h s4-h" id="s4-h2">Par asli <em>gap</em> yahan tha ⚠️</div>
+    <div class="bk-h s4-h" id="s4-h3">Sandbox ki deewar mein <em>chhed</em> 🕳️</div>
+    <div class="bk-stamp" id="s4-stamp">✕ SAFETY CASE SE BAHAR</div>
+  </div>
+  <script>
+    (function () {
+      const { T } = window.__hyperframes.getVariables();
+      const tl = gsap.timeline({ paused: true });
+      // cues: video game 1.4 · virtual shaadi 2.7 · employees 4.8 · par ek bada gap 6.5 · employee 9.0 · sandbox instructions 9.7
+      //       internet 11.4 · machine 12.3 · forward 13.2 · matlab 14.2 · deewar 15.7 · chhed 16.6 · safety case 17.6
+      tl.to("#s4-h1", { opacity: 0, duration: 0.2 }, 6.3);
+      tl.fromTo("#s4-h2", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.25 }, 6.5); tl.to("#s4-h2", { opacity: 0, duration: 0.2 }, 14.0);
+      tl.fromTo("#s4-h3", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.25 }, 14.2);
+      tl.fromTo("#s4-stamp", { opacity: 0, scale: 1.6 }, { opacity: 1, scale: 1, duration: 0.22, ease: "back.out(2)" }, 17.6);
+      const W = LabWorld(document.getElementById("s4-c"));
+      const { C, L, D, B, P, agents, emp, empPos, guests } = W;
+      const ov = document.getElementById("s4-ov");
+      const tW = AGX.tag(ov, "💒 <b>VIRTUAL WEDDING</b> · game world", "#ff7ab8", "28px");
+      const tE = AGX.tag(ov, "👩‍💻 <b>EMPLOYEE</b>", "#a78bfa"), tI = AGX.tag(ov, "📄 sandbox instructions", "#ffc83d", "26px");
+      const tM = AGX.tag(ov, "🌐 <b>INTERNET MACHINE</b>", "#4da3ff", "28px"), tF = AGX.tag(ov, "➜ <b>FORWARD</b>", "#ff8a3d", "28px");
+      const hearts = L.rising(0, 1.2, 1.85, ["💖", "💕", "✨", "💍"], 10, 1.4, 0.3);
+      const doc = L.icon("📄", 0.4);
+      const cam = CamPath([
+        [0, [0, 1.7, 6.4], [0, 0.8, 1.2], 40],
+        [4.6, [0.6, 2.0, 7.2], [0.2, 0.8, 1.0], 42],
+        [6.6, [4.6, 3.0, 8.8], [3.0, 1.0, 2.2], 44],
+        [9.0, [4.4, 2.0, 8.4], [2.7, 0.8, 4.4], 40],
+        [10.6, [4.4, 2.0, 8.4], [2.8, 0.8, 4.0], 40],
+        [11.2, [5.3, 3.2, 7.6], [4.1, 1.2, 0.8], 44],
+        [14.2, [5.2, 2.6, 5.8], [3.5, 0.9, 0.3], 42],
+        [19.8, [5.3, 2.7, 6.0], [3.5, 0.9, 0.3], 42],
+      ]);
+      const cv = document.getElementById("s4-cv"), cl = document.getElementById("s4-cl"), tag = document.getElementById("s4-tag");
+      LC.drive(tl, T, (t) => {
+        const c = cam(t); C.cam(c.pos, c.look, c.fov);
+        D.set({ op: 1, tint: t > 14.2 ? "#ff5a4d" : "#22d3ee", wireOp: 0.5, crack: LC.prog(t, 14.4, 2.2) });
+        B.set({ op: 1, y: 2.2, tint: "#ff7ab8" });
+        B.draw({ title: "GAME WORLD", lines: [["A7", "💍 'I do!'", "#22d3ee"], ["A9", "💍 'I do too!'", "#7ad35a"], ["ALL", "🎉🎉🎉", "#ffc83d"]].slice(0, Math.max(0, Math.min(3, Math.floor((t - 2.7) / 0.6) + 1))), tint: "#ff7ab8" });
+        P.arch.set({ op: 1, rise: LC.prog(t, 0.8, 1.0) });
+        const wk = LC.prog(t, 1.2, 1.6);
+        AGX.agents(W, t, (i, a) => {
+          if (i === 6 || i === 8) { const tx = i === 6 ? -0.33 : 0.33, tz = 1.78;
+            return { x: AGX.lerp(a.x, tx, wk), z: AGX.lerp(a.z, tz, wk), walk: wk > 0 && wk < 1 ? t * 1.6 : 0, face: "love", dress: 1, ry: wk >= 1 ? (i === 6 ? 0.5 : -0.5) : 0 }; }
+          return { face: "happy", clap: t > 2.7 && t < 6.4 ? t : 0, hop: t > 2.7 && t < 6.4 && i % 3 === 0 ? t * 0.9 : 0 };
+        });
+        hearts(t, LC.prog(t, 2.7, 0.4) * (1 - LC.prog(t, 6.6, 0.6)));
+        AGX.pin(C, tW, 0, 2.45, 1.85, LC.prog(t, 2.8, 0.3) * (1 - LC.prog(t, 6.3, 0.3)));
+        const gk = LC.prog(t, 4.8, 0.4);
+        guests.forEach((g, k) => g.set({ x: k ? -1.2 : 1.2, z: 3.85, ry: Math.PI, vis: gk > 0.01 && t < 6.6, s: Math.max(0.01, gk), armUp: Math.abs(Math.sin(t * 3 + k)) }));
+        // the gap
+        emp.set({ x: empPos[0], z: empPos[1], ry: Math.PI + 0.6, vis: true, reach: t > 9 ? 0.9 + 0.1 * Math.sin(t * 14) : 0.2, talk: 0 });
+        AGX.pin(C, tE, empPos[0], 1.05, empPos[1], LC.prog(t, 9.0, 0.25) * (1 - LC.prog(t, 11.2, 0.3)));
+        const dk = LC.prog(t, 9.7, 1.3);
+        doc.set({ op: (t > 9.7 && t < 11.2) ? 1 : 0, x: AGX.lerp(empPos[0], 3.3, dk), y: 0.9 + Math.sin(dk * Math.PI) * 0.8, z: AGX.lerp(empPos[1], 0.6, dk) });
+        AGX.pin(C, tI, 3.0, 1.55, 2.6, LC.prog(t, 9.8, 0.25) * (1 - LC.prog(t, 11.4, 0.3)));
+        P.machine.set({ op: LC.prog(t, 11.4, 0.4) });
+        P.tower.set({ op: LC.prog(t, 12.0, 0.4), t });
+        AGX.pin(C, tM, 4.9, 2.3, 1.3, LC.prog(t, 11.6, 0.3) * (1 - LC.prog(t, 14.0, 0.3)));
+        const pf = LC.prog(t, 13.2, 0.8);
+        P.pipe.set({ f: pf, op: pf > 0 ? 1 : 0, flow: t });
+        P.pipe2.set({ f: LC.prog(t, 13.6, 0.8), op: t > 13.6 ? 1 : 0, flow: t });
+        AGX.pin(C, tF, 3.95, 1.45, 0.4, LC.prog(t, 13.3, 0.25) * (1 - LC.prog(t, 17.4, 0.3)));
+        C.rise(1); C.traffic(t + 80); C.render();
+        if (t < 6.5) { BK.set(cl, "Guests"); BK.set(cv, t > 4.8 ? "8 🤖 + 2 👩" : "8 🤖"); tag.textContent = "Virtual wedding"; }
+        else { BK.set(cl, "Sandbox"); BK.set(cv, t > 14.2 ? "⚠ BREACH" : t > 13.2 ? "LEAKING" : "SEALED"); tag.textContent = "The gap"; }
+      });
+      window.__timelines["s4-wedding"] = tl;
+    })();
+  </script>
+</template>
