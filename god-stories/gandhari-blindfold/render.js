@@ -9,7 +9,7 @@ const fs = require('fs'), path = require('path');
   const opt = {}; for (let i = 0; i < rest.length; i += 2) opt[rest[i].replace(/^--/, '')] = rest[i + 1];
   const fps = +(opt.fps || 24);
   const timing = JSON.parse(fs.readFileSync(path.join(__dirname, 'timing.json')));
-  const browser = await chromium.launch();
+  const browser = await chromium.launch({ args: ['--allow-file-access-from-files', '--disable-web-security'] });
   const page = await browser.newPage({ viewport: { width: 1080, height: 1920 } });
   await page.goto('file://' + path.resolve(page_));
   await page.evaluate(async j => { window.setTiming(j); await window.ready; }, timing);
