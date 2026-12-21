@@ -4,6 +4,7 @@ an 8-bit meow / jump, mug clink, a soft chiptune loop, then mixed under the voic
 
     python3 sound.py pixel   -> audio/mix_pixel.wav
     python3 sound.py cel     -> audio/mix_cel.wav   (softer, no chiptune: a music-box bed)
+    python3 sound.py classic -> audio/mix_classic.wav (strings pad, pizzicato steps, slide whistle, harp)
 """
 import json, sys
 import numpy as np, soundfile as sf
@@ -128,6 +129,23 @@ if style == 'pixel':
     for k, f in enumerate([784, 1047, 1319]): add(sfx, db(sq([f], 0.08, duty=0.5, d=0.07), -24), 0.25 + k * 0.08)
     add(sfx, db(sq([988], 0.07, duty=0.5, d=0.06), -20), 31.25); add(sfx, db(sq([1319], 0.25, duty=0.5, d=0.15), -20), 31.33)
 else:
+    if style == 'classic':
+        # mickey-mousing: a pizzicato note on every footstep, slide whistle on the jump, harp glissandos
+        scale_ = [60, 62, 64, 67, 69, 72]
+        k = 0
+        for a, b in SEG:
+            t = a + 0.06
+            while t < b:
+                n = scale_[k % len(scale_)] + 12; k += 1
+                add(sfx, db(tri([440 * 2 ** ((n - 69) / 12)], 0.22, a=0.002, d=0.07), -24), t); t += 0.25
+        sw_t = np.arange(int(0.55 * SR)) / SR
+        f = 500 + 1100 * (sw_t / 0.55) ** 1.5
+        add(sfx, db(np.sin(2 * np.pi * np.cumsum(f) / SR) * env(len(sw_t), 0.02, 0.4), -20), 14.98)
+        f = 1400 - 900 * (sw_t / 0.55)
+        add(sfx, db(np.sin(2 * np.pi * np.cumsum(f) / SR) * env(len(sw_t), 0.02, 0.3), -25), 15.25)
+        for t0 in (0.05, tm['duration'] - 1.75):
+            for i, n in enumerate([60, 64, 67, 71, 72, 76, 79, 83, 84]):
+                add(sfx, db(tri([440 * 2 ** ((n - 69) / 12)], 0.6, a=0.002, d=0.25), -26), t0 + i * 0.045)
     meow_t = np.arange(int(0.55 * SR)) / SR
     f0 = 600 + 500 * np.sin(np.pi * np.clip(meow_t / 0.55, 0, 1)) ** 0.7
     ph = np.cumsum(f0) / SR
@@ -157,8 +175,17 @@ while t < DUR:
         n = ch[[0, 1, 2, 3, 2, 1, 2, 3][i]] + 12
         if style == 'pixel':
             add(music, sq([mid(n)], beat * 0.45, duty=0.125, vol=0.16, d=0.18), t + i * beat / 2)
+        elif style == 'classic':
+            if i % 2 == 0: add(music, tri([mid(n + 12)], beat * 1.5, vol=0.14, d=0.5), t + i * beat / 2)
         else:
             add(music, tri([mid(n + 12)], beat * 1.2, vol=0.22, d=0.35), t + i * beat / 2)
+    if style == 'classic':   # warm string pad: detuned saws, low-passed, slow attack
+        n_ = int(beat * 4 * SR); tt = np.arange(n_) / SR; pad = np.zeros(n_)
+        for nn in ch:
+            for det in (-0.004, 0.004):
+                ph = tt * mid(nn) * (1 + det); pad += (2 * (ph % 1) - 1)
+        pad = lp(pad, 1400) * np.minimum(tt / 0.6, 1) * np.minimum((beat * 4 - tt) / 0.4, 1)
+        add(music, pad * 0.05, t)
     t += beat * 4; bar += 1
 music = db(music / np.abs(music).max(), -27)
 music *= np.clip(t_all / 1.0, 0, 1) * np.clip((DUR - t_all) / 1.5, 0, 1)
