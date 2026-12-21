@@ -1,3 +1,4 @@
 out/_*.mp4
 *.part.mp4
 audio/mix.wav
+audio/mix_master.wav
