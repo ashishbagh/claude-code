@@ -25,13 +25,13 @@ def bell(f=880, dur=4.0):
     y = sum(np.sin(2 * np.pi * f * r * t) * a * np.exp(-t * d) for r, a, d in [(1, 1, 0.9), (2.76, 0.5, 1.6), (5.4, 0.25, 2.5), (8.9, 0.12, 4)])
     return y / np.abs(y).max()
 add(sfx, db(bell(1046), -18), 8.5)                  # temple bell over the prayer
-add(sfx, db(bell(784, 3), -26), 23.9)                # soft bell as Dhritarashtra appears
-add(sfx, db(lp(rng.standard_normal(int(0.6 * SR)), 900) * np.exp(-np.arange(int(0.6 * SR)) / SR * 6), -20), 29.8)  # low thud on the shock
+add(sfx, db(bell(784, 3), -26), 23.6)                # soft bell as Dhritarashtra appears
+add(sfx, db(lp(rng.standard_normal(int(0.6 * SR)), 900) * np.exp(-np.arange(int(0.6 * SR)) / SR * 6), -20), 29.4)  # low thud on the shock
 # shimmer when the blindfold is tied
 sh = np.zeros(int(3 * SR)); tt = np.arange(len(sh)) / SR
 for i, f in enumerate([1568, 1865, 2093, 2489, 2794, 3136]):
     sh += np.sin(2 * np.pi * f * tt) * np.exp(-np.maximum(tt - i * 0.08, 0) * 1.5) * (tt > i * 0.08)
-add(sfx, db(sh / np.abs(sh).max(), -24), 46.4)
+add(sfx, db(sh / np.abs(sh).max(), -24), 45.6)
 # hook: riser into a deep boom on the hard cut, and a second hit on "KUCH NAHI DEKHA"
 rt = np.arange(int(2.6 * SR)) / SR
 k_ = rt / 2.6
@@ -45,7 +45,7 @@ add(sfx, db(boom(), -6), 3.0)
 add(sfx, db(boom(48, 2.2), -9), 6.75)
 # night wind under the last shot
 w = lp(rng.standard_normal(N), 500) * (0.6 + 0.4 * np.sin(2 * np.pi * T / 5))
-sfx += db(w / np.abs(w).max(), -30) * np.clip((T - 52.3) / 1.5, 0, 1)
+sfx += db(w / np.abs(w).max(), -30) * np.clip((T - 51.3) / 1.5, 0, 1)
 import subprocess
 raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', 'audio/voice.wav', '-af', 'aresample=48000:resampler=soxr,lowpass=f=11000', '-f', 'f32le', '-ac', '1', '-'], capture_output=True, check=True).stdout
 v = np.frombuffer(raw, np.float32).copy(); v = np.pad(v, (0, max(0, N - len(v))))[:N]

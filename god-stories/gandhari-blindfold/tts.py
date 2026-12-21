@@ -20,9 +20,18 @@ for i, txt in enumerate(lines, 1):
         d = json.load(urllib.request.urlopen(req, timeout=300))
         pcm = base64.b64decode(d["candidates"][0]["content"]["parts"][0]["inlineData"]["data"])
         sf.write(path, np.frombuffer(pcm, np.int16).astype(np.float32) / 32768, SR)
-    s, _ = sf.read(path, dtype='float32'); nz = np.where(np.abs(s) > 0.01)[0]; s = s[max(nz[0] - 240, 0):nz[-1] + 1200]
+    s, _ = sf.read(path, dtype='float32')
+    # Gemini TTS ends every clip with a loud ~0.2 s glitch: walk back over it and cut before it
+    hop = int(SR * 0.01); e = np.array([np.sqrt(np.mean(s[j:j + hop] ** 2)) for j in range(0, len(s) - hop, hop)])
+    # the glitch = loud frames (>0.3) right after near-silence in the last 0.6 s; cut at the first one
+    k = len(e)
+    for j in range(max(1, len(e) - 60), len(e)):
+        if e[j] > 0.3 and e[j - 1] < 0.015: k = j; break
+    s = s[:k * hop]
+    nz = np.where(np.abs(s) > 0.01)[0]; s = s[max(nz[0] - 240, 0):nz[-1] + 1200].copy()
+    fi, fo = int(0.01 * SR), int(0.06 * SR); s[:fi] *= np.linspace(0, 1, fi); s[-fo:] *= np.linspace(1, 0, fo) ** 2
     clips.append(s); print(i, round(len(s) / SR, 2))
-GAP = [0.25, 0.9, 0.6, 0.6, 0.8, 0.7, 0.8, 0.9]   # silence before each line
+GAP = [0.25, 0.9, 0.6, 0.6, 0.8, 0.7, 0.8, 0.9, 0.7]   # silence before each line
 out, beats, t = [], [], 0.0
 for i, (s, g) in enumerate(zip(clips, GAP)):
     out.append(np.zeros(int(g * SR), np.float32)); t += g
