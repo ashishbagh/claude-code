@@ -21,33 +21,33 @@
   {
    "id": "s4-wedding",
    "start": 54.725,
-   "length": 19.669,
-   "speech": 19.069
+   "length": 20.558,
+   "speech": 19.958
   },
   {
    "id": "s5-beti",
-   "start": 74.394,
+   "start": 75.283,
    "length": 16.953,
    "speech": 16.353
   },
   {
    "id": "s6-monitor",
-   "start": 91.347,
+   "start": 92.236,
    "length": 17.527,
    "speech": 16.927
   },
   {
    "id": "s7-fix",
-   "start": 108.874,
+   "start": 109.763,
    "length": 25.756,
    "speech": 25.156
   },
   {
    "id": "s8-recap",
-   "start": 134.63,
+   "start": 135.519,
    "length": 23.401,
    "speech": 19.801
   }
  ],
- "total": 158.031
+ "total": 158.92
 }
