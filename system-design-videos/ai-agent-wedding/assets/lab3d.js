@@ -192,10 +192,10 @@ window.Lab3D = function (C) {
   // ---- wedding arch with marigold garlands + game-world grass disc ----------------------------------------
   const arch = (x, z) => {
     const g = new THREE.Group(); g.position.set(x, 0.08, z); add(g);
-    const plat = new THREE.Mesh(new THREE.CylinderGeometry(1.7, 1.78, 0.07, 12), Sm(0x0f3d36, 0x041512)); plat.position.y = 0.035; g.add(plat);
+    const plat = new THREE.Mesh(new THREE.CylinderGeometry(1.7, 1.78, 0.07, 12), Sm(0x0b4a5c, 0x03161c)); plat.position.y = 0.035; g.add(plat);
     const rim = new THREE.Mesh(new THREE.TorusGeometry(1.74, 0.035, 6, 48), glow("#ffc83d", 0.95)); rim.rotation.x = -Math.PI / 2; rim.position.y = 0.075; g.add(rim);
     // red carpet with gold edges and rose petals
-    const carpet = new THREE.Mesh(new THREE.PlaneGeometry(0.62, 1.9), Sm(0xfff3dc, 0x3a3020)); carpet.rotation.x = -Math.PI / 2; carpet.position.set(0, 0.08, 1.0); g.add(carpet);
+    const carpet = new THREE.Mesh(new THREE.PlaneGeometry(0.62, 1.9), Sm(0x14a3b8, 0x05323a)); carpet.rotation.x = -Math.PI / 2; carpet.position.set(0, 0.08, 1.0); g.add(carpet);
     [-1, 1].forEach((sd) => { const e = new THREE.Mesh(new THREE.PlaneGeometry(0.05, 1.9), glow("#ffc83d", 0.95)); e.rotation.x = -Math.PI / 2; e.position.set(sd * 0.31, 0.085, 1.0); g.add(e); });
     const petC = [0xff7ab8, 0xffb000, 0xffffff, 0xffd34d];
     for (let k = 0; k < 40; k++) { const r1 = Math.sin(k * 91.7) * 0.5 + 0.5, r2 = Math.sin(k * 37.3) * 0.5 + 0.5;
