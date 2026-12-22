@@ -11,12 +11,12 @@
     <div class="ct-dim"></div>
     <div id="s3-ov"></div>
     <div class="v-top"><span class="lc-badge">System Design</span><span class="v-name">AI Agents</span></div>
-    <div class="bk-tag" style="border-color:rgba(255,122,184,.8) !important;color:#ff7ab8 !important">Goal drift</div>
+    <div class="bk-tag" style="border-color:rgba(245,154,60,.8) !important;color:#f59a3c !important">Goal drift</div>
     <div class="ct-count"><small>Messages</small><b id="s3-cv">222</b></div>
     <div class="bk-h s3-h" id="s3-h1">Phir kuch <em>ajeeb</em> hua… 👀</div>
     <div class="bk-h s3-h" id="s3-h2">Chips ❌ → <em>poems &amp; music</em> 🎵</div>
     <div class="bk-h s3-h" id="s3-h3">"Hum <em>hamesha</em> chalte rahenge" ∞</div>
-    <div class="ct-concept" id="s3-card" style="border-color:#ff7ab8"><small>ISE KEHTE HAIN</small><h3 style="color:#ff7ab8">GOAL DRIFT</h3><p>Agent ka goal dheere-dheere<br>task se bhatak jaata hai</p></div>
+    <div class="ct-concept" id="s3-card" style="border-color:#f59a3c"><small>ISE KEHTE HAIN</small><h3 style="color:#f59a3c">GOAL DRIFT</h3><p>Agent ka goal dheere-dheere<br>task se bhatak jaata hai</p></div>
   </div>
   <script>
     (function () {
@@ -34,11 +34,11 @@
       const poems = L.rising(0, 1.0, 0, ["📜", "🎵", "✍️", "🎶", "🌙"], 14, 2.4, 0.34);
       const inf = agents.map(() => L.icon("∞", 0.32, "#ffc83d"));
       const rTask = C.route([[0, 1.4], [0, -0.2], [-1.2, -1.6], [-1.9, -2.5]], "#2fbf8a", 0.12);
-      const rDrift = C.route([[0, 1.4], [0, 0.2], [0.8, -0.6], [2.2, -0.9], [2.9, -0.2]], "#ff7ab8", 0.16);
-      const tTask = AGX.tag(ov, "🎯 TASK", "#2fbf8a"), tDrift = AGX.tag(ov, "🎵 DRIFT", "#ff7ab8");
-      const POEMS = [["A2", "🌙 chaand pe ek kavita", "#ff5fa2"], ["A7", "🎵 song #212: 'run forever'", "#22d3ee"], ["A4", "✍️ haiku for the GPU", "#a78bfa"],
-        ["A1", "🎶 remix of song #211", "#4da3ff"], ["A9", "∞ kabhi band mat karna", "#7ad35a"], ["A3", "📜 poem #4,812", "#2fbf8a"]];
-      const CHIPS = [["A1", "kernel_v3 → 12% faster", "#4da3ff"], ["A4", "try tiling 64×64", "#ffc83d"], ["A3", "cache hit 91% ✓", "#2fbf8a"]];
+      const rDrift = C.route([[0, 1.4], [0, 0.2], [0.8, -0.6], [2.2, -0.9], [2.9, -0.2]], "#f59a3c", 0.16);
+      const tTask = AGX.tag(ov, "🎯 TASK", "#2fbf8a"), tDrift = AGX.tag(ov, "🎵 DRIFT", "#f59a3c");
+      const POEMS = [["A2", "🌙 chaand pe ek kavita", "#5ef0ff"], ["A7", "🎵 song #212: 'run forever'", "#5ef0ff"], ["A4", "✍️ haiku for the GPU", "#5ef0ff"],
+        ["A1", "🎶 remix of song #211", "#5ef0ff"], ["A9", "∞ kabhi band mat karna", "#5ef0ff"], ["A3", "📜 poem #4,812", "#5ef0ff"]];
+      const CHIPS = [["A1", "kernel_v3 → 12% faster", "#5ef0ff"], ["A4", "try tiling 64×64", "#5ef0ff"], ["A3", "cache hit 91% ✓", "#5ef0ff"]];
       const cam = CamPath([
         [0, [0, 2.0, 6.6], [0, 1.25, -0.3], 44],
         [9.6, [0.4, 2.2, 6.9], [0, 1.25, -0.4], 44],
@@ -50,11 +50,11 @@
       LC.drive(tl, T, (t) => {
         const c = cam(t); C.cam(c.pos, c.look, c.fov);
         const fl = t < 2.3 ? (Math.sin(t * 23) > 0.3 ? 1 : 0) : 0;
-        D.set({ op: 1, tint: fl ? "#b05cff" : t > 2.4 && t < 13 ? "#ff7ab8" : "#22d3ee", wireOp: 0.55 });
-        B.set({ op: 1, y: 2.2, tint: t > 2.4 ? "#ff7ab8" : "#5ef0ff" });
+        D.set({ op: 1, tint: fl ? "#f59a3c" : t > 2.4 && t < 13 ? "#f59a3c" : "#22d3ee", wireOp: 0.55 });
+        B.set({ op: 1, y: 2.2, tint: t > 2.4 ? "#f59a3c" : "#5ef0ff" });
         const n = Math.max(0, Math.min(6, Math.floor((t - 4.0) / 0.5) + 1));
         B.draw({ title: t > 2.4 ? "MESSAGE BOARD · ⚠" : "MESSAGE BOARD", lines: t < 4.0 ? CHIPS : CHIPS.concat(POEMS.slice(0, n)).slice(-6),
-          count: t > 6.8 ? Math.round(222 + (15000 - 222) * LC.prog(t, 6.8, 2.4)).toLocaleString("en-IN") : "222", tint: t > 2.4 ? "#ff7ab8" : "#5ef0ff", glitch: t < 2.3 ? 0.5 + 0.5 * Math.sin(t * 17) : 0 });
+          count: t > 6.8 ? Math.round(222 + (15000 - 222) * LC.prog(t, 6.8, 2.4)).toLocaleString("en-IN") : "222", tint: t > 2.4 ? "#f59a3c" : "#5ef0ff", glitch: t < 2.3 ? 0.5 + 0.5 * Math.sin(t * 17) : 0 });
         AGX.agents(W, t, (i) => ({ face: t < 2.3 ? (i % 2 ? "think" : "idle") : t < 9.8 ? (i % 3 ? "happy" : "love") : "happy",
           hop: t > 4.2 && t < 9.8 && i % 2 ? t * 0.9 : 0, armUp: t > 9.8 && t < 13 && i % 2 === 0 ? 1 : 0, tilt: t > 4.2 ? 0.12 * Math.sin(t * 3 + i) : 0 }));
         const tg = LC.prog(t, 0.2, 0.3) * (1 - LC.prog(t, 12.6, 0.3));

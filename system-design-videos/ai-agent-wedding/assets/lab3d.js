@@ -366,14 +366,14 @@ window.LabWorld = function (canvas, o = {}) {
   edgeM.position.copy(plate.position); C.scene.add(edgeM);
   const D = L.dome(0, 0, 3.4);
   const B = L.board(0, 2.15, -1.75, 2.9, 1.8);
-  const COLS = [0x4da3ff, 0xff5fa2, 0x2fbf8a, 0xffc83d, 0xa78bfa, 0xf59a3c, 0x22d3ee, 0xe64d8a, 0x7ad35a, 0xff8a65];
+  const COLS = [0x2dd4bf, 0x2dd4bf, 0x2dd4bf, 0x2dd4bf, 0x2dd4bf, 0x2dd4bf, 0xff7ab8, 0x2dd4bf, 0xffc83d, 0x2dd4bf];   // clean 2-tone: teal guests, pink bride, gold groom
   const SPOTS = [[-1.9, -0.55], [-0.95, -0.75], [0, -0.8], [0.95, -0.75], [1.9, -0.55], [-2.3, 0.55], [-1.2, 0.7], [0, 0.8], [1.2, 0.7], [2.3, 0.55]];
-  const agents = SPOTS.map(([x, z], i) => { const r = L.robot({ color: COLS[i], shell: i % 3 === 1 ? 0xfff1f6 : 0xeef2ff, veil: i === 6, bow: i === 8, hat: i === 8, veilOff: true });
+  const agents = SPOTS.map(([x, z], i) => { const r = L.robot({ color: COLS[i], shell: 0xf4f7ff, veil: i === 6, bow: i === 8, hat: i === 8, veilOff: true });
     return Object.assign(r, { i, x, z }); });
   // props (all hidden until a scene sets them)
   const P = {
     arch: L.arch(0, 1.85),
-    baby: L.robot({ baby: true, color: 0xff5fa2, shell: 0xfff1f6, pinkBow: true, face: "happy", eye: "#ffd0f0", tip: "#ff5fa2" }),
+    baby: L.robot({ baby: true, color: 0xff7ab8, shell: 0xf4f7ff, pinkBow: true, face: "happy", eye: "#ffd0f0", tip: "#ff5fa2" }),
     tower: L.tower(5.1, -3.3),
     machine: L.machine(4.9, 1.3),
     pipe: L.pipe([[3.32, 0.83, 0], [3.9, 0.9, 0.35], [4.45, 1.05, 0.95]]),
@@ -396,7 +396,7 @@ window.LabWorld = function (canvas, o = {}) {
   [[-0.35, -0.18], [0.35, -0.18], [-0.35, 0.18], [0.35, 0.18]].forEach(([x, z]) => dm(new THREE.BoxGeometry(0.04, 0.4, 0.04), S(0x6b4a30), x, 0.2, z));
   dm(new THREE.BoxGeometry(0.34, 0.02, 0.24), S(0x9aa6c8), 0, 0.455, 0.02);
   const lap = dm(new THREE.PlaneGeometry(0.34, 0.22), new THREE.MeshBasicMaterial({ color: 0x5ef0ff }), 0, 0.57, -0.1); lap.rotation.x = -0.25;
-  const emp = C.person({ shirt: 0x7c5cff, shirt2: 0x5b3fd6, pants: 0x22264a, hair: "bun", glasses: true, phone: false });
+  const emp = C.person({ shirt: 0x4da3ff, shirt2: 0x2f7fd6, pants: 0x22264a, hair: "bun", glasses: true, phone: false });
   emp.set({ x: 3.0 + Math.sin(Math.PI + 0.6) * -0.45, z: 4.1 + Math.cos(Math.PI + 0.6) * -0.45, ry: Math.PI + 0.6, vis: false });
   const guests = [C.person({ shirt: 0x2fbf8a, hair: "short", phone: false }), C.person({ shirt: 0xf59a3c, hair: "long", phone: false })];
   guests.forEach((g) => g.set({ vis: false }));

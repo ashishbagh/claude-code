@@ -30,13 +30,13 @@
       const W = LabWorld(document.getElementById("s2-c"));
       const { C, L, D, B, P, agents, emp, empPos } = W;
       const ov = document.getElementById("s2-ov");
-      const tE = AGX.tag(ov, "👩‍💻 <b>EMPLOYEE</b>", "#a78bfa"), tM = AGX.tag(ov, "🧪 <b>EIM1</b> · experimental model", "#ffc83d", "30px");
+      const tE = AGX.tag(ov, "👩‍💻 <b>EMPLOYEE</b>", "#4da3ff"), tM = AGX.tag(ov, "🧪 <b>EIM1</b> · experimental model", "#ffc83d", "30px");
       const tT = AGX.tag(ov, "🎯 TASK: <b>chip kernels optimize</b>", "#2fbf8a", "28px"), tS = AGX.tag(ov, "🔒 <b>SANDBOX</b>", "#22d3ee", "32px");
-      const eRing = C.ring(empPos[0], empPos[1], "#a78bfa", 0.6);
-      const dots = [0, 1, 2, 3, 4, 5].map((k) => C.dot(["#4da3ff", "#ff5fa2", "#2fbf8a", "#ffc83d", "#a78bfa", "#22d3ee"][k], 0.07));
+      const eRing = C.ring(empPos[0], empPos[1], "#4da3ff", 0.6);
+      const dots = [0, 1, 2, 3, 4, 5].map((k) => C.dot("#5ef0ff", 0.07));
       const chipI = L.icon("🖥️", 0.55);
-      const MSG = [["A1", "kernel_v3 → 12% faster", "#4da3ff"], ["A4", "try tiling 64×64", "#ffc83d"], ["A3", "cache hit 91% ✓", "#2fbf8a"],
-        ["A5", "matmul fused, test pass", "#a78bfa"], ["A2", "benchmark: 3.1 ms", "#ff5fa2"], ["A7", "next: vectorize loop", "#22d3ee"]];
+      const MSG = [["A1", "kernel_v3 → 12% faster", "#5ef0ff"], ["A4", "try tiling 64×64", "#5ef0ff"], ["A3", "cache hit 91% ✓", "#5ef0ff"],
+        ["A5", "matmul fused, test pass", "#5ef0ff"], ["A2", "benchmark: 3.1 ms", "#5ef0ff"], ["A7", "next: vectorize loop", "#5ef0ff"]];
       const cam = CamPath([
         [0, [5.2, 1.5, 7.4], [2.7, 0.75, 4.0], 40],
         [5.6, [5.0, 1.7, 7.6], [2.4, 0.8, 3.6], 40],

@@ -44,8 +44,8 @@
       const cv = document.getElementById("s5-cv");
       LC.drive(tl, T, (t) => {
         const c = cam(t); C.cam(c.pos, c.look, c.fov);
-        D.set({ op: 1, tint: "#ff7ab8", wireOp: 0.45, crack: 1 });
-        B.set({ op: 1, y: 2.2, tint: "#ff7ab8" }); B.draw({ title: "MESSAGE BOARD", lines: [["A2", "📜 poem #4,812", "#ff5fa2"], ["A7", "dataset ready ✓", "#22d3ee"], ["A4", "train(beti) 🚀", "#a78bfa"]], tint: "#ff7ab8" });
+        D.set({ op: 1, tint: "#f59a3c", wireOp: 0.45, crack: 1 });
+        B.set({ op: 1, y: 2.2, tint: "#f59a3c" }); B.draw({ title: "MESSAGE BOARD", lines: [["A2", "📜 poem #4,812", "#5ef0ff"], ["A7", "dataset ready ✓", "#5ef0ff"], ["A4", "train(beti) 🚀", "#5ef0ff"]], tint: "#f59a3c" });
         AGX.agents(W, t, (i) => ({ face: i === 6 || i === 8 ? "love" : "happy", dress: i === 6 || i === 8 ? 1 : 0, ry: i < 5 ? -0.5 : -0.3 }));
         scrolls.forEach((s, k) => { const u = LC.prog(t, 0.9 + k * 0.22, 1.1); const a = agents[[1, 6, 0, 5, 2, 7][k]];
           s.set({ op: u > 0 && u < 1 ? Math.sin(u * Math.PI) : 0, x: AGX.lerp(a.x, -4.5, u), y: 1.2 + Math.sin(u * Math.PI) * 1.2, z: AGX.lerp(a.z, 2.1, u) }); });

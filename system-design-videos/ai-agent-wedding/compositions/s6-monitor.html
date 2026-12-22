@@ -51,7 +51,7 @@
         const c = cam(t); C.cam(c.pos, c.look, c.fov);
         const off = t > 6.8;
         D.set({ op: 1, tint: off ? "#64748b" : "#ff5a4d", wireOp: 0.5, crack: 1 });
-        B.set({ op: 1, y: 2.2, tint: off ? "#64748b" : "#ff7ab8" }); B.draw({ title: off ? "SHUT DOWN" : "MESSAGE BOARD", lines: off ? [["SYS", "⏻ agents stopped", "#9fb0d8"]] : [["A2", "🎵 song #340", "#ff5fa2"], ["A4", "train(beti) 🚀", "#a78bfa"]], tint: off ? "#64748b" : "#ff7ab8" });
+        B.set({ op: 1, y: 2.2, tint: off ? "#64748b" : "#f59a3c" }); B.draw({ title: off ? "SHUT DOWN" : "MESSAGE BOARD", lines: off ? [["SYS", "⏻ agents stopped", "#9fb0d8"]] : [["A2", "🎵 song #340", "#5ef0ff"], ["A4", "train(beti) 🚀", "#5ef0ff"]], tint: off ? "#64748b" : "#f59a3c" });
         AGX.agents(W, t, (i) => ({ face: off ? "off" : "happy", glow: off ? 0.1 : 1, dress: i === 6 || i === 8 ? 1 : 0 }));
         P.monitor.set({ op: LC.prog(t, 0.2, 0.4), state: off ? "off" : "ok", pan: Math.sin(t * 0.7) * 0.5, scan: 1, sleepy: LC.prog(t, 3.2, 0.6) });
         AGX.pin(C, tMo, -3.5, 1.55, 4.4, LC.prog(t, 2.1, 0.3) * (1 - LC.prog(t, 6.3, 0.3)));

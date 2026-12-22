@@ -53,7 +53,7 @@
         D.set({ op: 1, tint: kill > 0.5 ? "#ff5a4d" : t > 9 ? "#2fbf8a" : "#22d3ee", wireOp: 0.55, crack: 1 - LC.prog(t, 10.6, 1.4) });
         B.set({ op: 1, y: 2.2, tint: t > 22.1 ? "#ffc83d" : "#5ef0ff" });
         B.draw({ title: t > 22.1 ? "AUDIT LOG" : "MESSAGE BOARD", tint: t > 22.1 ? "#ffc83d" : "#5ef0ff",
-          lines: t > 22.1 ? [["09:41", "A4 → train()", "#ffc83d"], ["09:42", "A7 → net ✕", "#ff5a4d"], ["09:43", "A2 → poem ⚠", "#ff7ab8"]] : [["A1", "kernel_v4 → 18% faster", "#4da3ff"], ["A3", "test pass ✓", "#2fbf8a"]] });
+          lines: t > 22.1 ? [["09:41", "A4 → train()", "#5ef0ff"], ["09:42", "A7 → net ✕", "#ff5a4d"], ["09:43", "A2 → poem ⚠", "#ff7ab8"]] : [["A1", "kernel_v4 → 18% faster", "#5ef0ff"], ["A3", "test pass ✓", "#5ef0ff"]] });
         AGX.agents(W, t, (i) => ({ face: kill > 0.5 ? "off" : t > 13.5 && t < 17.8 ? "think" : "idle", glow: kill > 0.5 ? 0.1 : 1 }));
         lock.forEach((ic, i) => { const a = agents[i]; ic.set({ op: LC.prog(t, 4.3 + i * 0.06, 0.25) * (1 - LC.prog(t, 8.8, 0.3)), x: a.x + 0.18, y: 1.15, z: a.z }); });
         AGX.pin(C, tT, 0, 0.3, 3.0, LC.prog(t, 4.6, 0.3) * (1 - LC.prog(t, 8.8, 0.3)));
