@@ -3,51 +3,57 @@
   {
    "id": "s1-hook",
    "start": 0,
-   "length": 15.516,
+   "length": 15.316,
    "speech": 14.916
   },
   {
    "id": "s2-setup",
-   "start": 15.516,
-   "length": 19.931,
+   "start": 15.316,
+   "length": 19.731,
    "speech": 19.331
   },
   {
    "id": "s3-drift",
-   "start": 35.447,
-   "length": 19.278,
+   "start": 35.047,
+   "length": 19.078,
    "speech": 18.678
   },
   {
    "id": "s4-wedding",
-   "start": 54.725,
-   "length": 20.558,
+   "start": 54.125,
+   "length": 20.358,
    "speech": 19.958
   },
   {
    "id": "s5-beti",
-   "start": 75.283,
-   "length": 16.953,
+   "start": 74.483,
+   "length": 16.753,
    "speech": 16.353
   },
   {
    "id": "s6-monitor",
-   "start": 92.236,
-   "length": 17.527,
+   "start": 91.236,
+   "length": 17.327,
    "speech": 16.927
   },
   {
-   "id": "s7-fix",
-   "start": 109.763,
-   "length": 25.756,
+   "id": "s7-history",
+   "start": 108.563,
+   "length": 24.38,
+   "speech": 23.98
+  },
+  {
+   "id": "s8-fix",
+   "start": 132.943,
+   "length": 25.556,
    "speech": 25.156
   },
   {
-   "id": "s8-recap",
-   "start": 135.519,
-   "length": 23.401,
+   "id": "s9-recap",
+   "start": 158.499,
+   "length": 21.001,
    "speech": 19.801
   }
  ],
- "total": 158.92
+ "total": 179.5
 }

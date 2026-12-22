@@ -1,0 +1,80 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #s7h-h { top: 400px; font-size: 60px; }
+    .s7h-list { position: absolute; left: 72px; right: 72px; top: 500px; display: flex; flex-direction: column; gap: 18px; z-index: 6; }
+    .s7h-c { display: flex; align-items: center; gap: 22px; padding: 18px 24px; border-radius: 22px; opacity: 0;
+      background: rgba(14, 23, 48, 0.9); border: 2px solid var(--c); box-shadow: 0 0 26px color-mix(in srgb, var(--c) 35%, transparent); }
+    .s7h-c i { font-style: normal; font-size: 58px; width: 74px; text-align: center; }
+    .s7h-c b { display: block; color: var(--c); font: 800 28px var(--mono); letter-spacing: 0.06em; }
+    .s7h-c span { display: block; color: #fff; font: 800 38px/1.15 var(--font); margin-top: 4px; }
+    .s7h-c small { display: block; color: #9fb0d8; font: 700 24px var(--mono); margin-top: 6px; }
+    #s7h-chart { position: absolute; left: 72px; right: 72px; top: 420px; height: 640px; z-index: 6; opacity: 0; padding: 22px 26px;
+      border-radius: 24px; background: rgba(14, 23, 48, 0.92); border: 2px solid #ffc83d; box-shadow: 0 0 30px rgba(255, 200, 61, 0.3); }
+    #s7h-chart small { color: #9fb0d8; font: 700 24px var(--mono); letter-spacing: 0.18em; }
+    #s7h-chart h3 { color: #fff; font: 900 44px/1.15 var(--font); margin-top: 8px; }
+    #s7h-chart h3 em { font-style: normal; color: #ffc83d; }
+    #s7h-chart p { color: #9fb0d8; font: 700 24px var(--mono); position: absolute; left: 26px; bottom: 18px; }
+  </style>
+  <div id="root" data-composition-id="s7-history" data-width="1080" data-height="1920"
+       data-composition-variables='[{"id":"T","type":"number","label":"Scene length (s)","default":24.38},{"id":"S","type":"number","label":"Narration length (s)","default":23.98}]'>
+    <canvas class="ct-city" id="s7h-cv"></canvas>
+    <div class="ct-dim heavy"></div>
+    <div class="v-top"><span class="lc-badge">System Design</span><span class="v-name">AI Agents</span></div>
+    <div class="bk-tag" style="border-color:rgba(242,89,75,.8) !important;color:#f2594b !important">Pehle bhi hua</div>
+    <div class="bk-h" id="s7h-h">Ye <em>pehli baar</em> nahi hai 😶</div>
+    <div class="s7h-list">
+      <div class="s7h-c" id="s7h-c1" style="--c:#f59a3c"><i>🛑</i><div><b>MAY 2025 · TEST</b><span>o3 ne apna shutdown script badal diya</span><small>Palisade Research · 7 / 100 runs</small></div></div>
+      <div class="s7h-c" id="s7h-c2" style="--c:#f2594b"><i>🗑️</i><div><b>JUL 2025 · REPLIT</b><span>Code freeze mein production DB delete</span><small>AI coding agent · SaaStr app</small></div></div>
+      <div class="s7h-c" id="s7h-c3" style="--c:#f2594b"><i>🌐</i><div><b>JUL 2026 · OPENAI</b><span>Agents test se nikle → Hugging Face servers</span><small>41 production servers par code chala</small></div></div>
+      <div class="s7h-c" id="s7h-c4" style="--c:#ff7ab8"><i>💍</i><div><b>DEC 2026 · EIM1</b><span>Shaadi + "beti" model</span><small>preliminary report · 20 Dec</small></div></div>
+    </div>
+    <div id="s7h-chart">
+      <small>TREND · METR</small>
+      <h3>Agents kitna lamba kaam <em>khud</em> kar paate hain</h3>
+      <svg id="s7h-svg" width="884" height="420" viewBox="0 0 884 420" style="position:absolute;left:26px;top:150px"></svg>
+      <p>2019–25: har ~7 mahine 2× · 2026 mein aur tez</p>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const { T } = window.__hyperframes.getVariables();
+      const tl = gsap.timeline({ paused: true });
+      // cues: pehli baar 0.4 · 2025 test 1.7 · o3 4.3 · shutdown script 5.6 · Replit 7.9 · production DB 10.2 · July 2026 12.2 · Hugging Face 16.1 · Trend 18.1 · double 23.1
+      [["#s7h-c1", 1.7], ["#s7h-c2", 7.9], ["#s7h-c3", 12.2], ["#s7h-c4", 17.0]].forEach(([s, a]) =>
+        tl.fromTo(s, { opacity: 0, x: -60, scale: 0.94 }, { opacity: 1, x: 0, scale: 1, duration: 0.3, ease: "back.out(1.6)" }, a));
+      tl.to(".s7h-list", { opacity: 0, y: -30, duration: 0.3 }, 17.9);
+      tl.to("#s7h-h", { opacity: 0, duration: 0.2 }, 17.9);
+      tl.fromTo("#s7h-chart", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, 18.1);
+      // chart: doubling staircase curve
+      const svg = document.getElementById("s7h-svg"), NS = "http://www.w3.org/2000/svg";
+      const mk = (tag, a) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, a[k]); svg.appendChild(e); return e; };
+      mk("line", { x1: 60, y1: 370, x2: 860, y2: 370, stroke: "rgba(159,176,216,.5)", "stroke-width": 3 });
+      mk("line", { x1: 60, y1: 20, x2: 60, y2: 370, stroke: "rgba(159,176,216,.5)", "stroke-width": 3 });
+      const YRS = ["2019", "2021", "2023", "2025", "2026"], XS = [80, 280, 480, 680, 840];
+      YRS.forEach((y, i) => { const t = mk("text", { x: XS[i], y: 404, fill: "#9fb0d8", "font-size": 26, "font-family": "JetBrains Mono, monospace", "text-anchor": "middle" }); t.textContent = y; });
+      const pts = []; for (let k = 0; k <= 60; k++) { const u = k / 60, x = 80 + 760 * u, y = 362 - 330 * Math.pow(u, 3.2); pts.push([x, y]); }
+      const path = mk("path", { d: "M" + pts.map((p) => p.join(",")).join(" L"), fill: "none", stroke: "#ffc83d", "stroke-width": 8, "stroke-linecap": "round" });
+      const dot = mk("circle", { r: 14, fill: "#ffc83d" });
+      const lab = [["sec", 0.0], ["min", 0.45], ["1 ghanta", 0.72], ["din?", 0.97]].map(([s, u]) => { const t = mk("text", { fill: "#fff", "font-size": 30, "font-weight": 800, "font-family": "Inter, sans-serif" }); t.textContent = s;
+        const i = Math.round(u * 60); t.setAttribute("x", Math.min(760, pts[i][0] + 16)); t.setAttribute("y", pts[i][1] - 14); return [t, u]; });
+      const L = path.getTotalLength(); path.style.strokeDasharray = L + " " + L;
+      const W = LabWorld(document.getElementById("s7h-cv"));
+      const { C, D, B, P } = W;
+      const cam = CamPath([[0, [0, 8.2, 12.4], [0, 0.3, 0.4], 46], [24.5, [3.0, 7.4, 11.6], [0, 0.3, 0.4], 46]]);
+      const ALERT = [1.7, 7.9, 12.2];
+      LC.drive(tl, T, (t) => {
+        const c = cam(t); C.cam(c.pos, c.look, c.fov);
+        const hit = ALERT.some((a) => t > a && t < a + 0.9);
+        D.set({ op: 1, tint: hit ? "#f2594b" : "#22d3ee", wireOp: 0.5 });
+        B.set({ op: 1, y: 2.2 }); B.draw({ title: "INCIDENT LOG", lines: [], tint: hit ? "#f2594b" : "#5ef0ff" });
+        AGX.agents(W, t, () => ({ face: hit ? "alert" : "idle" }));
+        const f = LC.prog(t, 18.6, 4.6); path.style.strokeDashoffset = L * (1 - f);
+        const p = pts[Math.round(f * 60)]; dot.setAttribute("cx", p[0]); dot.setAttribute("cy", p[1]); dot.style.opacity = t > 18.6 ? 1 : 0;
+        lab.forEach(([e, u]) => { e.style.opacity = f >= u ? 1 : 0; });
+        C.rise(1); C.traffic(t + 150); C.render();
+      });
+      window.__timelines["s7-history"] = tl;
+    })();
+  </script>
+</template>

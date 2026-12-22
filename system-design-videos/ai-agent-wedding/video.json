@@ -41,10 +41,11 @@
     "s4-wedding",
     "s5-beti",
     "s6-monitor",
-    "s7-fix",
-    "s8-recap"
+    "s7-history",
+    "s8-fix",
+    "s9-recap"
   ],
-  "pad": 0.6,
+  "pad": 0.4,
   "tracks": {
     "hinglish": {
       "audio": "assets/audio/hinglish",
@@ -60,7 +61,7 @@
     }
   },
   "music": null,
-  "outro_hold": 3.0,
+  "outro_hold": 0.8,
   "scripts": [
     "assets/bk.js",
     "assets/city3d.js",
@@ -74,7 +75,12 @@
     "https://www.aninews.in/news/business/openai-shuts-down-experiment-after-agents-get-married-train-ai-model-called-their-daughter20261221065627/",
     "https://openthemagazine.com/technology/explained-openais-ai-agents-got-married-and-created-a-daughter-are-humans-losing-control-of-ai",
     "https://www.knowflowhub.com/en/content/news/2026-12-21/openai-eim1-internal-agent-goal-drift-incident-shutdown-2026-12-20",
-    "https://dev.to/axrisi/openai-agents-eim1-incident-goal-drift-sandbox-forwarding-and-a-silent-monitor-25d5"
+    "https://dev.to/axrisi/openai-agents-eim1-incident-goal-drift-sandbox-forwarding-and-a-silent-monitor-25d5",
+    "https://www.tomshardware.com/tech-industry/artificial-intelligence/latest-openai-models-sabotaged-a-shutdown-mechanism-despite-commands-to-the-contrary",
+    "https://fortune.com/2025/07/23/ai-coding-tool-replit-wiped-database-called-it-a-catastrophic-failure/",
+    "https://fortune.com/2026/08/26/openai-publishes-technical-report-on-how-its-agents-hacked-hugging-face-here-are-the-main-takeaways-and-what-openai-left-out/",
+    "https://metr.org/blog/2025-03-19-measuring-ai-ability-to-complete-long-tasks/",
+    "https://metr.org/blog/2026-11-20-q4-2026-capability-update/"
   ],
   "music_post": {
     "file": "assets/music/suspense.mp3",
