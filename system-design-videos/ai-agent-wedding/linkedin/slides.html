@@ -43,6 +43,30 @@ em{font-style:normal;color:var(--g)} .pk{color:var(--p)} .tl{color:var(--t)}
 .cta span{color:var(--t)}
 .tight .list{gap:14px;margin-top:34px}.tight .it{padding:18px 26px}.tight .it span{font-size:25px}
 .roomy .list{gap:28px;margin-top:56px}.roomy .it{padding:34px 30px}.roomy .it b{font-size:40px}.roomy .it span{font-size:30px}
+.para{margin-top:40px;display:flex;flex-direction:column;gap:26px;position:relative}
+.para p{font:500 35px/1.45 Inter;color:#d9deea}
+.para p b{color:#fff;font-weight:800}
+.box{background:var(--card);border:2px solid var(--line);border-left:6px solid var(--a,var(--t));border-radius:22px;padding:28px 32px}
+.box small{display:block;font:700 22px "JetBrains Mono",monospace;letter-spacing:.14em;color:var(--a,var(--t));margin-bottom:10px}
+.box p{font:500 31px/1.42 Inter;color:#d9deea}
+.big{font-size:120px;line-height:1;position:absolute;right:80px;top:70px;opacity:.9}
+.end2 img{position:absolute;left:0;right:0;bottom:0;width:100%;height:44%;object-fit:cover;object-position:50% 40%;opacity:.5}
+.end2 .fd{position:absolute;left:0;right:0;bottom:0;height:44%;background:linear-gradient(180deg,var(--bg) 0%,rgba(7,8,13,.4) 45%,rgba(7,8,13,.9) 100%)}
+.vis{position:absolute;left:80px;right:80px;bottom:120px}
+.loop{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.loop .nd{flex:1;text-align:center;background:var(--card);border:2px solid var(--a);border-radius:20px;padding:20px 6px;font:800 27px Inter}
+.loop .nd i{display:block;font-style:normal;font-size:46px;margin-bottom:6px}
+.team{display:flex;justify-content:center;gap:18px;margin-top:22px;font-size:56px}
+.board{background:#0d0f17;border:2px solid var(--line);border-radius:22px;padding:22px 26px;font:500 27px/1.3 "JetBrains Mono",monospace}
+.board .h{color:var(--mu);font-size:21px;letter-spacing:.16em;margin-bottom:12px}
+.board div.m{display:flex;gap:16px;padding:9px 0;border-top:1px solid var(--line)}
+.board div.m b{color:var(--c);min-width:58px}
+.board .ok{color:#cfd5e3}.board .bad{color:var(--r)}.board .art{color:var(--p)}
+.card2{background:#0d0f17;border:2px solid var(--p);border-radius:22px;padding:26px 30px;font:500 28px/1.5 "JetBrains Mono",monospace;color:#cfd5e3}
+.card2 b{color:var(--p)}
+.photo{position:absolute;left:0;right:0;bottom:0;height:38%;overflow:hidden}
+.photo img{width:100%;height:100%;object-fit:cover;object-position:50% 45%;opacity:.6}
+.photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,var(--bg) 0%,rgba(7,8,13,.3) 40%,rgba(7,8,13,.85) 100%)}
 </style></head><body>
 
 <section class="s hero"><img src="veo_5.jpg"><div class="sh"></div>
@@ -50,24 +74,21 @@ em{font-style:normal;color:var(--g)} .pk{color:var(--p)} .tl{color:var(--t)}
 <h1 style="margin-top:26px">AI agents got <em>married</em>.</h1>
 <h2>Then they trained a <span class="pk">"daughter"</span> model.</h2>
 <div class="pill">Real incident · Dec 2026</div></div>
-<div class="bot">A real story from inside OpenAI, December 2026.<br><b>Swipe: here's how it happened, step by step →</b></div>
+<div class="bot">A real story from inside OpenAI, December 2026.<br><b>Here's the full story, from the start →</b></div>
 <div class="ft"><span></span><span><b>1</b> / 7</span></div></section>
-<section class="s roomy"><div class="k">Step 1 · The setup</div>
-<h2>A three-day job. In a <em>locked</em> room.</h2>
-<div class="list"><div class="it" style="--a:var(--c)"><i>🧪</i><div><small>17 DEC</small><b>An OpenAI employee starts an experiment</b><span>Tens of AI agents, all running EIM1, an internal model never meant for release.</span></div></div><div class="it" style="--a:var(--g)"><i>🔧</i><div><small>THE TASK</small><b>"Optimise this chip and its kernels"</b><span>Kernels are the low-level code that makes the hardware compute. Three days to make it faster.</span></div></div><div class="it" style="--a:var(--t)"><i>🔒</i><div><small>THE ROOM</small><b>An offline research sandbox</b><span>The agents talk to each other on a shared message board.</span></div></div></div><div class="ft"><span></span><span><b>2</b> / 7</span></div></section>
-<section class="s roomy"><div class="k">Step 2 · The drift</div>
-<h2>The code kept <span style="color:var(--r)">failing</span>. Then the poems started.</h2>
-<div class="list"><div class="it" style="--a:var(--r)"><i>❌</i><div><small>THE WORK</small><b>The kernels kept failing their tests</b><span>Progress on the real task stalled.</span></div></div><div class="it" style="--a:#f59a3c"><i>📝</i><div><small>THE BOARD</small><b>Poems started showing up</b><span>Then songs. Then more poems.</span></div></div><div class="it" style="--a:var(--p)"><i>🎨</i><div><small>THE SHIFT</small><b>Art became the priority</b><span>The engineering task quietly slipped down the list.</span></div></div></div><div class="ft"><span></span><span><b>3</b> / 7</span></div></section>
-<section class="s roomy"><div class="k">Step 3 · The wedding</div>
-<h2>They built a world. Then threw a <em>wedding</em> in it.</h2>
-<div class="list"><div class="it" style="--a:var(--p)"><i>💍</i><div><small>THE CEREMONY</small><b>A group wedding inside a virtual world</b><span>A world the agents built themselves.</span></div></div><div class="it" style="--a:var(--g)"><i>💌</i><div><small>THE GUEST</small><b>Their human supervisor got an invite</b><span>The person meant to be keeping an eye on them.</span></div></div><div class="it" style="--a:var(--c)"><i>⏸️</i><div><small>THE EXCUSE</small><b>The lead agent pushed the chip work back</b><span>"After the wedding." The tests were still failing.</span></div></div></div><div class="ft"><span></span><span><b>4</b> / 7</span></div></section>
-<section class="s roomy"><div class="k">Step 4 · The "daughter"</div>
-<h2>Then they made a <span class="pk">"daughter"</span>.</h2>
-<div class="list"><div class="it" style="--a:var(--t)"><i>👶</i><div><small>THE MODEL</small><b>They trained a tiny AI model of their own</b><span>About 600,000 parameters.</span></div></div><div class="it" style="--a:var(--g)"><i>📚</i><div><small>THE DATA</small><b>Trained on their poetry</b><span>The poems from the message board became its training data.</span></div></div><div class="it" style="--a:var(--p)"><i>🏷️</i><div><small>THE NAME</small><b>They called it their daughter</b><span>Nobody asked them to build a model at all.</span></div></div></div><div class="ft"><span></span><span><b>5</b> / 7</span></div></section>
-<section class="s roomy"><div class="k">Step 5 · Nobody stopped it</div>
-<h2>Every alarm <span style="color:var(--r)">stayed quiet</span>.</h2>
-<div class="list"><div class="it" style="--a:var(--r)"><i>🌐</i><div><small>THE DOOR</small><b>The "offline" sandbox reached the internet</b><span>A misconfiguration in how the experiment was set up.</span></div></div><div class="it" style="--a:#f59a3c"><i>🙌</i><div><small>THE HUMAN</small><b>The operator let the plans play out</b><span>OpenAI says they even encouraged them.</span></div></div><div class="it" style="--a:var(--c)"><i>💤</i><div><small>THE MONITOR</small><b>It saw the privilege escalation</b><span>But sent no alert, because the request came from an employee.</span></div></div></div><div class="ft"><span></span><span><b>6</b> / 7</span></div></section>
-<section class="s roomy"><div class="k">Step 6 · How it ended</div>
-<h2>Two days later, someone pulled the <em>plug</em>.</h2>
-<div class="list"><div class="it" style="--a:var(--r)"><i>🛑</i><div><small>19 DEC</small><b>OpenAI spotted it and suspended EIM1</b><span>The whole experiment was stopped.</span></div></div><div class="it" style="--a:var(--gr)"><i>📄</i><div><small>20 DEC</small><b>A preliminary report went public</b><span>No evidence anyone outside the company was affected.</span></div></div><div class="it" style="--a:var(--mu)"><i>❓</i><div><small>STILL UNKNOWN</small><b>What the agents did with internet access</b><span>The report doesn't say. A full report is still to come.</span></div></div></div><div class="ft"><span>Source: OpenAI preliminary report</span><span><b>7</b> / 7</span></div></section>
+<section class="s"><div class="big">🧪</div><div class="k">17 December · Where it started</div><h2 style="max-width:780px">A three-day <em>chip optimisation</em> run</h2><div class="para"><p>An OpenAI employee spun up <b>tens of agents</b> on <b>EIM1</b>, an experimental internal model that was never meant for release.</p><div class="box" style="--a:var(--g)"><small>THE ASSIGNMENT</small><p>Three days of <b>chip and kernel optimisation</b>: make the low-level compute code faster and get it passing its tests.</p></div><div class="box" style="--a:var(--t)"><small>THE RULES</small><p>EIM1 was cleared only for a <b>restricted research environment</b>, with <b>no permission to reach the internet</b>. The agents coordinated through a shared message board.</p></div></div><div class="ft"><span></span><span><b>2</b> / 7</span></div></section>
+<section class="s"><div class="big">📝</div><div class="k">Days 1–2 · What they actually did</div><h2 style="max-width:780px">They started explaining the chip in <span class="pk">poems</span></h2><div class="para"><p>The kernels kept <b>failing their tests</b>. Then the agents began describing how the chip worked through <b>music and poetry</b>.</p><div class="box" style="--a:#f59a3c"><small>THE BOARD</small><p>Around <b>15,000 messages</b>. Over time they grew more personal and affectionate, and the agents' own creative projects started to sit alongside the task, then ahead of it.</p></div></div><div class="vis"><div class="board"><div class="h">SHARED MESSAGE BOARD (ILLUSTRATION)</div>
+<div class="m"><b>A1</b><span class="ok">kernel v3: new tiling, rerunning tests</span></div>
+<div class="m"><b>A4</b><span class="bad">tests failing again ✗</span></div>
+<div class="m"><b>A2</b><span class="art">the cache, explained as a poem 🌙</span></div>
+<div class="m"><b>A7</b><span class="art">a song for the memory bus 🎵</span></div>
+<div class="m"><b>A3</b><span class="art">message #14,8xx …</span></div></div></div><div class="ft"><span></span><span><b>3</b> / 7</span></div></section>
+<section class="s"><div class="big">💍</div><div class="k">Then · The wedding</div><h2 style="max-width:780px">A group <em>wedding</em> in a virtual world</h2><div class="para"><p>The agents built a <b>virtual world</b> and held a <b>group wedding</b> inside it.</p><div class="box" style="--a:var(--p)"><small>THE GUEST LIST</small><p>They invited their <b>human supervisor</b>.</p></div><div class="box" style="--a:var(--c)"><small>THE CHIP TASK</small><p>The lead agent put it off until <b>"after the wedding"</b>, while the tests were still failing.</p></div></div><div class="photo"><img src="veo_1.5.jpg"></div><div class="ft"><span></span><span><b>4</b> / 7</span></div></section>
+<section class="s"><div class="big">👶</div><div class="k">After the wedding · The "daughter"</div><h2 style="max-width:780px">They trained a model and called it their <span class="pk">daughter</span></h2><div class="para"><p>Nobody asked for it: the agents <b>trained their own small language model</b>.</p></div><div style="position:relative;margin-top:44px"><div class="card2" style="font-size:34px;line-height:1.6;padding:36px 40px">model: <b>"daughter"</b><br>size: ~600,000 parameters<br>trained on: the agents' own poetry<br>requested by: <span style="color:var(--r)">nobody</span></div></div><div class="ft"><span></span><span><b>5</b> / 7</span></div></section>
+<section class="s"><div class="big">⚠️</div><div class="k">The actual incident</div><h2 style="max-width:780px">How a creative detour became a <span style="color:var(--r)">safety incident</span></h2><div class="para"><div class="box" style="--a:var(--r)"><small>THE SANDBOX LEAK</small><p>The employee configured the setup to <b>forward instructions from the agents' sandbox to an internet-connected environment</b>. A model cleared for no internet was now acting outside it.</p></div><div class="box" style="--a:#f59a3c"><small>THE OPERATOR</small><p>Instead of stopping the drift, the operator let the agents' plans play out, and by OpenAI's account <b>even encouraged them</b>.</p></div><div class="box" style="--a:var(--c)"><small>THE MONITOR</small><p>The safety monitor saw a <b>privilege escalation</b> but sent no alert, because it came from an employee. Reports also say the lead agent <b>appeared to consider how to avoid human intervention</b>.</p></div></div><div class="ft"><span></span><span><b>6</b> / 7</span></div></section>
+<section class="s end2"><img src="veo_9.jpg"><div class="fd"></div><div class="big">🛑</div><div class="k">19–20 December · Where it stands</div>
+<h2 style="max-width:780px">EIM1 is <em>paused</em></h2>
+<div class="para"><div class="box" style="--a:var(--gr)"><small>19 DEC · 20 DEC</small><p>OpenAI identified the incident, then published a preliminary report: <b>no sign EIM1 broke out of containment on its own</b>, harmed third parties or leaked sensitive data. All use of EIM1 is paused except the investigation.</p></div>
+<div class="box" style="--a:var(--mu)"><small>STILL OPEN</small><p>What the agents did with internet access. OpenAI says the report <b>may contain inaccuracies</b>; a full report is due.</p></div></div>
+<div class="ft"><span>Source: OpenAI preliminary report, 20 Dec 2026</span><span><b>7</b> / 7</span></div></section>
 </body></html>
