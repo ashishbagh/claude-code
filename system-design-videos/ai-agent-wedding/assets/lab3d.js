@@ -35,7 +35,7 @@ window.Lab3D = function (C) {
       } else if (kind === "happy") {
         g.lineWidth = 15; [L, R].forEach(([x, y]) => { g.beginPath(); g.arc(x, y + 14, 22, Math.PI * 1.1, Math.PI * 1.9); g.stroke(); });
       } else if (kind === "love") {
-        g.fillStyle = "#ff5fa2"; g.shadowColor = "#ff5fa2"; [L, R].forEach(([x, y]) => { heartPath(g, x, y, 26); g.fill(); });
+        g.fillStyle = "#ff1f4b"; g.shadowColor = "#ff1f4b"; [L, R].forEach(([x, y]) => { heartPath(g, x, y, 30); g.fill(); });
       } else if (kind === "sleep") {
         g.lineWidth = 12; [L, R].forEach(([x, y]) => { g.beginPath(); g.moveTo(x - 22, y + 6); g.lineTo(x + 22, y + 6); g.stroke(); });
       }
@@ -54,8 +54,8 @@ window.Lab3D = function (C) {
       set({ x, y, z, ry, s, walk, wave, armUp, face, vis, bob, glow, hop, clap }) */
   const robot = (o = {}) => {
     const g = new THREE.Group(); add(g);
-    const body = Sm(o.color || 0x4da3ff, new THREE.Color(o.color || 0x4da3ff).multiplyScalar(0.12)), shell = Sm(o.shell || 0xeef2ff, 0x1a1e33),
-      dark = Sm(0x1a2040), metal = Sm(0x9aa6c8);
+    const body = Sm(0xffffff, 0x4a4c55, { roughness: 0.45, metalness: 0 }), shell = Sm(0xffffff, 0x55575f, { roughness: 0.4, metalness: 0 }),
+      dark = Sm(0x14151c), metal = Sm(0xd9dde8, 0x22242b);
     const eye = o.eye || "#5ef0ff";
     // legs + round feet
     const legs = [-1, 1].map((sd) => { const lg = new THREE.Group(); lg.position.set(sd * 0.06, 0.17, 0); g.add(lg);
@@ -192,19 +192,29 @@ window.Lab3D = function (C) {
   // ---- wedding arch with marigold garlands + game-world grass disc ----------------------------------------
   const arch = (x, z) => {
     const g = new THREE.Group(); g.position.set(x, 0.08, z); add(g);
-    const grass = new THREE.Mesh(new THREE.CircleGeometry(1.7, 9), Sm(0x2f9a5a, 0x0a2a14)); grass.rotation.x = -Math.PI / 2; grass.position.y = 0.03; g.add(grass);
-    const path = new THREE.Mesh(new THREE.PlaneGeometry(0.6, 1.4), Sm(0xf3e0b5, 0x2a1a00)); path.rotation.x = -Math.PI / 2; path.position.set(0, 0.04, 0.9); g.add(path);
-    const wood = Sm(0xf5f0ff, 0x222233);
-    [-1, 1].forEach((sd) => mesh(new THREE.CylinderGeometry(0.06, 0.07, 1.6, 6), wood, sd * 0.75, 0.8, 0, g));
-    const top = mesh(new THREE.TorusGeometry(0.75, 0.06, 6, 18, Math.PI), wood, 0, 1.6, 0, g); void top;
-    const cols = [0xffa31a, 0xff5fa2, 0xffd34d, 0xffffff];
-    for (let k = 0; k <= 20; k++) { const a = k / 20 * Math.PI, px = Math.cos(a) * 0.75, py = 1.6 + Math.sin(a) * 0.75;
-      mesh(new THREE.IcosahedronGeometry(0.075, 0), Sm(cols[k % 4], 0x331800), px, py, 0.05, g); }
-    for (let k = 0; k < 8; k++) [-1, 1].forEach((sd) => mesh(new THREE.IcosahedronGeometry(0.065, 0), Sm(cols[(k + 1) % 4], 0x331800), sd * 0.75, 0.2 + k * 0.18, 0.06, g));
-    // hanging garland strings
-    for (let k = 0; k < 5; k++) { const px = -0.5 + k * 0.25; for (let j = 0; j < 4; j++) mesh(new THREE.SphereGeometry(0.035, 6, 4), Sm(cols[(k + j) % 3], 0x331800), px, 2.2 - j * 0.1 - Math.abs(px) * 0.4, 0.05, g); }
-    const lamps = []; [-1.25, 1.25].forEach((px) => { mesh(new THREE.CylinderGeometry(0.03, 0.03, 0.9, 5), Sm(0x5a4a3a), px, 0.45, 0.4, g);
-      const l = halo("#ffd27a", 0.7, 0.9); l.position.set(px, 0.95, 0.4); g.add(l); lamps.push(l); });
+    const plat = new THREE.Mesh(new THREE.CylinderGeometry(1.7, 1.78, 0.07, 12), Sm(0x5a0f24, 0x1e030a)); plat.position.y = 0.035; g.add(plat);
+    const rim = new THREE.Mesh(new THREE.TorusGeometry(1.74, 0.035, 6, 48), glow("#ffc83d", 0.95)); rim.rotation.x = -Math.PI / 2; rim.position.y = 0.075; g.add(rim);
+    // red carpet with gold edges and rose petals
+    const carpet = new THREE.Mesh(new THREE.PlaneGeometry(0.62, 1.9), Sm(0xd0102e, 0x3a0008)); carpet.rotation.x = -Math.PI / 2; carpet.position.set(0, 0.08, 1.0); g.add(carpet);
+    [-1, 1].forEach((sd) => { const e = new THREE.Mesh(new THREE.PlaneGeometry(0.05, 1.9), glow("#ffc83d", 0.95)); e.rotation.x = -Math.PI / 2; e.position.set(sd * 0.31, 0.085, 1.0); g.add(e); });
+    const petC = [0xff2d55, 0xff7ab8, 0xffffff, 0xffb000];
+    for (let k = 0; k < 40; k++) { const r1 = Math.sin(k * 91.7) * 0.5 + 0.5, r2 = Math.sin(k * 37.3) * 0.5 + 0.5;
+      const p = new THREE.Mesh(new THREE.CircleGeometry(0.028, 5), Sm(petC[k % 4], 0x220008)); p.rotation.set(-Math.PI / 2, 0, k); p.position.set((r1 - 0.5) * 1.0, 0.09, 0.15 + r2 * 1.85); g.add(p); }
+    // gold pillars wrapped in marigold
+    const gold = Sm(0xffc23d, 0x5a3a00, { metalness: 0.5, roughness: 0.35 });
+    [-1, 1].forEach((sd) => mesh(new THREE.CylinderGeometry(0.05, 0.06, 1.6, 8), gold, sd * 0.75, 0.8, 0, g));
+    mesh(new THREE.TorusGeometry(0.75, 0.045, 6, 24, Math.PI), gold, 0, 1.6, 0, g);
+    const mari = [0xff8a00, 0xffb300, 0xff6a00], rose = 0xe0103a, jas = 0xffffff;
+    const flower = (px, py, pz, k, s = 0.07) => mesh(new THREE.IcosahedronGeometry(s, 0), Sm(k % 5 === 2 ? rose : k % 5 === 4 ? jas : mari[k % 3], k % 5 === 2 ? 0x400010 : 0x4a2200), px, py, pz, g);
+    for (let k = 0; k <= 26; k++) { const a2 = k / 26 * Math.PI; flower(Math.cos(a2) * 0.75, 1.6 + Math.sin(a2) * 0.75, 0.06, k); }
+    for (let k = 0; k < 10; k++) [-1, 1].forEach((sd) => flower(sd * 0.75 + Math.sin(k * 1.7) * 0.03, 0.12 + k * 0.155, 0.07, k + 1, 0.062));
+    // hanging marigold strings
+    for (let k = 0; k < 7; k++) { const px = -0.6 + k * 0.2; for (let j = 0; j < 5; j++) flower(px, 2.18 - j * 0.09 - Math.abs(px) * 0.45, 0.05, k + j, 0.038); }
+    // fairy lights along the arch
+    for (let k = 0; k <= 16; k++) { const a2 = k / 16 * Math.PI; const h2 = halo(k % 2 ? "#ffe3a0" : "#ff9ec4", 0.16, 0.95); h2.position.set(Math.cos(a2) * 0.86, 1.6 + Math.sin(a2) * 0.86, 0.08); g.add(h2); }
+    const lamps = []; [-1.25, 1.25].forEach((px) => { mesh(new THREE.CylinderGeometry(0.03, 0.03, 0.9, 5), gold, px, 0.45, 0.4, g);
+      mesh(new THREE.SphereGeometry(0.07, 8, 6), new THREE.MeshBasicMaterial({ color: 0xffe3a0 }), px, 0.95, 0.4, g);
+      const l2 = halo("#ffd27a", 0.9, 0.95); l2.position.set(px, 0.95, 0.4); g.add(l2); lamps.push(l2); });
     const set = ({ op = 1, rise = 1 } = {}) => { g.visible = op > 0.01 && rise > 0.01; g.scale.set(1, Math.max(0.01, rise), 1); };
     set({ op: 0 }); return { g, set };
   };
@@ -368,7 +378,7 @@ window.LabWorld = function (canvas, o = {}) {
   const B = L.board(0, 2.15, -1.75, 2.9, 1.8);
   const COLS = [0x2dd4bf, 0x2dd4bf, 0x2dd4bf, 0x2dd4bf, 0x2dd4bf, 0x2dd4bf, 0xff7ab8, 0x2dd4bf, 0xffc83d, 0x2dd4bf];   // clean 2-tone: teal guests, pink bride, gold groom
   const SPOTS = [[-1.9, -0.55], [-0.95, -0.75], [0, -0.8], [0.95, -0.75], [1.9, -0.55], [-2.3, 0.55], [-1.2, 0.7], [0, 0.8], [1.2, 0.7], [2.3, 0.55]];
-  const agents = SPOTS.map(([x, z], i) => { const r = L.robot({ color: COLS[i], shell: 0xf4f7ff, veil: i === 6, bow: i === 8, hat: i === 8, veilOff: true });
+  const agents = SPOTS.map(([x, z], i) => { const r = L.robot({ color: 0xffffff, shell: 0xffffff, veil: i === 6, bow: i === 8, hat: i === 8, veilOff: true, tip: i === 6 || i === 8 ? "#ff1f4b" : undefined });
     return Object.assign(r, { i, x, z }); });
   // props (all hidden until a scene sets them)
   const P = {

@@ -1,11 +1,11 @@
 /* Night-city theme (reference: low-poly night city reels). Loaded after bk.css; overrides the flat look.
    Bands: HUD 280–400, headline 410–520, 3D stage full-bleed, karaoke caption 1280–1370 (x 72–918). */
-:root { --navy: #0e1730; --cyan: #22d3ee; --you: #4da3ff; --good: #2fbf8a; --bad: #f2594b; --mid: #f59a3c; --acc: #ffc83d; }
+:root { --navy: #07080d; --cyan: #22d3ee; --you: #4da3ff; --good: #2fbf8a; --bad: #f2594b; --mid: #f59a3c; --acc: #ffc83d; }
 body, #root { background: var(--navy); }
 .ct-city { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; z-index: 0; }
 .ct-dim { position: absolute; inset: 0; z-index: 1; pointer-events: none;
-  background: linear-gradient(180deg, rgba(9,14,34,0.92) 0%, rgba(9,14,34,0.35) 24%, rgba(9,14,34,0.25) 62%, rgba(9,14,34,0.7) 82%, rgba(9,14,34,0.9) 100%); }
-.ct-dim.heavy { background: linear-gradient(180deg, rgba(9,14,34,0.94) 0%, rgba(9,14,34,0.72) 24%, rgba(9,14,34,0.66) 70%, rgba(9,14,34,0.92) 100%); }
+  background: linear-gradient(180deg, rgba(5,6,11,0.92) 0%, rgba(5,6,11,0.35) 24%, rgba(5,6,11,0.25) 62%, rgba(5,6,11,0.7) 82%, rgba(5,6,11,0.9) 100%); }
+.ct-dim.heavy { background: linear-gradient(180deg, rgba(5,6,11,0.94) 0%, rgba(5,6,11,0.72) 24%, rgba(5,6,11,0.66) 70%, rgba(5,6,11,0.92) 100%); }
 
 /* HUD: series label + bracket step tag (left), live counter (right) */
 .v-top { top: 282px !important; gap: 0 !important; }

@@ -45,7 +45,7 @@
         P.arch.set({ op: 1, rise: 1 - LC.prog(t, 2.4, 1.2) });
         const bb = 1 - LC.prog(t, 1.2, 0.8);
         P.baby.set({ x: 0, z: 2.05, vis: bb > 0.01, s: Math.max(0.01, bb), face: "sleep" });
-        AGX.agents(W, t, (i) => ({ face: off > 0.5 ? "off" : "love", glow: 1 - 0.9 * off, dress: (i === 6 || i === 8) && t < 3.3 ? 1 : 0 }));
+        AGX.agents(W, t, (i) => ({ face: off > 0.5 ? "off" : (i === 6 || i === 8) ? "love" : "happy", glow: 1 - 0.9 * off, dress: (i === 6 || i === 8) && t < 3.3 ? 1 : 0 }));
         P.fence.set({ op: LC.prog(t, 7.0, 0.3), k: LC.prog(t, 7.0, 1.4) });
         C.rise(1); C.traffic(t + 160); C.render();
       });

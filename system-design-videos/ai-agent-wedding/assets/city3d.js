@@ -18,16 +18,16 @@ window.City3D = function (canvas, opts = {}) {
   renderer.setPixelRatio(1);
   renderer.setSize(W, H, false);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
-  renderer.setClearColor(0x0c1433, 1);
+  renderer.setClearColor(0x05060b, 1);
   const scene = new THREE.Scene();
-  scene.fog = new THREE.Fog(0x0c1433, opts.fogNear || 30, opts.fogFar || 95);
+  scene.fog = new THREE.Fog(0x05060b, opts.fogNear || 30, opts.fogFar || 95);
   const camera = new THREE.PerspectiveCamera(opts.fov || 42, W / H, 0.05, 300);
 
   // moonlit night: cool hemisphere + a soft key light, so faces of every box shade differently (faceted look)
-  scene.add(new THREE.HemisphereLight(0x7d8cff, 0x141a3a, 1.35));
-  const key = new THREE.DirectionalLight(0xb0bcff, 1.25); key.position.set(-8, 14, 6); scene.add(key);
+  scene.add(new THREE.HemisphereLight(0xe8ecff, 0x0c0c14, 1.25));
+  const key = new THREE.DirectionalLight(0xffffff, 1.35); key.position.set(-8, 14, 6); scene.add(key);
   const rim = new THREE.DirectionalLight(0xff9a5c, 0.35); rim.position.set(10, 4, -8); scene.add(rim);
-  const fill = new THREE.DirectionalLight(0xc8d0ff, 0.7); fill.position.set(2, 3, 10); scene.add(fill);
+  const fill = new THREE.DirectionalLight(0xffffff, 0.85); fill.position.set(2, 3, 10); scene.add(fill);
 
   // ---- textures --------------------------------------------------------------------------------
   const canvasTex = (w, h, paint) => {
@@ -46,7 +46,7 @@ window.City3D = function (canvas, opts = {}) {
     }
   });
   const wins = [0, 1, 2, 3].map((v) => { const t = winTex(v); t.wrapS = t.wrapT = THREE.RepeatWrapping; return t; });
-  const wallCols = [0x2c3190, 0x33309a, 0x27357f, 0x3a2f8c];
+  const wallCols = [0x1a1b26, 0x1e1f2b, 0x16171f, 0x21222e];
   const matCache = {};
   const wallMat = (v, w, h) => {
     const key = `${v}:${Math.round(w * 2)}:${Math.round(h * 2)}`;
@@ -57,8 +57,8 @@ window.City3D = function (canvas, opts = {}) {
     return matCache[key];
   };
   const L = (c, e) => new THREE.MeshLambertMaterial({ color: c, emissive: e || 0x000000, flatShading: true });
-  const roofMat = L(0x3b40a8), ledgeMat = L(0x4a50c0), darkMat = L(0x111633), roadMat = L(0x141b3d), lotMat = L(0x1b2350);
-  const parkMat = L(0x16433d), treeMat = L(0x1f6b4f), trunkMat = L(0x3b2a2a), poleMat = L(0x39406a);
+  const roofMat = L(0x26283a), ledgeMat = L(0x30324a), darkMat = L(0x0b0c12), roadMat = L(0x0c0d14), lotMat = L(0x13141c);
+  const parkMat = L(0x10261f), treeMat = L(0x1c5a40), trunkMat = L(0x3b2a2a), poleMat = L(0x2c2e3c);
   const glow = (color, op = 1) => new THREE.MeshBasicMaterial({ color: new THREE.Color(color), transparent: true, opacity: op,
     blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide, fog: false });
   const radial = canvasTex(64, 64, (g) => { const gr = g.createRadialGradient(32, 32, 0, 32, 32, 32);
@@ -72,7 +72,7 @@ window.City3D = function (canvas, opts = {}) {
 
   // ---- ground + roads ---------------------------------------------------------------------------
   const ground = new THREE.Mesh(new THREE.PlaneGeometry(400, 400), roadMat); ground.rotation.x = -Math.PI / 2; scene.add(ground);
-  const laneMat = new THREE.MeshBasicMaterial({ color: 0x3d6db8, transparent: true, opacity: 0.55 });
+  const laneMat = new THREE.MeshBasicMaterial({ color: 0x3a3f55, transparent: true, opacity: 0.5 });
   for (let i = -1; i <= N + 1; i++) {
     const p = -half + i * STEP;
     for (const vert of [0, 1]) {
@@ -102,7 +102,7 @@ window.City3D = function (canvas, opts = {}) {
       continue;
     }
     if ((opts.plaza || []).some(([pc, pr]) => pc === c && pr === r)) {   // open paved plaza (low props only, keeps camera lines clear)
-      boxM(BL, 0.06, BL, new THREE.MeshLambertMaterial({ color: 0x2b3266 }), cx, 0.04, cz);
+      boxM(BL, 0.06, BL, new THREE.MeshLambertMaterial({ color: 0x15161f }), cx, 0.04, cz);
       for (let k = 0; k < 4; k++) { const tx = cx + (k % 2 ? 1 : -1) * (BL / 2 - 0.35), tz = cz + BL / 2 - 0.35 - (k < 2 ? 0 : 0.6);
         boxM(0.4, 0.16, 0.4, ledgeMat, tx, 0.13, tz);
         const f = new THREE.Mesh(new THREE.IcosahedronGeometry(0.22, 0), treeMat); f.position.set(tx, 0.4, tz); scene.add(f); }
