@@ -90,7 +90,7 @@ window.Lab3D = function (C) {
       for (let k = 0; k < 9; k++) { const a = k / 9 * Math.PI * 2; mesh(new THREE.SphereGeometry(0.026, 6, 4), Sm([0xffa31a, 0xff5fa2, 0xffffff][k % 3], 0x331100), Math.cos(a) * 0.15, 0, Math.sin(a) * 0.15, crown); }
     }
     const acc2 = new THREE.Group(); g.add(acc2);
-    if (o.bow) { [-1, 1].forEach((sd) => { const c = mesh(new THREE.ConeGeometry(0.035, 0.06, 4), Sm(0xe11d48, 0x330000), sd * 0.032, 0.445, 0.1, acc2); c.rotation.z = -sd * Math.PI / 2; });
+    if (o.bow) { [-1, 1].forEach((sd) => { const c = mesh(new THREE.ConeGeometry(0.035, 0.06, 4), Sm(0xffc83d, 0x332200), sd * 0.032, 0.445, 0.1, acc2); c.rotation.z = -sd * Math.PI / 2; });
       mesh(new THREE.SphereGeometry(0.015, 6, 4), Sm(0xe11d48), 0, 0.445, 0.11, acc2); }
     if (o.hat) { mesh(new THREE.CylinderGeometry(0.13, 0.13, 0.015, 12), dark, 0, 0.17, 0, acc); mesh(new THREE.CylinderGeometry(0.085, 0.09, 0.13, 12), dark, 0, 0.24, 0, acc);
       mesh(new THREE.CylinderGeometry(0.091, 0.091, 0.025, 12), Sm(0xe11d48), 0, 0.195, 0, acc); }
@@ -192,20 +192,20 @@ window.Lab3D = function (C) {
   // ---- wedding arch with marigold garlands + game-world grass disc ----------------------------------------
   const arch = (x, z) => {
     const g = new THREE.Group(); g.position.set(x, 0.08, z); add(g);
-    const plat = new THREE.Mesh(new THREE.CylinderGeometry(1.7, 1.78, 0.07, 12), Sm(0x5a0f24, 0x1e030a)); plat.position.y = 0.035; g.add(plat);
+    const plat = new THREE.Mesh(new THREE.CylinderGeometry(1.7, 1.78, 0.07, 12), Sm(0x0f3d36, 0x041512)); plat.position.y = 0.035; g.add(plat);
     const rim = new THREE.Mesh(new THREE.TorusGeometry(1.74, 0.035, 6, 48), glow("#ffc83d", 0.95)); rim.rotation.x = -Math.PI / 2; rim.position.y = 0.075; g.add(rim);
     // red carpet with gold edges and rose petals
-    const carpet = new THREE.Mesh(new THREE.PlaneGeometry(0.62, 1.9), Sm(0xd0102e, 0x3a0008)); carpet.rotation.x = -Math.PI / 2; carpet.position.set(0, 0.08, 1.0); g.add(carpet);
+    const carpet = new THREE.Mesh(new THREE.PlaneGeometry(0.62, 1.9), Sm(0xfff3dc, 0x3a3020)); carpet.rotation.x = -Math.PI / 2; carpet.position.set(0, 0.08, 1.0); g.add(carpet);
     [-1, 1].forEach((sd) => { const e = new THREE.Mesh(new THREE.PlaneGeometry(0.05, 1.9), glow("#ffc83d", 0.95)); e.rotation.x = -Math.PI / 2; e.position.set(sd * 0.31, 0.085, 1.0); g.add(e); });
-    const petC = [0xff2d55, 0xff7ab8, 0xffffff, 0xffb000];
+    const petC = [0xff7ab8, 0xffb000, 0xffffff, 0xffd34d];
     for (let k = 0; k < 40; k++) { const r1 = Math.sin(k * 91.7) * 0.5 + 0.5, r2 = Math.sin(k * 37.3) * 0.5 + 0.5;
       const p = new THREE.Mesh(new THREE.CircleGeometry(0.028, 5), Sm(petC[k % 4], 0x220008)); p.rotation.set(-Math.PI / 2, 0, k); p.position.set((r1 - 0.5) * 1.0, 0.09, 0.15 + r2 * 1.85); g.add(p); }
     // gold pillars wrapped in marigold
     const gold = Sm(0xffc23d, 0x5a3a00, { metalness: 0.5, roughness: 0.35 });
     [-1, 1].forEach((sd) => mesh(new THREE.CylinderGeometry(0.05, 0.06, 1.6, 8), gold, sd * 0.75, 0.8, 0, g));
     mesh(new THREE.TorusGeometry(0.75, 0.045, 6, 24, Math.PI), gold, 0, 1.6, 0, g);
-    const mari = [0xff8a00, 0xffb300, 0xff6a00], rose = 0xe0103a, jas = 0xffffff;
-    const flower = (px, py, pz, k, s = 0.07) => mesh(new THREE.IcosahedronGeometry(s, 0), Sm(k % 5 === 2 ? rose : k % 5 === 4 ? jas : mari[k % 3], k % 5 === 2 ? 0x400010 : 0x4a2200), px, py, pz, g);
+    const mari = [0xff8a00, 0xffb300, 0xff6a00], rose = 0xff7ab8, jas = 0xffffff;
+    const flower = (px, py, pz, k, s = 0.07) => mesh(new THREE.IcosahedronGeometry(s, 0), Sm(k % 5 === 2 ? rose : k % 5 === 4 ? jas : mari[k % 3], k % 5 === 2 ? 0x3a0a20 : 0x4a2200), px, py, pz, g);
     for (let k = 0; k <= 26; k++) { const a2 = k / 26 * Math.PI; flower(Math.cos(a2) * 0.75, 1.6 + Math.sin(a2) * 0.75, 0.06, k); }
     for (let k = 0; k < 10; k++) [-1, 1].forEach((sd) => flower(sd * 0.75 + Math.sin(k * 1.7) * 0.03, 0.12 + k * 0.155, 0.07, k + 1, 0.062));
     // hanging marigold strings
@@ -378,7 +378,7 @@ window.LabWorld = function (canvas, o = {}) {
   const B = L.board(0, 2.15, -1.75, 2.9, 1.8);
   const COLS = [0x2dd4bf, 0x2dd4bf, 0x2dd4bf, 0x2dd4bf, 0x2dd4bf, 0x2dd4bf, 0xff7ab8, 0x2dd4bf, 0xffc83d, 0x2dd4bf];   // clean 2-tone: teal guests, pink bride, gold groom
   const SPOTS = [[-1.9, -0.55], [-0.95, -0.75], [0, -0.8], [0.95, -0.75], [1.9, -0.55], [-2.3, 0.55], [-1.2, 0.7], [0, 0.8], [1.2, 0.7], [2.3, 0.55]];
-  const agents = SPOTS.map(([x, z], i) => { const r = L.robot({ color: 0xffffff, shell: 0xffffff, veil: i === 6, bow: i === 8, hat: i === 8, veilOff: true, tip: i === 6 || i === 8 ? "#ff1f4b" : undefined });
+  const agents = SPOTS.map(([x, z], i) => { const r = L.robot({ color: 0xffffff, shell: 0xffffff, veil: i === 6, bow: i === 8, hat: i === 8, veilOff: true, tip: i === 6 || i === 8 ? "#ff7ab8" : undefined });
     return Object.assign(r, { i, x, z }); });
   // props (all hidden until a scene sets them)
   const P = {
