@@ -21,7 +21,7 @@ window.Lab3D = function (C) {
   const faceTex = {};
   const FACE = (kind, eye = "#5ef0ff") => {
     const k = kind + eye; if (faceTex[k]) return faceTex[k];
-    faceTex[k] = ctex(256, 192, (g, w, h) => {
+    faceTex[k] = ctex(512, 384, (g, w0, h0) => { g.scale(2, 2); const w = 256, h = 192;
       g.fillStyle = kind === "off" ? "#05070f" : "#0a1030"; rr(g, 0, 0, w, h, 70); g.fill();
       const gr = g.createRadialGradient(w / 2, h * 0.35, 10, w / 2, h / 2, w * 0.7); gr.addColorStop(0, "rgba(120,180,255,0.18)"); gr.addColorStop(1, "rgba(0,0,0,0)");
       g.fillStyle = gr; g.fillRect(0, 0, w, h);
@@ -141,7 +141,7 @@ window.Lab3D = function (C) {
       const c = new THREE.Mesh(new THREE.PlaneGeometry(L2, 0.04), glow("#ffb070", 1)); c.position.set(Math.cos(a) * (0.38 + L2 / 2), Math.sin(a) * (0.38 + L2 / 2), 0.01); c.rotation.z = a; hole.add(c); cracks.push(c); }
     const set = ({ op = 1, tint = "#22d3ee", wireOp = 0.55, crack = 0, grid = 0.35, scale = 1 } = {}) => {
       g.visible = op > 0.01; g.scale.set(1, scale, 1);
-      glass.material.opacity = 0.08 * op; glass.material.color.set(tint); wire.material.opacity = wireOp * op; wire.material.color.set(tint);
+      glass.material.opacity = 0.035 * op; glass.material.color.set(tint); wire.material.opacity = wireOp * op; wire.material.color.set(tint);
       base.material.opacity = 0.9 * op; base.material.color.set(tint); hex.material.opacity = grid * op; hex.material.color.set(tint);
       hole.visible = crack > 0.01; hole.scale.setScalar(Math.max(0.01, crack)); hcore.material.opacity = 0.9 * crack; hh.material.opacity = 0.9 * crack;
     };
