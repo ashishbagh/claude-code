@@ -1,0 +1,20 @@
+{
+  "en": [
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+  ],
+  "hinglish": [
+    "चलो solve करते हैं LeetCode one twenty one, Best Time to Buy and Sell Stock. ये question Amazon, Google, Bloomberg और Goldman Sachs के interviews में पूछा गया है. Stock prices हैं seven, one, five, three, six, four. एक दिन खरीदो, बाद में बेचो. Maximum profit?",
+    "Brute force में हर pair check करोगे, तो O of n square. Trick है एक pass: अब तक का सबसे सस्ता दाम याद रखो. हर दिन पूछो, आज बेचूँ तो कितना profit? Best profit update करो.",
+    "Day zero, price seven. Minimum seven, profit zero. Day one, price one, नया minimum. Day two, price five: five माइनस one, profit four. Best अब four.",
+    "Day three, price three: profit सिर्फ two, best four ही रहा. Day four, price six: six माइनस one, profit five! Best अब five.",
+    "Day five, price four: profit three, best five ही रहा. Answer है five: day one पर one में खरीदो, और day four पर six में बेचो.",
+    "Code देखते हैं. Min price infinity, profit zero. हर price पर: अगर ये सबसे सस्ता है, तो min update करो. वरना profit को, price माइनस min से compare करके update करो. आखिर में profit return.",
+    "एक ही pass, तो time O of n. सिर्फ दो variables, तो space O of one. देखने के लिए धन्यवाद! ऐसी और videos के लिए, YouTube और Instagram पर D S Algo A I को subscribe करो."
+  ]
+}

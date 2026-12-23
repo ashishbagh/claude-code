@@ -1,0 +1,35 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+  </style>
+  <div id="root" data-composition-id="s2-idea" data-width="1920" data-height="1080"
+       data-composition-variables='[{"id":"T","type":"number","label":"Scene length (s)","default":14},{"id":"S","type":"number","label":"Narration length (s)","default":13.4}]'>
+    <canvas id="s2-canvas" class="lc-fill"></canvas>
+    <div class="lc-header" id="s2-hdr"><span class="lc-badge">LeetCode 121</span><span class="lc-title">Best Time to Buy and Sell Stock</span><span class="lc-diff lc-easy">Easy</span></div>
+    <div class="lc-steps bt-steps" data-hold>
+      <div class="lc-step" id="s2-step1"><b>1</b><span>Brute force: every pair → O(n²)</span></div>
+      <div class="lc-step" id="s2-step2"><b>2</b><span>Remember the cheapest price so far</span></div>
+      <div class="lc-step" id="s2-step3"><b>3</b><span>Each day: profit = price − min</span></div>
+      <div class="lc-step" id="s2-step4"><b>4</b><span>Keep the best profit</span></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const { T, S = T } = window.__hyperframes.getVariables();
+      const tl = gsap.timeline({ paused: true });
+      const fade = (sel, at, from = { y: 24 }) => tl.fromTo(sel, { opacity: 0, ...from }, { opacity: 1, x: 0, y: 0, scale: 1, duration: 0.45, ease: "power3.out" }, at);
+      const vals = (sel, prev, items) => {
+        const box = document.querySelector(sel);
+        const mk = (txt, op) => { const s = document.createElement("span"); s.textContent = txt; s.style.opacity = op; box.appendChild(s); return s; };
+        const first = mk(prev, 1), spans = items.map(([txt]) => mk(txt, 0));
+        if (items.length) tl.to(first, { opacity: 0, duration: 0.12 }, items[0][1]);
+        LC.values(tl, spans.map((s, k) => [s, items[k][1]]));
+      };
+      const bt = Bt(document.getElementById("s2-canvas"));
+      [["#s2-step1", 0.02], ["#s2-step2", 0.43], ["#s2-step3", 0.63], ["#s2-step4", 0.86]].forEach(([sel, f]) =>
+        tl.fromTo(sel, { opacity: 0, x: 80 }, { opacity: 1, x: 0, duration: 0.5, ease: "power3.out" }, f * S));
+      LC.drive(tl, T, (t) => bt.draw({ t, orbit: 0.07 * Math.sin((t / T) * Math.PI) }));
+      window.__timelines["s2-idea"] = tl;
+    })();
+  </script>
+</template>

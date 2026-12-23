@@ -1,0 +1,40 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+  </style>
+  <div id="root" data-composition-id="s5-walk3" data-width="1920" data-height="1080"
+       data-composition-variables='[{"id":"T","type":"number","label":"Scene length (s)","default":11},{"id":"S","type":"number","label":"Narration length (s)","default":10.4}]'>
+    <canvas id="s5-canvas" class="lc-fill"></canvas>
+    <div class="lc-header" id="s5-hdr"><span class="lc-badge">LeetCode 121</span><span class="lc-title">Best Time to Buy and Sell Stock</span><span class="lc-diff lc-easy">Easy</span></div>
+    <div class="mp-vals">
+      <div class="mp-box bt-min" id="s5-ba"><h4>MIN PRICE</h4><div class="lc-value" id="s5-va"></div></div>
+      <div class="mp-box bt-profit" id="s5-bb"><h4>BEST PROFIT</h4><div class="lc-value" id="s5-vb"></div></div>
+    </div>
+    <div class="mp-calc"><div class="lc-panel" id="s5-p">
+      <div class="mp-l" id="s5-l1">D5 ₹4: 4 − 1 = 3  (best 5)</div>
+      <div class="mp-chip mp-win" id="s5-l2">buy D1 ₹1 → sell D4 ₹6 = 5</div>
+    </div></div>
+  </div>
+  <script>
+    (function () {
+      const { T, S = T } = window.__hyperframes.getVariables();
+      const tl = gsap.timeline({ paused: true });
+      const fade = (sel, at, from = { y: 24 }) => tl.fromTo(sel, { opacity: 0, ...from }, { opacity: 1, x: 0, y: 0, scale: 1, duration: 0.45, ease: "power3.out" }, at);
+      const vals = (sel, prev, items) => {
+        const box = document.querySelector(sel);
+        const mk = (txt, op) => { const s = document.createElement("span"); s.textContent = txt; s.style.opacity = op; box.appendChild(s); return s; };
+        const first = mk(prev, 1), spans = items.map(([txt]) => mk(txt, 0));
+        if (items.length) tl.to(first, { opacity: 0, duration: 0.12 }, items[0][1]);
+        LC.values(tl, spans.map((s, k) => [s, items[k][1]]));
+      };
+      const bt = Bt(document.getElementById("s5-canvas"));
+      ["#s5-ba", "#s5-bb"].forEach((s) => tl.set(s, { opacity: 1 }, 0));
+      fade("#s5-p", 0.02 * S); fade("#s5-l1", 0.05 * S); fade("#s5-l2", 0.44 * S, { scale: 0.85 });
+      vals("#s5-va", "1", []);
+      vals("#s5-vb", "5", []);
+      LC.drive(tl, T, (t) => bt.draw({ t, cur: t > 0.44 * S ? null : Bt.track(t, [[0, 4], [0.01, 5]]), minDay: 1,
+        profitK: t < 0.44 * S ? LC.prog(t, 0.08 * S, 0.8) : 1, best: [1, 4], win: t > 0.44 * S ? 1 : 0, orbit: 0.07 * Math.sin((t / T) * Math.PI) }));
+      window.__timelines["s5-walk3"] = tl;
+    })();
+  </script>
+</template>
