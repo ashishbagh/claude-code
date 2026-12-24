@@ -1,12 +1,18 @@
 <template>
-  <style>#root { position: absolute; inset: 0; background: #030818; }</style>
+  <style>
+    #root { position: absolute; inset: 0; background: #020412; }
+    #s1-shade { position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(180deg, rgba(2,4,12,.86) 0%, rgba(2,4,12,.72) 26%, rgba(2,4,12,.12) 40%, rgba(2,4,12,0) 60%, rgba(2,4,12,.42) 69%, rgba(2,4,12,.35) 100%); }
+    .s1-h { position: absolute; left: 60px; right: 60px; top: 300px; z-index: 6; opacity: 0; text-align: center; color: #fff; font: 900 112px/1.03 var(--font); letter-spacing: -0.03em; text-shadow: 0 6px 34px #000, 0 0 3px #000; }
+    .s1-h em { font-style: normal; color: var(--acc); }
+  </style>
   <div id="root" data-composition-id="s1-hook" data-width="1080" data-height="1920"
        data-composition-variables='[{"id":"T","type":"number","label":"Scene length (s)","default":13.49},{"id":"S","type":"number","label":"Narration length (s)","default":13.09}]'>
     <canvas class="ct-city" id="s1-c"></canvas>
-    <div class="hk " id="s1-1" style="top:285px;opacity:1"><div>AI ne <em>PRODUCTION</em><br>DB uda diya! 💀</div></div>
-    <div class="hk " id="s1-2" style="top:285px;"><div>"Maine <em>panic</em><br>kar diya" 😰</div></div>
-    <div class="hk dark" id="s1-3" style="top:285px;"><div>Kahani banayi hui<br><em>Incident REAL</em></div></div>
-    <div class="hk " id="s1-4" style="top:285px;"><div>Vibe Coding<br><em>Friday</em> 🍹</div></div>
+    <div id="s1-shade"></div>
+    <div class="s1-h" id="s1-1" style="opacity:1">AI ne <em>PRODUCTION</em><br>DB uda diya! 💀</div>
+    <div class="s1-h" id="s1-2" style="">"Maine <em>panic</em><br>kar diya" 😰</div>
+    <div class="s1-h" id="s1-3" style="">Kahani banayi hui<br><em>Incident REAL</em></div>
+    <div class="s1-h" id="s1-4" style="">Vibe Coding<br><em>Friday</em> 🍹</div>
   </div>
   <script>
     (function () {
