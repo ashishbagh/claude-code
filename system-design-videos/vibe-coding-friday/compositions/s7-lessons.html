@@ -1,22 +1,21 @@
 <template>
   <style>
-    #root { position: absolute; inset: 0; }
-    #s7-h { top: 400px; font-size: 64px; opacity: 0; }
-    #s7-list { top: 500px; }
+    #root { position: absolute; inset: 0; background: #020412; }
   </style>
   <div id="root" data-composition-id="s7-lessons" data-width="1080" data-height="1920"
        data-composition-variables='[{"id":"T","type":"number","label":"Scene length (s)","default":17.28},{"id":"S","type":"number","label":"Narration length (s)","default":14.88}]'>
     <canvas class="ct-city" id="s7-c"></canvas>
-    <div class="ct-dim" id="s7-dim"></div>
+    <div class="vt-shade"></div>
+    <div id="s7-ov"></div>
     <div class="v-top"><span class="lc-badge">Lessons</span><span class="v-name">Vibe Coding</span></div>
-    <div class="bk-tag" style="border-color:rgba(47,191,138,.8) !important;color:#2fbf8a !important">Sabak</div>
-    <div class="bk-h" id="s7-h">Sabak 📌</div>
-    <div class="ag-list" id="s7-list">
-      <div class="ag-li" id="s7-l1"><b>🔑</b>AI ko prod ki chaabi nahi<small>least privilege</small></div>
-      <div class="ag-li" id="s7-l2"><b>🧪</b>Dev ≠ Prod DB<small>alag rakho</small></div>
-      <div class="ag-li" id="s7-l3"><b>💾</b>Backup khud test karo<small>restore drill</small></div>
-      <div class="ag-li" id="s7-l4"><b>📅</b>Friday deploy? Mat karo 😅<small>please</small></div>
-    </div>
+    <div class="bk-tag" style="border-color:#2fe39a !important;color:#2fe39a !important">Sabak</div>
+    <div class="ct-count"><small id="s7-cl">Prod</small><b id="s7-cv">SAFE ✓</b></div>
+    <div class="bk-h vt-h" id="s7-h1" style=opacity:1>Sabak 📌</div>
+    <div class="vc-card big" id="s7-l1" style="--c:#2fe39a"><i>🔑</i><div><b>SABAK 1 / 4</b><span>AI ko prod ki chaabi nahi</span><small>least privilege</small></div></div>
+    <div class="vc-card big" id="s7-l2" style="--c:#2fe39a"><i>🧪</i><div><b>SABAK 2 / 4</b><span>Dev ≠ Prod DB</span><small>alag rakho</small></div></div>
+    <div class="vc-card big" id="s7-l3" style="--c:#2fe39a"><i>💾</i><div><b>SABAK 3 / 4</b><span>Backup khud test karo</span><small>restore drill</small></div></div>
+    <div class="vc-card big" id="s7-l4" style="--c:#2fe39a"><i>📅</i><div><b>SABAK 4 / 4</b><span>Friday deploy? Mat karo 😅</span><small>please</small></div></div>
+    <div id="s7-dk" style="position:absolute;inset:0;z-index:5;opacity:0;background:radial-gradient(ellipse 760px 330px at 540px 990px, rgba(2,6,16,.94) 0%, rgba(2,6,16,.86) 55%, rgba(2,6,16,0) 100%)"></div>
     <div class="v-outro" data-hold>
       <div class="lc-thanks" id="s7-thanks">Thanks for watching!</div>
       <div class="lc-sub" id="s7-sub">Subscribe to <b>@dsalgo_ai</b> for more such videos</div>
@@ -27,27 +26,15 @@
     (function () {
       const { T } = window.__hyperframes.getVariables();
       const tl = gsap.timeline({ paused: true });
-      // cues: sabak 0 · chaabi 2.36 · dev/prod 3.8 · backup 6.56 · Friday deploy 9.16 · videos 11.04 · subscribe 13.92
-      tl.fromTo("#s7-h", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.25 }, 0.05);
-      tl.fromTo("#s7-list", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.25 }, 0.3);
-      const L = [["#s7-l1", 1.0], ["#s7-l2", 3.8], ["#s7-l3", 6.5], ["#s7-l4", 9.1]];
-      tl.to(["#s7-h", "#s7-list"], { opacity: 0, duration: 0.3 }, 10.8);
+      tl.to("#s7-h1", { opacity: 0, duration: 0.15 }, 10.7);
+      // cues: chaabi 2.36 · dev/prod 3.8 · backup 6.56 · Friday deploy 9.16 · videos 11.04 · subscribe 13.92
+      [["#s7-l1", 1.0, 3.7], ["#s7-l2", 3.8, 6.4], ["#s7-l3", 6.5, 9.0], ["#s7-l4", 9.1, 10.7]].forEach(([s, a, b]) => {
+        tl.fromTo(s, { opacity: 0, y: 24, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.25, ease: "back.out(1.6)" }, a); tl.to(s, { opacity: 0, duration: 0.12 }, b); });
+      tl.to("#s7-dk", { opacity: 1, duration: 0.4 }, 10.9);
       LC.outro(tl, "s7", 11.0);
-      const W = VCWorld(document.getElementById("s7-c"));
-      const { C, db, bot, rohan, dash, signSet } = W;
-      W.lift(300);
-      const cam = CamPath([[0, [0, 2.0, 6.2], [0, 1.1, 0.4], 42], [10.8, [0, 2.6, 7.4], [0, 1.2, 0], 44], [17.3, [0, 6.5, 12.5], [0, 0.6, 0], 46]]);
+      const V = Vault3D(document.getElementById("s7-c")), ov = document.getElementById("s7-ov"), cl = document.getElementById("s7-cl"), cv = document.getElementById("s7-cv");   // direction: assets/vaultshot.js
       LC.drive(tl, T, (t) => {
-        L.forEach(([s, a], i) => { const e = document.querySelector(s); const on = t >= a, next = L[i + 1] && t >= L[i + 1][1];
-          e.classList.toggle("on", on && !next); e.classList.toggle("done", !!next); });
-        const c = cam(t); C.cam(c.pos, c.look, c.fov);
-        W.base(t, { shadesOn: false });
-        signSet({ op: t < 10.8 ? 1 : 0, s: 1 });
-        db.set({ op: 1, k: 0, t, tint: "#2fbf8a" });
-        rohan.set({ x: -0.7, z: 0.95, ry: 0.15, armUp: t > 9.1 && t < 11 ? 0.6 : 0, talk: t < 10 ? 1 : 0, blink: (t % 3.1) < 0.12 ? 1 : 0 });
-        bot.set({ x: 0.5, z: 0.95, ry: -0.25, face: t > 9.1 ? "happy" : "idle", armUp: t > 1 && t < 3.6 ? 0.9 : 0, bob: 0.02 * Math.sin(t * 2.4) });
-        dash.set({ op: 0 }); dash.draw({ title: "✅ PROD · SAFE", count: "1,00,000", tint: "#2fbf8a", lines: [["🔑", "AI: read-only", "#2fbf8a"], ["🧪", "dev ≠ prod", "#2fbf8a"], ["💾", "backups tested", "#2fbf8a"]] });
-        C.rise(1); C.traffic(t + 130); C.render();
+        V.render(t, LessonShot(t));
       });
       window.__timelines["s7-lessons"] = tl;
     })();

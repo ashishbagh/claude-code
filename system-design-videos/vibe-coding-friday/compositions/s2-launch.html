@@ -1,72 +1,49 @@
 <template>
   <style>
-    #root { position: absolute; inset: 0; }
-    .s2-h { top: 410px; font-size: 64px; opacity: 0; }
-    #s2-h1 { opacity: 1; }
-    #s2-chk { top: 540px; }
+    #root { position: absolute; inset: 0; background: #020412; }
+    #s2-chk { top: 510px; }
   </style>
   <div id="root" data-composition-id="s2-launch" data-width="1080" data-height="1920"
        data-composition-variables='[{"id":"T","type":"number","label":"Scene length (s)","default":15.24},{"id":"S","type":"number","label":"Narration length (s)","default":14.84}]'>
     <canvas class="ct-city" id="s2-c"></canvas>
-    <div class="ct-dim"></div>
+    <div class="vt-shade"></div>
     <div id="s2-ov"></div>
     <div class="v-top"><span class="lc-badge">Story</span><span class="v-name">Vibe Coding</span></div>
-    <div class="bk-tag">The launch</div>
+    <div class="bk-tag" style="border-color:#22d3ee !important;color:#22d3ee !important">The launch</div>
     <div class="ct-count"><small id="s2-cl">Friday</small><b id="s2-cv">5:00 PM</b></div>
-    <div class="bk-h s2-h" id="s2-h1">Milo <em>Rohan</em> se 😎</div>
-    <div class="bk-h s2-h" id="s2-h2">Na test, na review…</div>
-    <div class="bk-h s2-h" id="s2-h3">🚀 Friday launch → <em>VIRAL!</em></div>
+    <div class="bk-h vt-h" id="s2-h1" style=opacity:1>Milo <em>Rohan</em> se 😎</div>
+    <div class="bk-h vt-h" id="s2-h2">Na test, na review…</div>
+    <div class="bk-h vt-h" id="s2-h3">🚀 Friday launch → <em>VIRAL!</em></div>
+    <div class="bk-h vt-h" id="s2-h4">Users 🔥</div>
     <div class="vc-check" id="s2-chk">
       <div id="s2-k1" style="--c:#f2594b"><b>✕</b>Tests</div>
       <div id="s2-k2" style="--c:#f2594b"><b>✕</b>Review</div>
       <div id="s2-k3" style="--c:#2fbf8a"><b>✓</b>Bas vibes ✨</div>
     </div>
+    <div class="vt-num" id="s2-n">0</div>
   </div>
   <script>
     (function () {
       const { T } = window.__hyperframes.getVariables();
       const tl = gsap.timeline({ paused: true });
-      // cues: Rohan 0.56 · vibe coding 2.88 · app 4.36 · na test 5.28 · review 6.24 · vibes 7.36 · launch 8.84 · viral 10.08 · sau 11.28 · das hazaar 12.52 · ek lakh 13.68
-      [["#s2-h1", 0, 5.1], ["#s2-h2", 5.2, 8.3], ["#s2-h3", 8.4, 99]].forEach(([s, a, b]) => {
-        if (a > 0) tl.fromTo(s, { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.25 }, a);
-        if (b < 99) tl.to(s, { opacity: 0, duration: 0.2 }, b);
-      });
+      tl.to("#s2-h1", { opacity: 0, duration: 0.15 }, 5.1);
+      tl.fromTo("#s2-h2", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.25 }, 5.2);
+      tl.to("#s2-h2", { opacity: 0, duration: 0.15 }, 8.3);
+      tl.fromTo("#s2-h3", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.25 }, 8.4);
+      tl.to("#s2-h3", { opacity: 0, duration: 0.15 }, 11.15);
+      tl.fromTo("#s2-h4", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.25 }, 11.25);
+      // cues: Rohan 0.56 · vibe coding 2.88 · na test 5.28 · review 6.24 · vibes 7.36 · launch 8.84 · viral 10.08 · sau 11.28 · das hazaar 12.52 · ek lakh 13.68
       [["#s2-k1", 5.3], ["#s2-k2", 6.2], ["#s2-k3", 7.3]].forEach(([s, a]) => tl.fromTo(s, { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.22, ease: "back.out(1.8)" }, a));
-      tl.to("#s2-chk", { opacity: 0, duration: 0.25 }, 8.3);
-      const W = VCWorld(document.getElementById("s2-c"));
-      const { C, rohan, bot, dash, icons, fw, lap } = W;
-      const ov = document.getElementById("s2-ov");
-      const tR = AGX.tag(ov, "👨‍💻 <b>ROHAN</b>", "#ffc83d", "30px"), tA = AGX.tag(ov, "🤖 <b>AI AGENT</b>", "#5ef0ff", "28px");
-      W.lift(280);
-      const cam = CamPath([
-        [0, [-0.1, 1.65, 4.9], [-0.1, 0.9, 0.8], 40],
-        [4.8, [-0.1, 1.7, 5.0], [-0.1, 0.9, 0.7], 40],
-        [8.3, [0, 2.0, 5.6], [0, 1.2, 0], 42],
-        [10.2, [0, 2.3, 5.6], [0, 1.6, -0.6], 44],
-        [15.3, [0, 2.35, 5.9], [0, 1.6, -0.7], 44],
-      ]);
-      const cv = document.getElementById("s2-cv"), cl = document.getElementById("s2-cl");
-      const users = (t) => t < 11.28 ? 0 : t < 12.52 ? 100 : t < 13.68 ? 10000 : 100000;
+      tl.to("#s2-chk", { opacity: 0, duration: 0.2 }, 8.3);
+      [11.28, 12.52, 13.68].forEach((a) => tl.fromTo("#s2-n", { opacity: 1, scale: 1.3 }, { opacity: 1, scale: 1, duration: 0.3, ease: "power3.out", immediateRender: false }, a));
+      const V = Vault3D(document.getElementById("s2-c")), ov = document.getElementById("s2-ov"), cl = document.getElementById("s2-cl"), cv = document.getElementById("s2-cv");   // direction: assets/vaultshot.js
+      const tR = AGX.tag(ov, "👨‍💻 <b>ROHAN</b>", "#ffc83d", "30px"), tA = AGX.tag(ov, "🤖 <b>AI AGENT</b>", "#5ef0ff", "28px"), num = document.getElementById("s2-n");
       LC.drive(tl, T, (t) => {
-        const c = cam(t); C.cam(c.pos, c.look, c.fov);
-        W.base(t, { shadesOn: true });
-        const cheer = t > 10.1;
-        rohan.set({ x: -0.7, z: 0.95, ry: 0.15, armUp: cheer ? 0.8 + 0.2 * Math.sin(t * 10) : 0, reach: t > 2.8 && t < 8.3 ? 0.7 + 0.15 * Math.sin(t * 16) : 0, talk: t < 2 ? 1 : 0,
-          blink: (t % 3.1) < 0.12 ? 1 : 0, y: cheer ? 0.06 * Math.abs(Math.sin(t * 8)) : 0 });
-        bot.set({ x: 0.5, z: 0.95, ry: -0.25, face: cheer ? "happy" : t > 2.8 ? "think" : "idle", wave: t > 1.9 && t < 3.4 ? t : 0, hop: cheer ? t * 1.6 : 0, bob: 0.02 * Math.sin(t * 2.4) });
-        lap("code");
-        AGX.pin(C, tR, -0.7, 0.02, 1.1, LC.prog(t, 0.5, 0.25) * (1 - LC.prog(t, 8.2, 0.3)));
-        AGX.pin(C, tA, 0.5, 0.02, 1.1, LC.prog(t, 1.9, 0.25) * (1 - LC.prog(t, 8.2, 0.3)));
-        const ru = LC.prog(t, 8.8, 1.4);
-        icons.rocket.set({ op: ru > 0 && ru < 1 ? 1 : 0, x: -0.4 + ru * 0.6, y: 1.0 + ru * 3.4, z: 0.25 - ru * 1.4, s: 1.3 });
-        const u = users(t);
-        dash.set({ op: 0, y: 1.95, s: 0.62, tint: "#2fbf8a" });
-        dash.draw({ title: "🚀 LIVE · USERS", count: u.toLocaleString("en-IN"), tint: "#2fbf8a",
-          lines: [["📈", u ? "signups pouring in" : "launch…", "#2fbf8a"], ["🔥", u >= 10000 ? "trending #1" : "…", "#ffc83d"], ["⭐", u >= 100000 ? "1 lakh users!" : "", "#ff7ab8"]].slice(0, u ? 3 : 1) });
-        fw.forEach((f, i) => f(LC.prog(t, 13.7 + i * 0.25, 1.3)));
-        icons.party.set({ op: LC.prog(t, 13.7, 0.2), x: -0.7, y: 1.95 + 0.05 * Math.sin(t * 6), z: 0.95, s: 1.3 });
-        if (t < 8.4) { BK.set(cl, "Friday"); BK.set(cv, t < 8 ? "5:00 PM" : "5:30 PM"); } else { BK.set(cl, "Users"); BK.set(cv, u.toLocaleString("en-IN")); }
-        C.rise(1); C.traffic(t + 30); C.render();
+        const shot = LaunchShot(t); V.render(t, shot);
+        AGX.pin(V, tR, -0.72, 1.42, 3.0, LC.prog(t, 0.5, 0.25) * (1 - LC.prog(t, 4.9, 0.2)));
+        AGX.pin(V, tA, 0.66, 1.62, 3.0, LC.prog(t, 1.9, 0.25) * (1 - LC.prog(t, 4.9, 0.2)));
+        BK.set(num, shot.count.toLocaleString("en-IN"));
+        BK.set(cl, t < 11.2 ? "Friday" : "Users"); BK.set(cv, t < 8.4 ? "5:00 PM" : t < 11.2 ? "5:30 PM" : shot.count.toLocaleString("en-IN"));
       });
       window.__timelines["s2-launch"] = tl;
     })();

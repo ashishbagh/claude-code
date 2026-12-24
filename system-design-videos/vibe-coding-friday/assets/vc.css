@@ -44,3 +44,9 @@
 .vc-quote small { display: block; margin-top: 12px; color: #9fb0d8; font: 700 24px var(--mono); letter-spacing: 0.12em; }
 .vc-clock { position: absolute; left: 72px; top: 400px; z-index: 6; padding: 8px 20px; border-radius: 12px; background: rgba(8, 13, 32, 0.9);
   border: 2px solid #ffc83d; color: #ffc83d; font: 800 40px var(--mono); }
+
+/* vault scenes */
+.vt-shade { position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(180deg, rgba(2,4,12,.82) 0%, rgba(2,4,12,.5) 22%, rgba(2,4,12,0) 34%, rgba(2,4,12,0) 60%, rgba(2,4,12,.42) 69%, rgba(2,4,12,.35) 100%); }
+.vt-h { top: 410px; font-size: 64px; opacity: 0; }
+.vt-num { position: absolute; left: 60px; right: 60px; top: 500px; z-index: 6; text-align: center; color: #fff; font: 900 170px/1 var(--font); letter-spacing: -0.04em; font-variant-numeric: tabular-nums; text-shadow: 0 8px 40px #000, 0 0 60px rgba(80,170,255,.7); opacity: 0; }
+.vc-card.big { top: 510px; padding: 26px 30px; background: rgba(4, 8, 20, 0.86); } .vc-card.big span { font-size: 50px; } .vc-card.big i { font-size: 76px; width: 92px; } .vc-card.big b { font-size: 30px; } .vc-card.big small { font-size: 28px; }
