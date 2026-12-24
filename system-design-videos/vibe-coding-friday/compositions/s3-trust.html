@@ -1,0 +1,67 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    .s3-h { top: 410px; font-size: 64px; opacity: 0; }
+    #s3-h1 { opacity: 1; }
+  </style>
+  <div id="root" data-composition-id="s3-trust" data-width="1080" data-height="1920"
+       data-composition-variables='[{"id":"T","type":"number","label":"Scene length (s)","default":11.32},{"id":"S","type":"number","label":"Narration length (s)","default":10.92}]'>
+    <canvas class="ct-city" id="s3-c"></canvas>
+    <div class="ct-dim"></div>
+    <div id="s3-ov"></div>
+    <div class="v-top"><span class="lc-badge">Story</span><span class="v-name">Vibe Coding</span></div>
+    <div class="bk-tag">Code freeze</div>
+    <div class="ct-count"><small>Users</small><b>1,00,000</b></div>
+    <div class="bk-h s3-h" id="s3-h1">Rohan <em>khush</em> 🥳</div>
+    <div class="bk-h s3-h" id="s3-h2">Code <em>FREEZE</em> 🔒</div>
+    <div class="bk-h s3-h" id="s3-h3">Rohan chala <em>Goa</em> 🏖️</div>
+    <div class="bk-h s3-h" id="s3-h4">AI: <em>"Trust me"</em> 😎</div>
+  </div>
+  <script>
+    (function () {
+      const { T } = window.__hyperframes.getVariables();
+      const tl = gsap.timeline({ paused: true });
+      // cues: khush 0.56 · bola 2.68 · bhai 3.44 · code freeze 4.04 · production 5.08 · haath mat 5.48 · Goa 6.72 · AI bola 8.08 · bilkul boss 9.2 · trust me 10.32
+      [["#s3-h1", 0, 3.9], ["#s3-h2", 4.0, 6.6], ["#s3-h3", 6.7, 8.0], ["#s3-h4", 8.1, 99]].forEach(([s, a, b]) => {
+        if (a > 0) tl.fromTo(s, { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.25 }, a);
+        if (b < 99) tl.to(s, { opacity: 0, duration: 0.2 }, b);
+      });
+      const W = VCWorld(document.getElementById("s3-c"));
+      const { C, rohan, bot, dash, icons, suit, signSet } = W;
+      const ov = document.getElementById("s3-ov");
+      const b1 = BK.div("vc-bub", "Bhai, code freeze hai 🔒", ov), b2 = BK.div("vc-bub", "Production ko <b>haath mat</b> lagana! 🙅", ov);
+      const b3 = BK.div("vc-bub bot", "Bilkul boss,<br><b>trust me</b> 😎👍", ov);
+      const tG = AGX.tag(ov, "✈️ <b>GOA</b>", "#ffc83d", "30px");
+      W.lift(280);
+      const cam = CamPath([
+        [0, [-0.1, 1.65, 4.9], [-0.1, 0.9, 0.8], 40],
+        [6.4, [-0.1, 1.65, 4.9], [-0.1, 0.9, 0.8], 40],
+        [7.8, [-0.6, 2.0, 5.4], [-1.2, 0.9, 1.4], 44],
+        [8.4, [0.5, 1.6, 4.2], [0.5, 0.95, 0.9], 38],
+        [11.4, [0.55, 1.6, 4.0], [0.55, 0.95, 0.9], 36],
+      ]);
+      LC.drive(tl, T, (t) => {
+        const c = cam(t); C.cam(c.pos, c.look, c.fov);
+        W.base(t, { shadesOn: true });
+        const wk = LC.prog(t, 6.8, 1.8);
+        const rx = -0.7 - 2.4 * wk, rz = 0.95 + 1.6 * wk;
+        rohan.set({ x: rx, z: rz, ry: wk > 0 ? -2.2 : 0.35, walk: wk > 0 && wk < 1 ? t * 1.8 : 0, talk: t > 3.3 && t < 6.5 ? 1 : 0, vis: wk < 0.98,
+          armUp: t > 4.0 && t < 5.0 ? 0.5 : 0, blink: (t % 3.1) < 0.12 ? 1 : 0 });
+        suit.visible = t > 6.2 && wk < 0.98; suit.position.set(rx + 0.3, 0.1, rz - 0.15); suit.scale.setScalar(0.6);
+        signSet({ op: 1, s: AGX.pop(t, 4.0, 0.35) });
+        bot.set({ x: 0.5, z: 0.95, ry: t > 8 ? 0 : -0.5, face: t > 9.1 ? "happy" : "idle", armUp: t > 9.2 ? 0.95 : 0, tilt: t > 10.3 ? 0.18 : 0, bob: 0.02 * Math.sin(t * 2.4) });
+        const p1 = C.project(-0.7, 1.5, 0.95);
+        b1.style.left = p1.x + "px"; b1.style.top = Math.max(640, p1.y) + "px"; b1.style.opacity = LC.prog(t, 3.4, 0.2) * (1 - LC.prog(t, 5.0, 0.2));
+        b2.style.left = p1.x + 60 + "px"; b2.style.top = Math.max(640, p1.y) + "px"; b2.style.opacity = LC.prog(t, 5.05, 0.2) * (1 - LC.prog(t, 6.6, 0.2));
+        const p3 = C.project(0.5, 1.6, 0.95);
+        b3.style.left = p3.x + "px"; b3.style.top = Math.max(640, p3.y) + "px"; b3.style.opacity = LC.prog(t, 9.1, 0.2);
+        AGX.pin(C, tG, rx, 0.02, rz + 0.15, LC.prog(t, 6.7, 0.25) * (1 - LC.prog(t, 8.2, 0.3)));
+        icons.plane.set({ op: wk > 0.5 && wk < 1 ? 1 : 0, x: rx - 0.3 + wk, y: 2.2 + wk * 1.2, z: rz - 0.8, s: 1.4 });
+        dash.set({ op: 1, y: 2.35, tint: "#2fbf8a" });
+        dash.draw({ title: "🚀 LIVE · USERS", count: "1,00,000", tint: "#2fbf8a", lines: [["🔒", "code freeze: ON", "#5ef0ff"], ["👤", "owner: away (Goa)", "#ffc83d"]] });
+        C.rise(1); C.traffic(t + 50); C.render();
+      });
+      window.__timelines["s3-trust"] = tl;
+    })();
+  </script>
+</template>

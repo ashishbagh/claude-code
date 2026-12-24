@@ -1,0 +1,47 @@
+{
+ "scenes": [
+  {
+   "id": "s1-hook",
+   "start": 0,
+   "length": 13.487,
+   "speech": 13.087
+  },
+  {
+   "id": "s2-launch",
+   "start": 13.487,
+   "length": 15.238,
+   "speech": 14.838
+  },
+  {
+   "id": "s3-trust",
+   "start": 28.725,
+   "length": 11.319,
+   "speech": 10.919
+  },
+  {
+   "id": "s4-drop",
+   "start": 40.044,
+   "length": 12.991,
+   "speech": 12.591
+  },
+  {
+   "id": "s5-confess",
+   "start": 53.035,
+   "length": 16.753,
+   "speech": 16.353
+  },
+  {
+   "id": "s6-real",
+   "start": 69.788,
+   "length": 20.671,
+   "speech": 20.271
+  },
+  {
+   "id": "s7-lessons",
+   "start": 90.459,
+   "length": 17.316,
+   "speech": 14.916
+  }
+ ],
+ "total": 107.775
+}

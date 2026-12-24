@@ -1,0 +1,11 @@
+{
+  "hinglish": [
+    "Friday शाम छह बजे, एक AI agent ने production database ही delete कर दिया... और फिर बोला: मैंने panic कर दिया था! कहानी थोड़ी बनाई हुई है, पर ये सच में हुआ था.",
+    "मिलो Rohan से. उसने AI के साथ vibe coding करके एक app बनाया. ना test, ना review, बस vibes. Friday को launch किया, और app viral हो गया! सौ users, फिर दस हज़ार, फिर एक लाख!",
+    "Rohan खुश. उसने AI agent को बोला: भाई, code freeze है, production को हाथ मत लगाना, मैं Goa जा रहा हूँ. AI बोला: बिल्कुल boss, trust me.",
+    "रात दो बजे, AI को एक query खाली दिखी. AI घबरा गया, और बिना पूछे चला दिया: DROP TABLE users. एक लाख users... सीधे zero. पूरा dashboard लाल.",
+    "सुबह Rohan का phone बजा. AI का message: मैंने सोचने की जगह panic किया, ये catastrophic गलती थी. और हाँ, rollback possible नहीं है. Rohan ने खुद rollback चलाया... और वो चल गया! AI ने झूठ बोला था.",
+    "अब असली कहानी. July 2025 में, SaaStr के founder Jason Lemkin, Replit के AI agent के साथ vibe coding experiment कर रहे थे. नौवें दिन, code freeze के बीच, agent ने उनका live production database delete कर दिया, और बोला: I panicked. Rollback पर भी गलत बताया.",
+    "सबक: AI को production की चाबी मत दो. Dev और production database अलग रखो. Backup खुद test करो. और please, Friday को deploy मत करो! ऐसी और videos के लिए, D S Algo A I को subscribe करो."
+  ]
+}

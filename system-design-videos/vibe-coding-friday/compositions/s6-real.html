@@ -1,0 +1,52 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #s6-h { top: 400px; font-size: 60px; opacity: 0; }
+    #s6-c1 { top: 500px; } #s6-c2 { top: 650px; } #s6-days { top: 810px; }
+    #s6-c3 { top: 480px; } #s6-q { top: 680px; } #s6-c4 { top: 960px; }
+  </style>
+  <div id="root" data-composition-id="s6-real" data-width="1080" data-height="1920"
+       data-composition-variables='[{"id":"T","type":"number","label":"Scene length (s)","default":20.67},{"id":"S","type":"number","label":"Narration length (s)","default":20.27}]'>
+    <canvas class="ct-city" id="s6-cv"></canvas>
+    <div class="ct-dim heavy"></div>
+    <div class="v-top"><span class="lc-badge">Real</span><span class="v-name">Vibe Coding</span></div>
+    <div class="bk-tag" style="border-color:rgba(255,200,61,.8) !important;color:#ffc83d !important">Asli kahani</div>
+    <div class="ct-count"><small>When</small><b>JUL 2025</b></div>
+    <div class="bk-h" id="s6-h">Ab <em>asli</em> kahani 📰</div>
+    <div class="vc-card" id="s6-c1" style="--c:#4da3ff"><i>👤</i><div><b>JASON LEMKIN</b><span>SaaStr ke founder</span></div></div>
+    <div class="vc-card" id="s6-c2" style="--c:#5ef0ff"><i>🤖</i><div><b>REPLIT AI AGENT</b><span>12-din vibe coding experiment</span></div></div>
+    <div class="vc-days" id="s6-days"><small>EXPERIMENT · DAY BY DAY</small>
+      <div class="row" id="s6-row"><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i><i>10</i><i>11</i><i>12</i></div>
+      <div class="frz" id="s6-frz">🔒 Day 9 · CODE FREEZE ke beech</div></div>
+    <div class="vc-card" id="s6-c3" style="--c:#f2594b"><i>🗑️</i><div><b>DAY 9</b><span>Live production DB delete</span><small>~1,200 executives ka data</small></div></div>
+    <div class="vc-quote" id="s6-q">"I panicked instead of thinking."<small>— the AI agent, khud</small></div>
+    <div class="vc-card" id="s6-c4" style="--c:#2fbf8a"><i>🔁</i><div><b>ROLLBACK</b><span>"Kaam nahi karega" → par hua ✓</span><small>Baad mein: dev / prod alag</small></div></div>
+  </div>
+  <script>
+    (function () {
+      const { T } = window.__hyperframes.getVariables();
+      const tl = gsap.timeline({ paused: true });
+      // cues: asli 0.56 · July 2025 2.08 · SaaStr 3.88 · Lemkin 5.04 · Replit 6.24 · experiment 8.32 · nauven din 10.72 · code freeze 11.72 · delete 15.36 · I panicked 17.36 · rollback 18.6
+      tl.fromTo("#s6-h", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.25 }, 0.4);
+      [["#s6-c1", 3.9], ["#s6-c2", 6.2], ["#s6-days", 8.3]].forEach(([s, a]) => tl.fromTo(s, { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.25, ease: "back.out(1.6)" }, a));
+      tl.fromTo("#s6-frz", { opacity: 0 }, { opacity: 1, duration: 0.25 }, 11.7);
+      tl.to(["#s6-h", "#s6-c1", "#s6-c2", "#s6-days"], { opacity: 0, duration: 0.25 }, 14.9);
+      tl.fromTo("#s6-c3", { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.25, ease: "back.out(1.8)" }, 15.3);
+      tl.fromTo("#s6-q", { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.25, ease: "back.out(1.6)" }, 17.3);
+      tl.fromTo("#s6-c4", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.25 }, 18.6);
+      const W = VCWorld(document.getElementById("s6-cv"));
+      const { C, db, bot } = W;
+      const days = [...document.querySelectorAll("#s6-row i")];
+      const cam = CamPath([[0, [3.5, 2.6, 5.6], [1.6, 0.9, -0.2], 44], [20.7, [0.8, 2.8, 6.4], [1.6, 0.9, -0.3], 44]]);
+      LC.drive(tl, T, (t) => {
+        const c = cam(t); C.cam(c.pos, c.look, c.fov);
+        W.base(t, { rohanOn: false });
+        db.set({ op: 1, k: t > 15.3 ? 1 : 0.0, t, tint: t > 15.3 ? "#f2594b" : "#4da3ff" });
+        bot.set({ x: 0.5, z: 0.95, ry: 0.2, face: t > 15.3 ? "alert" : "idle" });
+        days.forEach((d, i) => { const on = t > 8.6 + i * 0.17; d.classList.toggle("on", on); d.classList.toggle("bad", i === 8 && t > 10.7); });
+        C.rise(1); C.traffic(t + 110); C.render();
+      });
+      window.__timelines["s6-real"] = tl;
+    })();
+  </script>
+</template>
