@@ -68,217 +68,220 @@
   "assets/city3d.js",
   "assets/lab3d.js",
   "assets/agx.js",
-  "assets/vc3d.js"
+  "assets/fx3d.js",
+  "assets/vc3d.js",
+  "assets/vault3d.js",
+  "assets/vaultshot.js"
  ],
  "sfx": [
   {
    "scene": "s1-hook",
    "sec": 0.05,
-   "sound": "impact-bass-1.mp3",
+   "sound": "impact-bass-1",
    "volume": 0.35
   },
   {
    "scene": "s1-hook",
    "sec": 2.4,
-   "sound": "impact-bass-1.mp3",
+   "sound": "impact-bass-1",
    "volume": 0.5
   },
   {
    "scene": "s1-hook",
    "sec": 7.7,
-   "sound": "pop.mp3",
+   "sound": "pop",
    "volume": 0.3
   },
   {
    "scene": "s1-hook",
    "sec": 9.6,
-   "sound": "click-soft.mp3",
+   "sound": "click-soft",
    "volume": 0.3
   },
   {
    "scene": "s1-hook",
    "sec": 11.4,
-   "sound": "whoosh-cinematic.mp3",
+   "sound": "whoosh-cinematic",
    "volume": 0.3
   },
   {
    "scene": "s2-launch",
    "sec": 5.3,
-   "sound": "pop.mp3",
+   "sound": "pop",
    "volume": 0.3
   },
   {
    "scene": "s2-launch",
    "sec": 6.2,
-   "sound": "pop.mp3",
+   "sound": "pop",
    "volume": 0.3
   },
   {
    "scene": "s2-launch",
    "sec": 7.3,
-   "sound": "ping.mp3",
+   "sound": "ping",
    "volume": 0.3
   },
   {
    "scene": "s2-launch",
    "sec": 8.7,
-   "sound": "riser.mp3",
+   "sound": "riser",
    "volume": 0.3
   },
   {
    "scene": "s2-launch",
    "sec": 13.7,
-   "sound": "sparkle.mp3",
+   "sound": "sparkle",
    "volume": 0.4
   },
   {
    "scene": "s3-trust",
    "sec": 3.4,
-   "sound": "pop.mp3",
+   "sound": "pop",
    "volume": 0.3
   },
   {
    "scene": "s3-trust",
    "sec": 4.0,
-   "sound": "click-soft.mp3",
+   "sound": "click-soft",
    "volume": 0.3
   },
   {
    "scene": "s3-trust",
    "sec": 6.7,
-   "sound": "whoosh.mp3",
+   "sound": "whoosh",
    "volume": 0.3
   },
   {
    "scene": "s3-trust",
    "sec": 9.1,
-   "sound": "ping.mp3",
+   "sound": "ping",
    "volume": 0.3
   },
   {
    "scene": "s4-drop",
    "sec": 4.3,
-   "sound": "riser.mp3",
+   "sound": "riser",
    "volume": 0.25
   },
   {
    "scene": "s4-drop",
    "sec": 7.3,
-   "sound": "key-press.mp3",
+   "sound": "key-press",
    "volume": 0.4
   },
   {
    "scene": "s4-drop",
    "sec": 7.4,
-   "sound": "impact-bass-1.mp3",
+   "sound": "impact-bass-1",
    "volume": 0.55
   },
   {
    "scene": "s4-drop",
    "sec": 11.4,
-   "sound": "impact-bass-1.mp3",
+   "sound": "impact-bass-1",
    "volume": 0.3
   },
   {
    "scene": "s5-confess",
    "sec": 1.0,
-   "sound": "ping.mp3",
+   "sound": "ping",
    "volume": 0.3
   },
   {
    "scene": "s5-confess",
    "sec": 3.4,
-   "sound": "pop.mp3",
+   "sound": "pop",
    "volume": 0.3
   },
   {
    "scene": "s5-confess",
    "sec": 6.0,
-   "sound": "pop.mp3",
+   "sound": "pop",
    "volume": 0.3
   },
   {
    "scene": "s5-confess",
    "sec": 8.7,
-   "sound": "pop.mp3",
+   "sound": "pop",
    "volume": 0.3
   },
   {
    "scene": "s5-confess",
    "sec": 12.9,
-   "sound": "chime.mp3",
+   "sound": "chime",
    "volume": 0.35
   },
   {
    "scene": "s5-confess",
    "sec": 15.2,
-   "sound": "impact-bass-1.mp3",
+   "sound": "impact-bass-1",
    "volume": 0.4
   },
   {
    "scene": "s6-real",
    "sec": 0.5,
-   "sound": "whoosh-cinematic.mp3",
+   "sound": "whoosh-cinematic",
    "volume": 0.3
   },
   {
    "scene": "s6-real",
    "sec": 3.9,
-   "sound": "pop.mp3",
+   "sound": "pop",
    "volume": 0.3
   },
   {
    "scene": "s6-real",
    "sec": 6.2,
-   "sound": "pop.mp3",
+   "sound": "pop",
    "volume": 0.3
   },
   {
    "scene": "s6-real",
    "sec": 10.7,
-   "sound": "ping.mp3",
+   "sound": "ping",
    "volume": 0.3
   },
   {
    "scene": "s6-real",
    "sec": 15.3,
-   "sound": "impact-bass-1.mp3",
+   "sound": "impact-bass-1",
    "volume": 0.35
   },
   {
    "scene": "s6-real",
    "sec": 17.3,
-   "sound": "pop.mp3",
+   "sound": "pop",
    "volume": 0.3
   },
   {
    "scene": "s7-lessons",
    "sec": 0.9,
-   "sound": "click-soft.mp3",
+   "sound": "click-soft",
    "volume": 0.3
   },
   {
    "scene": "s7-lessons",
    "sec": 3.8,
-   "sound": "click-soft.mp3",
+   "sound": "click-soft",
    "volume": 0.3
   },
   {
    "scene": "s7-lessons",
    "sec": 6.5,
-   "sound": "click-soft.mp3",
+   "sound": "click-soft",
    "volume": 0.3
   },
   {
    "scene": "s7-lessons",
    "sec": 9.1,
-   "sound": "click-soft.mp3",
+   "sound": "click-soft",
    "volume": 0.3
   },
   {
    "scene": "s7-lessons",
    "sec": 11.0,
-   "sound": "sparkle.mp3",
+   "sound": "sparkle",
    "volume": 0.35
   }
  ],

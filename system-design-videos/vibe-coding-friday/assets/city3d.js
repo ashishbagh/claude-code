@@ -449,7 +449,7 @@ window.City3D = function (canvas, opts = {}) {
   const blockAt = (c, r) => [-half + RD / 2 + c * STEP + BL / 2, -half + RD / 2 + r * STEP + BL / 2];
   const cross = (i, j) => [-half + i * STEP, -half + j * STEP];
 
-  return { renderer, scene, camera, cam, render: () => renderer.render(scene, camera), project, pin, ring, beam, route, cell, dot, firework,
+  return { key, renderer, scene, camera, cam, render: () => renderer.render(scene, camera), project, pin, ring, beam, route, cell, dot, firework,
     person, scooter, car, store, house, flat, traffic, rise, blockAt, cross, STEP, BL, RD, half, N, halo, add };
 };
 

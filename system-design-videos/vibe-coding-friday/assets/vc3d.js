@@ -114,8 +114,12 @@ window.VCWorld = function (canvas, o = {}) {
     ROHAN: [-0.7, 0.95], BOT: [0.5, 0.95], DB: [2.55, -0.35], BEACH: [3.9, 4.2] };
   /** Shift the whole 3D picture up by px (subjects sit higher in the 9:16 frame). */
   api.lift = (px) => C.camera.setViewOffset(1080, 1920, 0, px, 1080, 1920);
+  // cinematic finish: scenes keep calling C.render(); per-frame extras (focus point, flash, chromatic shake) via api.shot
+  const fx = window.FX3D ? FX3D(C, o.fx) : null; api.fx = fx; api._t = 0; api.shot = {};
+  if (fx) C.render = () => { fx.render(api._t, api.shot); api.shot = {}; };
   /** Idle defaults every frame; scenes override. */
   api.base = (t, { rohanOn = true, botOn = true, shadesOn = false } = {}) => {
+    api._t = t;
     rohan.set({ x: -0.7, z: 0.95, ry: 0.15, vis: rohanOn, blink: (t % 3.1) < 0.12 ? 1 : 0 });
     shades.visible = shadesOn;
     bot.set({ x: 0.5, z: 0.95, ry: -0.25, vis: botOn, bob: 0.02 * Math.sin(t * 2.4), face: "idle" });
