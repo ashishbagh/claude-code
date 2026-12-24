@@ -1,0 +1,20 @@
+/* AI-agents wedding reel: hook + extra overlays (on top of ct.css night-city theme). Safe zone x 65–1015, y 269–1248. */
+.ag-big { position: absolute; left: 60px; right: 60px; text-align: center; color: #fff; font: 900 104px/1.02 var(--font); letter-spacing: -0.02em;
+  z-index: 6; text-shadow: 0 6px 30px rgba(0,0,0,0.95), 0 0 2px #000; }
+.ag-big em { font-style: normal; color: var(--acc); }
+.ag-big em.p { color: #ff7ab8; }
+.ag-mid { position: absolute; left: 72px; right: 72px; text-align: center; color: #fff; font: 900 76px/1.08 var(--font); z-index: 6; text-shadow: 0 6px 30px #000; opacity: 0; }
+.ag-mid em { font-style: normal; color: #ff7ab8; }
+.ag-src { position: absolute; left: 50%; transform: translateX(-50%); white-space: nowrap; z-index: 7; opacity: 0; padding: 14px 26px; border-radius: 14px;
+  background: rgba(8, 13, 32, 0.92); border: 2px solid rgba(255,255,255,0.8); color: #fff; font: 800 34px var(--font); }
+.ag-src small { color: #9fb0d8; font: 700 24px var(--mono); letter-spacing: 0.12em; margin-left: 10px; }
+.ag-list { position: absolute; left: 72px; right: 72px; z-index: 6; padding: 16px 26px; border-radius: 20px; opacity: 0;
+  background: rgba(10, 16, 40, 0.88); border: 2px solid rgba(47, 191, 138, 0.6); box-shadow: 0 0 30px rgba(47,191,138,0.15); }
+.ag-li { display: flex; align-items: center; gap: 18px; padding: 9px 0; color: rgba(255,255,255,0.4); font: 800 38px var(--font); border-bottom: 2px solid rgba(255,255,255,0.08); }
+.ag-li:last-child { border-bottom: 0; }
+.ag-li b { width: 54px; height: 54px; flex: 0 0 54px; border-radius: 14px; display: grid; place-items: center; background: rgba(255,255,255,0.08); color: rgba(255,255,255,0.5); font: 900 32px var(--mono); }
+.ag-li small { margin-left: auto; font: 700 26px var(--mono); color: rgba(159,176,216,0.5); }
+.ag-li.on { color: #fff; } .ag-li.on b { background: var(--good); color: #06221a; box-shadow: 0 0 20px rgba(47,191,138,0.6); } .ag-li.on small { color: #9fe8c8; }
+.ag-li.done { color: rgba(255,255,255,0.75); } .ag-li.done b { background: rgba(47,191,138,0.35); color: #dfffee; }
+.ag-tl { position: absolute; left: 72px; right: 72px; z-index: 6; display: flex; flex-direction: column; gap: 14px; }
+.ag-tl .bk-chip { opacity: 0; justify-content: flex-start; }
