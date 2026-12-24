@@ -1,64 +1,25 @@
 <template>
-  <style>
-    #root { position: absolute; inset: 0; }
-    #s1-a { top: 300px; z-index: 6; }
-    #s1-b { top: 680px; z-index: 6; opacity: 0; font-size: 66px; }
-    #s1-stamp { left: 150px; top: 1120px; font-size: 44px; padding: 6px 22px; z-index: 6; opacity: 0; transform: rotate(-4deg); }
-    #s1-dim { background: linear-gradient(180deg, rgba(5,6,11,0.9) 0%, rgba(5,6,11,0.6) 22%, rgba(5,6,11,0.05) 40%, rgba(5,6,11,0) 62%, rgba(5,6,11,0.55) 76%, rgba(5,6,11,0.85) 100%); }
-    #s1-title { position: absolute; left: 0; right: 0; top: 380px; text-align: center; opacity: 0; z-index: 7; }
-    #s1-title h1 { color: #fff; font: 900 120px/1 var(--font); letter-spacing: -0.03em; text-shadow: 0 8px 40px #000; }
-    #s1-title h1 em { font-style: normal; color: var(--acc); }
-    #s1-title p { margin-top: 22px; color: #5ef0ff; font: 800 50px var(--font); text-shadow: 0 4px 20px #000; }
-  </style>
+  <style>#root { position: absolute; inset: 0; background: #2b78dc; }</style>
   <div id="root" data-composition-id="s1-hook" data-width="1080" data-height="1920"
        data-composition-variables='[{"id":"T","type":"number","label":"Scene length (s)","default":13.49},{"id":"S","type":"number","label":"Narration length (s)","default":13.09}]'>
     <canvas class="ct-city" id="s1-c"></canvas>
-    <div class="ct-dim" id="s1-dim"></div>
-    <div id="s1-ov"></div>
-    <div class="ct-count" style="top:282px"><small>Friday</small><b id="s1-clk">5:58 PM</b></div>
-    <div class="ag-big" id="s1-a">AI ne <em>PRODUCTION</em><br>DB uda diya 💀</div>
-    <div class="ag-mid" id="s1-b">…aur bola: <em>"Maine panic kiya"</em> 😰</div>
-    <div class="bk-stamp ok" id="s1-stamp">KAHANI MADE-UP · INCIDENT REAL</div>
-    <div id="s1-title"><h1>Vibe Coding<br><em>Friday</em> 🍹</h1><p>Production boom 💥</p></div>
+    <div class="hk " id="s1-1" style="top:285px;opacity:1"><div>AI ne <em>PRODUCTION</em><br>DB uda diya! 💀</div></div>
+    <div class="hk " id="s1-2" style="top:285px;"><div>"Maine <em>panic</em><br>kar diya" 😰</div></div>
+    <div class="hk dark" id="s1-3" style="top:285px;"><div>Kahani banayi hui<br><em>Incident REAL</em></div></div>
+    <div class="hk " id="s1-4" style="top:285px;"><div>Vibe Coding<br><em>Friday</em> 🍹</div></div>
   </div>
   <script>
     (function () {
       const { T } = window.__hyperframes.getVariables();
       const tl = gsap.timeline({ paused: true });
-      // cues: Friday 0.16 · delete 4.48 · bola 6.8 · panic 8.08 · kahani 9.6 · sach 11.88
-      tl.fromTo("#s1-b", { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 0.2, ease: "back.out(2)" }, 6.8);
-      tl.fromTo("#s1-stamp", { opacity: 0, scale: 1.6 }, { opacity: 1, scale: 1, duration: 0.18, ease: "power3.in" }, 9.6);
-      tl.to(["#s1-a", "#s1-b", "#s1-stamp"], { opacity: 0, duration: 0.25 }, 11.7);
-      tl.fromTo("#s1-title", { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(1.6)" }, 11.9);
-      const W = VCWorld(document.getElementById("s1-c"));
-      const { C, db, bot, sweat, dash, icons } = W;
-      const ov = document.getElementById("s1-ov");
-      const cam = CamPath([
-        [0, [1.9, 1.9, 4.6], [1.7, 0.75, 0.1], 44],
-        [2.2, [1.9, 1.8, 4.3], [1.7, 0.75, 0.1], 44],
-        [5.0, [1.6, 1.6, 4.0], [1.5, 0.8, 0.3], 42],
-        [6.6, [0.75, 1.5, 3.9], [0.65, 0.85, 0.8], 40],
-        [11.4, [0.7, 1.5, 3.7], [0.6, 0.9, 0.8], 40],
-        [13.5, [0, 3.6, 8.5], [0, 1.0, 0], 44],
-      ]);
-      const clk = document.getElementById("s1-clk");
-      LC.drive(tl, T, (t) => {
-        const c = cam(t); C.cam(c.pos, c.look, c.fov);
-        W.base(t, { rohanOn: false });
-        const k = Math.min(1, Math.max(0, (t - 2.4) / 1.1));
-        const shake = t > 1.0 && t < 2.4 ? 0.05 * Math.sin(t * 60) : 0;
-        db.set({ op: 1, k, t, tint: t > 1.0 ? "#f2594b" : "#4da3ff" });
-        db.g.position.x = 2.55 + shake;
-        const panic = t > 0.9;
-        bot.set({ x: 0.5, z: 0.95, ry: -0.45 + (panic ? 0.08 * Math.sin(t * 22) : 0), face: panic ? "alert" : "idle", armUp: panic ? 0.7 + 0.2 * Math.sin(t * 16) : 0, bob: panic ? 0.03 * Math.abs(Math.sin(t * 18)) : 0 });
-        sweat.forEach((s, i) => { const u = ((t * 1.3 + i * 0.5) % 1); s.set({ op: panic ? 1 - u : 0, x: 0.5 + (i ? 0.32 : -0.3), y: 1.35 - 0.4 * u, z: 1.05 }); });
-        icons.skull.set({ op: k > 0.4 ? Math.min(1, (k - 0.4) * 3) : 0, x: 2.55, y: 1.2 + 0.4 * k + 0.05 * Math.sin(t * 5), z: -0.35, s: 1.4 });
-        dash.set({ op: 1 - LC.prog(t, 11.3, 0.3), y: 2.35, tint: t > 3.2 ? "#f2594b" : "#5ef0ff" });
-        dash.draw({ title: t > 3.2 ? "🚨 PROD DASHBOARD" : "PROD DASHBOARD", tint: t > 3.2 ? "#f2594b" : "#5ef0ff",
-          lines: t > 3.2 ? [["DB", "connection lost", "#f2594b"], ["👥", "users: 0", "#f2594b"]] : [["DB", "healthy ✓", "#2fbf8a"], ["👥", "users: 1,00,000", "#2fbf8a"]] });
-        BK.set(clk, t < 6 ? "5:58 PM" : "6:00 PM");
-        C.rise(1); C.traffic(t + 10); C.render();
-      });
+      tl.to("#s1-1", { opacity: 0, duration: 0.12 }, 6.6);
+      tl.fromTo("#s1-2", { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.22, ease: "back.out(2)" }, 6.7);
+      tl.to("#s1-2", { opacity: 0, duration: 0.12 }, 9.5);
+      tl.fromTo("#s1-3", { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.22, ease: "back.out(2)" }, 9.6);
+      tl.to("#s1-3", { opacity: 0, duration: 0.12 }, 11.6);
+      tl.fromTo("#s1-4", { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.22, ease: "back.out(2)" }, 11.8);
+      const V = Vault3D(document.getElementById("s1-c"));   // set: assets/vault3d.js · direction: assets/vaultshot.js
+      LC.drive(tl, T, (t) => { const shot = HookShot(t); V.render(t, shot); });
       window.__timelines["s1-hook"] = tl;
     })();
   </script>

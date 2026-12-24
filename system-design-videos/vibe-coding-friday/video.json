@@ -36,7 +36,7 @@
   "chaabi",
   "Friday"
  ],
- "cover_at": 2.6,
+ "cover_at": 2.2,
  "scenes": [
   "s1-hook",
   "s2-launch",
@@ -82,13 +82,13 @@
   },
   {
    "scene": "s1-hook",
-   "sec": 2.4,
+   "sec": 1.55,
    "sound": "impact-bass-1",
    "volume": 0.5
   },
   {
    "scene": "s1-hook",
-   "sec": 7.7,
+   "sec": 6.7,
    "sound": "pop",
    "volume": 0.3
   },
@@ -100,7 +100,7 @@
   },
   {
    "scene": "s1-hook",
-   "sec": 11.4,
+   "sec": 11.7,
    "sound": "whoosh-cinematic",
    "volume": 0.3
   },

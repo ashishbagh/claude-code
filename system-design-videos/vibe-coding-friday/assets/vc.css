@@ -44,3 +44,11 @@
 .vc-quote small { display: block; margin-top: 12px; color: #9fb0d8; font: 700 24px var(--mono); letter-spacing: 0.12em; }
 .vc-clock { position: absolute; left: 72px; top: 400px; z-index: 6; padding: 8px 20px; border-radius: 12px; background: rgba(8, 13, 32, 0.9);
   border: 2px solid #ffc83d; color: #ffc83d; font: 800 40px var(--mono); }
+
+/* clean studio scenes (vault3d light mode): one solid headline card, one thing to read at a time */
+.hk { position: absolute; left: 65px; right: 65px; z-index: 8; display: flex; justify-content: center; opacity: 0; }
+.hk > div { padding: 24px 40px 30px; border-radius: 34px; background: #fff; color: #0b2350; text-align: center; font: 900 98px/1.04 var(--font); letter-spacing: -0.03em; box-shadow: 0 18px 0 rgba(8, 32, 84, 0.28); }
+.hk em { font-style: normal; color: #e5382b; }
+.hk.dark > div { background: #0b2350; color: #fff; } .hk.dark em { color: #ffd23f; }
+.hk .mono { font: 800 62px/1.2 var(--mono); letter-spacing: -0.02em; } .hk .num { font: 900 190px/1 var(--font); letter-spacing: -0.04em; font-variant-numeric: tabular-nums; } .hk small { display: block; font: 800 46px/1.2 var(--font); letter-spacing: 0; opacity: 0.75; margin-top: 8px; }
+.ct-kara { width: fit-content; max-width: 850px; margin: 0 auto; right: 162px; padding: 12px 30px 16px; border-radius: 22px; background: rgba(8, 24, 60, 0.88); text-shadow: none; }
