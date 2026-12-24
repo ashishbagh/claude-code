@@ -2,3 +2,4 @@ node_modules
 .hyperframes
 out/raw.mp4
 out/work-*
+out/.raw*
