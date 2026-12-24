@@ -4,7 +4,7 @@
    - deterministic explosion in slow motion: every frame is a pure function of t
      const V = Vault3D(canvas); V.render(t, { boom: 7.45, cam, bot: {...}, ... })  */
 window.Vault3D = function (canvas, o = {}) {
-  const W = 1080, H = 1920, PI = Math.PI, Lt = o.light !== false;   // light = airy sky-blue hall, few props, one focal point
+  const W = 1080, H = 1920, PI = Math.PI, Lt = o.light === true, Cl = o.clean !== false;   // Lt = flat bright studio colours · Cl = few, large, simple props
   const rnd = (i) => { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
   const cl = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), sm = (x) => { x = cl(x); return x * x * (3 - 2 * x); };
   const prog = (t, a, d) => sm((t - a) / d);
@@ -71,11 +71,11 @@ window.Vault3D = function (canvas, o = {}) {
   // ---- database core ----
   const ped = Lt ? std(0xf4faff, 0.35, 0.05) : std(0x1b2233, 0.25, 0.95); [[1.75, 1.95, 0.16, 0.08], [1.35, 1.6, 0.2, 0.26]].forEach(([a, b, h, y]) => { const m = add(new THREE.Mesh(new THREE.CylinderGeometry(a, b, h, 40), ped)); m.position.y = y; });
   const pedR = [1.78, 1.4].map((r, i) => { const m = add(new THREE.Mesh(new THREE.TorusGeometry(r, 0.022, 6, 64), new THREE.MeshBasicMaterial({ fog: false }))); m.rotation.x = PI / 2; m.position.y = 0.17 + i * 0.2; return m; });
-  const COLS = Lt ? 14 : 20, ROWS = Lt ? 6 : 12, CR = 1.05, Y0 = Lt ? 0.78 : 0.62, RH = Lt ? 0.5 : 0.262, TN = COLS * ROWS;
+  const COLS = Cl ? 14 : 20, ROWS = Cl ? 6 : 12, CR = 1.05, Y0 = Cl ? 0.78 : 0.62, RH = Cl ? 0.5 : 0.262, TN = COLS * ROWS;
   // light mode: smooth ring sectors that close into three clean database discs
   const sector = () => { const a = PI / 14 * 0.985, s = new THREE.Shape(); s.absarc(0, 0, 1.2, PI / 2 - a, PI / 2 + a, false); s.absarc(0, 0, 0.8, PI / 2 + a, PI / 2 - a, true);
     const g = new THREE.ExtrudeGeometry(s, { depth: 0.47, bevelEnabled: true, bevelSize: 0.012, bevelThickness: 0.012, bevelSegments: 2, curveSegments: 8 }); g.translate(0, -1.05, -0.235); g.rotateX(PI / 2); return g; };
-  const tileG = Lt ? sector() : new THREE.BoxGeometry(0.295, 0.232, 0.07), tileM = Lt ? std(0xffffff, 0.45, 0.02) : std(0x55637f, 0.34, 0.92), tiles = add(new THREE.InstancedMesh(tileG, tileM, TN)); tiles.castShadow = true; tiles.frustumCulled = false;
+  const tileG = Cl ? sector() : new THREE.BoxGeometry(0.295, 0.232, 0.07), tileM = Lt ? std(0xffffff, 0.45, 0.02) : std(Cl ? 0x7d94bd : 0x55637f, Cl ? 0.42 : 0.34, Cl ? 0.7 : 0.92), tiles = add(new THREE.InstancedMesh(tileG, tileM, TN)); tiles.castShadow = true; tiles.frustumCulled = false;
   const edgeI = add(new THREE.InstancedMesh(new THREE.BoxGeometry(0.2, 0.022, 0.012), new THREE.MeshBasicMaterial({ color: 0xffffff, fog: false }), TN)); edgeI.frustumCulled = false;
   const reactor = add(new THREE.Mesh(new THREE.CylinderGeometry(0.78, 0.78, 3.2, 32), new THREE.MeshBasicMaterial({ fog: false }))); reactor.position.y = 2.07;
   const caps = [0.44, 3.72].map((y) => { const m = add(new THREE.Mesh(new THREE.CylinderGeometry(1.12, 1.12, 0.12, 40), ped)); m.position.y = y; return m; });
@@ -86,10 +86,10 @@ window.Vault3D = function (canvas, o = {}) {
     fragmentShader: "uniform float op; uniform vec3 c; varying vec3 n, e; void main(){ float f = pow(1.0 - abs(dot(n, e)), 3.5); gl_FragColor = vec4(c * f * op, 1.0); }" }))); shell.position.set(0, 2.0, 0);
 
   // ---- users: little glowing people orbiting the core ----
-  const UN = Lt ? 36 : 1000, uG = (() => { const a = new THREE.SphereGeometry(0.032, 6, 4).toNonIndexed(), b = new THREE.CylinderGeometry(0.018, 0.042, 0.075, 6).toNonIndexed(); a.translate(0, 0.055, 0);
+  const UN = Cl ? 36 : 1000, uG = (() => { const a = new THREE.SphereGeometry(0.032, 6, 4).toNonIndexed(), b = new THREE.CylinderGeometry(0.018, 0.042, 0.075, 6).toNonIndexed(); a.translate(0, 0.055, 0);
     const pa = a.attributes.position.array, pb = b.attributes.position.array, p = new Float32Array(pa.length + pb.length); p.set(pa); p.set(pb, pa.length); const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.BufferAttribute(p, 3)); return g; })();
   const users = add(new THREE.InstancedMesh(uG, new THREE.MeshBasicMaterial({ color: 0xffffff }), UN)); users.frustumCulled = false;
-  const emberN = Lt ? 60 : 420, embers = add(new THREE.InstancedMesh(new THREE.TetrahedronGeometry(0.028), new THREE.MeshBasicMaterial({ color: 0xffffff, fog: false }), emberN)); embers.frustumCulled = false;
+  const emberN = Cl ? 60 : 420, embers = add(new THREE.InstancedMesh(new THREE.TetrahedronGeometry(0.028), new THREE.MeshBasicMaterial({ color: 0xffffff, fog: false }), emberN)); embers.frustumCulled = false;
   const smokeS = Array.from({ length: 16 }, (_, i) => { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: radial, transparent: true, opacity: 0, depthWrite: false, color: 0x2a1518 })); s.userData.i = i; return add(s); });
 
   // ---- alarm beacons with volumetric beams ----
@@ -109,7 +109,7 @@ window.Vault3D = function (canvas, o = {}) {
   const dG = new THREE.BufferGeometry(), dP = new Float32Array(500 * 3); for (let i = 0; i < 500; i++) { dP[i * 3] = (rnd(i) - 0.5) * 7; dP[i * 3 + 1] = rnd(i + 900) * 5.5; dP[i * 3 + 2] = 8 - rnd(i + 1800) * 18; } dG.setAttribute("position", new THREE.BufferAttribute(dP, 3));
   const dust = add(new THREE.Points(dG, new THREE.PointsMaterial({ map: radial, size: 0.045, color: 0x9fd0ff, transparent: true, opacity: 0.5, blending: THREE.AdditiveBlending, depthWrite: false })));
 
-  dust.visible = !Lt; if (Lt) [tube, endW, racks, blades, leds, edgeI].concat(strips).forEach((m) => (m.visible = false)); if (Lt) scene.children.forEach((m) => { if (m.material === ribM) m.visible = false; });
+  dust.visible = !Cl; edgeI.visible = !Cl; if (Cl) blades.visible = false; if (Lt) [tube, endW, racks, blades, leds, edgeI].concat(strips).forEach((m) => (m.visible = false)); if (Lt) scene.children.forEach((m) => { if (m.material === ribM) m.visible = false; });
   const C = { key, renderer, scene, camera, add, halo, person: () => null };
   const L = Lab3D(C), bot = L.robot({ color: 0xffffff, shell: 0xffffff, tip: "#5ef0ff" });
   bot.g.traverse((m) => { const x = m.material; if (x && x.isMeshStandardMaterial) { x.envMapIntensity = 0.45; if (x.color.r > 0.9) { if (Lt) x.color.setRGB(0.95, 0.97, 1); else x.color.setRGB(0.74, 0.76, 0.8); x.emissive.multiplyScalar(Lt ? 0.3 : 0.18); } } });
@@ -120,7 +120,7 @@ window.Vault3D = function (canvas, o = {}) {
   const tau = (d) => d <= 0 ? 0 : d < 0.22 ? d * 1.9 : d < 2.3 ? 0.418 + (d - 0.22) * 0.13 : 0.688 + (d - 2.3) * 0.9;
   const fly = (i, x, y, z, s, sp, up, g, rest) => { const L0 = Math.hypot(x, z) || 1, a = rnd(i * 3 + 7), b = rnd(i * 5 + 1), V0 = sp * (0.45 + 0.9 * a), dr = (1 - Math.exp(-1.9 * s)) / 1.9;
     let nx = x + (x / L0 + (b - 0.5) * 0.5) * V0 * dr, nz = z + (z / L0 + (rnd(i + 77) - 0.5) * 0.5) * V0 * dr, ny = y + (up * (rnd(i * 7 + 3) - 0.22) + (y - 2) * 1.5) * dr - 0.5 * g * s * s;
-    const hit = ny < rest; if (hit) ny = rest; nx = cl(nx, -3.3, 3.3); if (Lt && nz > 2.3) nz = 2.3 - (nz - 2.3) * 0.7; const face = nz > 2.5 && Math.abs(nx + 0.5) < 0.62 && ny > 0.45 && ny < 1.95; if (face) nx = nx < -0.5 ? nx - 0.75 : nx + 0.75; return [nx, ny, nz, hit]; };
+    const hit = ny < rest; if (hit) ny = rest; nx = cl(nx, -3.3, 3.3); if (Cl && nz > 2.3) nz = 2.3 - (nz - 2.3) * 0.7; const face = nz > 2.5 && Math.abs(nx + 0.5) < 0.62 && ny > 0.45 && ny < 1.95; if (face) nx = nx < -0.5 ? nx - 0.75 : nx + 0.75; return [nx, ny, nz, hit]; };
 
   const BLUE = new THREE.Color(Lt ? 0x2492f7 : 0x2f9bff), AMB = new THREE.Color(Lt ? 0xffb52e : 0xffa02e), RED = new THREE.Color(Lt ? 0xff6455 : 0xff2d1c), DEAD = new THREE.Color(Lt ? 0xffc4b8 : 0x20222b), SKY = new THREE.Color(0x2b78dc), CORAL = new THREE.Color(0xe0544a), cc = new THREE.Color();
   const api = { C, bot, camera, scene, fx, renderer, project: (x, y, z) => { v.set(x, y, z).project(camera); return { x: (v.x + 1) * W / 2, y: (1 - v.y) * H / 2 }; } };
@@ -135,20 +135,20 @@ window.Vault3D = function (canvas, o = {}) {
     // lights
     const pulse = 0.85 + 0.15 * Math.sin(t * 3) + (warn > 0.5 && !gone ? 0.25 * Math.sign(Math.sin(t * 31)) * (rnd(Math.floor(t * 12)) > 0.55 ? 1 : 0) : 0);
     coreL.color.copy(gone ? c2.set(0xff8a45) : cc); coreL.intensity = gone ? 260 * Math.exp(-d * 2.6) + 20 * Math.exp(-Math.max(0, d - 1) * 0.5) : 60 * pulse + 160 * charge;
-    hemi.intensity = 0.35 * (1 - 0.6 * al); key.intensity = 1.7 * (1 - 0.55 * al); rim.color.copy(gone ? c2.set(0xff7a4a) : cc); rim.target.position.set(s.bot.x, 0.9, s.bot.z); rim.target.updateMatrixWorld();
-    alarmL.intensity = al * (70 + 40 * Math.sin(t * 6)); scene.fog.color.setRGB(0.012 + 0.06 * al, 0.031 * (1 - 0.7 * al), 0.094 * (1 - 0.8 * al)); renderer.setClearColor(scene.fog.color, 1);
+    hemi.intensity = 0.35 * (1 + 0.3 * al); key.intensity = 1.7 * (1 - 0.3 * al); rim.color.copy(gone ? c2.set(0xff7a4a) : cc); rim.target.position.set(s.bot.x, 0.9, s.bot.z); rim.target.updateMatrixWorld();
+    alarmL.intensity = al * (70 + 40 * Math.sin(t * 6)); scene.fog.color.setRGB(0.012 + 0.1 * al, 0.031 * (1 - 0.7 * al), 0.094 * (1 - 0.8 * al)); renderer.setClearColor(scene.fog.color, 1);
     strips.forEach((l) => { const off = al > 0 && d > 0.05 + l.userData.i * 0.07; const f = off ? 0 : 1; l.material.color.copy(c2.set(off ? 0x3a0505 : 0xbfe0ff)).multiplyScalar(f ? 2.2 : 1); });
     endH.material.color.copy(cc); endH.material.opacity = 0.35 + 0.25 * al;
     if (Lt) { coreL.intensity = gone ? 40 * Math.exp(-d * 2.4) : 14 + 60 * charge; hemi.color.set(0xffffff); hemi.groundColor.set(0xb9cfe8); hemi.intensity = 1.15; key.intensity = 2.1; rim.intensity = 14; alarmL.intensity = 0;
       scene.fog.color.copy(SKY).lerp(CORAL, bg); renderer.setClearColor(scene.fog.color, 1); wall.color.set(0xa9d8f7).lerp(CORAL, bg); strips.forEach((l) => l.material.color.setScalar(1)); }
     // LEDs: activity, then a red wave rolling away from the core
     const w = al > 0 ? (d - 0.15) * 7 : -1; for (let i = 0; i < ledZ.length; i++) { const r = rnd(i + Math.floor(t * (2 + 5 * rnd(i))) * 17), red = ledZ[i] < w; const on = r > (red ? 0.3 : 0.45);
-      col.copy(red ? RED : r > 0.93 ? AMB : i % 5 === 0 ? c2.set(0x37e29a) : BLUE).multiplyScalar(on ? (red ? 2.4 * (0.6 + 0.4 * Math.sin(t * 6)) : 1.7) : 0.07); if (Lt) col.copy(red ? RED : BLUE).lerp(c2.set(0xd9edfb), on ? 0.35 : 0.9); leds.setColorAt(i, col); } leds.instanceColor.needsUpdate = true;
+      col.copy(red ? RED : r > 0.93 ? AMB : i % 5 === 0 ? c2.set(0x37e29a) : BLUE).multiplyScalar((Cl ? (i % 3 ? 0 : 0.6) : 1) * (on ? (red ? 2.4 * (0.6 + 0.4 * Math.sin(t * 6)) : 1.7) : 0.07)); if (Lt) col.copy(red ? RED : BLUE).lerp(c2.set(0xd9edfb), on ? 0.35 : 0.9); leds.setColorAt(i, col); } leds.instanceColor.needsUpdate = true;
     // tiles
-    const sq = 1 - 0.13 * charge * charge; for (let r = 0, i = 0; r < ROWS; r++) for (let n = 0; n < COLS; n++, i++) { const a = Lt ? n / COLS * PI * 2 : (n + (r % 2) * 0.5) / COLS * PI * 2 + 0.12 * (gone ? s.boom : t) * (r % 2 ? 1 : -1), y = Y0 + r * RH + (Lt ? Math.floor(r / 2) * 0.13 : 0);
-      const br = (Lt ? 0 : 0.03) * Math.sin(t * 1.6 + r * 0.7 + n * 0.9) * (1 + warn * 1.5), R = (CR + br) * sq + (warn && !gone ? 0.02 * warn * Math.sin(t * 50 + i) : 0); let x = Math.sin(a) * R, z = Math.cos(a) * R, yy = y, rx = 0, ry = a, rz = 0;
+    const sq = 1 - 0.13 * charge * charge; for (let r = 0, i = 0; r < ROWS; r++) for (let n = 0; n < COLS; n++, i++) { const a = Cl ? n / COLS * PI * 2 : (n + (r % 2) * 0.5) / COLS * PI * 2 + 0.12 * (gone ? s.boom : t) * (r % 2 ? 1 : -1), y = Y0 + r * RH + (Cl ? Math.floor(r / 2) * 0.13 : 0);
+      const br = (Cl ? 0 : 0.03) * Math.sin(t * 1.6 + r * 0.7 + n * 0.9) * (1 + warn * 1.5), R = (CR + br) * sq + (warn && !gone ? 0.02 * warn * Math.sin(t * 50 + i) : 0); let x = Math.sin(a) * R, z = Math.cos(a) * R, yy = y, rx = 0, ry = a, rz = 0;
       if (gone) { const p = fly(i, x, y, z, ex, 8.5, 6.2, 5.2, 0.05); x = p[0]; yy = p[1]; z = p[2]; const sp = p[3] ? 0 : 1; rx = p[3] ? PI / 2 : ex * (rnd(i) - 0.5) * 16; ry = a + ex * (rnd(i + 5) - 0.5) * 14; rz = sp * ex * (rnd(i + 9) - 0.5) * 12; }
-      const kp = Lt && gone && i % 2 ? Math.max(0.001, 1 - prog(d, 0.2, 0.5)) : 1; put(tiles, i, x, yy, z, rx, ry, rz, kp); const ox = Math.sin(a) * 0.045, oz = Math.cos(a) * 0.045;
+      const kp = Cl && gone && i % 2 ? Math.max(0.001, 1 - prog(d, 0.2, 0.5)) : 1; put(tiles, i, x, yy, z, rx, ry, rz, kp); const ox = Math.sin(a) * 0.045, oz = Math.cos(a) * 0.045;
       put(edgeI, i, x + (gone ? 0 : ox), yy, z + (gone ? 0 : oz), rx, ry, rz, kp, kp, gone ? 7 : 1); col.copy(cc).multiplyScalar(gone ? Math.max(0.05, 3.2 * Math.exp(-d * 0.9)) : 1.3 + 1.2 * (rnd(i + Math.floor(t * 4) * 31) > 0.7 ? 1 : 0)); if (Lt) col.copy(gone ? RED : cc); edgeI.setColorAt(i, col); if (Lt) { col.set(0xffffff).lerp(c2.set(0xff4b3e), gone ? (i % 4 === 0 ? 1 : 0) : charge); tiles.setColorAt(i, col); } }
     if (Lt) tiles.instanceColor.needsUpdate = true;
     tiles.instanceMatrix.needsUpdate = edgeI.instanceMatrix.needsUpdate = edgeI.instanceColor.needsUpdate = true;
@@ -160,13 +160,13 @@ window.Vault3D = function (canvas, o = {}) {
     // users
     for (let i = 0; i < UN; i++) { const f = i / UN, band = i % 5, r0 = 1.42 + band * 0.17 + 0.05 * rnd(i), a = rnd(i * 2.3 + 5) * PI * 2 + t * (0.55 - band * 0.05) * (band % 2 ? -1 : 1) * (1 + warn * 0.8), y0 = 0.55 + 3.3 * rnd(i * 1.7 + 11); let S = 1, fade = 1; const ring = i % 3, ra = Math.floor(i / 3) / (UN / 3) * PI * 2 + (ring % 2 ? -1 : 1) * 0.3 * (gone ? s.boom : t);
       const a2 = gone ? rnd(i * 2.3 + 5) * PI * 2 + s.boom * (0.55 - band * 0.05) * (band % 2 ? -1 : 1) * 1.8 : a, R = r0 * (1 - 0.22 * charge); let x = Math.sin(a2) * R, y = y0, z = Math.cos(a2) * R, rx = 0, rz = 0;
-      if (Lt) { const Rr = 1.7 * (1 - 0.2 * charge); x = Math.sin(ra) * Rr; z = Math.cos(ra) * Rr; y = 0.95 + ring * 1.13; S = 3.2; }
-      if (gone) { const p = fly(i + 500, x, y, z, ex, 9.5, 7, 4.4, 0.045); x = p[0]; y = p[1]; z = p[2]; rx = p[3] ? PI / 2 : ex * 9 * (rnd(i) - 0.5); rz = p[3] ? rnd(i) * 6 : ex * 8 * (rnd(i + 3) - 0.5); S = Lt ? 3.2 : 1.25; fade = 1 - prog(d, 0.7 + 1.9 * rnd(i + 40), 0.35); }
-      put(users, i, x, y, z, rx, a2, rz, S); col.copy(gone ? c2.set(0xffb27a) : cc).lerp(c2.set(0xffffff), gone ? 0.05 : 0.22).multiplyScalar((gone ? 0.6 + 1.0 * Math.exp(-d * 1.6) : 0.62) * (0.45 + 0.75 * rnd(i + 8))); if (Lt) col.set(0xffd23f); if (gone) { col.lerp(DEAD, 1 - fade); if (Lt) m4.scale(v.setScalar(Math.max(0.001, fade))), users.setMatrixAt(i, m4); } users.setColorAt(i, col); }
+      if (Cl) { const Rr = 1.7 * (1 - 0.2 * charge); x = Math.sin(ra) * Rr; z = Math.cos(ra) * Rr; y = 0.95 + ring * 1.13; S = 3.2; }
+      if (gone) { const p = fly(i + 500, x, y, z, ex, 9.5, 7, 4.4, 0.045); x = p[0]; y = p[1]; z = p[2]; rx = p[3] ? PI / 2 : ex * 9 * (rnd(i) - 0.5); rz = p[3] ? rnd(i) * 6 : ex * 8 * (rnd(i + 3) - 0.5); S = Cl ? 3.2 : 1.25; fade = 1 - prog(d, 0.7 + 1.9 * rnd(i + 40), 0.35); }
+      put(users, i, x, y, z, rx, a2, rz, S); col.copy(gone ? c2.set(0xffb27a) : cc).lerp(c2.set(0xffffff), gone ? 0.05 : 0.22).multiplyScalar((gone ? 0.6 + 1.0 * Math.exp(-d * 1.6) : 0.62) * (0.45 + 0.75 * rnd(i + 8))); if (Cl) col.copy(gone ? c2.set(0xffb27a) : cc).lerp(c2.set(0xffffff), 0.55).multiplyScalar(gone ? 0.95 : 0.9); if (Lt) col.set(0xffd23f); if (gone) { col.lerp(DEAD, 1 - fade); if (Cl) m4.scale(v.setScalar(Math.max(0.001, fade))), users.setMatrixAt(i, m4); } users.setColorAt(i, col); }
     users.instanceMatrix.needsUpdate = users.instanceColor.needsUpdate = true;
     embers.visible = gone; if (gone) { for (let i = 0; i < emberN; i++) { const a = i * 2.39996, y = 0.8 + 2.6 * rnd(i), p = fly(i + 3000, Math.sin(a) * 0.4, y, Math.cos(a) * 0.4, ex, 15, 9, 3.2, 0.03), li = Math.max(0, 1 - d / (1.6 + 3 * rnd(i + 2))); put(embers, i, p[0], p[1], p[2], t * 3 + i, i, 0, 0.35 + li * (0.6 + rnd(i)), null, null); embers.setColorAt(i, col.setRGB(3.6, 0.9 + rnd(i) * 0.9, 0.18).multiplyScalar(li)); } embers.instanceMatrix.needsUpdate = embers.instanceColor.needsUpdate = true; }
     smokeS.forEach((m, i) => { const a = i * 2.4, r = 0.4 + 1.5 * (1 - Math.exp(-ex * 2)) * rnd(i + 4); m.position.set(Math.sin(a) * r, 0.9 + rnd(i) * 1.6 + Math.max(0, d) * 0.22, Math.cos(a) * r); m.scale.setScalar(1.2 + 2 * (1 - Math.exp(-Math.max(0, d)))); m.material.opacity = gone ? 0.42 * prog(d, 0.15, 0.6) * (1 - 0.6 * prog(d, 3.5, 2)) : 0; if (Lt) { m.material.color.set(0xffffff); m.material.opacity *= 1.5 * (1 - prog(d, 1.6, 1.6)); } else m.material.color.setRGB(0.05 + 0.5 * Math.exp(-Math.max(0, d) * 1.6), 0.02 + 0.16 * Math.exp(-Math.max(0, d) * 2), 0.025); });
-    beacons.forEach(({ g, b, h, i }) => { g.visible = !Lt && al > 0.01; g.rotation.set(0.42, t * 3.1 + i * 1.3, 0); b.forEach((m) => (m.material.opacity = 0.2 * al)); h.material.opacity = al * (0.6 + 0.4 * Math.sin(t * 6 + i)); });
+    beacons.forEach(({ g, b, h, i }) => { g.visible = !Cl && al > 0.01; g.rotation.set(0.42, t * 3.1 + i * 1.3, 0); b.forEach((m) => (m.material.opacity = 0.2 * al)); h.material.opacity = al * (0.6 + 0.4 * Math.sin(t * 6 + i)); });
     // robot + 3D sweat
     bot.set(Object.assign({ s: 1.55 }, s.bot)); drops.forEach((m, i) => { const u = (t * 1.5 + i * 0.27) % 1, sd = i % 2 ? 1 : -1; m.visible = !!s.sweat; m.position.set(s.bot.x + sd * (0.3 + 0.34 * u), 1.25 + 0.42 * Math.sin(u * 2.4) - 0.5 * u * u, s.bot.z + 0.12); const z = (1 - u * 0.6) * (0.8 + 0.3 * (i % 3)); m.scale.set(z, z * 1.4, z); });
     // hologram

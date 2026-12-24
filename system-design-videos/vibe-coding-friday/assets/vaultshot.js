@@ -17,7 +17,7 @@ window.VaultShot = (function () {
     const BOOM = 7.45, d = t - BOOM, panic = t > 4.3, c = cam(t), cnt = t < 8.2 ? 100000 : Math.round(100000 * (1 - sm((t - 8.2) / 2.05)));
     const roll = d > 0 ? 0.07 * Math.exp(-d * 0.9) * Math.sin(d * 2.2 + 0.4) : 0, blown = d > 0 ? 1 - Math.exp(-d * 2.4) : 0;
     const q = t > 2.5 && t < 4.5;
-    return { boom: BOOM, warn: 0, alarm: sm((d - 0.12) / 0.4), lift: 90 + 90 * sm((t - 4.2) / 1.1) * (1 - sm((t - 5.3) / 1.4)) + 190 * sm((t - 9.2) / 1.4), bg: sm((t - 11.3) / 0.35), cam: { pos: c.pos, look: c.look, fov: c.fov, roll },
+    return { boom: BOOM, warn: sm((t - 2.5) / 0.5), alarm: sm((d - 0.12) / 0.4), lift: 90 + 90 * sm((t - 4.2) / 1.1) * (1 - sm((t - 5.3) / 1.4)) + 190 * sm((t - 9.2) / 1.4), bg: sm((t - 11.3) / 0.35), cam: { pos: c.pos, look: c.look, fov: c.fov, roll },
       focusAt: t > 4.2 && t < 6.2 ? [-0.3, 1, 3] : [0, 1.6, 1.4], sweat: panic && d < 0.05, count: cnt,
       bot: { x: -0.42 - 0.16 * blown, z: 3.0 + 0.75 * blown, y: 0.16 * Math.sin(Math.min(1, Math.max(0, d) / 0.7) * Math.PI), ry: t < 2.4 ? 0.25 : (panic ? 0.12 + 0.09 * Math.sin(t * 24) : 0.45 * Math.sin((t - 2.4) * 1.4)) , face: panic ? "alert" : t > 2.5 ? "think" : "idle",
         armUp: panic && d < 0 ? 0.35 + 0.35 * Math.abs(Math.sin(t * 14)) : d > 0 ? 0.95 : 0, tilt: d > 0 ? 0.3 * Math.exp(-d) * Math.sin(d * 7) : panic ? 0.05 * Math.sin(t * 30) : 0.06 * Math.sin(t * 1.5), bob: panic && d < 0 ? 0.03 * Math.abs(Math.sin(t * 20)) : 0.012 * Math.sin(t * 2.4) },
@@ -34,7 +34,7 @@ window.HookShot = (function () {
   const cam2 = CamPath([[11.7, [0.9, 1.0, 9.4], [0, 2.05, 0], 48], [13.6, [0.4, 1.15, 8.6], [0, 2.05, 0], 48]]);
   return (t) => {
     const title = t >= 11.7, B = title ? 99 : 1.55, d = t - B, c = title ? cam2(t) : cam(t), blown = d > 0 ? 1 - Math.exp(-d * 2.4) : 0;
-    return { boom: B, warn: 0, alarm: d > 0 ? 1 : 0, bg: title || d < 0 ? 0 : sm((t - 6.4) / 0.4), lift: title ? 90 : 90 + 230 * sm((t - 5.6) / 1.1), cam: { pos: c.pos, look: c.look, fov: c.fov, roll: d > 0 ? 0.05 * Math.exp(-d) * Math.sin(d * 2.2) : 0 },
+    return { boom: B, warn: 0, alarm: sm((d - 0.12) / 0.4), bg: title || d < 0 ? 0 : sm((t - 6.4) / 0.4), lift: title ? 90 : 90 + 230 * sm((t - 5.6) / 1.1), cam: { pos: c.pos, look: c.look, fov: c.fov, roll: d > 0 ? 0.05 * Math.exp(-d) * Math.sin(d * 2.2) : 0 },
       focusAt: t > 6.3 && !title ? [-0.55, 1, 3.7] : [0, 1.6, 1.4], sweat: t > 6.3 && !title,
       bot: { x: -0.42 - 0.14 * blown, z: 3.0 + 0.7 * blown, y: d > 0 ? 0.16 * Math.sin(Math.min(1, d / 0.7) * Math.PI) : 0, ry: title ? 0.2 : 0.1 + (d < 0 || t > 6.3 ? 0.07 * Math.sin(t * 22) : 0), face: title ? "idle" : "alert",
         armUp: title ? 0 : 0.8 + 0.12 * Math.sin(t * 14), tilt: d > 0 ? 0.25 * Math.exp(-d) * Math.sin(d * 7) : 0, bob: t > 6.3 && !title ? 0.02 * Math.abs(Math.sin(t * 16)) : 0.012 * Math.sin(t * 2.4) } };
