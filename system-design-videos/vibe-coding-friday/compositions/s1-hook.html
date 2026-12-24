@@ -1,7 +1,7 @@
 <template>
   <style>
     #root { position: absolute; inset: 0; background: #020412; }
-    #s1-shade { position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(180deg, rgba(2,4,12,.86) 0%, rgba(2,4,12,.72) 26%, rgba(2,4,12,.12) 40%, rgba(2,4,12,0) 60%, rgba(2,4,12,.42) 69%, rgba(2,4,12,.35) 100%); }
+    #s1-shade { position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(180deg, rgba(2,4,12,.86) 0%, rgba(2,4,12,.72) 26%, rgba(2,4,12,.12) 42%, rgba(2,4,12,0) 60%, rgba(2,4,12,.42) 69%, rgba(2,4,12,.35) 100%); }
     .s1-h { position: absolute; left: 60px; right: 60px; top: 300px; z-index: 6; opacity: 0; text-align: center; color: #fff; font: 900 112px/1.03 var(--font); letter-spacing: -0.03em; text-shadow: 0 6px 34px #000, 0 0 3px #000; }
     .s1-h em { font-style: normal; color: var(--acc); }
   </style>
@@ -9,7 +9,9 @@
        data-composition-variables='[{"id":"T","type":"number","label":"Scene length (s)","default":13.49},{"id":"S","type":"number","label":"Narration length (s)","default":13.09}]'>
     <canvas class="ct-city" id="s1-c"></canvas>
     <div id="s1-shade"></div>
-    <div class="s1-h" id="s1-1" style="opacity:1">AI ne <em>PRODUCTION</em><br>DB uda diya! 💀</div>
+    <div class="s1-h" id="s1-1" style="opacity:1">Friday deployment<br><em>went wrong?</em></div>
+    <div class="s1-h" id="s1-1b" style="top:668px;font-size:88px">Sunna to hoga hi?</div>
+    <div class="s1-h" id="s1-1c" style="font-size:108px"><em>AI world</em> mein bhi<br>yahi hota hai 😂😂</div>
     <div class="s1-h" id="s1-2" style="">"Maine <em>panic</em><br>kar diya" 😰</div>
     <div class="s1-h" id="s1-3" style="">Kahani banayi hui<br><em>Incident REAL</em></div>
     <div class="s1-h" id="s1-4" style="">Vibe Coding<br><em>Friday</em> 🍹</div>
@@ -18,7 +20,11 @@
     (function () {
       const { T } = window.__hyperframes.getVariables();
       const tl = gsap.timeline({ paused: true });
-      tl.to("#s1-1", { opacity: 0, duration: 0.12 }, 6.6);
+      // user's hook, over the voice: "Friday shaam chhe baje…" 0.2 · "ek AI agent ne" 2.1 · "production database hi delete" 3.5
+      tl.fromTo("#s1-1b", { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.2, ease: "back.out(2)" }, 1.1);
+      tl.to(["#s1-1", "#s1-1b"], { opacity: 0, duration: 0.12 }, 3.1);
+      tl.fromTo("#s1-1c", { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.22, ease: "back.out(2)" }, 3.2);
+      tl.to("#s1-1c", { opacity: 0, duration: 0.12 }, 6.6);
       tl.fromTo("#s1-2", { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.22, ease: "back.out(2)" }, 6.7);
       tl.to("#s1-2", { opacity: 0, duration: 0.12 }, 9.5);
       tl.fromTo("#s1-3", { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.22, ease: "back.out(2)" }, 9.6);
