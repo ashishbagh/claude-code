@@ -3,45 +3,45 @@
   {
    "id": "s1-hook",
    "start": 0,
-   "length": 13.487,
-   "speech": 13.087
+   "length": 19.783,
+   "speech": 19.383
   },
   {
    "id": "s2-launch",
-   "start": 13.487,
+   "start": 19.783,
    "length": 15.238,
    "speech": 14.838
   },
   {
    "id": "s3-trust",
-   "start": 28.725,
+   "start": 35.021,
    "length": 11.319,
    "speech": 10.919
   },
   {
    "id": "s4-drop",
-   "start": 40.044,
+   "start": 46.34,
    "length": 12.991,
    "speech": 12.591
   },
   {
    "id": "s5-confess",
-   "start": 53.035,
+   "start": 59.331,
    "length": 16.753,
    "speech": 16.353
   },
   {
    "id": "s6-real",
-   "start": 69.788,
+   "start": 76.084,
    "length": 20.671,
    "speech": 20.271
   },
   {
    "id": "s7-lessons",
-   "start": 90.459,
+   "start": 96.755,
    "length": 17.316,
    "speech": 14.916
   }
  ],
- "total": 107.775
+ "total": 114.071
 }

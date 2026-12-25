@@ -76,3 +76,13 @@ window.HookShot = (function () {
       rohan: { x: -0.8, z: 3.3, ry: 0.18, shades: false, talk: t < 10.4 ? 1 : 0, armUp: (t > 9.1 && t < 10.8 ? 1.1 + 0.2 * Math.sin(t * 15) : 0) + 1.5 * pr(t, 11, 0.3), y: 0.08 * pr(t, 11, 0.3) * hop(t, 6) },
       bot: { x: 0.74, z: 3.3, ry: -0.18, face: t > 9.1 ? "happy" : "idle", armUp: t > 11 ? 0.95 : 0, tilt: t > 1 && t < 3.6 ? 0.15 : 0, bob: 0.012 * Math.sin(t * 2.4) } }; };
 })();
+
+/* s1 with the spoken hook in front (6.3 s): the hook plays over the first blast, "Friday shaam chhe baje" replays it from the calm vault
+   (second blast on "delete" 10.8), then the original scene continues. tau = time on HookShot's own clock. */
+window.HookTau = (t) => t < 6.25 ? t : t < 10.8 ? 1.55 * (t - 6.25) / 4.55 : t < 12.95 ? t - 9.25 : t - 6.3;
+window.HookLong = (t) => {
+  const s = HookShot(HookTau(t));
+  if (t >= 6.25 && t < 10.8) { s.bot.face = t < 8.4 ? "idle" : "think"; s.bot.armUp = t < 8.4 ? 0 : 0.5 + 0.3 * Math.sin(t * 13); s.bot.ry = 0.15; s.bot.bob = 0.012 * Math.sin(t * 2.4); }
+  if (t >= 6.25 && t < 12.95) s.cam.pos = [-s.cam.pos[0], s.cam.pos[1], s.cam.pos[2]];
+  return s;
+};

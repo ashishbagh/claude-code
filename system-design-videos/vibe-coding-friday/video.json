@@ -90,19 +90,37 @@
   },
   {
    "scene": "s1-hook",
-   "sec": 6.7,
+   "sec": 4.2,
    "sound": "pop",
    "volume": 0.3
   },
   {
    "scene": "s1-hook",
-   "sec": 9.6,
+   "sec": 6.3,
+   "sound": "whoosh-cinematic",
+   "volume": 0.25
+  },
+  {
+   "scene": "s1-hook",
+   "sec": 10.8,
+   "sound": "impact-bass-1",
+   "volume": 0.5
+  },
+  {
+   "scene": "s1-hook",
+   "sec": 13.0,
+   "sound": "pop",
+   "volume": 0.3
+  },
+  {
+   "scene": "s1-hook",
+   "sec": 15.9,
    "sound": "click-soft",
    "volume": 0.3
   },
   {
    "scene": "s1-hook",
-   "sec": 11.7,
+   "sec": 18.0,
    "sound": "whoosh-cinematic",
    "volume": 0.3
   },

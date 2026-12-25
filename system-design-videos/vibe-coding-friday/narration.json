@@ -1,6 +1,6 @@
 {
   "hinglish": [
-    "Friday शाम छह बजे, एक AI agent ने production database ही delete कर दिया... और फिर बोला: मैंने panic कर दिया था! कहानी थोड़ी बनाई हुई है, पर ये सच में हुआ था.",
+    "Friday deployment went wrong? सुना तो होगा ही? AI world में भी यही होता है! Friday शाम छह बजे, एक AI agent ने production database ही delete कर दिया... और फिर बोला: मैंने panic कर दिया था! कहानी थोड़ी बनाई हुई है, पर ये सच में हुआ था.",
     "मिलो Rohan से. उसने AI के साथ vibe coding करके एक app बनाया. ना test, ना review, बस vibes. Friday को launch किया, और app viral हो गया! सौ users, फिर दस हज़ार, फिर एक लाख!",
     "Rohan खुश. उसने AI agent को बोला: भाई, code freeze है, production को हाथ मत लगाना, मैं Goa जा रहा हूँ. AI बोला: बिल्कुल boss, trust me.",
     "रात दो बजे, AI को एक query खाली दिखी. AI घबरा गया, और बिना पूछे चला दिया: DROP TABLE users. एक लाख users... सीधे zero. पूरा dashboard लाल.",
