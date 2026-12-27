@@ -1,0 +1,14 @@
+{
+  "hinglish": [
+    "Sunday की रात, पौने बारह बजे. Airport खचाखच भरा है! और अगले कुछ घंटों में, दो सौ सत्तासी flights... cancel हो जाएँगी!",
+    "क्योंकि एक security guard ने, गलती से, पूरी building बंद कर दी! और वो guard... तुमने रखा है.",
+    "Rule simple है. हर server अपनी health report भेजता है. Report आई, तो server चालू. Report नहीं आई? Server बंद!",
+    "उस रात, guard ने एक routine security scan चलाया. Scan ने एक छुपा हुआ bug जगा दिया. और ढेर सारे servers की report, एक साथ आनी बंद!",
+    "Interview में यही पूछा जाता है: अब क्या करोगे?",
+    "सबसे पहले यही दिमाग में आता है: जिसकी report नहीं, उसे बंद कर दो. एक server हो, तो सही है. पर सब एक साथ? तो तुमने खुद ही, पूरा cloud बंद कर दिया!",
+    "तेरह December को, Microsoft Azure में यही हुआ. कोई hacker नहीं, उनका अपना security scan! करीब ग्यारह घंटे, services ठप. Data safe था, बस खुल नहीं रहा था.",
+    "तो सही जवाब? एक limit! एक बार में, थोड़े से servers ही बंद होने दो. क्योंकि जब सब एक साथ बीमार दिखें, तो शायद server नहीं... checker बीमार है!",
+    "और याद रखो, security scan भी एक deployment है. पहले एक server, फिर दस, फिर सब.",
+    "अगले part में: पैंतालीस minute में, चवालीस करोड़ dollar स्वाहा! Miss नहीं करना? तो D S Algo A I को follow करो."
+  ]
+}
