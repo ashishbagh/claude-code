@@ -29,7 +29,7 @@ const SH=[
 [6,5.35,7.0,'hall',C([.2,5.0,8.8],[0,.4,-4]),C([.1,5.6,9.2],[0,.3,-4.5]),46,8.5,.03,t=>({rack:(r,c)=>t>5.45+.7*hs(r,c)?RD:G,hero:null}),['SAB EK SAATH?','r'],110],
 [6,7.0,8.35,'sw',C([2.2,2.4,5.4],[-.4,1.95,.4]),C([1.8,2.2,4.7],[-.35,1.75,.4]),42,4,.05,t=>({lev:Math.min(1,Math.pow(cl((t-7.5)/.3),2.6)),cover:0,reach:1}),['TUMNE KHUD','r'],120],
 [6,8.35,9.97,'hall',C([.1,5.6,9.0],[0,.3,-4.5]),C([.05,5.2,8.6],[0,.3,-4.5]),46,8.5,.03,t=>({rack:(r,c)=>t>8.4+r*.03?OFF:RD,hero:null,light:.8-.7*pr(t,8.4,.6)}),null,90],
-[7,0,3.3,'azure',C([-.9,2.5,8.1],[0,2.55,0]),C([.4,2.6,7.3],[0,2.55,0]),46,5.6,.05,t=>({flip:go(.1,.035),red:0}),['13 DECEMBER 2026','y'],110],
+[7,0,3.3,'azure',C([-.9,2.5,8.1],[0,2.55,0]),C([.4,2.6,7.3],[0,2.55,0]),46,5.6,.05,t=>({flip:go(.1,.035),red:0}),null,110],
 [7,3.3,6.6,'hall',C([1.6,3.6,8.4],[0,.9,-2]),C([.9,3.2,7.4],[0,.9,-2]),44,7.5,.03,t=>({rack:(r,c)=>{const s=4.5-34*cl((t-3.6)/2.9),z=-1.9-r*1.75;return z>s+1?RD:Math.abs(z-s)<1.2?BL:G;},hero:null,scan:4.5-34*cl((t-3.6)/2.9)}),['HACKER NAHI · APNA SCAN','b'],70],
 [7,6.6,9.55,'clock',C([1.1,2.0,7.6],[0,2.0,0]),C([.35,2.1,6.6],[0,2.0,0]),44,5,.06,t=>({min:1370+670*pr(t,6.8,2.2),cash:0}),null,80],
 [7,9.55,11.81,'hall',C([1.1,2.3,5.6],[-.06,1.25,.8]),C([.8,1.95,4.8],[-.06,1.3,.8]),42,3.4,.05,t=>({rack:(r,c)=>OFF,hero:'off',card:'x',light:.55,pop:Math.sin(cl((t-9.7)/.5)*Math.PI)*.6}),['DATA SAFE · ACCESS BAND','y'],130],
@@ -68,16 +68,19 @@ function small(txt,y,a=1){X.globalAlpha=a*.86;X.font=font(600,29);X.textAlign='c
 function caption(c,t){const cu=CUES[c-1];let i=-1;cu.forEach((q,j)=>{if(t>=q[0]-.06)i=j;});if(i<0)return;const q=cu[i];if(t>q[1]+.7)return;const ws=q[2].split(' ').map(w=>({y:w.includes('~'),w:w.replace(/~/g,'')})),n=ws.reduce((a,w)=>a+w.w.length+1,0);let a=0;for(const w of ws){w.s=q[0]+(q[1]-q[0])*a/n;a+=w.w.length+1;}
  X.font=font(800,58);X.textBaseline='middle';X.textAlign='left';const sp=X.measureText(' ').width,mw=930;ws.forEach(w=>w.m=X.measureText(w.w).width);const tot=ws.reduce((a,w)=>a+w.m+sp,-sp),nl=Math.ceil(tot/mw),wrap=g=>{const o=[[]];let lw=0;for(const w of ws){if(lw+w.m>g&&o[o.length-1].length){o.push([]);lw=0;}o[o.length-1].push(w);lw+=w.m+sp;}return o;};let tgt=nl>1?tot/nl:mw,ln=wrap(tgt);while(ln.length>nl&&tgt<mw)ln=wrap(tgt=Math.min(mw,tgt+12));
  X.shadowColor='rgba(0,0,0,.95)';X.shadowBlur=16;X.shadowOffsetY=4;ln.forEach((L,j)=>{const wd=L.reduce((a,w)=>a+w.m+sp,-sp);let x=540-wd/2;const y=1262+j*72-(ln.length-1)*30;for(const w of L){const k=cl((t-w.s)/.1);X.globalAlpha=.42+.58*k;X.fillStyle=w.y&&k>0?'#ffc83d':'#fff';X.fillText(w.w,x,y);X.fillText(w.w,x,y);x+=w.m+sp;}});X.globalAlpha=1;X.shadowColor='transparent';X.shadowBlur=0;X.shadowOffsetY=0;}
+// white story tag with the Microsoft four-square mark (editorial use: names the company the story is about)
+function msTag(y,k,txt,size=50){X.font=font(800,size);const q=size*.98,g=size*.09,w=X.measureText(txt).width+q+24+72,h=size*1.8;pop(540,y,k,()=>{X.shadowColor='rgba(0,0,0,.6)';X.shadowBlur=24;X.fillStyle='#fff';X.beginPath();X.roundRect(-w/2,-h/2,w,h,20);X.fill();X.shadowColor='transparent';X.shadowBlur=0;const a=(q-g)/2,x0=-w/2+36;[['#f25022',0,0],['#7fba00',1,0],['#00a4ef',0,1],['#ffb900',1,1]].forEach(([c,i,j])=>{X.fillStyle=c;X.fillRect(x0+i*(a+g),-q/2+j*(a+g),a,a);});X.fillStyle='#1b1f24';X.textAlign='left';X.textBaseline='middle';X.fillText(txt,x0+q+24,3);});}
 function overlay(sh,t,T){const c=sh[0],a=t-sh[1];
  if(sh[10])pill(sh[10][0],PILL[sh[10][1]],312,sh[10]===undefined?0:.86+.14*bk(a/.22));
- if(c==1){const x=1-pr(t,8.55,.2);if(t<3){X.globalAlpha=1-pr(t,2.75,.25);pill('PRODUCTION KI KAHANIYAN · PART 2','#ffc83d',262,.8);X.globalAlpha=1;}
-  if(t<4.3){big('Ek galti.',352,88,'#fff');big('287 flights CANCEL',452,96,'#ff5a4a');}else if(t<8.8){const n=Math.round(287*pr(t,5.2,2.2));big(String(n),336,190,'#ff5a4a',1+.05*Math.sin(cl((t-7.4)/.3)*3.14));big('flights cancel',464,60,'#fff');}else stamp('287 CANCEL!',380,t-8.95,110);
+ if(c==1){const x=1-pr(t,8.55,.2);msTag(296,1,'Microsoft outage ki kahani');
+  if(t<4.3){big('Ek galti.',398,80,'#fff');big('287 flights CANCEL',488,92,'#ff5a4a');}else if(t<8.8){const n=Math.round(287*pr(t,5.2,2.2));big(String(n),420,140,'#ff5a4a',1+.05*Math.sin(cl((t-7.4)/.3)*3.14));big('flights cancel',514,50,'#fff');}else stamp('287 CANCEL!',460,t-8.95,110);
   if(t>5&&t<8.8)small('IndiGo, 14 Dec 2026 · Civil Aviation Ministry',1452,pr(t,5,.3));}
  if(c==2&&t>4.75){if(t<6)big('Aur woh guard…',330,84,'#fff',bk(a/.25));}
  if(c==3&&sh[1]==0)big('Rule simple hai',340,84,'#fff',bk((t-.27)/.25));
  if(c==5){rules(330,t+.4,1);const k=bk((t-1.6)/.22);if(t>1.6)big('Ab kya karoge?',790,112,'#ffc83d',k*(1+.04*Math.sin((t-1.6)*12)));if(t>2.1)small('Comment karo, phir aage dekho',890,pr(t,2.1,.2));}
  if(c==6&&sh[1]==0&&t>1.94)big('“Band kar do!”',430,92,'#fff',bk((t-2.55)/.25));
  if(c==6&&t>8.35)stamp('✕ GALAT JAWAB',420,t-8.9,96);
+ if(c==7&&sh[1]==0)msTag(336,bk((t-.15)/.25),'Microsoft Azure outage',62);
  if(c==7&&t<11.7)small('Microsoft ki preliminary review, Dec 2026',1452,.95);
  if(c==7&&sh[1]==6.6)big('11 ghante band',330,104,'#ff5a4a',bk((t-6.9)/.25));
  if(c==9&&t>3.65){const q=[['1',3.85],['10',4.93],['SAB',5.67]];q.forEach(([w,z],i)=>{const x=250+i*290,on=t>z;if(i){X.fillStyle='rgba(255,255,255,.7)';X.font=font(800,60);X.textAlign='center';X.textBaseline='middle';X.fillText('→',x-145,380);}pop(x,380,on?.9+.1*bk((t-z)/.25):.86,()=>{X.fillStyle=on?'#37e08a':'rgba(10,16,20,.85)';X.strokeStyle=on?'#fff':'rgba(255,255,255,.35)';X.lineWidth=4;X.beginPath();X.roundRect(-100,-72,200,144,34);X.fill();X.stroke();X.fillStyle=on?'#05240f':'#fff';X.font=font(900,76);X.textAlign='center';X.textBaseline='middle';X.fillText(w,0,4);});});}
