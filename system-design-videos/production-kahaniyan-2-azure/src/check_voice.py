@@ -13,6 +13,6 @@ def go(i):
     s=subprocess.run(['ffmpeg','-i',f'{P}s{i}.mp3','-af','silencedetect=-35dB:0.14','-f','null','-'],capture_output=True,text=True).stderr
     d=float(subprocess.run(['ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0',f'{P}s{i}.mp3'],capture_output=True,text=True).stdout)
     return i,d,out,[round(float(x),2) for x in re.findall(r'silence_end: ([\d.]+)',s)]
-with F.ThreadPoolExecutor(5) as ex: R=list(ex.map(go,range(1,11)))
+with F.ThreadPoolExecutor(5) as ex: R=list(ex.map(go,range(1,12)))
 json.dump({i:{"d":d,"p":o,"sil":s} for i,d,o,s in R},open('cues_raw.json','w'),ensure_ascii=False,indent=1)
 for i,d,o,s in R: print(i,round(d,2),'speech resumes',s); print('   ',o if isinstance(o,str) else ' | '.join(f"{p['t']}-{p['e']} {p['x']}" for p in o))

@@ -1,9 +1,7 @@
 # narration + effects + ducked suspense music -> out/audio.wav (-14 LUFS). Run from the project folder.
 import subprocess,json
-D=[9.84,6.888,7.848,9.984,2.328,9.816,11.664,9.816,6.384,7.944];G=[.12,.15,.12,.15,.75,.15,.15,.15,.2,1.7]
-S=[];t=0
-for d,g in zip(D,G): S.append(t);t+=d+g
-TOT=t;A=lambda c,x:S[c-1]+x
+C=json.loads(subprocess.check_output(['node','-e',"global.window=global;require('./src/cues.js');console.log(JSON.stringify({D,PAUSE,S0,TOTAL}))"]))
+S=C['S0'];TOT=C['TOTAL'];A=lambda c,x:S[c-1]+x+sum(d for a,d in C['PAUSE'][c-1] if x>a)
 fx=[]
 def f(n,c,x,v): fx.append((n,max(0,A(c,x)),v))
 flap=lambda c,a,b,v=.16:[f('key-press' if i%3 else 'click-soft',c,a+i*.075,v*(.7+.3*((i*7)%5)/4)) for i in range(int((b-a)/.075))]
@@ -19,13 +17,16 @@ for i in range(18): f('click-soft',7,6.8+i*.125,.2)
 f('ping',7,9.75,.35)
 f('ping',8,.1,.25);f('impact-bass-1',8,1.53,.75);f('chime',8,1.6,.3);[f('click-soft',8,2.45+i*.2,.3) for i in range(5)];f('whoosh-short',8,4.72,.3);f('whoosh-short',8,7.05,.3);f('impact-bass-1',8,9.05,.75)
 f('whoosh-cinematic',9,1.2,.3);f('ping',9,3.85,.35);f('ping',9,4.93,.4);f('chime',9,5.67,.35)
-f('whoosh-short',10,0,.3);[f('click-soft',10,1.2+i*.14,.2) for i in range(14)];f('impact-bass-1',10,2.7,.45);flap(10,5.0,6.2);f('sparkle',10,6.15,.4)
+f('whoosh-short',10,0,.25);f('pop',10,2.0,.35);f('whoosh-short',10,3.11,.3);f('impact-bass-1',10,4.9,.9);flap(10,5.7,6.7);f('chime',10,6.1,.35)
+f('whoosh-cinematic',11,0,.35);flap(11,.15,1.4);f('whoosh-short',11,7.6,.3);f('ping',11,9.3,.4);[f('click-soft',11,11.4+i*.14,.2) for i in range(14)];f('impact-bass-1',11,12.9,.45);flap(11,14.9,16.0);f('sparkle',11,16.2,.4)
 I=[];F=[];n=0
 def add(p): 
     global n; I.extend(['-i',p]);n+=1;return n-1
 v=[]
-for i,s in enumerate(S):
-    k=add(f'assets/audio/vo/s{i+1}.mp3');F.append(f'[{k}]aresample=48000,pan=mono|c0=c0,adelay={int(s*1000)}[v{i}]');v.append(f'[v{i}]')
+for i in range(len(S)):
+    cut=[0]+[a for a,_ in C['PAUSE'][i]]+[C['D'][i]+.05]
+    for a,b in zip(cut,cut[1:]):
+        k=add(f'assets/audio/vo/s{i+1}.mp3');z=len(v);F.append(f'[{k}]aresample=48000,pan=mono|c0=c0,atrim={a}:{b},asetpts=PTS-STARTPTS,afade=t=in:d=0.008,areverse,afade=t=in:d=0.008,areverse,adelay={int(A(i+1,a+.001)*1000)}[v{z}]');v.append(f'[v{z}]')
 F.append(''.join(v)+f'amix={len(v)}:normalize=0:duration=longest,highpass=f=70,acompressor=threshold=-20dB:ratio=2.5:attack=8:release=120:makeup=2,apad=whole_dur={TOT},asplit=2[vo][key]')
 e=[];names={}
 for q,_,_ in fx: names[q]=names.get(q,0)+1
