@@ -15,7 +15,10 @@ window.CUES=[
 [[0,.92,"Aur yaad rakho,"],[1.19,3.51,"security scan bhi ek ~deployment~ hai."],[3.85,4.68,"Pehle ek server,"],[4.93,5.41,"phir das,"],[5.67,6.38,"phir ~sab.~"]],
 [[0,1.2,"To us raat,"],[1.34,3.1,"cloud ko kisi ~hacker~ ne nahi..."],[3.26,5.34,"~bina~ ~limit~ wale guard ne giraya."],[5.9,8.2,"Bas, yahi thi ~Part~ ~2~ ki kahani."]],
 [[.12,1.12,"Ab ~Part~ ~3~ mein,"],[1.38,2.76,"ek bilkul ~nayi~ kahani!"],[3.07,4.35,"Saal 2012."],[4.67,7.72,"America ki ek ~trading~ ~company.~"],[7.82,9.09,"8 servers mein se,"],[9.3,10.99,"ek par ~purana~ ~code~ reh gaya."],[11.31,13.85,"Aur 45 minute mein ~44~ ~crore~ ~dollar~"],[14.32,14.62,"~swaha!~"],[14.97,16,"Kaise? Woh Part 3 mein."],[16.23,17.9,"~@dsalgo_ai~ ko follow kar lo."]]];
+window.SHORT=typeof location!='undefined'&&location.search=='?short';   // opening of the short cut
 window.PAUSE=PZ.map((l,c)=>l.map(([n,d])=>[+((CUES[c][n][1]+CUES[c][n+1][0])/2).toFixed(3),d]));
 window.WARP=(c,t)=>t+PAUSE[c-1].reduce((a,[x,d])=>a+(t>x?d:0),0);            // clip time -> time with pauses
 window.UNWARP=(c,t)=>{for(const [x,d] of PAUSE[c-1]){if(t<=x)return t;if(t<x+d)return x;t-=d;}return t;};
 window.S0=[];{let t=0;D.forEach((d,i)=>{S0.push(+t.toFixed(3));t+=WARP(i+1,d)+GAP[i];});window.TOTAL=+t.toFixed(3);}
+
+if(window.SHORT)CUES[0][4][0]=6.2;

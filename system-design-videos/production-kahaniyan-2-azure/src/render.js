@@ -1,7 +1,7 @@
 // node render.js still <samples> <outdir> t1 t2 …   |   node render.js clip <samples> <out.mp4> <firstFrame> <endFrame>
 const{chromium}=require('playwright'),{spawn}=require('child_process'),fs=require('fs');
 (async()=>{const[mode,N,out,...r]=process.argv.slice(2);const b=await chromium.launch({args:['--allow-file-access-from-files','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});
-const p=await b.newPage({viewport:{width:1080,height:1920}});p.setDefaultTimeout(300000);p.on('pageerror',e=>console.log('ERR',e.message));p.on('console',m=>{if(m.type()=='error')console.log('ERR',m.text().slice(0,600))});await p.goto('file://'+__dirname+'/film.html');
+const p=await b.newPage({viewport:{width:1080,height:1920}});p.setDefaultTimeout(300000);p.on('pageerror',e=>console.log('ERR',e.message));p.on('console',m=>{if(m.type()=='error')console.log('ERR',m.text().slice(0,600))});await p.goto('file://'+__dirname+'/film.html'+(process.env.SHORT?'?short':''));
 await p.evaluate(()=>{const x=document.createElement('canvas').getContext('2d');for(const w of[600,700,800,900]){x.font=w+' 20px Inter';x.fillText('a',0,9);}});
 const fr=t=>p.evaluate(([t,n])=>frame(t,n),[t,+N]);
 if(mode=='still'){fs.mkdirSync(out,{recursive:true});for(const t of r){const a=Date.now(),d=await fr(+t);fs.writeFileSync(`${out}/${(+t).toFixed(2).padStart(6,'0')}.jpg`,Buffer.from(d,'base64'));console.log(t,Date.now()-a,'ms');}}

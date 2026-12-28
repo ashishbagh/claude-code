@@ -78,7 +78,7 @@ function msTag(y,k,txt,size=50){X.font=font(800,size);const q=size*.98,g=size*.0
 function overlay(sh,t,T){const c=sh[0],a=t-sh[1];
  if(sh[10])pill(sh[10][0],PILL[sh[10][1]],312,sh[10]===undefined?0:.86+.14*bk(a/.22));
  if(c==1){const x=1-pr(t,8.55,.2);msTag(296,1,'Microsoft outage ki kahani');
-  if(t<4.305){big('Ek galti.',398,80,'#fff');big('287 flights CANCEL',488,92,'#ff5a4a');}else if(t<8.815){const n=Math.round(287*pr(t,5.2,2.2));big(String(n),420,140,'#ff5a4a',1+.05*Math.sin(cl((t-7.4)/.3)*3.14));big('flights cancel',514,50,'#fff');}else stamp('287 CANCEL!',460,t-8.95,110);
+  if(window.SHORT&&t<8.815){big('287 flights CANCEL',412,96,'#ff5a4a');big('Galti kiski? 👀',512,72,'#fff');}else if(t<4.305){big('Ek galti.',398,80,'#fff');big('287 flights CANCEL',488,92,'#ff5a4a');}else if(t<8.815){const n=Math.round(287*pr(t,5.2,2.2));big(String(n),420,140,'#ff5a4a',1+.05*Math.sin(cl((t-7.4)/.3)*3.14));big('flights cancel',514,50,'#fff');}else stamp('287 CANCEL!',460,t-8.95,110);
   if(t>5&&t<8.815)small('IndiGo, 14 Dec 2026 · Civil Aviation Ministry',1452,pr(t,5,.3));}
  if(c==2&&t>4.75){if(t<6)big('Aur woh guard…',330,84,'#fff',bk(a/.25));}
  if(c==3&&sh[1]==0)big('Rule simple hai',340,84,'#fff',bk((t-.27)/.25));
