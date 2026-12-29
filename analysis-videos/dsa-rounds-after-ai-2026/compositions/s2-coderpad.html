@@ -1,0 +1,45 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+
+  </style>
+  <div id="root" data-composition-id="s2-coderpad" data-width="1080" data-height="1920"
+       data-composition-variables='[{"id":"T","type":"number","label":"Scene length (s)","default":15},{"id":"S","type":"number","label":"Narration length (s)","default":14.4}]'>
+    <div class="sd-top"><b>@DSALGO_AI</b></div>
+    <div class="sd-part"><i class="on"></i><i class="on"></i><i></i><span>2/3 · THE DATA</span></div>
+    <div class="sd-rail" id="s2-rail"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="sd-tag" id="s2-tag"><span>2026 REWIND · DSA vs AI</span></div>
+    <div class="sd-frame"><i></i><i></i><i></i><i></i></div>
+    <div class="da-big" id="s2-big"><b id="s2-n">0%</b><span>technical assessments still ask<br/>algorithm questions</span></div>
+    <div class="sd-chip" id="s2-chip">REPORT 01 · CODERPAD</div>
+    <div class="sd-meta" id="s2-meta">State of Tech Hiring</div>
+    <div class="da-bars">
+      <div class="da-bar" id="s2-b1"><label>2025 · algorithm questions <em>0%</em></label><div class="tr"><i></i></div></div>
+      <div class="da-bar" id="s2-b2"><label>2026 · algorithm questions <em>0%</em></label><div class="tr"><i></i></div></div>
+      <div class="da-bar dim" id="s2-b3"><label>2025 · real-world scenarios <em>0%</em></label><div class="tr"><i></i></div></div>
+    </div>
+    <div class="da-src" id="s2-src">SOURCE: <b>CoderPad</b> State of Tech Hiring 2025 &amp; 2026</div>
+  </div>
+  <script>
+    (function () {
+      const { T, S = T } = window.__hyperframes.getVariables();
+      const tl = gsap.timeline({ paused: true });
+      const fade = (sel, at, from = { y: 20 }) => tl.fromTo(sel, { opacity: 0, ...from }, { opacity: 1, x: 0, y: 0, scale: 1, duration: 0.4, ease: "power3.out" }, at);
+      const num = (sel, from, to, at, dur, dec = 0, suf = "") => {
+        const el = document.querySelector(sel), o = { v: from }, put = () => { el.textContent = o.v.toFixed(dec) + suf; };
+        put(); tl.fromTo(o, { v: from }, { v: to, duration: dur, ease: "power2.out", onUpdate: put }, at);
+      };
+      const bar = (sel, pct, at, dec = 0) => {
+        fade(sel, at, { x: 40 });
+        tl.fromTo(sel + " .tr i", { width: "0%" }, { width: pct + "%", duration: 1.1, ease: "power2.out" }, at + 0.15);
+        num(sel + " label em", 0, pct, at + 0.15, 1.1, dec, "%");
+      };
+      SD.rail(tl, "#s2-rail", 1, 0, T);
+      tl.set("#s2-tag", { opacity: 1 }, 0);
+      fade("#s2-chip", 0.05); fade("#s2-meta", 0.2); fade("#s2-src", 0.3);
+      bar("#s2-b1", 44, 0.34 * S); bar("#s2-b2", 43, 0.74 * S); bar("#s2-b3", 33.9, 0.86 * S, 1);
+      fade("#s2-big", 0.74 * S, { scale: 0.9 }); num("#s2-n", 0, 43, 0.74 * S, 1.1, 0, "%");
+      window.__timelines["s2-coderpad"] = tl;
+    })();
+  </script>
+</template>

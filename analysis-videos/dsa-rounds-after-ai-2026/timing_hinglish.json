@@ -1,0 +1,47 @@
+{
+ "scenes": [
+  {
+   "id": "s1-hook",
+   "start": 0,
+   "length": 12.512,
+   "speech": 11.912
+  },
+  {
+   "id": "s2-coderpad",
+   "start": 12.512,
+   "length": 15.046,
+   "speech": 14.446
+  },
+  {
+   "id": "s3-reports",
+   "start": 27.558,
+   "length": 18.128,
+   "speech": 17.528
+  },
+  {
+   "id": "s4-faang",
+   "start": 45.686,
+   "length": 12.616,
+   "speech": 12.016
+  },
+  {
+   "id": "s5-cheating",
+   "start": 58.302,
+   "length": 17.841,
+   "speech": 17.241
+  },
+  {
+   "id": "s6-meta",
+   "start": 76.143,
+   "length": 12.433,
+   "speech": 11.833
+  },
+  {
+   "id": "s7-verdict",
+   "start": 88.576,
+   "length": 20.005,
+   "speech": 16.405
+  }
+ ],
+ "total": 108.581
+}

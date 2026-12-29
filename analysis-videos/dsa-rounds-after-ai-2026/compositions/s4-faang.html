@@ -1,0 +1,48 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+
+  </style>
+  <div id="root" data-composition-id="s4-faang" data-width="1080" data-height="1920"
+       data-composition-variables='[{"id":"T","type":"number","label":"Scene length (s)","default":13},{"id":"S","type":"number","label":"Narration length (s)","default":12.4}]'>
+    <div class="sd-top"><b>@DSALGO_AI</b></div>
+    <div class="sd-part"><i class="on"></i><i class="on"></i><i></i><span>2/3 · THE DATA</span></div>
+    <div class="sd-rail" id="s4-rail"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i></div>
+    <div class="sd-tag" id="s4-tag"><span>2026 REWIND · DSA vs AI</span></div>
+    <div class="sd-frame"><i></i><i></i><i></i><i></i></div>
+    <div class="da-big" id="s4-big"><b class="green" id="s4-n">?</b><span>FAANG companies dropped<br/>algorithm questions</span></div>
+    <div class="sd-chip" id="s4-chip">REPORT 03 · INTERVIEWING.IO</div>
+    <div class="sd-meta" id="s4-meta">Sep 2025 survey</div>
+    <div class="da-grid" id="s4-grid"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="da-legend" id="s4-leg"><span>■ <b>still asking DSA</b></span><span>52 / 52</span></div>
+    <div class="da-bars" style="top:1062px"><div class="da-bar cyan" id="s4-b1"><label>changed the TYPE of questions <em>0%</em></label><div class="tr"><i></i></div></div></div>
+    <div class="da-src" id="s4-src">SOURCE: <b>interviewing.io</b>, 67 responses (52 FAANG)</div>
+  </div>
+  <script>
+    (function () {
+      const { T, S = T } = window.__hyperframes.getVariables();
+      const tl = gsap.timeline({ paused: true });
+      const fade = (sel, at, from = { y: 20 }) => tl.fromTo(sel, { opacity: 0, ...from }, { opacity: 1, x: 0, y: 0, scale: 1, duration: 0.4, ease: "power3.out" }, at);
+      const num = (sel, from, to, at, dur, dec = 0, suf = "") => {
+        const el = document.querySelector(sel), o = { v: from }, put = () => { el.textContent = o.v.toFixed(dec) + suf; };
+        put(); tl.fromTo(o, { v: from }, { v: to, duration: dur, ease: "power2.out", onUpdate: put }, at);
+      };
+      const bar = (sel, pct, at, dec = 0) => {
+        fade(sel, at, { x: 40 });
+        tl.fromTo(sel + " .tr i", { width: "0%" }, { width: pct + "%", duration: 1.1, ease: "power2.out" }, at + 0.15);
+        num(sel + " label em", 0, pct, at + 0.15, 1.1, dec, "%");
+      };
+      SD.rail(tl, "#s4-rail", 3, 0, T);
+      tl.set("#s4-tag", { opacity: 1 }, 0);
+      fade("#s4-chip", 0.04 * S); fade("#s4-meta", 0.15); fade("#s4-src", 0.3);
+      fade("#s4-big", 0.21 * S, { scale: 0.9 });
+      document.querySelectorAll("#s4-grid i").forEach((c, i) => tl.fromTo(c, { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.25, ease: "back.out(2)" }, 0.21 * S + i * 0.03));
+      tl.to("#s4-grid i", { background: "#34d399", borderColor: "#34d399", boxShadow: "0 0 14px rgba(52,211,153,0.6)", duration: 0.5, stagger: 0.015 }, 0.66 * S);
+      tl.set("#s4-n", { textContent: "0" }, 0.66 * S);
+      tl.fromTo("#s4-n", { scale: 1.6 }, { scale: 1, duration: 0.5, ease: "back.out(2)" }, 0.66 * S);
+      fade("#s4-leg", 0.68 * S);
+      bar("#s4-b1", 58, 0.71 * S);
+      window.__timelines["s4-faang"] = tl;
+    })();
+  </script>
+</template>

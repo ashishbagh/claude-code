@@ -1,0 +1,199 @@
+{
+  "number": 0,
+  "title": "DSA Rounds After AI · 2026",
+  "difficulty": "Medium",
+  "slug": "dsa_rounds_after_ai_2026",
+  "scenes": [
+    "s1-hook",
+    "s2-coderpad",
+    "s3-reports",
+    "s4-faang",
+    "s5-cheating",
+    "s6-meta",
+    "s7-verdict"
+  ],
+  "pad": 0.6,
+  "tracks": {
+    "hinglish": {
+      "audio": "assets/audio/hinglish",
+      "out": "out/dsa_rounds_after_ai_2026_hinglish.mp4"
+    }
+  },
+  "voice": {
+    "hinglish": {
+      "engine": "gemini",
+      "voice": "Orus",
+      "model": "gemini-3.8-flash-tts"
+    }
+  },
+  "sfx_queries": {
+    "whoosh": "whoosh transition",
+    "pop": "pop ui",
+    "click-soft": "soft click ui",
+    "ping": "bright ping notification",
+    "impact-bass-1": "cinematic impact",
+    "riser": "cinematic riser",
+    "typing": "keyboard typing",
+    "chime": "success chime"
+  },
+  "sfx": [
+    {
+      "scene": "s1-hook",
+      "sec": 0.1,
+      "sound": "whoosh",
+      "volume": 0.3
+    },
+    {
+      "scene": "s1-hook",
+      "at": 0.08,
+      "sound": "pop"
+    },
+    {
+      "scene": "s1-hook",
+      "at": 0.85,
+      "sound": "click-soft"
+    },
+    {
+      "scene": "s2-coderpad",
+      "at": 0.05,
+      "sound": "whoosh-short",
+      "volume": 0.3
+    },
+    {
+      "scene": "s2-coderpad",
+      "at": 0.34,
+      "sound": "riser",
+      "volume": 0.25
+    },
+    {
+      "scene": "s2-coderpad",
+      "at": 0.74,
+      "sound": "ping",
+      "volume": 0.3
+    },
+    {
+      "scene": "s3-reports",
+      "at": 0.22,
+      "sound": "riser",
+      "volume": 0.25
+    },
+    {
+      "scene": "s3-reports",
+      "at": 0.5,
+      "sound": "pop"
+    },
+    {
+      "scene": "s3-reports",
+      "at": 0.66,
+      "sound": "pop"
+    },
+    {
+      "scene": "s3-reports",
+      "at": 0.94,
+      "sound": "ping",
+      "volume": 0.3
+    },
+    {
+      "scene": "s4-faang",
+      "at": 0.21,
+      "sound": "click-soft"
+    },
+    {
+      "scene": "s4-faang",
+      "at": 0.66,
+      "sound": "impact-bass-1",
+      "volume": 0.45
+    },
+    {
+      "scene": "s4-faang",
+      "at": 0.71,
+      "sound": "pop"
+    },
+    {
+      "scene": "s5-cheating",
+      "at": 0.09,
+      "sound": "whoosh",
+      "volume": 0.3
+    },
+    {
+      "scene": "s5-cheating",
+      "at": 0.13,
+      "sound": "pop"
+    },
+    {
+      "scene": "s5-cheating",
+      "at": 0.5,
+      "sound": "pop"
+    },
+    {
+      "scene": "s5-cheating",
+      "at": 0.79,
+      "sound": "ping",
+      "volume": 0.3
+    },
+    {
+      "scene": "s6-meta",
+      "at": 0.02,
+      "sound": "whoosh-short",
+      "volume": 0.3
+    },
+    {
+      "scene": "s6-meta",
+      "at": 0.2,
+      "sound": "pop"
+    },
+    {
+      "scene": "s6-meta",
+      "at": 0.46,
+      "sound": "pop"
+    },
+    {
+      "scene": "s6-meta",
+      "at": 0.75,
+      "sound": "ping",
+      "volume": 0.3
+    },
+    {
+      "scene": "s7-verdict",
+      "at": 0.12,
+      "sound": "impact-bass-1",
+      "volume": 0.4
+    },
+    {
+      "scene": "s7-verdict",
+      "at": 0.27,
+      "sound": "click-soft"
+    },
+    {
+      "scene": "s7-verdict",
+      "at": 0.35,
+      "sound": "click-soft"
+    },
+    {
+      "scene": "s7-verdict",
+      "at": 0.48,
+      "sound": "click-soft"
+    },
+    {
+      "scene": "s7-verdict",
+      "at": 0.61,
+      "sound": "sparkle",
+      "volume": 0.3
+    }
+  ],
+  "music": null,
+  "outro_hold": 3.0,
+  "scripts": [
+    "assets/lib/sd.js"
+  ],
+  "styles": [
+    "assets/sd.css",
+    "assets/da.css"
+  ],
+  "badge": "2026 Rewind",
+  "width": 1080,
+  "height": 1920,
+  "theme": "blueprint",
+  "captions": false,
+  "cover_at": 1.5
+}

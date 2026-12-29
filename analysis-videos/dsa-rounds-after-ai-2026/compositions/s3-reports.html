@@ -1,0 +1,49 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #root .da-bars { gap: 10px; top: 745px; } #root .da-bar .tr { height: 34px; } #root .da-bar label { margin-bottom: 6px; }
+
+  </style>
+  <div id="root" data-composition-id="s3-reports" data-width="1080" data-height="1920"
+       data-composition-variables='[{"id":"T","type":"number","label":"Scene length (s)","default":19},{"id":"S","type":"number","label":"Narration length (s)","default":18.4}]'>
+    <div class="sd-top"><b>@DSALGO_AI</b></div>
+    <div class="sd-part"><i class="on"></i><i class="on"></i><i></i><span>2/3 · THE DATA</span></div>
+    <div class="sd-rail" id="s3-rail"><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="sd-tag" id="s3-tag"><span>2026 REWIND · DSA vs AI</span></div>
+    <div class="sd-frame"><i></i><i></i><i></i><i></i></div>
+    <div class="da-big" id="s3-big"><b id="s3-n">0</b><span>interview reports analysed<br/>from 639 companies</span></div>
+    <div class="sd-chip" id="s3-chip">REPORT 02 · INTERVIEW QUERY</div>
+    <div class="sd-meta" id="s3-meta">Q1 2025 → Q3 2026</div>
+    <div class="da-bars">
+      <div class="da-bar dim" id="s3-b1"><label>LeetCode-style · Q1 2025 <em>0%</em></label><div class="tr"><i></i></div></div>
+      <div class="da-bar" id="s3-b2"><label>LeetCode-style · Q3 2026 <em>0%</em></label><div class="tr"><i></i></div></div>
+      <div class="da-bar cyan" id="s3-b3"><label>Software engineer reports <em>0%</em></label><div class="tr"><i></i></div></div>
+      <div class="da-bar red" id="s3-b4"><label>AI-assisted coding rounds <em>0%</em></label><div class="tr"><i></i></div></div>
+    </div>
+    <div class="da-src" id="s3-src">SOURCE: <b>Interview Query</b> data, via V. Sylvester</div>
+  </div>
+  <script>
+    (function () {
+      const { T, S = T } = window.__hyperframes.getVariables();
+      const tl = gsap.timeline({ paused: true });
+      const fade = (sel, at, from = { y: 20 }) => tl.fromTo(sel, { opacity: 0, ...from }, { opacity: 1, x: 0, y: 0, scale: 1, duration: 0.4, ease: "power3.out" }, at);
+      const num = (sel, from, to, at, dur, dec = 0, suf = "") => {
+        const el = document.querySelector(sel), o = { v: from }, put = () => { el.textContent = o.v.toFixed(dec) + suf; };
+        put(); tl.fromTo(o, { v: from }, { v: to, duration: dur, ease: "power2.out", onUpdate: put }, at);
+      };
+      const bar = (sel, pct, at, dec = 0) => {
+        fade(sel, at, { x: 40 });
+        tl.fromTo(sel + " .tr i", { width: "0%" }, { width: pct + "%", duration: 1.1, ease: "power2.out" }, at + 0.15);
+        num(sel + " label em", 0, pct, at + 0.15, 1.1, dec, "%");
+      };
+      SD.rail(tl, "#s3-rail", 2, 0, T);
+      tl.set("#s3-tag", { opacity: 1 }, 0);
+      fade("#s3-chip", 0.02 * S); fade("#s3-meta", 0.15); fade("#s3-src", 0.3);
+      fade("#s3-big", 0.11 * S, { scale: 0.9 });
+      const big = document.getElementById("s3-n"), o = { v: 0 }, put = () => { big.textContent = Math.round(o.v).toLocaleString("en-IN"); };
+      put(); tl.fromTo(o, { v: 0 }, { v: 59738, duration: 1.6, ease: "power2.out", onUpdate: put }, 0.22 * S);
+      bar("#s3-b1", 30.2, 0.34 * S, 1); bar("#s3-b2", 30.5, 0.5 * S, 1); bar("#s3-b3", 52, 0.66 * S); bar("#s3-b4", 1.1, 0.94 * S, 1);
+      window.__timelines["s3-reports"] = tl;
+    })();
+  </script>
+</template>

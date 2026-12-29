@@ -1,0 +1,47 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+
+  </style>
+  <div id="root" data-composition-id="s6-meta" data-width="1080" data-height="1920"
+       data-composition-variables='[{"id":"T","type":"number","label":"Scene length (s)","default":13},{"id":"S","type":"number","label":"Narration length (s)","default":12.4}]'>
+    <div class="sd-top"><b>@DSALGO_AI</b></div>
+    <div class="sd-part"><i class="on"></i><i class="on"></i><i class="on"></i><span>3/3 · THE VERDICT</span></div>
+    <div class="sd-rail" id="s6-rail"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></div>
+    <div class="sd-tag" id="s6-tag"><span>2026 REWIND · DSA vs AI</span></div>
+    <div class="sd-frame"><i></i><i></i><i></i><i></i></div>
+    <div class="da-big" id="s6-big"><b style="font-size:150px">META</b><span>AI-enabled coding round</span><small>PILOT · OCTOBER 2025</small></div>
+    <div class="sd-chip" id="s6-chip">THE SHIFT · ONSITE</div>
+    <div class="sd-meta" id="s6-meta">2 coding rounds</div>
+    <div class="da-rounds">
+      <div class="da-round" id="s6-r1"><h5>ROUND 1</h5><p>Classic coding</p><small>no AI allowed</small></div>
+      <div class="da-round ai" id="s6-r2"><h5>ROUND 2 · NEW</h5><p>AI-enabled</p><small>CoderPad + AI assistant, multi-file task</small></div>
+    </div>
+    <div class="da-ok" id="s6-ok">✓ still needs DSA knowledge</div>
+    <div class="da-src" id="s6-src">SOURCE: <b>interviewing.io</b> guide to Meta's AI round</div>
+  </div>
+  <script>
+    (function () {
+      const { T, S = T } = window.__hyperframes.getVariables();
+      const tl = gsap.timeline({ paused: true });
+      const fade = (sel, at, from = { y: 20 }) => tl.fromTo(sel, { opacity: 0, ...from }, { opacity: 1, x: 0, y: 0, scale: 1, duration: 0.4, ease: "power3.out" }, at);
+      const num = (sel, from, to, at, dur, dec = 0, suf = "") => {
+        const el = document.querySelector(sel), o = { v: from }, put = () => { el.textContent = o.v.toFixed(dec) + suf; };
+        put(); tl.fromTo(o, { v: from }, { v: to, duration: dur, ease: "power2.out", onUpdate: put }, at);
+      };
+      const bar = (sel, pct, at, dec = 0) => {
+        fade(sel, at, { x: 40 });
+        tl.fromTo(sel + " .tr i", { width: "0%" }, { width: pct + "%", duration: 1.1, ease: "power2.out" }, at + 0.15);
+        num(sel + " label em", 0, pct, at + 0.15, 1.1, dec, "%");
+      };
+      SD.rail(tl, "#s6-rail", 5, 0, T);
+      tl.set("#s6-tag", { opacity: 1 }, 0);
+      fade("#s6-chip", 0.05); fade("#s6-meta", 0.2); fade("#s6-src", 0.3);
+      fade("#s6-big", 0.02 * S, { scale: 0.9 });
+      fade("#s6-r2", 0.2 * S, { y: 30 }); fade("#s6-r1", 0.46 * S, { y: 30 });
+      tl.fromTo("#s6-r1", { borderColor: "#3f3f46" }, { borderColor: "#ff9f2e", duration: 0.4 }, 0.59 * S);
+      fade("#s6-ok", 0.75 * S, { scale: 0.9 });
+      window.__timelines["s6-meta"] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,20 @@
+{
+  "en": [
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+  ],
+  "hinglish": [
+    "AI अब code लिख रहा है, तो क्या interviews में LeetCode और DSA rounds खत्म हो गए? Twenty twenty six खत्म होने वाला है, तो opinion नहीं, data देखते हैं. पाँच reports, सीधे numbers.",
+    "पहला data, CoderPad की State of Tech Hiring report. Twenty twenty five में, forty four percent technical assessments में algorithm questions थे. Twenty twenty six में, forty three percent. AI आने के बाद भी, लगभग कोई फर्क नहीं.",
+    "दूसरा, Interview Query का data: six thirty nine companies, लगभग sixty thousand interview reports. LeetCode style questions, thirty point two से thirty point five percent, थोड़े बढ़े ही हैं. Software engineers की reports में, fifty two percent. और AI वाले coding rounds? सिर्फ एक percent.",
+    "तीसरा, interviewing dot io ने FAANG के fifty two interviewers से पूछा: किसकी company ने algorithm questions छोड़ दिए? जवाब, zero. हाँ, fifty eight percent ने अपने questions का type बदला है.",
+    "पर AI ने एक नई problem दी: cheating. Eighty one percent FAANG interviewers को AI cheating का शक है. Fabric के nineteen thousand interviews में, thirty eight percent candidates में cheating के signs मिले. और Karat के survey में, sixty two percent companies interviews में AI ban करती हैं.",
+    "Meta ने October twenty twenty five में, AI enabled coding round शुरू किया. पर ये onsite के दो coding rounds में से सिर्फ एक की जगह लेता है. और इसमें भी, data structures और algorithms की समझ चाहिए.",
+    "तो twenty twenty seven के लिए verdict: DSA rounds खत्म नहीं हुए. Patterns समझो, अपना approach बोलकर explain करो, और AI के साथ code करना भी सीखो. देखने के लिए धन्यवाद! ऐसी और videos के लिए, YouTube और Instagram पर D S Algo A I को subscribe करो."
+  ]
+}
