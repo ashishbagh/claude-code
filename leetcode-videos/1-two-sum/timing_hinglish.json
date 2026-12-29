@@ -1,0 +1,47 @@
+{
+ "scenes": [
+  {
+   "id": "s1-intro",
+   "start": 0,
+   "length": 18.99,
+   "speech": 18.39
+  },
+  {
+   "id": "s2-idea",
+   "start": 18.99,
+   "length": 15.307,
+   "speech": 14.707
+  },
+  {
+   "id": "s3-walk1",
+   "start": 34.297,
+   "length": 11.415,
+   "speech": 10.815
+  },
+  {
+   "id": "s4-walk2",
+   "start": 45.712,
+   "length": 11.78,
+   "speech": 11.18
+  },
+  {
+   "id": "s5-walk3",
+   "start": 57.492,
+   "length": 9.325,
+   "speech": 8.725
+  },
+  {
+   "id": "s6-code",
+   "start": 66.817,
+   "length": 14.419,
+   "speech": 13.819
+  },
+  {
+   "id": "s7-complexity",
+   "start": 81.236,
+   "length": 17.445,
+   "speech": 13.845
+  }
+ ],
+ "total": 98.681
+}

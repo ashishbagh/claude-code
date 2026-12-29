@@ -1,0 +1,20 @@
+{
+  "en": [
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+  ],
+  "hinglish": [
+    "चलो solve करते हैं LeetCode one, Two Sum. ये question Amazon, Google, Apple और Microsoft के interviews में पूछा गया है. Array है three, six, two, eight, five, और target है ten. ऐसे दो numbers के indices return करो, जिनका sum ten हो.",
+    "Brute force में हर pair check करोगे, तो O of n square. Trick है HashMap. हर number के लिए पूछो, इसका complement, यानी target माइनस number, क्या map में पहले से है? नहीं है, तो number को उसके index के साथ map में डाल दो.",
+    "Index zero, number three. Complement seven, map में नहीं, तो three डालो. Index one, number six. Complement four, नहीं मिला, six डालो.",
+    "Index two, number two. Complement eight, map में नहीं, तो two डालो. Index three, number eight. Complement two, और two map में है, index two पर!",
+    "मिल गया! Two plus eight बराबर ten. Answer है indices two और three. सिर्फ एक pass में, बिना हर pair check किए.",
+    "Code देखते हैं. एक खाली HashMap बनाओ. हर index और number पर, complement निकालो. अगर complement map में है, तो दोनों indices return करो. वरना number को उसके index के साथ map में store करो.",
+    "एक pass, और HashMap lookup O of one, तो time O of n. Map में n numbers तक, तो space O of n. देखने के लिए धन्यवाद! ऐसी और videos के लिए, YouTube और Instagram पर D S Algo A I को subscribe करो."
+  ]
+}

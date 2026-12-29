@@ -1,0 +1,33 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+  </style>
+  <div id="root" data-composition-id="s5-walk3" data-width="1920" data-height="1080"
+       data-composition-variables='[{"id":"T","type":"number","label":"Scene length (s)","default":10},{"id":"S","type":"number","label":"Narration length (s)","default":9.4}]'>
+    <canvas id="s5-canvas" class="lc-fill"></canvas>
+    <div class="lc-header" id="s5-hdr"><span class="lc-badge">LeetCode 1</span><span class="lc-title">Two Sum</span><span class="lc-diff lc-easy">Easy</span></div>
+    <div class="mp-calc"><div class="lc-panel" id="s5-p">
+      <div class="mp-l" id="s5-l1">nums[2] + nums[3] = 2 + 8 = <b>10</b> ✅</div>
+      <div class="mp-chip mp-win" id="s5-l2">answer = [2, 3]</div>
+      <div class="mp-l" id="s5-l3">one pass · no pair checking</div>
+    </div></div>
+  </div>
+  <script>
+    (function () {
+      const { T, S = T } = window.__hyperframes.getVariables();
+      const tl = gsap.timeline({ paused: true });
+      const fade = (sel, at, from = { y: 24 }) => tl.fromTo(sel, { opacity: 0, ...from }, { opacity: 1, x: 0, y: 0, scale: 1, duration: 0.45, ease: "power3.out" }, at);
+      const vals = (sel, prev, items) => {
+        const box = document.querySelector(sel);
+        const mk = (txt, op) => { const s = document.createElement("span"); s.textContent = txt; s.style.opacity = op; box.appendChild(s); return s; };
+        const first = mk(prev, 1), spans = items.map(([txt]) => mk(txt, 0));
+        if (items.length) tl.to(first, { opacity: 0, duration: 0.12 }, items[0][1]);
+        LC.values(tl, spans.map((s, k) => [s, items[k][1]]));
+      };
+      const ts = Ts(document.getElementById("s5-canvas"));
+      fade("#s5-p", 0.02 * S); fade("#s5-l1", 0.08 * S); fade("#s5-l2", 0.32 * S, { scale: 0.85 }); fade("#s5-l3", 0.61 * S);
+      LC.drive(tl, T, (t) => ts.draw({ t, cur: 3, stored: 3, need: 1, found: 1, orbit: 0.08 * Math.sin((t / T) * Math.PI) }));
+      window.__timelines["s5-walk3"] = tl;
+    })();
+  </script>
+</template>
