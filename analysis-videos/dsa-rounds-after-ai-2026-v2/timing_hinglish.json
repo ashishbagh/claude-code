@@ -1,0 +1,35 @@
+{
+ "scenes": [
+  {
+   "id": "h1-hook",
+   "start": 0,
+   "length": 5.313,
+   "speech": 4.963
+  },
+  {
+   "id": "h2-faang",
+   "start": 5.313,
+   "length": 7.351,
+   "speech": 7.001
+  },
+  {
+   "id": "h3-stats",
+   "start": 12.664,
+   "length": 13.934,
+   "speech": 13.584
+  },
+  {
+   "id": "h4-cheat",
+   "start": 26.598,
+   "length": 9.702,
+   "speech": 9.352
+  },
+  {
+   "id": "h5-verdict",
+   "start": 36.3,
+   "length": 10.343,
+   "speech": 7.993
+  }
+ ],
+ "total": 46.643
+}

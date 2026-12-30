@@ -1,0 +1,41 @@
+/* DSA-after-AI 2026 data reel: big stats + bar charts on the blueprint theme */
+.da-big { position: absolute; left: 60px; right: 60px; top: 318px; text-align: center; opacity: 0; }
+.da-big b { display: block; color: var(--sd-amber); font: 900 176px/1 Inter, sans-serif; letter-spacing: -0.03em;
+  text-shadow: 0 0 60px rgba(255, 159, 46, 0.35); }
+.da-big b.red { color: var(--sd-red); text-shadow: 0 0 60px rgba(248, 113, 113, 0.35); }
+.da-big b.green { color: var(--sd-green); text-shadow: 0 0 60px rgba(52, 211, 153, 0.35); }
+.da-big span { display: block; margin-top: 14px; color: var(--sd-ink); font: 800 40px/1.25 Inter, sans-serif; }
+.da-big small { display: block; margin-top: 10px; color: var(--sd-muted); font: 700 28px var(--mono); letter-spacing: 0.1em; }
+.da-bars { position: absolute; left: 90px; right: 90px; top: 760px; display: flex; flex-direction: column; gap: 26px; }
+.da-bar { opacity: 0; }
+.da-bar label { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 10px;
+  color: var(--sd-ink); font: 700 30px var(--mono); }
+.da-bar label em { font-style: normal; color: var(--sd-amber); font: 800 40px var(--mono); }
+.da-bar .tr { height: 46px; border-radius: 10px; background: #141418; border: 2px solid #2a2a30; overflow: hidden; }
+.da-bar .tr i { display: block; height: 100%; width: 0%; background: linear-gradient(90deg, #ff9f2e, #facc15);
+  box-shadow: 0 0 26px rgba(255, 159, 46, 0.55); }
+.da-bar.cyan label em { color: var(--sd-cyan); } .da-bar.cyan .tr i { background: linear-gradient(90deg, #0891b2, #22d3ee); box-shadow: 0 0 26px rgba(34, 211, 238, 0.5); }
+.da-bar.red label em { color: var(--sd-red); } .da-bar.red .tr i { background: linear-gradient(90deg, #b91c1c, #f87171); box-shadow: 0 0 26px rgba(248, 113, 113, 0.5); }
+.da-bar.green label em { color: var(--sd-green); } .da-bar.green .tr i { background: linear-gradient(90deg, #059669, #34d399); box-shadow: 0 0 26px rgba(52, 211, 153, 0.5); }
+.da-bar.dim label { color: var(--sd-muted); } .da-bar.dim .tr i { background: #3f3f46; box-shadow: none; }
+.da-src { position: absolute; left: 90px; right: 90px; top: 1196px; color: var(--sd-muted); font: 500 28px var(--mono); opacity: 0; }
+.da-src b { color: var(--sd-ink); }
+/* 52 FAANG interviewers */
+.da-grid { position: absolute; left: 90px; right: 90px; top: 760px; display: grid; grid-template-columns: repeat(13, 50px); gap: 10px; justify-content: center; }
+.da-grid i { display: block; aspect-ratio: 1; border-radius: 8px; background: #18181c; border: 2px solid #2a2a30; }
+.da-legend { position: absolute; left: 90px; right: 90px; top: 1000px; display: flex; justify-content: space-between;
+  color: var(--sd-muted); font: 700 28px var(--mono); opacity: 0; }
+.da-legend b { color: var(--sd-green); }
+.da-reports { position: absolute; left: 90px; right: 90px; top: 1000px; display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; }
+.da-reports span { padding: 8px 18px; border-radius: 10px; border: 2px solid #3f3f46; background: rgba(14, 14, 16, 0.92);
+  color: var(--sd-ink); font: 700 30px var(--mono); opacity: 0; }
+/* Meta's two onsite coding rounds */
+.da-rounds { position: absolute; left: 90px; right: 90px; top: 760px; display: flex; gap: 24px; }
+.da-round { flex: 1; padding: 24px 22px; border-radius: 16px; border: 3px solid #3f3f46; background: rgba(14, 14, 16, 0.92); opacity: 0; }
+.da-round h5 { color: var(--sd-muted); font: 800 28px var(--mono); letter-spacing: 0.08em; margin-bottom: 12px; }
+.da-round p { color: var(--sd-ink); font: 800 38px/1.2 Inter, sans-serif; margin-bottom: 16px; }
+.da-round small { display: block; color: var(--sd-muted); font: 600 28px/1.35 var(--mono); }
+.da-round.ai { border-color: var(--sd-cyan); box-shadow: 0 0 34px rgba(34, 211, 238, 0.25); }
+.da-round.ai h5 { color: var(--sd-cyan); }
+.da-ok { position: absolute; left: 90px; right: 90px; top: 1110px; padding: 16px 24px; border-radius: 12px; text-align: center;
+  border: 3px solid var(--sd-green); background: rgba(5, 40, 25, 0.85); color: var(--sd-green); font: 800 34px var(--mono); opacity: 0; }

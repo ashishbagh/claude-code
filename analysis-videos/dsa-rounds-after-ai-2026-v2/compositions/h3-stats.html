@@ -1,0 +1,30 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+
+  </style>
+  <div id="root" data-composition-id="h3-stats" data-width="1080" data-height="1920"
+       data-composition-variables='[{"id":"T","type":"number","label":"Scene length (s)","default":14},{"id":"S","type":"number","label":"Narration length (s)","default":13.65}]'>
+    <div class="sd-top"><b>@DSALGO_AI</b><span>2026 DATA</span></div>
+    <div class="v2-card" id="h3-a"><b id="h3-an">0%</b><p>tech assessments still ask<br/>algorithm questions</p><div class="tr"><i id="h3-ab"></i></div><small>SOURCE: CoderPad State of Tech Hiring 2026</small></div>
+    <div class="v2-card" id="h3-b"><b class="sm" style="font-size:128px">30.2→30.5%</b><p>LeetCode-style questions in<br/>59,738 interview reports</p><div class="tr"><i id="h3-bb"></i></div><small>SOURCE: Interview Query · Q1 2025 → Q3 2026</small></div>
+    <div class="v2-card" id="h3-c"><b class="cyan" id="h3-cn">0%</b><p>interviews with an<br/>AI-assisted coding round</p><div class="tr cyan"><i id="h3-cb"></i></div><small>SOURCE: Interview Query · Q3 2026</small></div>
+  </div>
+  <script>
+    (function () {
+      const { T, S = T } = window.__hyperframes.getVariables();
+      const tl = gsap.timeline({ paused: true });
+      const pop = (sel, at) => tl.fromTo(sel, { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2)" }, at);
+      const out = (sel, at) => tl.to(sel, { opacity: 0, scale: 0.92, duration: 0.25 }, at);
+      const num = (sel, to, at, dur = 0.9, dec = 0, suf = "%") => {
+        const el = document.querySelector(sel), o = { v: 0 }, put = () => { el.textContent = o.v.toFixed(dec) + suf; };
+        tl.fromTo(o, { v: 0 }, { v: to, duration: dur, ease: "power2.out", onUpdate: put, immediateRender: false }, at);
+      };
+      const bar = (sel, pct, at) => tl.fromTo(sel, { width: "0%" }, { width: pct + "%", duration: 0.9, ease: "power2.out" }, at);
+      pop("#h3-a", 0.03); num("#h3-an", 43, 0.15); bar("#h3-ab", 43, 0.15);
+      out("#h3-a", 0.36 * S); pop("#h3-b", 0.37 * S); bar("#h3-bb", 30.5, 0.37 * S + 0.1);
+      out("#h3-b", 0.77 * S); pop("#h3-c", 0.78 * S); num("#h3-cn", 1.1, 0.78 * S + 0.1, 0.7, 1); bar("#h3-cb", 1.1, 0.78 * S + 0.1);
+      window.__timelines["h3-stats"] = tl;
+    })();
+  </script>
+</template>

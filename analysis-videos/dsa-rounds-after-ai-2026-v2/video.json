@@ -1,0 +1,127 @@
+{
+  "number": 0,
+  "title": "DSA Rounds After AI · 2026",
+  "difficulty": "Medium",
+  "slug": "dsa_rounds_after_ai_2026_v2",
+  "scenes": [
+    "h1-hook",
+    "h2-faang",
+    "h3-stats",
+    "h4-cheat",
+    "h5-verdict"
+  ],
+  "pad": 0.35,
+  "tracks": {
+    "hinglish": {
+      "audio": "assets/audio/hinglish",
+      "out": "out/dsa_rounds_after_ai_2026_v2_hinglish.mp4"
+    }
+  },
+  "voice": {
+    "hinglish": {
+      "engine": "gemini",
+      "voice": "Orus",
+      "model": "gemini-3.8-flash-tts"
+    }
+  },
+  "sfx_queries": {
+    "whoosh": "whoosh transition",
+    "pop": "pop ui",
+    "click-soft": "soft click ui",
+    "ping": "bright ping notification",
+    "impact-bass-1": "cinematic impact",
+    "riser": "cinematic riser",
+    "typing": "keyboard typing",
+    "chime": "success chime"
+  },
+  "sfx": [
+    {
+      "scene": "h1-hook",
+      "sec": 0.0,
+      "sound": "whoosh-short",
+      "volume": 0.3
+    },
+    {
+      "scene": "h1-hook",
+      "at": 0.37,
+      "sound": "impact-bass-1",
+      "volume": 0.5
+    },
+    {
+      "scene": "h2-faang",
+      "at": 0.09,
+      "sound": "click-soft"
+    },
+    {
+      "scene": "h2-faang",
+      "at": 0.9,
+      "sound": "impact-bass-1",
+      "volume": 0.45
+    },
+    {
+      "scene": "h3-stats",
+      "at": 0.03,
+      "sound": "pop"
+    },
+    {
+      "scene": "h3-stats",
+      "at": 0.37,
+      "sound": "pop"
+    },
+    {
+      "scene": "h3-stats",
+      "at": 0.78,
+      "sound": "ping",
+      "volume": 0.3
+    },
+    {
+      "scene": "h4-cheat",
+      "at": 0.02,
+      "sound": "pop"
+    },
+    {
+      "scene": "h4-cheat",
+      "at": 0.38,
+      "sound": "pop"
+    },
+    {
+      "scene": "h4-cheat",
+      "at": 0.75,
+      "sound": "ping",
+      "volume": 0.3
+    },
+    {
+      "scene": "h5-verdict",
+      "at": 0.03,
+      "sound": "impact-bass-1",
+      "volume": 0.35
+    },
+    {
+      "scene": "h5-verdict",
+      "at": 0.23,
+      "sound": "pop"
+    },
+    {
+      "scene": "h5-verdict",
+      "at": 0.56,
+      "sound": "sparkle",
+      "volume": 0.3
+    }
+  ],
+  "music": null,
+  "outro_hold": 2.0,
+  "scripts": [
+    "assets/lib/sd.js"
+  ],
+  "styles": [
+    "assets/sd.css",
+    "assets/da.css",
+    "assets/v2.css"
+  ],
+  "badge": "2026 Rewind",
+  "width": 1080,
+  "height": 1920,
+  "theme": "blueprint",
+  "captions": false,
+  "cover_at": 0.5
+}

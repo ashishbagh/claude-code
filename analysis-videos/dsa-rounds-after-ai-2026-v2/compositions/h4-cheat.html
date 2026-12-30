@@ -1,0 +1,30 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+
+  </style>
+  <div id="root" data-composition-id="h4-cheat" data-width="1080" data-height="1920"
+       data-composition-variables='[{"id":"T","type":"number","label":"Scene length (s)","default":12},{"id":"S","type":"number","label":"Narration length (s)","default":11.65}]'>
+    <div class="sd-top"><b>@DSALGO_AI</b><span>2026 DATA</span></div>
+    <div class="v2-card" id="h4-a"><b class="red" id="h4-an">0%</b><p>FAANG interviewers suspect<br/>AI cheating</p><div class="tr red"><i id="h4-ab"></i></div><small>SOURCE: interviewing.io survey · Sep 2025</small></div>
+    <div class="v2-card" id="h4-b"><b id="h4-bn">0%</b><p>companies ban AI<br/>in interviews</p><div class="tr"><i id="h4-bb"></i></div><small>SOURCE: Karat · 400 engineering leaders</small></div>
+    <div class="v2-card" id="h4-c"><b class="sm green">META</b><p>new AI interview round…<br/>still needs DSA ✓</p><small>SOURCE: interviewing.io guide · Oct 2025 pilot</small></div>
+  </div>
+  <script>
+    (function () {
+      const { T, S = T } = window.__hyperframes.getVariables();
+      const tl = gsap.timeline({ paused: true });
+      const pop = (sel, at) => tl.fromTo(sel, { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2)" }, at);
+      const out = (sel, at) => tl.to(sel, { opacity: 0, scale: 0.92, duration: 0.25 }, at);
+      const num = (sel, to, at, dur = 0.9, dec = 0, suf = "%") => {
+        const el = document.querySelector(sel), o = { v: 0 }, put = () => { el.textContent = o.v.toFixed(dec) + suf; };
+        tl.fromTo(o, { v: 0 }, { v: to, duration: dur, ease: "power2.out", onUpdate: put, immediateRender: false }, at);
+      };
+      const bar = (sel, pct, at) => tl.fromTo(sel, { width: "0%" }, { width: pct + "%", duration: 0.9, ease: "power2.out" }, at);
+      pop("#h4-a", 0.02); num("#h4-an", 81, 0.12); bar("#h4-ab", 81, 0.12);
+      out("#h4-a", 0.37 * S); pop("#h4-b", 0.38 * S); num("#h4-bn", 62, 0.38 * S + 0.1); bar("#h4-bb", 62, 0.38 * S + 0.1);
+      out("#h4-b", 0.74 * S); pop("#h4-c", 0.75 * S);
+      window.__timelines["h4-cheat"] = tl;
+    })();
+  </script>
+</template>
