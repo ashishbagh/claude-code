@@ -1,0 +1,28 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+  </style>
+  <div id="root" data-composition-id="h5-outro" data-width="1920" data-height="1080"
+       data-composition-variables='[{"id":"T","type":"number","label":"Scene length (s)","default":9},{"id":"S","type":"number","label":"Narration length (s)","default":8.65}]'>
+    <canvas id="h5-canvas" class="lc-fill"></canvas>
+    <div class="lc-header"><span class="lc-badge">LeetCode 1</span><span class="lc-title">Two Sum</span><span class="lc-diff lc-easy">Easy</span></div>
+    <div class="hk-cta" id="h5-c">💬 Comment <em>“MAP”</em></div>
+    <div class="lc-outro" id="h5-root-outro" data-hold>
+      <div class="lc-thanks" id="h5-thanks">Thanks for watching!</div>
+      <div class="lc-sub" id="h5-sub">Subscribe to <b>@dsalgo_ai</b> for more such videos</div>
+      <div class="lc-social" id="h5-social"><span class="lc-yt"><i></i>YouTube</span><span class="lc-ig"><i></i>Instagram</span></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const { T, S = T } = window.__hyperframes.getVariables();
+      const tl = gsap.timeline({ paused: true });
+      const pop = (sel, at) => tl.fromTo(sel, { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2)" }, at);
+      const ts = Ts(document.getElementById("h5-canvas"));
+      pop("#h5-c", 0.03);
+      LC.outro(tl, "h5", 0.3 * S);
+      LC.drive(tl, T, (t) => ts.draw({ t, cur: 3, need: 1, stored: 3, found: 1, orbit: 0.12 * Math.sin((t / T) * Math.PI) }));
+      window.__timelines["h5-outro"] = tl;
+    })();
+  </script>
+</template>

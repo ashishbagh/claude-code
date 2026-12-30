@@ -1,0 +1,23 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+  </style>
+  <div id="root" data-composition-id="h2-trick" data-width="1920" data-height="1080"
+       data-composition-variables='[{"id":"T","type":"number","label":"Scene length (s)","default":8},{"id":"S","type":"number","label":"Narration length (s)","default":7.65}]'>
+    <canvas id="h2-canvas" class="lc-fill"></canvas>
+    <div class="lc-header"><span class="lc-badge">LeetCode 1</span><span class="lc-title">Two Sum</span><span class="lc-diff lc-easy">Easy</span></div>
+    <div class="hk-asked" id="h2-a">Asked at <b>Amazon</b> · <b>Google</b> · <b>Apple</b> · <b>Microsoft</b></div>
+    <div class="hk-rule" id="h2-r">Trick: <em>HashMap</em><br/>need = target − number</div>
+  </div>
+  <script>
+    (function () {
+      const { T, S = T } = window.__hyperframes.getVariables();
+      const tl = gsap.timeline({ paused: true });
+      const pop = (sel, at) => tl.fromTo(sel, { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2)" }, at);
+      const ts = Ts(document.getElementById("h2-canvas"));
+      pop("#h2-a", 0.05); pop("#h2-r", 0.48 * S);
+      LC.drive(tl, T, (t) => ts.draw({ t, appear: 0.35 + 0.65 * LC.prog(t, 0, 1.2), orbit: 0.14 * Math.sin((t / T) * Math.PI) }));
+      window.__timelines["h2-trick"] = tl;
+    })();
+  </script>
+</template>

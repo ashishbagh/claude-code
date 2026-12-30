@@ -1,0 +1,23 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+  </style>
+  <div id="root" data-composition-id="h4-answer" data-width="1920" data-height="1080"
+       data-composition-variables='[{"id":"T","type":"number","label":"Scene length (s)","default":6},{"id":"S","type":"number","label":"Narration length (s)","default":5.65}]'>
+    <canvas id="h4-canvas" class="lc-fill"></canvas>
+    <div class="lc-header"><span class="lc-badge">LeetCode 1</span><span class="lc-title">Two Sum</span><span class="lc-diff lc-easy">Easy</span></div>
+    <div class="hk-ans" id="h4-a">answer = [2, 3]</div>
+    <div class="hk-vs" id="h4-v"><s>O(n²)</s> → <em>O(n)</em></div>
+  </div>
+  <script>
+    (function () {
+      const { T, S = T } = window.__hyperframes.getVariables();
+      const tl = gsap.timeline({ paused: true });
+      const pop = (sel, at) => tl.fromTo(sel, { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2)" }, at);
+      const ts = Ts(document.getElementById("h4-canvas"));
+      pop("#h4-a", 0.12 * S); pop("#h4-v", 0.62 * S);
+      LC.drive(tl, T, (t) => ts.draw({ t, cur: 3, need: 1, stored: 3, found: 1, orbit: 0.12 * Math.sin((t / T) * Math.PI) }));
+      window.__timelines["h4-answer"] = tl;
+    })();
+  </script>
+</template>

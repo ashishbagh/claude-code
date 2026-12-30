@@ -1,0 +1,35 @@
+{
+ "scenes": [
+  {
+   "id": "h1-hook",
+   "start": 0,
+   "length": 5.418,
+   "speech": 5.068
+  },
+  {
+   "id": "h2-trick",
+   "start": 5.418,
+   "length": 9.127,
+   "speech": 8.777
+  },
+  {
+   "id": "h3-walk",
+   "start": 14.545,
+   "length": 10.512,
+   "speech": 10.162
+  },
+  {
+   "id": "h4-answer",
+   "start": 25.057,
+   "length": 4.817,
+   "speech": 4.467
+  },
+  {
+   "id": "h5-outro",
+   "start": 29.874,
+   "length": 7.157,
+   "speech": 4.807
+  }
+ ],
+ "total": 37.031
+}

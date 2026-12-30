@@ -1,0 +1,16 @@
+{
+  "en": [
+    "",
+    "",
+    "",
+    "",
+    ""
+  ],
+  "hinglish": [
+    "Two Sum में ये गलती मत करना. दो loops, हर pair check, O of n square.",
+    "Amazon, Google, Apple और Microsoft में पूछा गया, LeetCode one. Trick है HashMap. हर number का complement, map में पहले से है क्या?",
+    "Target ten. Three को seven चाहिए, नहीं मिला, store करो. Six को four, नहीं. Two को eight, नहीं. Eight को two चाहिए, और two map में है!",
+    "Answer, index two और three. सिर्फ एक pass, O of n time.",
+    "Comment में MAP लिखो, और YouTube और Instagram पर D S Algo A I को subscribe करो."
+  ]
+}

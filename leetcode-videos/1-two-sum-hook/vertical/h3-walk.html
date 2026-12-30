@@ -1,0 +1,38 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+  </style>
+  <div id="root" data-composition-id="h3-walk" data-width="1080" data-height="1920"
+       data-composition-variables='[{"id":"T","type":"number","label":"Scene length (s)","default":12},{"id":"S","type":"number","label":"Narration length (s)","default":11.65}]'>
+    <canvas id="h3-canvas" class="lc-fill"></canvas>
+    <div class="lc-header"><span class="lc-badge">LeetCode 1</span><span class="lc-title">Two Sum</span><span class="lc-diff lc-easy">Easy</span></div>
+    <div class="hk-line" id="h3-l">
+      <div id="h3-0">target = 10</div>
+      <div id="h3-1">3 needs 7<br/><span class="r">not in map → store</span></div>
+      <div id="h3-2">6 needs 4<br/><span class="r">not in map → store</span></div>
+      <div id="h3-3">2 needs 8<br/><span class="r">not in map → store</span></div>
+      <div id="h3-4">8 needs 2<br/><span class="g" id="h3-ok">in the map!</span></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const { T, S = T } = window.__hyperframes.getVariables();
+      const tl = gsap.timeline({ paused: true });
+      const pop = (sel, at) => tl.fromTo(sel, { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2)" }, at);
+      const ts = Ts(document.getElementById("h3-canvas"));
+      const at = [0, 0.09 * S, 0.42 * S, 0.56 * S, 0.71 * S];
+      at.forEach((s, i) => {
+        tl.fromTo("#h3-" + i, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.2 }, s);
+        if (i < 4) tl.to("#h3-" + i, { opacity: 0, duration: 0.1 }, at[i + 1] - 0.1);
+      });
+      ["#h3-1 .r", "#h3-2 .r", "#h3-3 .r"].forEach((s, i) => tl.fromTo(s, { opacity: 0 }, { opacity: 1, duration: 0.15 }, [0.26, 0.51, 0.66][i] * S));
+      tl.fromTo("#h3-ok", { opacity: 0 }, { opacity: 1, duration: 0.2 }, 0.88 * S);
+      LC.drive(tl, T, (t) => ts.draw({ t, cur: Ts.track(t, [[0, 0], [at[2], 1], [at[3], 2], [at[4], 3]]),
+        need: t > at[1] ? 1 : 0,
+        miss: (t > 0.26 * S && t < at[2]) || (t > 0.51 * S && t < at[3]) || (t > 0.66 * S && t < at[4]) ? 1 : 0,
+        stored: LC.prog(t, 0.32 * S, 0.5) + LC.prog(t, 0.52 * S, 0.4) + LC.prog(t, 0.67 * S, 0.4),
+        found: LC.prog(t, 0.87 * S, 0.4), orbit: 0.08 * Math.sin((t / T) * Math.PI) }));
+      window.__timelines["h3-walk"] = tl;
+    })();
+  </script>
+</template>

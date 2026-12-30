@@ -1,0 +1,25 @@
+/* Hook-first test cut: big opening line, no still title card. Classic LeetCode navy look. */
+.hk-big { position: absolute; left: 60px; right: 60px; top: 290px; text-align: center; font: 900 150px/1 var(--font); letter-spacing: -0.04em; color: #fff; }
+.hk-big b { display: block; color: #f87171; text-shadow: 0 0 60px rgba(248,113,113,.45); }
+.hk-code { position: absolute; left: 90px; right: 90px; top: 645px; padding: 26px 36px; border-radius: 24px; background: #2a1220; border: 4px solid #f87171;
+  font: 700 42px/1.45 var(--mono); color: #fecaca; white-space: pre; }
+.hk-tiles { position: absolute; left: 90px; right: 90px; top: 890px; display: flex; gap: 20px; }
+.hk-tiles i { flex: 1; height: 130px; line-height: 124px; text-align: center; border-radius: 20px; font: 900 72px/124px var(--font); font-style: normal;
+  color: #fff; background: #26325c; border: 3px solid #3d5396; }
+.hk-stamp { position: absolute; left: 0; right: 0; top: 1065px; text-align: center; opacity: 0; }
+.hk-stamp span { display: inline-block; padding: 8px 40px; border: 7px solid #f87171; border-radius: 18px; background: #3b0d15; color: #f87171; font: 900 96px/1.15 var(--font); }
+.hk-asked { position: absolute; left: 65px; right: 65px; top: 905px; text-align: center; font: 600 38px/1.4 var(--font); color: var(--muted); opacity: 0; }
+.hk-asked b { color: #fff; font-weight: 800; }
+.hk-rule { position: absolute; left: 80px; right: 80px; top: 990px; padding: 30px 20px; text-align: center; border-radius: 24px; background: var(--panel);
+  border: 3px solid var(--yellow); color: #fff; font: 800 54px/1.35 var(--font); opacity: 0; }
+.hk-rule em { font-style: normal; color: var(--yellow); }
+.hk-line { position: absolute; left: 80px; right: 80px; top: 860px; height: 200px; }
+.hk-line div { position: absolute; inset: 0; text-align: center; font: 900 72px/1.25 var(--font); color: #fff; opacity: 0; }
+.hk-line .r { color: #f87171; } .hk-line .g { color: #4ade80; }
+.hk-ans { position: absolute; left: 80px; right: 80px; top: 860px; text-align: center; font: 900 110px/1.15 var(--font); color: #4ade80; opacity: 0; }
+.hk-vs { position: absolute; left: 80px; right: 80px; top: 1030px; text-align: center; font: 900 100px/1.2 var(--font); color: #fff; opacity: 0; }
+.hk-vs s { color: #f87171; } .hk-vs em { font-style: normal; color: var(--yellow); }
+.hk-cta { position: absolute; left: 100px; right: 100px; top: 850px; padding: 18px; text-align: center; border-radius: 22px; border: 4px solid var(--yellow);
+  background: #3c2d0a; color: #fff; font: 900 62px/1.3 var(--font); opacity: 0; }
+.hk-cta em { font-style: normal; color: var(--yellow); }
+#h5-root-outro { position: absolute !important; left: 60px !important; right: 60px !important; top: 1000px !important; bottom: auto !important; }

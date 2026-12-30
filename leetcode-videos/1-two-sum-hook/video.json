@@ -1,0 +1,114 @@
+{
+  "number": 1,
+  "title": "Two Sum",
+  "difficulty": "Easy",
+  "slug": "two_sum_hook",
+  "scenes": [
+    "h1-hook",
+    "h2-trick",
+    "h3-walk",
+    "h4-answer",
+    "h5-outro"
+  ],
+  "pad": 0.35,
+  "tracks": {
+    "hinglish": {
+      "audio": "assets/audio/hinglish",
+      "out": "out/two_sum_hook_hinglish.mp4"
+    }
+  },
+  "voice": {
+    "hinglish": {
+      "engine": "gemini",
+      "voice": "Orus",
+      "model": "gemini-3.8-flash-tts"
+    }
+  },
+  "sfx_queries": {
+    "whoosh": "whoosh transition",
+    "pop": "pop ui",
+    "click-soft": "soft click ui",
+    "ping": "bright ping notification",
+    "impact-bass-1": "cinematic impact",
+    "whoosh-short": "short swoosh",
+    "sparkle": "magic sparkle chime"
+  },
+  "sfx": [
+    {
+      "scene": "h1-hook",
+      "at": 0.0,
+      "sound": "whoosh-short",
+      "volume": 0.3
+    },
+    {
+      "scene": "h1-hook",
+      "at": 0.8,
+      "sound": "impact-bass-1",
+      "volume": 0.45
+    },
+    {
+      "scene": "h2-trick",
+      "at": 0.48,
+      "sound": "pop",
+      "volume": 0.3
+    },
+    {
+      "scene": "h3-walk",
+      "at": 0.32,
+      "sound": "click-soft",
+      "volume": 0.3
+    },
+    {
+      "scene": "h3-walk",
+      "at": 0.52,
+      "sound": "click-soft",
+      "volume": 0.3
+    },
+    {
+      "scene": "h3-walk",
+      "at": 0.67,
+      "sound": "click-soft",
+      "volume": 0.3
+    },
+    {
+      "scene": "h3-walk",
+      "at": 0.88,
+      "sound": "ping",
+      "volume": 0.3
+    },
+    {
+      "scene": "h4-answer",
+      "at": 0.12,
+      "sound": "pop",
+      "volume": 0.3
+    },
+    {
+      "scene": "h4-answer",
+      "at": 0.62,
+      "sound": "impact-bass-1",
+      "volume": 0.35
+    },
+    {
+      "scene": "h5-outro",
+      "at": 0.03,
+      "sound": "pop",
+      "volume": 0.3
+    },
+    {
+      "scene": "h5-outro",
+      "at": 0.32,
+      "sound": "sparkle",
+      "volume": 0.25
+    }
+  ],
+  "music": null,
+  "outro_hold": 2.0,
+  "scripts": [
+    "assets/ts3d.js"
+  ],
+  "styles": [
+    "assets/ts.css",
+    "assets/hook.css"
+  ],
+  "cover_at": 0.6
+}
