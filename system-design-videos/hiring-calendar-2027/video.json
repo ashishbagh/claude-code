@@ -1,0 +1,29 @@
+{
+ "title": "Hiring Calendar 2027",
+ "tracks": {
+  "hinglish": {
+   "audio": "assets/audio/hinglish",
+   "out": "out/azure_part2_hinglish.mp4"
+  }
+ },
+ "scenes": [
+  "s1",
+  "s2",
+  "s3",
+  "s4",
+  "s5",
+  "s6",
+  "s7",
+  "s8",
+  "s9",
+  "s10",
+  "s11"
+ ],
+ "voice": {
+  "hinglish": {
+   "engine": "gemini",
+   "voice": "Puck",
+   "style": "Read in natural Hinglish like a fun, upbeat Indian YouTuber talking to a friend: cheerful, lively, brisk pace:"
+  }
+ }
+}
