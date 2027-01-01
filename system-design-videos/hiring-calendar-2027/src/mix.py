@@ -2,13 +2,13 @@
 import subprocess,json
 C=json.loads(subprocess.check_output(['node','-e',"global.window=global;require('./src/cues.js');console.log(JSON.stringify({D,S0,TOTAL}))"]));S=C['S0'];TOT=C['TOTAL'];fx=[]
 def f(n,c,x,v): fx.append((n,S[c-1]+x,v))
-f('pop',1,0,.4);f('pop',1,1.72,.45);f('sparkle',1,1.8,.25);f('whoosh-short',1,2.8,.3);f('pop',1,2.87,.4);f('whoosh-short',1,4.45,.35);f('pop',1,5,.4)
-for i in range(12): f('whoosh-short',1,6.75+i*.105,.16)
-f('impact-bass-1',1,6.8,.45);f('ping',1,7.9,.3)
+f('whoosh-short',1,0,.4);f('whoosh-short',1,.5,.3);f('whoosh-short',1,1.35,.5);f('impact-bass-1',1,1.64,1.0);f('pop',1,2.95,.35);f('ping',1,5.05,.35);f('whoosh-short',1,6.05,.4);f('sparkle',1,6.25,.35);f('whoosh-short',1,7.45,.35);f('pop',1,7.62,.4)
+for i in range(12): f('whoosh-short',1,9.2+i*.105,.16)
+f('impact-bass-1',1,9.28,.45)
 for i in range(3): f('pop',2,.25+i*.42,.4);f('whoosh-short',2,.2+i*.42,.2)
 f('sparkle',2,1.7,.35);f('whoosh-short',2,3.7,.3);[f('click-soft',2,3.9+i*.09,.22) for i in range(9)];f('chime',2,4.75,.4);f('whoosh-short',2,6.72,.3);f('ping',2,7.84,.45);f('pop',2,8.35,.25)
 f('pop',3,.05,.4);f('whoosh-short',3,1.7,.3);f('whoosh-short',3,3.15,.3);f('ping',3,3.4,.35);f('impact-bass-1',3,3.9,.35);f('whoosh-short',3,5.05,.4);f('chime',3,5.55,.45)
-f('impact-bass-1',4,.02,.45);f('pop',4,1.7,.35);f('whoosh-short',4,2.5,.3);f('impact-bass-1',4,3.75,1.0);f('whoosh-cinematic',4,4.6,.3);f('pop',4,4.75,.35);[f('pop',4,6.5+i*.17,.35) for i in range(5)];f('chime',4,7.3,.4)
+f('pop',4,.1,.35);f('whoosh-short',4,1.8,.3);f('pop',4,2.1,.35);[f('pop',4,3.45+i*.2,.35) for i in range(5)];f('chime',4,4.5,.35);f('whoosh-short',4,5.45,.35);f('chime',4,5.75,.45);f('sparkle',4,5.9,.4)
 f('whoosh-short',5,0,.3);f('pop',5,1.12,.35);f('chime',5,2.4,.35);f('pop',5,3.1,.3);f('pop',5,4.42,.4);f('whoosh-cinematic',5,5.3,.35);f('impact-bass-1',5,5.92,.9);f('sparkle',5,6.6,.5)
 f('whoosh-short',6,0,.3);f('pop',6,.2,.35);f('ping',6,1.5,.4);f('whoosh-short',6,1.75,.3);f('pop',6,2.35,.4)
 for a,b in((3.15,4.05),(4.9,5.75)): f('pop',6,a,.35);f('whoosh-short',6,a+.38,.28);f('ping',6,b,.4)
