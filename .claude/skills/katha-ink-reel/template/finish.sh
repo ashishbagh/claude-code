@@ -8,5 +8,5 @@ ffmpeg -v error -y -i $O -vf scale=720:-2 -c:v libx264 -preset medium -crf 22 -m
 ffmpeg -v error -y -i $O -vf "fps=1,scale=300:-1,tile=13x5" -frames:v 1 chk.jpg
 ffmpeg -v error -y -ss 1.6 -i $O -frames:v 1 -q:v 2 ${N}_cover.jpg
 echo "expected frames: $(node -p "require('./lang.json').total")"; ffprobe -v error -count_packets -show_entries stream=codec_type,nb_read_packets,duration,width,height -of csv=p=0 $O
-ffmpeg -hide_banner -i $O -vf "blackdetect=d=0.03:pix_th=0.05" -af ebur128=peak=true -f null - 2>&1 | grep -E "black_start|  I:|Peak:"
+ffmpeg -hide_banner -i $O -vf "blackdetect=d=0.03:pix_th=0.05" -af ebur128=peak=true -f null - 2>&1 | tr "\r" "\n" | grep -E "black_start|^ +(I|Peak):"
 grep -E "ERR|CON" r.log; ls -la $N*
