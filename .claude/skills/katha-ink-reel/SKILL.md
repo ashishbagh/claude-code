@@ -1,6 +1,6 @@
 ---
 name: katha-ink-reel
-description: Make a 9:16 god-story (katha) Instagram reel for @godstories-infinity in the colourful inked 3D cartoon style of the Banke Bihari reel - cute big-eyed Kanha and devotees, bold ink outlines, painted temple, lane, grove and bedroom sets, Algenib narration, word-by-word captions, real-instrument score - in Hindi, English or both. Use when the user asks for a new katha, Krishna / Kanha / Radha / mandir reel in this cartoon style, "same style as Banke Bihari", an English (or Hindi) version of such a reel, or changes to one. Args - the story, optionally "hindi", "english" or "both".
+description: Make a 9:16 god-story (katha) Instagram reel for @godstories-infinity (Hindi) or @godstories_english (English) in the colourful inked 3D cartoon style of the Banke Bihari reel - cute big-eyed Kanha and devotees, bold ink outlines, painted temple, lane, grove and bedroom sets, Algenib narration, word-by-word captions, real-instrument score - in Hindi, English or both. Use when the user asks for a new katha, Krishna / Kanha / Radha / mandir reel in this cartoon style, "same style as Banke Bihari", an English (or Hindi) version of such a reel, or changes to one. Args - the story, optionally "hindi", "english" or "both".
 ---
 
 # Inked 3D katha reel
@@ -32,7 +32,8 @@ python3 music.py                                           # snd/final.wav = voi
   Fear and riddles about ash did badly; a surprising fact from God's daily life did well.
 - Short sentences, one idea each. A new question or turn every 2-3 lines. Family feeling at the end.
 - The last line runs into the first, and the last picture is the first picture, so the reel loops.
-- One share line on screen ("उसे भेजिए, जिसके साथ..."), then "Comment: ..." and Follow @godstories-infinity.
+- One share line on screen ("उसे भेजिए, जिसके साथ..."), then "Comment: ..." and the follow line:
+  **Hindi reels: Follow @godstories-infinity. English reels: Follow @godstories_english.**
 
 ## Voice
 `say.py script.txt take1 hi|en`, two or three takes in parallel, then `tighten.py take.mp3 voice.mp3 .30`
@@ -49,7 +50,7 @@ python3 music.py                                           # snd/final.wav = voi
 - `anchors`: master second of a shot -> the words that start it in this voice. Empty for the master language.
   `master_end` is the master voice's length in seconds.
 - `music_skip`: anchors the music ignores, so a rhythm does not change speed halfway.
-- `text`: title, share line, comment line, belief labels, "shhh", and the one word shown huge (`why`).
+- `text`: title, share line, comment line, follow line (the handle differs by language, see above), belief labels, "shhh", and the one word shown huge (`why`).
 - `make_lang.py` prints words where caption and voice differ: read them. It also prints each shot's speed: keep it
   between 0.7 and 1.7 by moving an anchor, or a jump turns into slow motion.
 
